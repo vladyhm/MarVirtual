@@ -1,0 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import './assets/template/bootstrap.min.css';
+@import './assets/template/tabler-icons.css';
+
+:root {
+  color-scheme: light;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --faro-navy: #172d43;
+  --faro-blue: #2347bb;
+  --faro-ink: #171a20;
+  --faro-muted: #6d7580;
+  --faro-border: #e9edf1;
+  --faro-canvas: #f5f7f9;
+}
+
+* { box-sizing: border-box; }
+
+html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { color: var(--faro-ink); font-family: Inter, Arial, Helvetica, sans-serif; font-size: 14px; }
+button, input { font: inherit; }

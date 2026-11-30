@@ -1,0 +1,141 @@
+<main
+  class="admin-shell"
+  [class.mini-sidebar]="sidebarCollapsed()"
+  [class.expand-menu]="sidebarCollapsed() && sidebarHovered()"
+  (click)="closeProfileMenu()"
+>
+  <header class="topbar">
+    <span class="topbar-brand">Administración de accesos</span>
+    <div class="dropdown profile-dropdown ms-auto" (click)="$event.stopPropagation()">
+      <button
+        class="topbar-link dropdown-toggle drop-arrow-none"
+        type="button"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="profileMenuOpen()"
+        aria-label="Abrir menú de perfil"
+        (click)="toggleProfileMenu($event)"
+        (keydown.escape)="closeProfileMenu()"
+      >
+        <img
+          src="assets/template/users/user-01.jpg"
+          width="32"
+          class="rounded-circle d-flex"
+          alt=""
+        />
+      </button>
+      @if (profileMenuOpen()) {
+        <div
+          class="dropdown-menu dropdown-menu-end dropdown-menu-md p-2 show"
+          data-bs-popper="static"
+          role="menu"
+        >
+          <div class="pt-2 mt-2 border-top">
+            <a
+              class="dropdown-item text-danger"
+              routerLink="/login"
+              role="menuitem"
+              (click)="closeProfileMenu(); logout()"
+            >
+              <i class="ti ti-logout me-1 fs-17 align-middle" aria-hidden="true"></i>
+              <span class="align-middle">Log Out</span>
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </header>
+
+  <aside
+    class="sidebar"
+    aria-label="Navegación principal"
+    (mouseenter)="expandSidebarOnHover()"
+    (mouseleave)="collapseSidebarOnLeave()"
+  >
+    <div class="sidebar-logo" (click)="toggleSidebar()">
+      <span class="sidebar-brand"
+        ><img
+          class="sidebar-brand-logo"
+          [class.sidebar-brand-logo-compact]="sidebarCollapsed() && !sidebarHovered()"
+          [src]="
+            sidebarCollapsed() && !sidebarHovered()
+              ? 'assets/branding/logo.png'
+              : 'assets/branding/logo2.png'
+          "
+          width="114"
+          height="46"
+          alt="MarVirtual"
+      /></span>
+      <button
+        class="sidenav-toggle-btn btn border-0 p-0 active"
+        id="toggle_btn"
+        type="button"
+        [attr.aria-expanded]="!sidebarCollapsed()"
+        [attr.aria-label]="sidebarCollapsed() ? 'Expandir menú' : 'Contraer menú'"
+      >
+        <i class="ti ti-arrow-left"></i>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-label">Administración</div>
+      <div class="sidebar-menu-title">Administración</div>
+      <a class="nav-entry" routerLink="/administracion-accesos" aria-current="page">
+        <i class="ti ti-shield-lock" aria-hidden="true"></i>
+        <span>Accesos a sistemas</span>
+      </a>
+    </nav>
+  </aside>
+
+  <section class="workspace" aria-labelledby="page-title">
+    <h1 id="page-title">Asistente para acceso a los sistemas</h1>
+
+    <section class="quick-cards" aria-label="Referencias de administración">
+      <article class="quick-card">
+        <div>
+          <h2>Alta de usuarios</h2>
+        </div>
+        <span class="quick-icon users-icon" aria-hidden="true"
+          ><i class="ti ti-users-group"></i
+        ></span>
+      </article>
+      <article class="quick-card">
+        <div>
+          <h2>Alta de aplicación</h2>
+        </div>
+        <span class="quick-icon app-icon" aria-hidden="true"><i class="ti ti-apps"></i></span>
+      </article>
+    </section>
+
+    <section class="assistant-card" aria-label="Asistente MarVirtualAI">
+      <header class="assistant-header">
+        <span class="assistant-avatar" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span>
+        <div class="assistant-heading"><h2>Asistente MarVirtualAI</h2></div>
+        <span class="readonly-label"
+          ><i class="ti ti-circle" aria-hidden="true"></i> Solo lectura · Sin cambios
+          automáticos</span
+        >
+      </header>
+
+      <div class="conversation" aria-hidden="true">
+        <div class="message assistant-message">
+          <span class="message-avatar"><i class="ti ti-chart-bubble"></i></span
+          ><span class="message-lines"><i></i><i></i><i></i></span>
+        </div>
+        <div class="message operator-message">
+          <span class="message-lines"><i></i><i></i></span>
+        </div>
+        <div class="message assistant-message">
+          <span class="message-avatar"><i class="ti ti-chart-bubble"></i></span
+          ><span class="message-lines"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="message operator-message">
+          <span class="message-lines"><i></i></span>
+        </div>
+      </div>
+
+      <div class="composer" aria-hidden="true">
+        <span></span
+        ><button type="button" disabled tabindex="-1"><i class="ti ti-send"></i></button>
+      </div>
+    </section>
+  </section>
+</main>

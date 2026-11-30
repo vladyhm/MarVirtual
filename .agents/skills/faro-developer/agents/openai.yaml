@@ -1,0 +1,6 @@
+interface:
+  display_name: "MarVirtualFaro Developer"
+  short_description: "Implementación y validación técnica por bloque MarVirtualFaro"
+  default_prompt: "Usa $faro-developer para implementar y validar técnicamente las Tasks de un bloque MarVirtualFaro aprobado y entregar reporte consolidado para QA."
+policy:
+  allow_implicit_invocation: false

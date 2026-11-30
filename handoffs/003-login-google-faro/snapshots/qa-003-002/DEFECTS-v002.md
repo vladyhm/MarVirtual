@@ -1,0 +1,9 @@
+# Hallazgos QA — SPEC 003
+
+| ID | Severidad / estado | Requisito / caso | Hallazgo y evidencia | Reproducción / siguiente paso |
+|---|---|---|---|---|
+| DEF-003-001 | No reproducido en esta ronda | G-001/G-003, login de la cuenta enlazada | El PO reportó rechazo de la cuenta Google autorizada. En esta ronda, con Auth HTTPS correctamente iniciado contra DEV, GIS completó callback, emitió sesión Faro, cargó `my-screens` y permitió reingreso sin otra invitación. La causa histórica del rechazo anterior no se pudo atribuir; no se reprodujo defecto actual. | Cerrado como no reproducido para esta ejecución; reabrir sólo si vuelve a ocurrir con evidencia nueva, sin guardar tokens/códigos. |
+| DEF-003-002 | Media · LIMITACIÓN de prueba | G-002, G-011–G-014 | `005-dev-smoke.sql` no es repetible con el operador ya vinculado: la creación de una segunda invitación se rechaza correctamente con 51423 antes de ejecutar el resto del smoke. El rollback de la transacción ocurrió. No es defecto de autorización; limita la repetición QA de primera vinculación/PK/FK. | Mantener el resultado QA como PARTIAL. No borrar vínculo real ni alterar membership para forzar fixture. Una prueba futura necesita fixture DEV aislado aprobado o scripts preparados para la condición de vínculo existente. |
+| DEF-003-003 | Baja · ABIERTO documental | G-021 | `LegacyPasswordLoginCannotCreateFaroSession` en `GoogleAuthContractTests.cs` usa usuario/contraseña sintéticos inválidos; su 401 no prueba la regla de Faro y el nombre afirma más de lo comprobado. La regresión multiaplicación en memoria sí pasa; `AuthController.Login` no tiene la rama especial `ELFARO` que el PO rechazó. | Development/Coordinator deben reconciliar el nombre y el criterio del test en la siguiente tarea aprobada; QA no modifica código ni decisiones SDD. |
+
+No se confirmaron defectos de producción. No se modificó implementación durante QA.

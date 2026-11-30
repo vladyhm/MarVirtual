@@ -1,0 +1,54 @@
+:host { display: block; height: 100svh; overflow: hidden; }
+
+.login-page { display: grid; height: 100svh; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; background: #fff; }
+.brand-panel { position: relative; display: block; min-width: 0; height: 100%; min-height: 0; overflow: hidden; padding: 0 40px; background: #000; color: #fff; }
+.brand-copy { position: absolute; z-index: 1; top: 22svh; left: 11.6%; width: min(62%, calc(100% - 80px)); }
+.brand-name, .brand-product { font-size: clamp(22px, 3.375svh, 36px); font-weight: 700; letter-spacing: -.02em; line-height: 1.167; }
+.brand-product { color: #f8982d; }
+.brand-copy p { margin: min(8px, .75svh) 0 0; color: #9ca3af; font-size: clamp(12px, 1.594svh, 17px); font-weight: 400; line-height: 1.412; }
+.lighthouse-frame { position: absolute; top: auto; bottom: 0; left: 42%; width: min(calc(78.125% + 62.5px), calc(100% + 80px), 58svh); aspect-ratio: 500 / 640; transform: translateX(-50%); }
+.lighthouse-art { position: absolute; top: 0; left: 5.37%; width: 89.27%; height: 100%; max-width: none; object-fit: contain; object-position: center bottom; }
+.login-panel { display: flex; min-width: 0; height: 100%; min-height: 0; align-items: center; justify-content: center; padding: 48px; background: #fff; }
+.login-content { width: min(430px, 100%); }
+.security-heading { display: flex; align-items: center; justify-content: center; gap: min(10px, .938svh); padding-bottom: min(24px, 2.25svh); }
+.security-icon { display: flex; width: clamp(18px, 2.8125svh, 30px); height: clamp(18px, 2.8125svh, 30px); flex: 0 0 clamp(18px, 2.8125svh, 30px); align-items: center; justify-content: center; border-radius: min(7px, .656svh); background: #2cc9e8; }
+.security-heading h1 { margin: 0; color: #0a1b39; font-size: clamp(14px, 2.064svh, 22px); font-weight: 700; letter-spacing: -.02em; line-height: 1.182; }
+.login-card { width: 100%; border: 1px solid #e7e8eb; border-radius: min(8px, .75svh); box-shadow: none; padding: min(17px, 1.594svh); }
+.login-card .card-body { padding: min(20px, 1.876svh); }
+.login-title { display: flex; flex-direction: column; align-items: center; gap: min(8px, .75svh); padding-bottom: min(24px, 2.25svh); text-align: center; }
+.login-title h2 { margin: 0; color: #0a1b39; font-size: clamp(14px, 1.876svh, 20px); font-weight: 700; line-height: 1.2; }
+.login-title p { margin: 0; color: #6c7688; font-size: clamp(11px, 1.314svh, 14px); font-weight: 400; line-height: 1.5; }
+.google-button-host { display: flex; width: 100%; min-height: min(46px, 4.315svh); align-items: center; justify-content: center; }
+.login-help { margin: min(16px, 1.5svh) 0 0; color: #6c7688; font-size: clamp(10px, 1.219svh, 13px); font-weight: 400; line-height: 1.538; text-align: center; }
+.copyright { margin: min(24px, 2.25svh) 0 0; color: #0a1b39; font-size: clamp(11px, 1.314svh, 14px); font-weight: 400; line-height: 1.429; text-align: center; }
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .brand-panel { --brand-copy-top: clamp(120px, 22svh, 168px); }
+  .brand-copy { top: var(--brand-copy-top); left: clamp(24px, 11.6vw, 116px); }
+  .lighthouse-frame { left: 50%; width: min(calc(78.125% + 62.5px), calc(100% + 80px), 38svh); }
+}
+
+@media (max-width: 760px) {
+  .login-page { height: 100svh; grid-template-columns: 1fr; grid-template-rows: 60svh 40svh; }
+  .brand-panel { --brand-copy-top: clamp(24px, 5svh, 40px); height: 100%; min-height: 0; padding: 0 20px; }
+  .brand-copy { top: var(--brand-copy-top); bottom: auto; left: 20px; width: calc(100% - 40px); }
+  .brand-name, .brand-product { font-size: 28px; line-height: 34px; }
+  .brand-copy p { font-size: 14px; line-height: 20px; }
+  .lighthouse-frame { top: auto; bottom: 0; left: 42%; width: min(260px, 32svh, 70vw); aspect-ratio: 500 / 640; }
+  .login-panel { height: 100%; min-height: 0; padding: 10px 20px; }
+  .login-content { width: min(430px, 100%); }
+}
+
+@media (max-width: 760px) and (max-height: 760px) {
+  .brand-name, .brand-product { font-size: 22px; line-height: 26px; }
+  .brand-copy p { font-size: 12px; line-height: 16px; }
+  .lighthouse-frame { width: min(260px, 32svh, 70vw); }
+}
+
+@media (max-width: 420px) {
+  .login-panel { padding-right: 20px; padding-left: 20px; }
+  .security-heading h1 { font-size: 20px; }
+  .login-card { padding: 12px; }
+  .login-card .card-body { padding: 16px 8px; }
+  .login-title p { white-space: normal; }
+}

@@ -1,0 +1,46 @@
+/*! Tabler Icons 3.46.0; licencia del paquete fuente. */
+@font-face {
+  font-family: "tabler-icons";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/tabler-icons.woff2?v3.46.0") format("woff2");
+}
+.ti {
+  font-family: "tabler-icons" !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  /* Better Font Rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ti-apps:before {
+  content: "\ebb6";
+}
+.ti-arrow-left:before {
+  content: "\ea19";
+}
+.ti-building-lighthouse:before {
+  content: "\ed8a";
+}
+.ti-chart-bubble:before {
+  content: "\ec75";
+}
+.ti-circle:before {
+  content: "\ea6b";
+}
+.ti-send:before {
+  content: "\eb1e";
+}
+.ti-shield-lock:before {
+  content: "\ed58";
+}
+.ti-users-group:before {
+  content: "\fa21";
+}
+
+
+.ti-logout:before{content:"\eba8"}

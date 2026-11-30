@@ -1,0 +1,6 @@
+interface:
+  display_name: "MarVirtualFaro Tester"
+  short_description: "QA independiente por riesgo y bloques MarVirtualFaro"
+  default_prompt: "Usa $faro-tester para validar de forma independiente un bloque aprobado, registrar la matriz de cobertura y preservar resultados por caso."
+policy:
+  allow_implicit_invocation: false

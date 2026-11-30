@@ -1,0 +1,6 @@
+interface:
+  display_name: "MarVirtualFaro Coordinador"
+  short_description: "Coordinación SDD por bloques y handoffs MarVirtualFaro"
+  default_prompt: "Usa $faro-coordinador para preparar o coordinar un bloque aprobado de MarVirtualFaro y mantener trazabilidad; cierre requiere autorización del Product Owner."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,53 @@
+# Guía de trabajo — Marvirtual Platform
+
+## Propósito y alcance
+
+Este repositorio contiene la plataforma Web central en `MarVirtualWeb/` y el API de Marvirtual en `API/`. El API seguirá apuntando al ambiente DEV durante la etapa actual. Se creará un RAG nuevo llamado `RAG-MarVirtual` para el conocimiento de esta plataforma y los módulos que se desarrollen aquí. La plataforma permite a los administradores gestionar cuentas y accesos a aplicaciones corporativas. Cada aplicación conserva su catálogo de pantallas y roles; los permisos de rol determinan las pantallas visibles mediante su mecanismo de autenticación.
+
+## Autoridad y flujo SDD
+
+- La guía compartida de `D:\Proyectos\AGENTS.md` aplica en este workspace.
+- Los documentos SDD aprobados por el Product Owner son autoridad para implementación. Este archivo no aprueba la SPEC ni autoriza cambios en sistemas externos.
+- Flujo de trabajo: Specify → Clarify → Plan → Tasks → Analyze → aprobación PO → Implementación → verificación → QA según riesgo → cierre autorizado.
+- `specs/002-faro-login-accesos/` contiene SPEC 002, cerrada por excepción expresa del Product Owner; su paquete conserva el alcance visual y los pendientes en `handoffs/002-faro-login-accesos/`.
+- Mantener el alcance acotado a esta plataforma. No cambiar la API compartida, SQL, aplicaciones cliente, producción, secretos ni infraestructura sin que el SDD aprobado declare expresamente esos destinos y cambios.
+- No crear ni actualizar bitácora de cambios de administración: el Product Owner indicó que no se requiere trazabilidad de esos cambios.
+- La solución se organiza en `MarVirtualWeb/` (Angular), `API/` (API propio de Marvirtual) y `RAG-MarVirtual/` (RAG de los nuevos módulos, cuando se incorpore). El destino de datos para el API es DEV en esta etapa; cualquier cambio de ambiente requiere actualización del SDD y autorización de alcance.
+
+## Arquitectura y prácticas
+
+- Cliente: Angular, siguiendo la organización por dominio de `Hineba/PlataformaWeb`: `core/`, `features/<dominio>/`, `shared/`, composición en `app.routes.ts`.
+- Servidor: consumir la API existente de Mantarraya. No introducir una API paralela ni conectividad SQL desde Angular.
+- Persistencia: SQL Server mediante procedimientos almacenados existentes o nuevos autorizados; consultas parametrizadas desde la API. Cambios de esquema/SP requieren especificación y revisión de impacto.
+- Mantener contratos HTTP explícitos y versionados; separar modelos de transporte, servicios de aplicación, acceso a datos y controladores según la organización vigente de la API.
+- Validar autorización en servidor para cada operación. Ocultar una ruta o botón en Angular no es un control de seguridad.
+- Nunca exponer contraseñas, hashes, salts, tokens, códigos de recuperación ni secretos en la UI, logs, evidencia o repositorio.
+- Preferir estados explícitos, operaciones idempotentes donde corresponda, transacciones SQL para cambios que deban ser atómicos, y errores API sin datos sensibles.
+- UI accesible, adaptable a móvil y escritorio, formularios con validación, confirmaciones para bloqueos/deshabilitaciones, y feedback de carga/error/vacío.
+- No implementar ni inventar auditoría de cambios. Los campos operativos ya existentes (por ejemplo quién bloqueó una cuenta) conservan el comportamiento actual cuando la API los utiliza.
+
+## Datos de referencia confirmados
+
+La instantánea de datos compartida por el Product Owner reporta cinco aplicaciones activas: HINEBA, HINEBAAPP, REVANNCHA, TPREFACCIONES y TURNNO; 93 usuarios, 67 activos/no eliminados, 10 bloqueados. Usuarios habilitados por aplicación: 12, 12, 6, 70 y 4 respectivamente. Estos conteos se solapan y no se suman como usuarios únicos. Las cifras son referencia de análisis, no fixtures ni valores constantes.
+
+TURNNO está en desarrollo y el futuro alcance incluirá administración de dispositivos; no asumir que su catálogo de pantallas está completo. Cada sistema registra sus propias pantallas y asigna permisos a roles de ese sistema. `REFA.Companies` pertenece a la gestión de REFA y no define el acceso general a aplicaciones. `GeneralCompanies`/`CompanyApplications` representan el catálogo de empresas generales y las aplicaciones habilitadas por empresa; no hay relación demostrada entre la cuenta `Users` y `GeneralCompanies` para autorizar usuarios por empresa.
+
+## Entrega
+
+Al iniciar implementación debe existir un bloque y una tarea aprobados, con módulos, destinos y criterios definidos. Reportar únicamente validaciones realmente realizadas. No hacer commit ni push sin autorización expresa.
+
+## Agentes y skills de MarVirtualFaro
+
+- MarVirtualFaro es el nombre del proyecto en Codex; su raíz de trabajo es esta carpeta. Resolver las rutas desde aquí y comprobar que las variables `SPECIFY_*` y la SPEC activa pertenezcan a este proyecto antes de ejecutar herramientas.
+- Las skills locales están en `.agents/skills/`. Invocaciones: `$faro-coordinador` para coordinación y artefactos SDD; `$faro-developer` para implementación y verificación técnica autorizadas; `$faro-tester` para QA independiente en L2/L3. Conservan la activación explícita de los roles de origen.
+- Antes de asumir un rol, leer su documento canónico: `AGENTES/COORDINADOR/AGENTS.md`, `AGENTES/DEVELOPMENT/AGENTS.md` o `AGENTES/TESTER/AGENTS.md`. Las skills son puntos de entrada; las responsabilidades y límites están en esos documentos.
+- Precedencia: instrucciones superiores y permisos efectivos → `.specify/memory/constitution.md` → SPEC/Plan/Tasks aprobados → esta guía y `handoffs/WORKFLOW.md` → `handoffs/SDD_BLOCKS.md` → skills/referencias → evidencia. La Constitution adopta el proceso y las reglas existentes de MarVirtualFaro; su modificación requiere instrucción expresa del PO.
+- Coordinator posee los artefactos SDD de decisión: SPEC, Clarify, Plan, Tasks, contratos, research, data model, quickstart, checklists y plan de pruebas. Development posee implementación, pruebas técnicas y `DEV_REPORT.md`; Tester posee sus comprobaciones, evidencia y `TEST_REPORT.md`. Development y Tester registran resultados en sus reportes y handoffs, sin modificar los artefactos SDD de decisión ni reportes ajenos.
+- Clasificar cada SPEC nueva o expresamente reabierta como L1/L2/L3 conforme a Constitution y `handoffs/SDD_BLOCKS.md`. L1 usa autoverificación real y `DEV_VERIFIED`, sin Tester; L2 usa QA focalizada; L3 usa SDD completo y QA independiente. El acceso, los permisos y los datos sensibles requieren los controles L3 correspondientes.
+- Agrupar Tasks por bloques funcionales verificables. Antes de `READY_FOR_DEV`, Coordinator resuelve dependencias proveedor→consumidor y decisiones funcionales materiales; antes de `READY_FOR_QA`, Development acredita preflight y smoke aplicables. Mantener HMS y evidencia proporcional; `PARTIAL`/`BLOCKED` no se convierten en `PASS`.
+- Coordinator, Development y Tester trabajan por defecto en el mismo chat, anunciando cada cambio de responsable y su HMS. Tester ejecuta sus comprobaciones y emite su propio dictamen. Otro chat sólo se usa a petición del PO o ante una limitación técnica documentada, con transferencia y acuse verificables.
+- La aprobación vigente de SPEC/Plan/Tasks cubre las actividades, correcciones y retests declarados en su alcance y destino; no pedir confirmación por cada ejecución. Registrar ampliaciones materiales, límites y excepciones conforme al workflow. Sólo el PO usuario de este proyecto puede ordenar el cierre formal; un cierre por excepción conserva los resultados QA y los pendientes originales.
+- Todo SDD, reporte y evidencia se escribe en español, con rutas relativas y fechas con zona horaria. Los registros de `handoffs/` documentan el proceso de desarrollo. Se conserva la decisión de producto de no agregar bitácora de cambios administrativos.
+- El soporte local de Spec-Kit incluye skills `speckit-*`, scripts PowerShell y plantillas en `.specify/`. Conservar sus archivos oficiales; el orden local sigue siendo Specify → Clarify → Plan → Tasks → Analyze → aprobación PO → Implementación → verificación → QA según riesgo → cierre autorizado. Invocar `speckit-*` respeta la propiedad y autorización del rol correspondiente.
+- `.specify/feature.json` selecciona la SPEC para las herramientas; no aprueba su contenido ni cambia su estado. SPEC 003 es el paquete seleccionado actualmente; SPEC 002 se conserva en su carpeta numerada y está cerrada.
+- Revalidar Git, rama y HEAD cuando existan. Si no hay repositorio verificable, registrar `NO_DISPONIBLE`; no inicializar Git ni bloquear QA por esa sola ausencia.

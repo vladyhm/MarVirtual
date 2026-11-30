@@ -1,0 +1,5 @@
+# Ejecuciones y transiciones — SPEC 003
+
+| ID | SPEC/bloque/tasks | Tipo | Estado previo → nuevo | Fecha-hora/zona | Responsable | Motivo | Destino / autorización | Entrega/evidencia |
+|---|---|---|---|---|---|---|---|---|
+| EXE-003-001 | SPEC 003 / B1→B2→B3 / T001–T020 | Coordinación | BLOCKED → READY_FOR_DEV → IN_DEVELOPMENT | 2026-11-29 13:07 America/Mexico_City | Coordinator → Development | PO resolvió prueba Google denegada, grant inicial Faro y destinatario/canal de invitación. Se preparó snapshot documental previo. | `MarVirtualWeb/`, `API/Mantarraya.Auth.Api/`, `MarVirtualDb_Dev`; PO-003-REQ-001…007. Sin producción, RAG/MCP, role CRUD, commit/push. | `specs/003-login-google-faro/`; snapshot `snapshots/sdd-clarify-20261129/`. Inicio de desarrollo autorizado; preflight debe repetirse antes de mutación. |

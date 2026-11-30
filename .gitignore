@@ -1,0 +1,52 @@
+# Carpetas locales excluidas por el Product Owner
+/.secrets/
+/Plantilla/
+
+# Credenciales y configuracion privada local
+.secrets/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/firebase-service-account*.json
+**/*service-account*.json
+**/secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.pubxml
+*.publishsettings
+id_rsa
+id_ed25519
+
+# Dependencias, compilaciones y caches
+node_modules/
+.angular/
+dist/
+out-tsc/
+coverage/
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+.vs/
+.dotnet-cli/
+.codex-dotnet/
+.build-check/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.binlog
+*.user
+*.suo
+**/.git/
+
+# Estado local del sistema y herramientas
+.DS_Store
+Thumbs.db
+desktop.ini
