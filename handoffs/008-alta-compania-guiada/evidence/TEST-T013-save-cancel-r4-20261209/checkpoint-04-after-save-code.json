@@ -1,0 +1,34 @@
+{
+  "stage": "after-save-code",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": null
+  },
+  "scenarios": [
+    {
+      "scenario": "save-success",
+      "syntheticRow": {
+        "name": "REDACTED_SYNTHETIC",
+        "code": "REDACTED_SYNTHETIC"
+      },
+      "operations": [
+        {
+          "operation": "plus-chat",
+          "status": 200,
+          "exactCommandPosts": 1
+        },
+        {
+          "field": "name",
+          "status": 200
+        },
+        {
+          "field": "code",
+          "status": 200
+        }
+      ],
+      "checks": {}
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "startedAt": "2026-12-06T06:20:11.358Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "apiProxyTarget": "http://127.0.0.1:15009",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 fix35 retest 21/22/50",
+  "candidateVersion": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateTag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814c17a32d332",
+  "candidatePackagePath": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case27-39-57-fix35-20261206.tar.gz",
+  "candidateManifestSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "candidateSource": "Developer DEV_REPORT and runtime record; local package SHA rechecked by Tester",
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, temporary isolated profile",
+  "casesExpected": 3,
+  "requestedCaseIds": [
+    "21",
+    "22",
+    "50"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset or Verify",
+  "candidatePackageSha256Observed": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "21",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": false,
+      "acceptanceChecks": {
+        "roleReferenceCount": 4,
+        "atLeastTwoRoleRefs": true,
+        "atLeastTwoApprovedRoleRefs": false,
+        "knownRoleRefCount": 0,
+        "roleLabelFlags": {
+          "ADMIN": false,
+          "KIOSK": false,
+          "SPEC006CHAT68QA_ADMIN": false,
+          "SYSADMIN": false
+        },
+        "turnnoFilterVisible": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "AC3B9574E5D9ABC6B6EE5585A18F903F5C6C5E5EA2D42849C24978EE6DA6AFA8",
+      "selectableUi": null,
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "case57Selections": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "2AA29EADE9A08189ACCD533D36F12B25841273D52DAD0FA4DB43F80AF304F483",
+      "structuredReferenceCount": 4,
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_DESCRIPTION",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 4,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "FAIL",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    },
+    {
+      "caseId": "22",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": false,
+      "acceptanceChecks": {
+        "expectedIntent": true,
+        "roleReferenceCount": 4,
+        "exactFourExpectedRoleRefs": false,
+        "roleLabelFlags": {
+          "ADMIN": false,
+          "KIOSK": false,
+          "SPEC006CHAT68QA_ADMIN": false,
+          "SYSADMIN": false
+        },
+        "visibleRoleLabelCount": 4,
+        "turnnoFilterVisible": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "A4AFC52138B2F403B3FDDF2F479CC7CA5388967B4D1C33ACDA22C59FD356E391",
+      "selectableUi": null,
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "case57Selections": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "2AA29EADE9A08189ACCD533D36F12B25841273D52DAD0FA4DB43F80AF304F483",
+      "structuredReferenceCount": 4,
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_DESCRIPTION",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 4,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "FAIL",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    },
+    {
+      "caseId": "50",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": false,
+      "contentStatus": "FAIL",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "1",
+      "itemCount": 0,
+      "acceptanceChecks": {
+        "userApplicationIntent": false,
+        "expectedCount6": false,
+        "visibleExpectedNameSetExact": false,
+        "visibleExpectedNameCount": 0,
+        "user04IdentityPreserved": false,
+        "userEmailOnlyCard": false,
+        "userEmailOnlyInsertion": false,
+        "clipboardBoxEmailOnly": false,
+        "selectionNoChatRequest": true,
+        "foundryZero": false,
+        "typedApplicationReferenceCount": 0,
+        "applicationItemTypeRequired": false
+      },
+      "chatRequestCount": 2,
+      "referenceCount": 0,
+      "typedApplicationReferenceCount": 0,
+      "typedReferenceRequired": false
+    }
+  ],
+  "completedCases": 3,
+  "casesWithHttp200": 3,
+  "transportErrors": [
+    "50"
+  ],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX35_CHAT68_FOCAL_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T06:20:23.693Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

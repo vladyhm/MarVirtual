@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "before-plus",
+  "authentication": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": null,
+    "authorization": "NOT_OBSERVED"
+  },
+  "conversation": {
+    "syntheticIntent": true,
+    "createdByPlus": "NOT_OBSERVED",
+    "exactCommandPostCount": null,
+    "exactCommandBubbleCount": null
+  },
+  "operations": [
+    {
+      "operation": "list",
+      "phase": "request-observed",
+      "endpoint": "list"
+    },
+    {
+      "operation": "plus-click",
+      "phase": "started"
+    }
+  ],
+  "checks": {},
+  "stopReason": null,
+  "cleanup": null
+}

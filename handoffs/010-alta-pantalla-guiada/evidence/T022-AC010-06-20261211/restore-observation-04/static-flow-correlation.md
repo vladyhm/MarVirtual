@@ -1,0 +1,9 @@
+# T022 — cotejo estático del DTO y la condición de restauración
+
+Fecha: 2026-12-11 (America/Mexico_City). Cotejo local de `result.json`, parser y transición Angular; sin modificar código ni ejecutar navegador/API/SQL.
+
+El DTO allowlisted observado en `result.json` reporta HTTP 200, `status=CANCELLED`, `revision=6`, `currentStep=null`, `canConfirm=false`, OperationId coincidente y las quince claves presentes con tipos esperados. En `MarVirtualWeb/src/app/features/access-admin/models/screen-registration.models.ts:35-52`, el parser post-fix admite `revision`/`currentStep` nulos para estados terminales, y exige ambos solo si `status=PENDING` (línea 49). Por ello, los valores allowlisted `revision=6` y `currentStep=null` no activan el rechazo previo de nulabilidad.
+
+En `screen-registration-flow.ts:119-143`, ante respuesta parseable `CANCELLED`, `cancel()` aplica el resultado y devuelve `'CANCELLED'`; el valor devuelto por `apply()` no se comprueba explícitamente antes de devolver ese enum (líneas 133-135). El handler `access-admin-page.ts:653-667` ejecuta `finishScreenRegistration()` solo después de que `cancel()` retorna y si `pageActive` es verdadero y el resultado no es null/`BLOCKED` (línea 655). `finishScreenRegistration()` baja `screenRegistrationActive` y limpia el estado del panel en `access-admin-page.ts:661-682`.
+
+El helper no registró el enum retornado por `ScreenRegistrationFlow.cancel()`, `pageActive`, ni el resultado booleano del parser/aplicación; tampoco guardó valores completos de versión o IDs ajenos al correlador. Por tanto, con la evidencia disponible no se puede distinguir cuál condición en la línea 655 impidió alcanzar el cierre del panel, ni confirmar una causa raíz. Se descarta únicamente que `currentStep=null` o `revision=6`, por sí solos, violen la regla de nulabilidad post-fix. No se propone cambio de código con este cotejo.

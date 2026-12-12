@@ -1,0 +1,375 @@
+{
+  "startedAt": "2026-12-04T04:28:15.934Z",
+  "suite": "SPEC006 / Q-022 / T066",
+  "baseUrl": "http://localhost:4200",
+  "candidateSha256DeclaredByCoordinator": "74516206CDEA143184597C87BD609BCD8084863950D8C686C49C11EDA6E60FE5",
+  "candidateIndependentlyVerified": false,
+  "testerOwnAngularSession": true,
+  "isolatedEdgeProfile": true,
+  "fixtureReadOnly": true,
+  "mode": "RELATION_BATCH:COMPANY_APPLICATION/RTL",
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "credentialsOrTokensStored": false,
+  "rawPromptsOrAnswersOrRowsStored": false,
+  "hmacKeyStored": false,
+  "agentCallHeader": "X-Faro-Agent-Calls",
+  "cases": [
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-01",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "016EB1059544C2FD571281C1A0409C26EA7CC3CBCFC9B978726783A3E3EB4B70",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-02",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "93C4F7ABCD662882E8DFC55D422D19CED8BC5B646ECD759B48C4C5FF8D8C465B",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-03",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "23B4D5F1FA20DEDB9F20B63A8D47799FEF32A79DE98B81D74CF580400F521D6C",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-04",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "D65CAC8B12288B7995B19DC0EBF86C0CF3F0C749B0C28AF59DF7D5BD3DF13056",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-05",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "F45592ED3F51CC14BA6F89F0D0A264DADA72323D8647DD745CE8A8AD64973E82",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-06",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "1C5E135394D4DE173E2EDF0F6180C784BB15886AD8351A7DFE82C96E48DA457F",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-07",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "BF2A955380CB7E902F92A41778157023243B59FF97AE742BAE49E5D2C13A8C37",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-08",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "BDC634D5903A25C709A13277FC515F423DDDBD6E79306C978115391D76CDCBDD",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-09",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "E187483C5BF5F89B28750C6EC4D3C0C6237824B51B251470BA686146612A9C85",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-10",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "BCB8865853E58861AE7692B604DFC568A202B0CEC07826FE8EE56B970781A5F5",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-11",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "64AA0223402713B91AC37BBF2CDC597F5BAE847C30A06EC976398679A3A9A73F",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-12",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "33C061460CE43DA17AFF2BF3A5309F79CAFC7DB01CC263748EBCDAF7CD0B8132",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-13",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "7C77C954FE48FD7004E790444ABD305206D4971E0B605D9E4EDFD60F693C202D",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-14",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "D316F74E93CFCB11A0A236DF712F854759FC46B0B7147D16F20BC1C59B67DBD7",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-15",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "61351B819D6051DD3A61F566FCB7BCD7BEB37B0F7E561BAE4244F6ADA7BA11BB",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-16",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "3D6F9421A7B40A53ECA1DB58C8924D1401A3A9C8E6CE3566784BFA584B80575C",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-COMPANY_APPLICATION/RTL-17",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "3494F5094C29C3F0C10F4B9CE7D17DAC82BFE7F82B2361338357E3CA2C457694",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "8173AF766DBD86E782C37F2B87EAD30028C319274B6E54346E00E4367822454C",
+      "operation": "COMPANY_APPLICATION/RTL",
+      "sameResultAsFirstVariant": true
+    }
+  ],
+  "result": "PASS_Q022_T066_ACCEPTANCE",
+  "angularLoginRouteStatus": 200,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "matrix": {
+    "globalFormsPerEntity": 17,
+    "globalEntities": 0,
+    "globalCases": 0,
+    "relationFormsPerOperation": 17,
+    "directedOperations": 1,
+    "relationCases": 17,
+    "focusedCases": 0
+  },
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAt": "2026-12-04T04:28:20.367Z"
+}

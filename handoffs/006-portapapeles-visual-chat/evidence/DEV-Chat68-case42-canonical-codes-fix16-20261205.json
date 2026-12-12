@@ -1,0 +1,25 @@
+{
+  "StartedUtc": "2026-12-05T01:25:38.3840197+00:00",
+  "CandidatePackageSha256": "573F15492BF74161A756441BF43ABCFE2C36138081885339885134A3FDAD3A76",
+  "Question": "¿Qué pantallas tiene HINEBA?",
+  "HttpStatus": 200,
+  "Intent": "APPLICATION_SCREEN",
+  "AgentCalls": "0",
+  "GroupCount": 1,
+  "ItemCount": 4,
+  "ExpectedActiveCodes": [
+    "CatalogoFamilias",
+    "CatalogoMarca",
+    "ConsultaCatalogo",
+    "SPEC006CHAT68QA_SCREEN"
+  ],
+  "ObservedExpectedCodes": [
+    "ConsultaCatalogo"
+  ],
+  "ExactMatch": false,
+  "FixtureMarkerPresent": false,
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "PARTIAL_API_MISMATCH",
+  "FinishedUtc": "2026-12-05T01:25:38.8370376+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "authorization": "PO-008-017+PO-008-028",
+  "resultLabel": "observado en DEV; imagen exacta no verificada",
+  "conversationId": "7a7d433e-f36b-1410-89c5-007abd9c3a9b",
+  "viewStatus": 200,
+  "captureStatus": 422,
+  "viewErrorCode": null,
+  "captureErrorCode": "FIELD_REQUIRED",
+  "correlationId": null,
+  "startedAt": "2026-12-09T16:47:54.888Z",
+  "loginStatus": 200,
+  "historyStatus": 200,
+  "myScreensStatus": 200,
+  "routePath": "/administracion-accesos",
+  "completedAt": "2026-12-09T16:47:57.514Z"
+}

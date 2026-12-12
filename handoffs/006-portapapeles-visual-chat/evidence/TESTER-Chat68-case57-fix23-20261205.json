@@ -1,0 +1,86 @@
+{
+  "startedAt": "2026-12-05T18:51:58.378Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://127.0.0.1:4200",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 case57; MarVirtualDb_Dev read-only",
+  "candidateVersion": "fix23/pin5 (deployment handoff)",
+  "candidatePackageSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "candidateManifestFromDevelopment": "sha256:477bad339259f76278867bbc3647a2c88aaf05a1b943399e9a03ceb6841be872",
+  "candidateIdentitySource": "Coordinator/Development fix23 rollback and deployment handoff; active digest is not exposed by API response.",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "57"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "candidateCodeSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "candidateVersionLabel": "fix23/pin5",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "57",
+      "candidateSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+      "exactMatch": true,
+      "fixtureMarkerMatch": null,
+      "queryHmac": "4A03499D25C12CE91E6FBFDFA44DFC3C4FE202DB1F3168B9EB88270182525A39",
+      "selectableUi": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "0D6D767F530B28626F28258DEAD587F48D77751C698F777DABE61E1EDF96BB70",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_USER01 (Spec006 Chat68 Homonimo)",
+          "syntheticInsertion": "SPEC006CHAT68QA_USER01 (Spec006 Chat68 Homonimo)",
+          "valueHmac": "B1DA7B3016C503757ADA5398346F19CBF27D8319F2E66163727E6144F499E292"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+          "syntheticInsertion": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+          "valueHmac": "8199076B08040ECDE3259C156016420817994511ED031C7683A43F2548B701E4"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_USER",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "The two expected synthetic identities were compared in memory; only the exactMatch boolean and counts persist."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "PASS_CHAT68_CASE57_FIX23_FOCAL",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T18:52:01.876Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

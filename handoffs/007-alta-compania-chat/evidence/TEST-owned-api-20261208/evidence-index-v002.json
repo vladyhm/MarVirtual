@@ -1,0 +1,67 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T00:45:51.6929441-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Files": [
+    {
+      "Path": "committed-replay.console.log",
+      "Sha256": "807C2126CE23C96E3C9B29AECE3CD617B1F5299EBD7506A6545A5CB307F8ED8E"
+    },
+    {
+      "Path": "committed-replay.execution.json",
+      "Sha256": "948D06B7E0BA4C64818F4AA92F83F2FF385DA369CA87023AF9E938F9152939B3"
+    },
+    {
+      "Path": "committed-replay.json",
+      "Sha256": "3F111BED14C8FB6A80B4449BA0B41E7316C78D412ABD10EC92B0A9D37033333A"
+    },
+    {
+      "Path": "evidence-index-v001.json",
+      "Sha256": "F1E3AABE3C24CD12C2B367B03157A482CBF44D5D92F44A442637044067E620DA"
+    },
+    {
+      "Path": "forbidden-payloads.console.log",
+      "Sha256": "1059A989DB074E6A230B917666ED8BC8F824F529E89291A5CEEB910D45612A15"
+    },
+    {
+      "Path": "forbidden-payloads.execution.json",
+      "Sha256": "14AFEB003B476F9A002DE383AA1A749B5F9158EFE1DED216E8247924F1A9908B"
+    },
+    {
+      "Path": "forbidden-payloads.json",
+      "Sha256": "52DFA6EC3F75EC07EAA6652C29431F7492BB9B46EC0BF66DBF7D3EDC40FD5C55"
+    },
+    {
+      "Path": "postcheck-committed-replay.json",
+      "Sha256": "49969283E97AF3150A3A221542BBD612F2484C82ED45E9DA6B1FA215DDD45A47"
+    },
+    {
+      "Path": "postcheck-stale-forbidden.json",
+      "Sha256": "E5007B4C9DE62EBAFCAE9517EC47C5EBD2FA2784B36288794028F0B303D8CC5E"
+    },
+    {
+      "Path": "preflight-committed-replay.json",
+      "Sha256": "A39933E4523272E79519803B3D079E6319D7389D188A9AA7A5FA43B7B89C1D09"
+    },
+    {
+      "Path": "preflight-stale-forbidden.json",
+      "Sha256": "2F5E6E41E1E5972371454DB2DD986533A5D9E409675AF1D1337ED7B5EB3422C1"
+    },
+    {
+      "Path": "stale-confirm.console.log",
+      "Sha256": "3E1C14AFD9B5D56543F08382111F296F4F378A090D3FFDE0AEDB1ABDF16C5E6B"
+    },
+    {
+      "Path": "stale-confirm.execution.json",
+      "Sha256": "1D4A71B6D0A9684238C30D85504F0EA86E7B73708E69F118B26009F87C23B94D"
+    },
+    {
+      "Path": "stale-confirm.json",
+      "Sha256": "A3B3241C1D0B5D7590D4B70EF31EBCD1E2201FE9BA6165202E3F0416E88768CC"
+    },
+    {
+      "Path": "TEST-owned-api-v001.md",
+      "Sha256": "C8FF7B5AA83BC810C33D9520ED9A5E5689A604BCD4AD2EC185694A66278CE84C"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "Producer": "Tester runtime raíz",
+  "RecordedAt": "2026-12-07T23:32:57.0470000-06:00",
+  "Timezone": "America/Mexico_City",
+  "Candidate": "Frontend Production r6",
+  "Method": "Inspección estática propia del artefacto, sin navegador/login",
+  "ManifestSource": "handoffs/007-alta-compania-chat/evidence/DEV-ui/T014-flow-20261207-r6-final/release-manifest.json",
+  "Assets": [
+    {
+      "File": "chunk-FHTCKQTW.js",
+      "Sha256": "76D55858E09B5857B5BA4499CA8302A4381D9364C91BEAEE35A21EA11F9EE9E6",
+      "Matches": true
+    },
+    {
+      "File": "chunk-QNCGTZRC.js",
+      "Sha256": "9CF8F14D65E96BBF564A3772E449E0271593A26C89824B08AB1653930EC9FDCC",
+      "Matches": true
+    },
+    {
+      "File": "chunk-TL6WMBA5.js",
+      "Sha256": "80C328161A91CEFECB7EBEDFBB354A35AE32A569E0541EA1070A35FBDBF45B2E",
+      "Matches": true
+    },
+    {
+      "File": "index.html",
+      "Sha256": "63C9171FDD651995A4C975BD60B660D8D1DAC7B4AAC5D584A0968CA93D2A3122",
+      "Matches": true
+    },
+    {
+      "File": "main-EQAM7M5S.js",
+      "Sha256": "3276458001FCE3C8203770FD31C503B2A02A2DED675A053A41B0D3D8078CFE24",
+      "Matches": true
+    },
+    {
+      "File": "styles-CO3CFPTE.css",
+      "Sha256": "CDE52F9155EA6FDFAEF54A7717B155718C9699EF10F3EFDB8E30F9D71F99DD42",
+      "Matches": true
+    }
+  ],
+  "DevAndHarnessMarkers": [
+    {
+      "Marker": "__SPEC007_HARNESS__",
+      "Absent": true
+    },
+    {
+      "Marker": "SPEC007 UI sintética",
+      "Absent": true
+    },
+    {
+      "Marker": "SyntheticChat",
+      "Absent": true
+    },
+    {
+      "Marker": "spec007-counters",
+      "Absent": true
+    },
+    {
+      "Marker": "spec007-font-status",
+      "Absent": true
+    },
+    {
+      "Marker": "FONT_LOAD_FAILED",
+      "Absent": true
+    },
+    {
+      "Marker": "DevLoginSessionService",
+      "Absent": true
+    },
+    {
+      "Marker": "login-user",
+      "Absent": true
+    },
+    {
+      "Marker": "login-password",
+      "Absent": true
+    },
+    {
+      "Marker": "signInDev",
+      "Absent": true
+    }
+  ],
+  "GoogleEndpoints": [
+    {
+      "Path": "/login/google/challenge",
+      "Present": true
+    },
+    {
+      "Path": "/login/google",
+      "Present": true
+    }
+  ],
+  "Result": "PASS_STATIC_RELEASE_EXCLUSION",
+  "Limit": "No valida Google real ni runtime de producción; no despliega",
+  "SecretRead": false
+}

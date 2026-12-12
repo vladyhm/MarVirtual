@@ -1,0 +1,26 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-62",
+  "decision": "CERRADO POR ACEPTACIÓN MANUAL DEL PO",
+  "date": "2026-12-07",
+  "transcript": {
+    "turn1": "¿Qué pantallas tiene la aplicación?",
+    "assistant1": "¿Qué aplicación quieres consultar?",
+    "turn2": "HINEBA",
+    "responseHeader": "Pantallas por aplicación",
+    "application": "HINEBA",
+    "screens": [
+      "ConsultaCatalogo",
+      "Familias",
+      "Marcas",
+      "SPEC006CHAT68QA Screen HINEB"
+    ]
+  },
+  "acceptance": "PO ordena dar el caso por cerrado",
+  "qaTester": "BLOCKED; no se marca PASS independiente",
+  "developerSmoke": "PASS visual focal postdeploy previo; mostró las cuatro pantallas esperadas incluida la terminación HINEBA y no pidió otra aclaración",
+  "note": "La transcripción PO pegada termina el último identificador como HINEB (sin A), mientras que el smoke visual Development postdeploy mostró HINEBA. Se conserva literalmente el resultado PO y el cierre manual solicitado, sin convertirlo en PASS Tester ni en cierre de SPEC.",
+  "packageSha256": "036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D",
+  "sql": "not executed",
+  "foundry": "not measured"
+}

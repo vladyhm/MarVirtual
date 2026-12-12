@@ -1,0 +1,10 @@
+{
+  "testId": "TEST-006-093-direct-probe-setup-attempt",
+  "candidateApiPackageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "preflightHttp": 200,
+  "chatRequests": 0,
+  "status": "BLOCKED_RUNNER_SETUP",
+  "failureClass": "probe evaluation failed before any chat request",
+  "productResult": "NOT_TESTED",
+  "rawPromptResponseOrIdentityPersisted": false
+}

@@ -1,0 +1,21 @@
+{
+  "RecordedAt": "2026-12-07T22:46:05.8457817-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Producer": "Developer",
+  "ExactDatabases": [
+    {
+      "Report": "provider-F9062769-run10-chat.json",
+      "Database": "FaroSpec007_637af095a81241be8708a2a3759dc071",
+      "Exists": 0,
+      "HttpRequests": 20,
+      "ExpectedStatuses": 19
+    },
+    {
+      "Report": "provider-F9062769-run11-chat-fix.json",
+      "Database": "FaroSpec007_e6adc8a27e554a6f98855d4c96f46705",
+      "Exists": 0,
+      "HttpRequests": 4,
+      "ExpectedStatuses": 4
+    }
+  ]
+}

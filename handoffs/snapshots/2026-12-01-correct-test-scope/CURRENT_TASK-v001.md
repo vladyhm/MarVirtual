@@ -1,0 +1,48 @@
+# CURRENT_TASK — SPEC 004 Chat de Control de Accesos
+
+**Fecha/zona:** 2026-12-01 · America/Mexico_City  
+**Responsable actual:** Coordinator prepara handoff; siguiente Development completa puertas P-DEV; Tester aún no está asignado a `IN_QA`.  
+**Nivel:** L3 · **Estado:** IN_DEVELOPMENT / PREPARACIÓN DE QA  
+**Snapshot anterior:** `handoffs/snapshots/2026-12-01-testability-spec004/CURRENT_TASK-v001.md`
+
+## Alcance y autorizaciones vigentes
+
+- Retest focalizado del chat existente, sólo DEV; consultas funcionales continúan limitadas a HINEBA. REVANNCHA se usa sólo como rol/scope contrastante para demostrar aislamiento y denegación. No ampliar funcionalidad ni rediseñar la interfaz.
+- Esta preparación es una aplicación retroactiva de la nueva puerta al retest; no afirma que la matriz anterior satisficiera estos campos antes del `READY_FOR_DEV` original.
+- API oficial en `D:\Proyectos\API_dev`; candidato DEV reportado como paquete SHA-256 `1F45286237E692C9A1C538A67C9F9DDBBBE239189478D7AE880E9F4A21A3EFE4`, imagen `mantarraya-dev:rel-1f45286237e692c9a1c538a67c9f9ddbbbe239189478d7ae880e9f4a21a3efe4`, digest reportado `sha256:9450a50da03f6f8a380e418d539bf04b1dda451f409eb31d00e3f774ab2e6f26`.
+- Esta identidad es el último registro Development; Tester no ha podido cotejarla independientemente como versión actualmente accesible. Development debe revalidar y dejar URL de Angular/API más SHA/digest exactos antes de `READY_FOR_QA`.
+- No usar sesión del PO ni datos reales. No quitar/modificar la clave Foundry compartida ni inducir fallos en DB DEV compartida. Foundry/SQL faults se ejercitan en harness aislado; llamada real Foundry DEV sintética va por separado.
+
+## Artefactos de decisión y evidencia existente
+
+| Artefacto | Referencia / estado |
+|---|---|
+| SPEC, Plan, Tasks | `specs/004-chat-usuarios-hineba/`; alcance sin cambios |
+| Matriz ejecutable | [`specs/004-chat-usuarios-hineba/tests/test-plan.md`](../../specs/004-chat-usuarios-hineba/tests/test-plan.md); QA-004-001..017 y puertas P-DEV-1..4/P-TESTER |
+| Reporte Development | [`DEV_REPORT.md`](DEV_REPORT.md); incluye smoke focalizado, candidato r2, límites y build Angular PARTIAL |
+| Reporte Tester consolidado | [`TEST_REPORT.md`](TEST_REPORT.md); conserva dictamen y pendientes anteriores; no crear duplicado ni reescribir historial |
+| Snapshot de este cambio | `handoffs/snapshots/2026-12-01-testability-spec004/` |
+
+La actualización de la matriz no cambia ni borra resultados existentes. El smoke previo de Development desde Angular acredita sólo la consulta ficticia sin coincidencia y la carga de conversación. No acredita homónimos, scopes distintos, fallos controlados, ni la llamada real Foundry separada.
+
+## Pendientes antes de QA
+
+| Task | Responsable | Salida requerida | Estado |
+|---|---|---|---|
+| T023 | Development | Confirmar candidato exacto accesible (URL, SHA, digest), proxy, comandos y smoke sobre ese mismo candidato; actualizar DEV_REPORT/CURRENT_TASK | PENDIENTE |
+| T024 | Development + PO para canal de entrega | Tres roles QA: admin HINEBA, admin REVANNCHA (sólo aislamiento), no-admin; acceso por canal autorizado sin exponer credenciales en docs/chat | PENDIENTE — canal por confirmar |
+| T025 | Development | Seed/reset idempotente de datos sintéticos: homónimos, accesos/motivo SP, sujeto de otra app/inexistente e historiales 0/1/3/4 de dos admins | PENDIENTE |
+| T026 | Development | Harness aislado reproducible para Foundry JSON inválido/429/timeout/5xx y fallo SQL; sin impacto en servicios compartidos | PENDIENTE |
+| T027 | Development | Una llamada real sintética a Responses v1 en DEV; registrar sólo qué acredita, status, latencia/tokens si disponibles, sin revelar secreto | PENDIENTE |
+| T028 | Tester | Desde su entorno abrir el candidato exacto, comprobar acceso y reiniciar escenarios críticos; registrar acuse abajo antes de `IN_QA` | NO INICIADO — no hay handoff `READY_FOR_QA` |
+
+## Acuse de preparación de Tester
+
+**Estado:** PENDIENTE. Aún no existe acuse ni dictamen de retest en este archivo.  
+Cuando T023–T027 estén entregadas, Tester anotará aquí: fecha/zona; URL/build y SHA/digest comprobados; enlace a matriz; cuentas/datos/equipo accesibles; escenarios críticos preparados/reset; bloqueos concretos restantes. Este acuse permite iniciar QA, no equivale a PASS.
+
+## Decisión que requiere Product Owner
+
+Indicar el canal autorizado para entregar a Tester el acceso a las tres identidades Google de prueba (no la sesión/cuenta del PO). Si ya existe un vault/canal organizacional aprobado, basta identificarlo; no enviar contraseñas, tokens ni códigos por este chat. Hasta entonces T024 y el inicio de QA quedan pendientes; las tareas independientes de fixtures/harness continúan.
+
+**Siguiente responsable:** Development, tareas T023–T027. Coordinator no declara `READY_FOR_QA` hasta completar esas entregas; Tester no inicia `IN_QA` hasta validar su acceso y dejar el acuse T028.

@@ -1,0 +1,23 @@
+{
+  "runAt": "2026-12-03T14:51:55.647Z",
+  "browser": "Microsoft Edge headless isolated profile",
+  "googleFonts": "blocked",
+  "result": "PASS",
+  "checks": [
+    "selectable result has role=button and tabindex=0",
+    "Enter selects without sending",
+    "Space replaces same-type box selection without sending"
+  ],
+  "enter": {
+    "box": "HINEBA",
+    "sendCalls": 1,
+    "focused": "HINEBA"
+  },
+  "space": {
+    "box": "HINEBAAPP",
+    "sendCalls": 2,
+    "focused": "HINEBAAPP"
+  },
+  "servedArtifact": "Workspace source served with npm run ng -- serve --configuration spec006-harness in isolated Edge; the static CandidatePath was not used for this keyboard-only check.",
+  "candidateReference": "The latest visual retest manifest DA67FAADCB517C621A80912B3F7A64E4F027FE70745CCA5652F383985ED9CD1A is a reference; this keyboard smoke does not claim that static artifact was served."
+}

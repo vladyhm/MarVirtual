@@ -1,0 +1,207 @@
+{
+  "startedAt": "2026-12-05T00:58:40.309Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix12→MarVirtualDb_Dev",
+  "candidatePackageSha256": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+      "queryHmac": "D91D7C7333026A996C3BFB68366B963ADD6AB65ABB98173B155F5A0638AFDFCA",
+      "selectableUi": {
+        "count": 2,
+        "allUser": true,
+        "allKeyboard": true,
+        "distinctIds": true,
+        "fixture01": true,
+        "fixture02": true,
+        "syntheticEmailsOnly": true,
+        "firstSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true,
+          "cardEmailOnly": true,
+          "matchEmailOnly": true,
+          "insertedHasUsername": false
+        },
+        "secondSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true,
+          "cardEmailOnly": true,
+          "matchEmailOnly": true,
+          "insertedHasUsername": false
+        },
+        "boxReplacement": {
+          "oneUserBox": true,
+          "showsSecond": true,
+          "doesNotShowFirst": true
+        },
+        "zeroExtraChatRequests": true,
+        "followups": [
+          {
+            "clarificationVisible": true,
+            "clarificationIntent": "clarify",
+            "clarificationReferences": 2,
+            "selectionFound": true,
+            "selectionCardEmailOnly": true,
+            "selectionInsertedEmailOnly": true,
+            "boxClickInserted": true,
+            "boxEmailOnly": true,
+            "draftExact": true,
+            "noRequestBeforeSend": true,
+            "submitted": true,
+            "httpStatus": 200,
+            "intent": "ROLE_USER",
+            "foundryCalls": "0",
+            "expectedEmpty": true,
+            "exactSingleUserReference": false,
+            "referenceCount": 0,
+            "requestsAfterSend": 2
+          },
+          {
+            "clarificationVisible": true,
+            "clarificationIntent": "clarify",
+            "clarificationReferences": 2,
+            "selectionFound": true,
+            "selectionCardEmailOnly": true,
+            "selectionInsertedEmailOnly": true,
+            "boxClickInserted": true,
+            "boxEmailOnly": true,
+            "draftExact": true,
+            "noRequestBeforeSend": true,
+            "submitted": true,
+            "httpStatus": 200,
+            "intent": "ROLE_USER",
+            "foundryCalls": "0",
+            "expectedEmpty": true,
+            "exactSingleUserReference": false,
+            "referenceCount": 0,
+            "requestsAfterSend": 2
+          }
+        ]
+      },
+      "q011UserDisplayInsertion": {
+        "unexpectedEmailPresent": false,
+        "structuredDisplayEmailOnly": true,
+        "structuredInsertionEmailOnly": true,
+        "user01CardEmailOnly": true,
+        "user01MatchEmailOnly": true,
+        "user01InsertedHasUsername": false,
+        "user02CardEmailOnly": true,
+        "user02MatchEmailOnly": true,
+        "user02InsertedHasUsername": false,
+        "followups": [
+          {
+            "clarificationVisible": true,
+            "clarificationIntent": "clarify",
+            "clarificationReferences": 2,
+            "selectionFound": true,
+            "selectionCardEmailOnly": true,
+            "selectionInsertedEmailOnly": true,
+            "boxClickInserted": true,
+            "boxEmailOnly": true,
+            "draftExact": true,
+            "noRequestBeforeSend": true,
+            "submitted": true,
+            "httpStatus": 200,
+            "intent": "ROLE_USER",
+            "foundryCalls": "0",
+            "expectedEmpty": true,
+            "exactSingleUserReference": false,
+            "referenceCount": 0,
+            "requestsAfterSend": 2
+          },
+          {
+            "clarificationVisible": true,
+            "clarificationIntent": "clarify",
+            "clarificationReferences": 2,
+            "selectionFound": true,
+            "selectionCardEmailOnly": true,
+            "selectionInsertedEmailOnly": true,
+            "boxClickInserted": true,
+            "boxEmailOnly": true,
+            "draftExact": true,
+            "noRequestBeforeSend": true,
+            "submitted": true,
+            "httpStatus": 200,
+            "intent": "ROLE_USER",
+            "foundryCalls": "0",
+            "expectedEmpty": true,
+            "exactSingleUserReference": false,
+            "referenceCount": 0,
+            "requestsAfterSend": 2
+          }
+        ]
+      },
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "A4EFEAEF68DDFC2CAFB3B8730EA1567302DB772397B28F9D3ECF4755313D5137",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "4EC99F7A5542E15D43B29EAC5C3D42731E783A5CFA0E07975A506CAFE249E6E4"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "1C1F865B1FBD604E935004DD89220ECB6062464B275E5A5D9C2267A2EB0584CD"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected clarification and no-send selection; Q-011 also requires USER card and insertion to show email only."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "CASE55_PASS",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T00:58:48.616Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

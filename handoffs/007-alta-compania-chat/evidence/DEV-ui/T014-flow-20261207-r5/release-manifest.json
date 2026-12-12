@@ -1,0 +1,35 @@
+{
+  "producer": "Developer frontend",
+  "date": "2026-12-08T05:01:26.715Z",
+  "timezone": "America/Mexico_City",
+  "defect": "UI-007-001",
+  "command": "npm run build -- --configuration production --output-path .angular/spec007-release-r5",
+  "exitCode": 0,
+  "files": {
+    "chunk-G3HCPRFK.js": "D7233F18A3A54A6E17DF46CBAEEC549C92B37EDEA6277C19D1034DC3924B6BB1",
+    "chunk-QNCGTZRC.js": "9CF8F14D65E96BBF564A3772E449E0271593A26C89824B08AB1653930EC9FDCC",
+    "chunk-TL6WMBA5.js": "80C328161A91CEFECB7EBEDFBB354A35AE32A569E0541EA1070A35FBDBF45B2E",
+    "index.html": "3D5B7EDC67B8E0D69AF72C74DAC22D41C24BCADE630B345E95A154AD9D7DFD79",
+    "main-FA44H5GD.js": "80FEFB4C4A0E6DAFA2D279CDD27FC850930DF917578910774424D6CD1D8446F1",
+    "styles-CO3CFPTE.css": "CDE52F9155EA6FDFAEF54A7717B155718C9699EF10F3EFDB8E30F9D71F99DD42"
+  },
+  "productionExclusions": {
+    "__SPEC007_HARNESS__": true,
+    "SPEC007 UI sintética": true,
+    "SyntheticChat": true,
+    "DevLoginSessionService": true,
+    "login-user": true,
+    "login-password": true,
+    "signInDev": true
+  },
+  "previousUnitTests": {
+    "passed": 56,
+    "changedTypeScriptSinceTests": false,
+    "repeated": false
+  },
+  "warnings": [
+    "Original nested Inter import under @scope remains ignored; global font source unchanged",
+    "Bundle545.79kB exceeds warning500kB; budgets unchanged",
+    "Existing login6.12kB and accessadmin5.54kB component warnings"
+  ]
+}

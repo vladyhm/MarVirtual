@@ -1,0 +1,31 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:27:51.6935849-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Mode": "READ_ONLY_EXACT_DATABASE_NAMES",
+  "Checks": [
+    {
+      "Database": "FaroSpec007_251d89070f304f1687e4de0b98ce0591",
+      "Remaining": 0,
+      "IndependentRead": "sys.databases en LocalDB master",
+      "Result": "PASS"
+    },
+    {
+      "Database": "FaroSpec007_2ebeb216252c4d17baa1ac245d484ebf",
+      "Remaining": 0,
+      "IndependentRead": "sys.databases en LocalDB master",
+      "Result": "PASS"
+    },
+    {
+      "Database": "FaroSpec007_5306ee21eb304acb9bdb6a8f7335df48",
+      "Remaining": 0,
+      "IndependentRead": "sys.databases en LocalDB master",
+      "Result": "PASS"
+    }
+  ],
+  "RunnerExitCodes": [
+    0,
+    0
+  ],
+  "HostLifecycle": "await app.StopAsync y dispose inspeccionados; ambos procesos finalizados. Puertos no registrados por runner; sin comprobación socket independiente."
+}

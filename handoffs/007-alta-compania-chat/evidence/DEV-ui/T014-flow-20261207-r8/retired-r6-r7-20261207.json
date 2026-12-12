@@ -1,0 +1,43 @@
+{
+  "recordedAt": "2026-12-07T23:56:04-06:00",
+  "timezone": "America/Mexico_City",
+  "producer": "Developer frontend",
+  "authorizedBy": "Coordinator: cotejo E-UI terminado; conservar r8 para UX adicional",
+  "action": "Ctrl-C en sesiones exactas79964 y20917",
+  "terminated": [
+    {
+      "listenerAfter": false,
+      "port": 4218,
+      "candidate": "r6",
+      "oldPid": 1676
+    },
+    {
+      "listenerAfter": false,
+      "port": 4219,
+      "candidate": "r7",
+      "oldPid": 13604
+    }
+  ],
+  "preserved": [
+    {
+      "pid": 9208,
+      "listenerAfter": true,
+      "port": 4220,
+      "candidate": "r8"
+    },
+    {
+      "pid": 18948,
+      "listenerAfter": true,
+      "port": 4200,
+      "candidate": "DEV normal",
+      "modified": false
+    }
+  ],
+  "r8SourceSha": "F27389D518B00DAEB5A0C1802FA7D7DB58334DFB14941A3FD32F7DA0819CDD5D",
+  "r8ManifestSha": "FD1005A2D23C44BB7225CBC09C6E1F229C62CCAA67C71B355AFA5701393D8993",
+  "browserExecutedByDeveloper": false,
+  "testsRepeated": false,
+  "buildRepeated": false,
+  "testerMeasurements": "Ejecución independiente anunciada por root Tester; esperar ruta de reporte para referencia documental",
+  "next": "Conservar r8 viva hasta terminar dos casos UX y recibir orden de limpieza"
+}

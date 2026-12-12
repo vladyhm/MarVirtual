@@ -1,0 +1,93 @@
+{
+  "environment": "Angular real AccessAdminPage con harness temporal T018 y servicios sintéticos in-memory; proxy vacío; sin DEV/API/SQL/SECRET",
+  "route": "/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scroll": {
+    "windowY": 575,
+    "documentTop": 575,
+    "bodyTop": 0
+  },
+  "alertCountInChat": 1,
+  "alertClasses": [
+    "alert border py-2 px-3 mb-0 alert-success border-success"
+  ],
+  "alertText": [
+    "Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen"
+  ],
+  "duplicateLeftAlertCount": 0,
+  "panel": {
+    "left": 12,
+    "width": 366,
+    "centerX": 195
+  },
+  "timeline": {
+    "left": 122.578125,
+    "width": 144.84375,
+    "centerX": 195,
+    "computedWidth": "144.844px"
+  },
+  "timelineMarkers": [
+    {
+      "complete": true,
+      "element": {
+        "left": 121.078125,
+        "width": 144.84375
+      },
+      "textLeft": 147.578125,
+      "line": {
+        "x": 121.578125,
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(231, 232, 235)"
+      },
+      "circle": {
+        "content": "\"\"",
+        "left": 109.578125,
+        "centerX": 121.578125,
+        "width": "24px",
+        "height": "24px",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(39, 174, 96)",
+        "borderColor": "rgb(39, 174, 96)"
+      },
+      "centerDeltaPx": 0
+    },
+    {
+      "complete": false,
+      "element": {
+        "left": 121.078125,
+        "width": 88.0625
+      },
+      "textLeft": 147.578125,
+      "line": {
+        "x": 121.578125,
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(231, 232, 235)"
+      },
+      "circle": {
+        "content": "\"\"",
+        "left": 109.578125,
+        "centerX": 121.578125,
+        "width": "24px",
+        "height": "24px",
+        "color": "rgb(206, 209, 215)",
+        "background": "rgb(255, 255, 255)",
+        "borderColor": "rgb(231, 232, 235)"
+      },
+      "centerDeltaPx": 0
+    }
+  ],
+  "syntheticCounts": {
+    "history": 1,
+    "open": 1,
+    "send": 0,
+    "view": 1,
+    "capture": 1,
+    "confirm": 0,
+    "reject": 0
+  }
+}

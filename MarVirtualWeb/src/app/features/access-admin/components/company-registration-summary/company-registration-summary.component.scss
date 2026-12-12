@@ -1,0 +1,16 @@
+/* Tokens originales locales; el módulo de botones completo se carga mediante
+ * assets/template/company-registration-preclinic.scss con CSS @scope.
+ * Tokens CSS de Plantilla/angular/src/assets/scss/_variables.scss, sin cambios de valor.
+ * :root no coincide dentro de un componente encapsulado: se enlazan los mismos
+ * tokens al host. No se duplican ni recrean reglas de botones.
+ * SHA-256 tokens: EFD657B619574621EFEBDC45C21B5E572E0D99FD79BA2D67A043D22EDAC957E7 */
+:host {
+  display: block;
+  --primary: #2E37A4;
+  --primary-hover: #3C449C;
+  --success: #27AE60;
+  --success-hover: #37A465;
+  --white: #fff;
+  --border-color: #E7E8EB;
+  --gray-900: #0A1B39;
+}

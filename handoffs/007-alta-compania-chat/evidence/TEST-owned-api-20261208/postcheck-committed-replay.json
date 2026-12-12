@@ -1,0 +1,15 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T00:45:51.0015907-06:00",
+  "TimeZone": "America/Mexico_City",
+  "HelperSha256After": "2E84BAF37DE3A0B085B47D4784F21DC5F3FB5FBDED32407FA067F4FB987A4A09",
+  "SourceUnchanged": true,
+  "JwtPatternFound": false,
+  "EmailPatternFound": false,
+  "BearerHeaderFound": false,
+  "ExclusiveReturnedToRoot": true,
+  "AdditionalApiOrSqlAfterRelease": false,
+  "NoFixtureResetExecuted": true,
+  "OwnResultOnly": "Replay/rechazo/invariantes API; clic y disabled UI son observación de root Tester"
+}

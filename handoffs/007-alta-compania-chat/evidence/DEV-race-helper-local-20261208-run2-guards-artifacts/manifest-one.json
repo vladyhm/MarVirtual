@@ -1,0 +1,111 @@
+{
+    "SchemaVersion":  1,
+    "Spec":  "007-AC17",
+    "RunId":  "c3da2d2f-3db5-47e6-8793-d377be5123f6",
+    "Target":  "Isolated",
+    "Server":  "(localdb)\\MSSQLLocalDB",
+    "Database":  "FaroSpec007_85e2227c257e45a6ba143a8e84a6c39a",
+    "Actor":  "fc4b06d0-5904-4022-b8d4-9e7e6de5a368",
+    "Application":  "b412433e-f36b-1410-89c1-007abd9c3a9b",
+    "ProtectedConversation":  "14936da1-d7f2-f111-97fa-e41fd54df5f7",
+    "State":  "RESET",
+    "Baseline":  {
+                     "Access":  "63-C6-0E-9C-9D-6C-76-16-1B-32-DA-3D-5B-9E-3B-65-F6-B4-61-0A-C9-BA-CD-09-02-E1-13-AE-EB-8E-97-9B",
+                     "CompanyApplications":  "8A03B1FCCA0C3A11471062CA118BD5459674D02C916DF7806125081F54C536F0",
+                     "Companies":  "F0B37643C9549174AF57EE39D49220A969BFF4BA55CE014E36DB0B3E402929E0"
+                 },
+    "Conversations":  [
+                          "15936da1-d7f2-f111-97fa-e41fd54df5f7",
+                          "16936da1-d7f2-f111-97fa-e41fd54df5f7"
+                      ],
+    "Records":  [
+                    {
+                        "Round":  "Code",
+                        "Side":  "A",
+                        "Code":  "S007R_c3da2d2f3db547e68793d377be5123f6_CODE",
+                        "Name":  "SPEC007 RACE c3da2d2f3db547e68793d377be5123f6 Code A",
+                        "Nonce":  "7f81cb07-d2a3-4961-a40a-6300ca6f7f99",
+                        "Request":  "fae510e1-6939-45ad-ae8e-c8eeb9d69aef",
+                        "ConversationId":  "15936da1-d7f2-f111-97fa-e41fd54df5f7",
+                        "ViewId":  "67ff9704-7c9a-4563-b69d-d9ac6f28ad1f",
+                        "OperationId":  "8ae6a1e9-ed1b-4198-8756-bdbdebc4d475",
+                        "Revision":  2,
+                        "CompanyId":  "17936da1-d7f2-f111-97fa-e41fd54df5f7",
+                        "State":  "COMMITTED",
+                        "HttpStatus":  200,
+                        "ErrorCode":  null
+                    },
+                    {
+                        "Round":  "Code",
+                        "Side":  "B",
+                        "Code":  "S007R_c3da2d2f3db547e68793d377be5123f6_CODE",
+                        "Name":  "SPEC007 RACE c3da2d2f3db547e68793d377be5123f6 Code B",
+                        "Nonce":  "231a9191-89c4-47b6-8e73-b4a241f4c88d",
+                        "Request":  "f691ab0d-081c-4ee6-b1a1-f542d71d3160",
+                        "ConversationId":  "16936da1-d7f2-f111-97fa-e41fd54df5f7",
+                        "ViewId":  "43c85600-2459-410d-a4b1-97801bb0bea3",
+                        "OperationId":  "eba6bd23-9bb0-431c-926e-2fb0663ee364",
+                        "Revision":  3,
+                        "CompanyId":  null,
+                        "State":  "CANCELLED",
+                        "HttpStatus":  409,
+                        "ErrorCode":  "CODE_EXISTS"
+                    },
+                    {
+                        "Round":  "Name",
+                        "Side":  "A",
+                        "Code":  "S007R_c3da2d2f3db547e68793d377be5123f6_NAME_A",
+                        "Name":  "SPEC007 RACE c3da2d2f3db547e68793d377be5123f6 Same name",
+                        "Nonce":  "005211f9-e3f5-4ae9-9cdf-8127d2b2e5fc",
+                        "Request":  "51df1121-3bd9-452f-be05-dbcd8b5a92a0",
+                        "ConversationId":  "15936da1-d7f2-f111-97fa-e41fd54df5f7",
+                        "ViewId":  "75074346-ab3a-45e5-b8fd-46cab7b442e7",
+                        "OperationId":  "7b3a679c-f4a9-419b-aef3-8a98cf6a8ee9",
+                        "Revision":  3,
+                        "CompanyId":  null,
+                        "State":  "CANCELLED",
+                        "HttpStatus":  409,
+                        "ErrorCode":  "NAME_EXISTS"
+                    },
+                    {
+                        "Round":  "Name",
+                        "Side":  "B",
+                        "Code":  "S007R_c3da2d2f3db547e68793d377be5123f6_NAME_B",
+                        "Name":  "SPEC007 RACE c3da2d2f3db547e68793d377be5123f6 Same name",
+                        "Nonce":  "62ab3ed8-0000-4d4d-9c61-9c48ef6a3355",
+                        "Request":  "8c132abc-4074-40b0-9205-7ac37689f538",
+                        "ConversationId":  "16936da1-d7f2-f111-97fa-e41fd54df5f7",
+                        "ViewId":  "6a4da42f-a765-4fef-b6ba-1777310078e2",
+                        "OperationId":  "ba62c074-6f28-41d0-9c37-02e55cb0c481",
+                        "Revision":  2,
+                        "CompanyId":  "18936da1-d7f2-f111-97fa-e41fd54df5f7",
+                        "State":  "COMMITTED",
+                        "HttpStatus":  200,
+                        "ErrorCode":  null
+                    }
+                ],
+    "Rounds":  [
+                   {
+                       "Round":  "Code",
+                       "Clients":  2,
+                       "SameBarrier":  true,
+                       "Committed":  1,
+                       "Rejected":  1,
+                       "Error":  "CODE_EXISTS",
+                       "MatchingCompanies":  1,
+                       "OtherFieldPreserved":  true
+                   },
+                   {
+                       "Round":  "Name",
+                       "Clients":  2,
+                       "SameBarrier":  true,
+                       "Committed":  1,
+                       "Rejected":  1,
+                       "Error":  "NAME_EXISTS",
+                       "MatchingCompanies":  1,
+                       "OtherFieldPreserved":  true
+                   }
+               ],
+    "RecordedAt":  "2026-12-08T01:18:58.7449793-06:00",
+    "TimeZone":  "America/Mexico_City"
+}

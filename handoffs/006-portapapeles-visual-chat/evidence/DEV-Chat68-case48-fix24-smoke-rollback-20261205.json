@@ -1,0 +1,36 @@
+{
+  "prueba": "SPEC006 Chat68 caso48 fix24 smoke API normal",
+  "fechaUtc": "2026-12-05T19:58:02.0778053+00:00",
+  "resultado": "FAIL",
+  "respuestaSaneadaHashSha256": "F040652158BA196E22A787B253ECF9E2069421D5F33345307BDC40C804568C5C",
+  "respuestaSaneada": {
+    "target": "Mantarraya DEV via Angular proxy /api",
+    "candidateSha": "34A36C7FB082FCDD60257AD8334BBCAA66445CEDC8A236A8984DE4F9C0C855B2",
+    "catalogHttp": 200,
+    "catalogIntent": "APPLICATION_USER",
+    "catalogFoundryCalls": 0,
+    "userReferenceCount": 60,
+    "allReferencesEmailOnly": true,
+    "syntheticUser04ReferenceFound": false,
+    "userReferenceTypePreserved": false,
+    "userReferenceIdPresent": false,
+    "followupHttp": 200,
+    "followupIntent": "APPLICATION_ROLE",
+    "followupFoundryCalls": 0,
+    "followupGroups": 1,
+    "followupItems": 1,
+    "expectedAdminVisible": true,
+    "expectedAppAVisible": true
+  },
+  "loginHttp": 200,
+  "logoutHttp": 200,
+  "selectionNoSend": "NO_EJECUTADO_EN_SMOKE_API",
+  "rollback": {
+    "paqueteSha": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+    "tag": "mantarraya-dev:rel-97b4afdf457dd2708b24a515c5749a3a467fadcfc626ab41052f798a53481813",
+    "manifestListSha": "3ED4242B76F83181CBFFCce50DCA96D87963A18BB383C0FFE0A2A9342B9AB89C",
+    "apiState": "Swagger responde",
+    "rollbackVerified": true
+  },
+  "diagnostico": "El catálogo devolvió referencias email-only pero no encontró la referencia sintética USER04 esperada. La consulta de seguimiento explícita USER04+AppA se clasificó APPLICATION_ROLE en vez de ROLE_USER; no se hicieron variaciones de consulta."
+}

@@ -1,0 +1,97 @@
+{
+  "startedAt": "2026-12-04T23:03:54.957Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix08→MarVirtualDb_Dev",
+  "candidatePackageSha256": "4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "42",
+      "candidateSha256": "4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041",
+      "queryHmac": "1D4F8E1378EFB4C0923F9BB97F3E731DE28FF305FBF4B4F0473A4DE4A88320DA",
+      "selectableUi": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "DD27F1A82246E89FDA7A2019F6477FB4CCA764FB32159BA1642BE4C15C878AEC",
+      "structuredReferences": [
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "EDF54A81A4A2C4B8A6F35812BD67F11538701A835C467166D75F746DDC5B4F84"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "A04A84ED232648CEB69763CA0DDBA8A9EF8E8CB91B6D113E1A1599DE5918225F"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "4CB5E03076BA3C92049D1391566853640CEDE0E60C45D00F879538072C42390F"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "FAAA07B90F5AEB859B9A734DA5DD39DC55522B81087CB0DF43CDA223B4ABAC5D"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen HINEBA",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen HINEBA",
+          "valueHmac": "7AA59CEF7336CB7297D47A5F1042272F320089C961BDEE3DA2357FDD46BB5E4A"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_SCREEN",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 4,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "CASE55_FAIL",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-04T23:03:58.255Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

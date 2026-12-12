@@ -1,0 +1,19 @@
+{
+  "Producer": "Coordinator",
+  "RecordedAt": "2026-12-08T01:18:06.8744984-06:00",
+  "Timezone": "America/Mexico_City",
+  "ComparedFiles": 125,
+  "AllStagingMatch": true,
+  "DeltaVsB55": [
+    {
+      "Component": "Auth",
+      "Path": "Controllers/Rag/RagMarVirtualController.cs",
+      "OldSha": "EDF4CBE3D7CC3EBF39FECCAD5BF0404847ACCB50B4280B578FE057EA2368BACD",
+      "NewSha": "603F679BBFB0C941C4713150A5644B20042CE3ED9D7A36DCD2E73A819C04BE2E"
+    }
+  ],
+  "PackageSha": "B0FE986A9F31A88E0F5581C1121486CCB8D2D3C480903EF76004B3721CFD9B8C",
+  "ExpectedPackageMatched": true,
+  "BaselineResetEvidence": "TEST-live-ui-20261208/final-baseline.json",
+  "SqlSha": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA"
+}

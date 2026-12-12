@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "scope": "Read-only diagnostic; no API/Foundry/runtime/SQL/data/fixture changes",
+  "t056": {
+    "poReported": true,
+    "utilitySha256": "A4FAC234785818249FB7C66210D84EA73E6DCD277DB81AF6DB470758222E25DB",
+    "http": 200,
+    "action": "reintentar",
+    "mensajeGenerico": false,
+    "fraseSeguraDeclarativa": false,
+    "filtroPreservado": true,
+    "identificadorPreservado": true,
+    "responseSha256": "741A407087532461BF7211F6619391210A2ACB84CD940336C8C5634BCA9AFF17",
+    "apiControllerSha256": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916",
+    "conclusion": "UNDETERMINED_FROM_AGGREGATE_BOOLEAN",
+    "predicateSource": "El utility define SafeDeclarative como texto plano <=300, empieza con No, una linea, sin URL/www ni numeros independientes y correos solo si aparecen en pregunta. El resultado false no identifica que subcondicion fallo; no es un campo del contrato SDD.",
+    "contract": "FR-043 requiere mensajeAlUsuario no vacio, plano, acotado y seguro para la accion que responde al usuario; FR-044 requiere mostrar mensaje validado cuando el retry no resuelve. fraseSeguraDeclarativa no es criterio textual SDD.",
+    "status": "T056 remains PARTIAL; no normal API smoke evidenced here",
+    "nextGate": "API DEV normal: direct catalog 0 Foundry; canonical T056 typo query exactly 1 v5 call, reintentar, retry ACCEPTED once, expected authorized result or approved safe no-match message, then independent Angular."
+  },
+  "case56": {
+    "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "testerEvidence": "evidence/TESTER-Chat68-fix36-approved-cases-20261206.json",
+    "testerEvidenceSha256": "80BDEAD6DDF8063313E8AF37FF85C6444B55C5791F6F0DA8FDF854804B8467D3",
+    "runner": "evidence/TESTER-Chat68-fix36-approved-cases-20261206.mjs",
+    "runnerSha256": "4878E46E2FC762839D6D0575916C21A42825D82B1CA6BA8866A85327A2D496AB",
+    "expectedBaseline": "evidence/DEV-T073-fix29-fixture-baseline-20261205.md",
+    "expectedBaselineSha256": "63FBB50DF1F7BA8E6C446F21DED044535A1A0D2BD47DBA838AC8CEE247F46EB4",
+    "expectedScreenCode": "SPEC006CHAT68QA_SCREEN",
+    "expectedScreenLabel": "SPEC006CHAT68QA Screen REVANNCHA",
+    "observedBooleanFlags": {
+      "exactMatch": false,
+      "oneExpectedRevannchaScreen": false,
+      "screenBoundToRevanncha": true,
+      "selectedCarlosEmailPreserved": true,
+      "appFilterPreserved": true,
+      "userSelectionNoSend": true,
+      "setupQueriesFoundryZero": true,
+      "foundryZero": true,
+      "resultItemCount": 1,
+      "screenReferenceCount": 1
+    },
+    "runnerPredicate": "Para oneExpectedRevannchaScreen, el runner combina answer + screen label + insertion y busca el token literal SPEC006CHAT68QA_SCREEN. El expected aprobado es label/titulo SPEC006CHAT68QA Screen REVANNCHA; son representaciones distintas.",
+    "diagnostic": "La asercion de marker no demuestra que el titulo visible sea incorrecto: el checker busca el codigo con guion bajo y no compara el label aprobado. El JSON saneado no conserva titulo visible ni respuesta; por tanto no se puede verificar el label realmente devuelto ni atribuir defecto al resolver.",
+    "localResolverEvidence": "RagMarVirtualExplorerTests.cs contiene prueba determinista de USER_VISIBLE_SCREENS, LEFT_TO_RIGHT, sujeto sintetico y filtro REVANNCHA; SHA256 4EA2AFD705B5D325E5A42B34D0BB9CB268002AB20B6E3C0929AFFD0BE48538CE. Prueba focal ya ejecutada PASS 1/1 (resolver); no acredita contenido de fila DEV.",
+    "status": "No product root cause demonstrated; Tester evidence remains as reported pending semantic label adjudication",
+    "nextGate": "Re-adjudicate/one focal read-only capture using screenLabelMatchesExpectedTitle, resultCount=1, user/app filters, Foundry=0 and no-send; do not require code token in visible title. Do not persist title text or personal data."
+  }
+}

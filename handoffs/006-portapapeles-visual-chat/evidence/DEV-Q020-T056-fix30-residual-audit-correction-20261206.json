@@ -1,0 +1,45 @@
+{
+  "dateUtc": "2026-12-06",
+  "candidateApiPackageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "candidateManifest": "sha256:18cd5005d183cf73f1eb4b20e38276f28964f2faa8ed8ecb64563d13961a920c",
+  "sourceControllerSha256": "7E6DE4C2555823E65C8C7926934E2BD6FF9A2E48C0B876453B149D918E099B80",
+  "runtimeLogWindows": [
+    {
+      "spCount": "NOT_OBSERVED",
+      "groups": 0,
+      "windowUtc": "2026-12-06T01:10:21.996Z/2026-12-06T01:10:26.505Z",
+      "branch": "aclarar",
+      "logsAvailable": false,
+      "items": 0,
+      "agentCalls": 1,
+      "http": 200
+    },
+    {
+      "spCount": "NOT_OBSERVED",
+      "groups": 0,
+      "windowUtc": "2026-12-06T01:10:51.760Z/2026-12-06T01:10:54.498Z",
+      "branch": "fuera_de_alcance",
+      "logsAvailable": false,
+      "items": 0,
+      "agentCalls": 1,
+      "http": 200
+    }
+  ],
+  "sourcePathExpectedCatalogCalls": 0,
+  "sourcePathExplanation": "Chat retorna SaveAnswer al recibir accion no-retry antes de ExploreAsync/ListEntitiesAsync; source-level only, not runtime SP telemetry.",
+  "approvedNoMatchVector": {
+    "approved": true,
+    "approvalEvidence": "evidence/DEV-Q020-T056-fix23-api-smoke-20261205.json",
+    "approvalEvidenceSha256": "B02863930A1091BB453B8C22E981A23E5DE7C9E8BA411F3267663D5FADA88B06",
+    "priorDevObservedEvidenceSha256": "B02863930A1091BB453B8C22E981A23E5DE7C9E8BA411F3267663D5FADA88B06",
+    "currentFix30Execution": "NOT_RUN_BY_DEVELOPMENT",
+    "reason": "Tester ya tiene el retest Angular del mismo vector en fix30 en curso; no duplicar la solicitud.",
+    "latestTesterAdjudication": "evidence/TESTER-Q020-T056-fix30-branches-adjudication-20261206.json",
+    "latestTesterAdjudicationSha256": "70D6BCC6B48640D33A28C1055AE1A06A510EEF705C9D4DCBC6E07AD3EB2068E4",
+    "currentResult": "PENDING_TESTER"
+  },
+  "logAccessBlocker": "No hay log artifact/local log-action en runbook; runtime SP counter no observed",
+  "noDeploy": true,
+  "noApiOrDataChanges": true,
+  "rawPromptsResponsesSecretsEmailsOrIdsPersisted": false
+}

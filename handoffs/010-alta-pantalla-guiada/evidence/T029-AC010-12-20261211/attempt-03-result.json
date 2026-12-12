@@ -1,0 +1,67 @@
+{
+  "case": "T029 / AC-010-12 attempt-03; settled history, clean initial Screen state, exact Cancel postcheck",
+  "observedAt": "2026-12-11T19:20:42.989Z",
+  "environment": "Angular localhost:4200 + API DEV proxy",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "authentication": "runner_callback_reached",
+  "preflightBeforeRun": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "ordinaryQuery": {
+    "status": 200,
+    "conversationIdPresent": true,
+    "requestHadConversationId": false,
+    "answerPresent": true,
+    "markerOccurrences": 1,
+    "messageDelta": 2
+  },
+  "history": {
+    "loaderHiddenBeforeQuery": true,
+    "loaderHiddenBeforeOpen": true,
+    "initialItems": 3,
+    "settledItems": 3,
+    "listStatus": 200,
+    "exactConversationOccurrences": 1,
+    "markerTitleOccurrences": 1,
+    "markerVisibleRows": 1
+  },
+  "screen": {
+    "openStatus": 200,
+    "pending": true,
+    "applicationStep": true,
+    "separateConversation": true,
+    "activeMessageCount": 2,
+    "staleMarkerOccurrences": 0,
+    "cleanInitialState": true
+  },
+  "cancel": {
+    "httpStatus": 200,
+    "state": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "restoredHistory": {
+    "checked": false,
+    "transcriptMatch": null,
+    "markerOccurrences": null
+  },
+  "checks": {
+    "ordinaryQuery": "PASS_FOCAL",
+    "historyOnceBeforeOpen": "PASS_FOCAL",
+    "cleanInitialState": "PASS_FOCAL",
+    "cancel": "PASS_FOCAL",
+    "restoredHistory": "NOT_RUN",
+    "exactPostcheck": "PASS_FOCAL"
+  },
+  "postcheckSummary": {
+    "oneCancelledOperation": true,
+    "resultScreenIdNull": true,
+    "screenCount": 0,
+    "temporaryConversationCount": 0,
+    "temporaryMessageCount": 0
+  },
+  "failureCode": null,
+  "stage": "SCREEN_CANCEL",
+  "outcome": "PARTIAL"
+}

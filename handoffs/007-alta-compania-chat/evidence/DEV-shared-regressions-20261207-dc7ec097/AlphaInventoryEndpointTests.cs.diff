@@ -1,0 +1,39 @@
+diff --git "a/handoffs\\007-alta-compania-chat\\evidence\\DEV-shared-regressions-20261207-dc7ec097\\AlphaInventoryEndpointTests.cs.before.snapshot" "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api.Tests\\AlphaInventoryEndpointTests.cs"
+index 42548f1..c6676c1 100644
+--- "a/handoffs\\007-alta-compania-chat\\evidence\\DEV-shared-regressions-20261207-dc7ec097\\AlphaInventoryEndpointTests.cs.before.snapshot"
++++ "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api.Tests\\AlphaInventoryEndpointTests.cs"
+@@ -207,7 +207,7 @@ internal static class AlphaInventoryEndpointTests
+ 
+     private static void RepositorySafetyContract()
+     {
+-        var apiRoot = Path.Combine(ProjectRoot(), "API", "Mantarraya.Auth.Api");
++        var apiRoot = ApiProjectRoot();
+         var source = File.ReadAllText(Path.Combine(apiRoot, "Data", "RagAlphaInventoryRepository.cs"));
+         Contains("BeginTransactionAsync", source);
+         Contains("offset += 100", source);
+@@ -367,11 +367,21 @@ internal static class AlphaInventoryEndpointTests
+             || parameter.GetCustomAttribute<FromRouteAttribute>() is not null), "No query or route parameters are allowed.");
+     }
+ 
+-    private static string ProjectRoot()
++    private static string ApiProjectRoot()
+     {
+-        for (DirectoryInfo? directory = new(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+-            if (File.Exists(Path.Combine(directory.FullName, "AGENTS.md"))) return directory.FullName;
+-        throw new DirectoryNotFoundException("Repository root was not found.");
++        foreach (var start in new[] { AppContext.BaseDirectory, Environment.CurrentDirectory })
++        for (DirectoryInfo? directory = new(start); directory is not null; directory = directory.Parent)
++        foreach (var candidate in new[]
++        {
++            Path.Combine(directory.FullName, "Mantarraya.Auth.Api"),
++            Path.Combine(directory.FullName, "API_dev", "Mantarraya.Auth.Api"),
++            Path.Combine(directory.FullName, "API", "Mantarraya.Auth.Api")
++        })
++            if (File.Exists(Path.Combine(candidate, "Mantarraya.Auth.Api.csproj")) &&
++                File.Exists(Path.Combine(candidate, "Data", "RagAlphaInventoryRepository.cs")) &&
++                File.Exists(Path.Combine(candidate, "Controllers", "Rag", "RagAlphaInventoryController.cs")))
++                return candidate;
++        throw new DirectoryNotFoundException("The official API project sources could not be located.");
+     }
+ 
+     private static void Contains(string expected, string value) =>

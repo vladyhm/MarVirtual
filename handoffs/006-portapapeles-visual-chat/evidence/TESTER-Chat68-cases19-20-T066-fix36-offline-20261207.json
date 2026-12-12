@@ -1,0 +1,60 @@
+{
+  "id": "TESTER-Chat68-cases19-20-T066-fix36-offline-20261207",
+  "date": "2026-12-07",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "packageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "release": "fix36"
+  },
+  "method": "Offline-only adjudication of existing T066 raw; no API/Angular/runtime, query, or row inspection.",
+  "sourceRaw": {
+    "file": "evidence/TESTER-Q022-fix36-full-20261206.json",
+    "sha256": "0FF00164484ACDF96EAAEF3F1823D9153B6B861BC913E245473AF3F450735EA5",
+    "records": 77,
+    "answersRowsPromptsStored": false,
+    "hmacKeyStored": false,
+    "caseSpecificChat68Ids19And20Present": false
+  },
+  "priorAdjudication": {
+    "file": "evidence/TESTER-Q022-T066-fix36-progress-adjudication-20261206.json",
+    "sha256": "5B9672F355086FA1911CB4168D20DFEF898B9A053F21500C301B554C26D15E2D",
+    "globalAppScreenRoleVerdict": "PARTIAL",
+    "exactSetComparisonPreserved": false
+  },
+  "cases": [
+    {
+      "case": "19",
+      "expectedExactSet": [
+        "HINEBA",
+        "HINEBAAPP",
+        "SPEC006CHAT68QA App A",
+        "SPEC006CHAT68QA App B"
+      ],
+      "rawCanAdjudicateExactSet": false,
+      "verdict": "BLOCKED",
+      "reason": "Raw T066 does not preserve response members or a usable HMAC key and has no Chat68 case19-specific record; only aggregate counts/HMAC/markers are retained.",
+      "minimumMissingArtifact": "A case19 raw adjudication flag exactSetMatches computed in memory against the approved four-app expected set, plus filter/status/Foundry flags, or an equivalent securely verifiable membership proof."
+    },
+    {
+      "case": "20",
+      "expectedExactSet": [
+        "HINADMIN",
+        "HINVENTAS",
+        "SPEC006CHAT68QA_ADMIN"
+      ],
+      "expectedScope": "Roles de HINEBA sin asignaciones",
+      "rawCanAdjudicateExactSet": false,
+      "verdict": "BLOCKED",
+      "reason": "Raw T066 does not preserve response members or a usable HMAC key and has no Chat68 case20-specific record; aggregate role counts/HMAC cannot establish exact membership or absence of assignments.",
+      "minimumMissingArtifact": "A case20 raw adjudication flag exactSetMatches computed in memory against the approved three-role expected set with HINEBA scope and no-assignment condition, plus filter/status/Foundry flags, or an equivalent securely verifiable membership proof."
+    }
+  ],
+  "actions": {
+    "t066Repeated": false,
+    "apiOrAngularOpened": false,
+    "queriesExecuted": 0,
+    "rowsInspected": false,
+    "reportsOfOtherRolesModified": false
+  },
+  "overall": "Both cases remain BLOCKED offline; no PASS inferred."
+}

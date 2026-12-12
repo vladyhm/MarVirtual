@@ -1,0 +1,18 @@
+{
+  "Alcance": "Preflight de control SPEC005; no QA funcional SPEC007 ni T003",
+  "Productor": "Tester",
+  "Inicio": "2026-12-07T19:55:50.5862590-06:00",
+  "Fin": "2026-12-07T19:55:59.0640934-06:00",
+  "Zona": "America/Mexico_City",
+  "Comando": "pwsh -NoProfile -File specs/005-explorador-accesos/tests/Run-Spec005AngularBrowserTests.ps1 -VisualOnly -Role Tester -EvidenceDirectory handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550",
+  "CodigoSalida": 0,
+  "Runner": "specs/005-explorador-accesos/tests/Run-Spec005AngularBrowserTests.ps1",
+  "Sha256Inicial": "84C9A9E3C2DF6376A2C9F78DCD65EF0AD2E3B8569FFDAF0274482B3EBB0835B7",
+  "Sha256Final": "84C9A9E3C2DF6376A2C9F78DCD65EF0AD2E3B8569FFDAF0274482B3EBB0835B7",
+  "PerfilesPrevios": [],
+  "ProcesosPrevios": [],
+  "Rama": "main",
+  "HEAD": "469a8b19274cc729180b4f3e11f6936b812d645d",
+  "VariablesSpecify": [],
+  "PowerShell": "7.7.0"
+}

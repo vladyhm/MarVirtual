@@ -1,0 +1,89 @@
+{
+  "startedAt": "2026-12-04T17:57:17.904Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix04→MarVirtualDb_Dev",
+  "candidatePackageSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 68,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; Verify read-only before/after",
+  "candidatePackageSha256Observed": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+  "fixtureVerifyBefore": {
+    "exitCode": 0,
+    "pass": true,
+    "summary": null
+  },
+  "loginStatuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "11",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "queryHmac": "015B25626E73D190A123C2ECAE8AC40D69953A6D2188595200BA98221E17DCBA",
+      "interactionRequired": false,
+      "transportResult": "BLOCKED",
+      "contentStatus": "BLOCKED",
+      "failureCode": "obs_is_not_defined"
+    },
+    {
+      "caseId": "16",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "queryHmac": "9A1230B63F852566F0E2B6EDD6C6C056350E05DD83BF33F3E9C3A4257FC9EA96",
+      "interactionRequired": false,
+      "transportResult": "BLOCKED",
+      "contentStatus": "BLOCKED",
+      "failureCode": "obs_is_not_defined"
+    },
+    {
+      "caseId": "17",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "queryHmac": "43B4022545306826175DB25EC3E771B0ABD07227A5259FBA93DD4A5F96649140",
+      "interactionRequired": false,
+      "transportResult": "BLOCKED",
+      "contentStatus": "BLOCKED",
+      "failureCode": "obs_is_not_defined"
+    },
+    {
+      "caseId": "18",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "queryHmac": "DF0803343971738CB3F19C962F5CA5AA7762F4558DD19FE381D8D8D1824D67FF",
+      "interactionRequired": false,
+      "transportResult": "BLOCKED",
+      "contentStatus": "BLOCKED",
+      "failureCode": "obs_is_not_defined"
+    },
+    {
+      "caseId": "20",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "queryHmac": "2439A7EF09711053886132C508EB9253181044AB638AB2D92A3FBFE859FCF797",
+      "interactionRequired": false,
+      "transportResult": "BLOCKED",
+      "contentStatus": "BLOCKED",
+      "failureCode": "obs_is_not_defined"
+    },
+    {
+      "caseId": "21",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "queryHmac": "026E7461F25077DAA3AFA35F18595157457398DB3C7FAEA06D02038F6E11CDB9",
+      "interactionRequired": false,
+      "transportResult": "BLOCKED",
+      "contentStatus": "BLOCKED",
+      "failureCode": "obs_is_not_defined"
+    }
+  ],
+  "completedCases": 6,
+  "logoutStatuses": [
+    200,
+    200,
+    200,
+    200,
+    200
+  ]
+}

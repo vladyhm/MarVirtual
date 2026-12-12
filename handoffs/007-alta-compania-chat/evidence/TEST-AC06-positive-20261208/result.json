@@ -1,0 +1,29 @@
+{
+  "scenario": "AC06 positive synthetic registration; one confirmation only; no reset",
+  "candidateUrl": "http://localhost:4200",
+  "loginStatus": 200,
+  "angularDigest": "asset-count:20; main.js=D6CA88E300DF26AD7743EF852F24C00EC9D352A6DE116001A8A104EA92026B06",
+  "stages": {
+    "plusPrepared": false,
+    "commandHttp": null,
+    "captureHttp": null,
+    "viewHttp": null,
+    "summaryMatched": false,
+    "confirmHttp": null,
+    "successVisible": false
+  },
+  "company": {
+    "code": "TST07_7F7EB7E56D0A4A2A86D6745582CCC1EE",
+    "name": "QA SPEC007 20261208 5910092C19E74AF6982472E999FCEB21"
+  },
+  "operationId": null,
+  "apiRuntimeDigest": "NO_DISPONIBLE",
+  "cleanup": {
+    "contextClearStatus": 204,
+    "logoutStatus": 200,
+    "browserClosed": true
+  },
+  "stageError": "PLUS_COMMAND_NOT_PREPARED",
+  "finalStatus": "INCOMPLETE_NO_RETRY",
+  "httpEvents": []
+}

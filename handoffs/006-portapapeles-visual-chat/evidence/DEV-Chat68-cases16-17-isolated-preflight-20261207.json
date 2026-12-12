@@ -1,0 +1,52 @@
+{
+  "spec": "SPEC006",
+  "cases": ["16", "17"],
+  "fecha": "2026-12-07",
+  "entorno": {
+    "tipo": "LocalDB temporal por ejecución del harness Spec005LocalChatTests",
+    "servidor": "(localdb)\\MSSQLLocalDB",
+    "base": "FaroSpec005_<GUID> creada en cada ejecución y eliminada por el harness",
+    "datosCompartidos": false,
+    "apiDevCompartida": false,
+    "produccion": false
+  },
+  "rolesSinteticosYaIncluidosEnElHarness": [
+    {
+      "nombre": "User",
+      "aplicacion": "ELFARO",
+      "descripcion": "Rol para uso del público de la aplicación"
+    },
+    {
+      "nombre": "User",
+      "aplicacion": "SPEC005PQA_ROLE_OTHER (SPEC005PQA Otro sistema)",
+      "descripcion": "Descripción sintética de otra aplicación"
+    }
+  ],
+  "verificacionesDevelopment": {
+    "preflightLocalDBMaster": "PASS",
+    "parserYProyeccionUnscopedDosDescripciones": "PASS 1/1; test local directo",
+    "consultaLocalDBDescripRoleUserFiltradaELFARO": "PASS; una agrupación, descripción ELFARO exacta, sin llamada a Foundry",
+    "suiteLocalCompleta": "un FAIL ajeno a casos16/17; SPEC006 named user search matches all name parts across a middle name. Los casos ROLE User y filtro ELFARO sí pasaron.",
+    "cambioCodigoProducto": false,
+    "escrituraBaseDEVCompartida": false,
+    "despliegue": false,
+    "shaCandidataRuntime": null,
+    "shaGit": "NO_DISPONIBLE; D:/Proyectos/API_dev no es un repositorio Git"
+  },
+  "evidenciaManualPO": {
+    "unscopedTPRefacciones": "Descripciones de roles; User · TPRefacciones; Rol para uso del publico de la aplicación",
+    "filtroELFARO": "EL FARO y ELFARO devolvieron el mensaje de cero registros en el intento manual anterior",
+    "clasificacion": "antecedente manual; no es PASS Tester ni defecto confirmado"
+  },
+  "limitesQA": [
+    "La base de prueba es efímera; Tester debe ejecutar independientemente el harness para crear su propia base aislada.",
+    "La prueba ROLE_DESCRIPTION de LocalDB ejercita el flujo API/repositorio/SP local, no la UI Angular ni un paquete runtime desplegado.",
+    "No se valida el caso16 integrado end-to-end en este preflight: la proyección determinista local muestra los dos grupos, pero el raw SQL de ROLE_DESCRIPTION unscoped requiere un retest separado.",
+    "El filtro integrado existente valida ‘Dame la descripcion del ROL User en la aplicacion EL FARO’; el alias sin ‘la aplicación’ se cubre por regresión del resolver, no por consulta LocalDB integrada."
+  ],
+  "sourceHashes": {
+    "RagMarVirtualExplorerTests.cs": "AD3844205D8DA2B5774D3720AC105488DD6CF38010427F56F50440746FBFD542",
+    "Spec005LocalChatTests.cs": "38571DBBBE359D96CFFAF5E3BDEEABF3417C4284562180E640330228085969AC"
+  },
+  "estado": "PREPARACION_LOCAL_AISLADA_LISTA; QA_INDEPENDIENTE_PENDIENTE; no hay SHA de candidata DEV"
+}

@@ -1,0 +1,145 @@
+{
+  "testId": "TEST-006-053",
+  "candidateApiSha256": "CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E",
+  "angularBuildSha256": "NO_DISPONIBLE",
+  "fixture": "SPEC006CHAT68QA; no SQL/Verify/Load/Reset/DML usados",
+  "evidence": [
+    {
+      "file": "TESTER-Chat68-followup-independent-fix10-20261205.json",
+      "sha256": "815AB380456E7B7D1FF51751C99FEB066721501A5A10A57CCBFFBE0C77150BD0"
+    },
+    {
+      "file": "TESTER-Chat68-followup-independent-fix10-retest3-63-64-20261205.json",
+      "sha256": "FCD2B99BB81372FA0A6B98DFFB6BCF7001DA3FA6E1D025D5CE589CC6EA0ECF12"
+    },
+    {
+      "file": "TESTER-Chat68-followup-independent-fix10-retest-44-46-57-20261205.json",
+      "sha256": "DE388E913A1EA961DDE6ECB8938DA4352E88982D85B9067FB2EC895B9E8A578B"
+    },
+    {
+      "file": "TESTER-Chat68-followup-independent-fix10-retest-46b-20261205.json",
+      "sha256": "55B4CA0B72624C9AB2B3ADAEF5B6EEA391238D002F8AE72760B9E00E5A98DBE0"
+    },
+    {
+      "file": "TESTER-Chat68-followup-independent-fix10-20261205.mjs",
+      "sha256": "63F82F68194F5C1CAC4BF50CB239786652CEB3593B5EFBAF5A64B276F66286BB"
+    }
+  ],
+  "cases": [
+    {
+      "verdict": "PARTIAL",
+      "id": "42",
+      "exactMatch": false,
+      "syntheticMarkerPresent": true,
+      "intent": "APPLICATION_SCREEN",
+      "foundry": 0,
+      "observedScreenCount": 4,
+      "http": 200,
+      "reason": "Expected aprobado fija marker mínimo; no hay expected-set completo autorizado para cotejar catálogo entero."
+    },
+    {
+      "verdict": "PASS",
+      "id": "43",
+      "selectionNoSend": true,
+      "exactMatch": true,
+      "selectedScreenFilter": true,
+      "expected": "App A",
+      "intent": "APPLICATION_SCREEN",
+      "foundry": 0,
+      "observedCount": 1,
+      "http": 200
+    },
+    {
+      "verdict": "PASS",
+      "id": "44",
+      "selectionNoSend": true,
+      "exactMatch": true,
+      "selectedScreenFilter": true,
+      "expected": "Rol Admin vinculado a Screen App A",
+      "intent": "SCREEN_ROLE",
+      "foundry": 0,
+      "observedCount": 1,
+      "http": 200
+    },
+    {
+      "selectionNoSend": true,
+      "verdict": "PASS",
+      "id": "46",
+      "bothFiltersPreserved": true,
+      "exactMatch": true,
+      "expected": "Screen App A para rol Admin de App A",
+      "intent": "SCREEN_ROLE",
+      "foundry": 0,
+      "observedCount": 1,
+      "http": 200
+    },
+    {
+      "expectedCount": 2,
+      "verdict": "PASS",
+      "expectedSyntheticIdentitySetMatch": true,
+      "id": "57",
+      "exactMatch": true,
+      "intent": "APPLICATION_USER",
+      "foundry": 0,
+      "observedCount": 2,
+      "http": 200
+    },
+    {
+      "explicitHinebaFilter": true,
+      "selectionNoSend": true,
+      "exactMatch": true,
+      "foundry": 0,
+      "id": "63",
+      "setupClarificationOptions": 2,
+      "observedRows": 0,
+      "verdict": "PASS",
+      "http": 200,
+      "insertedEmailOnly": true,
+      "selectedUSER01": true,
+      "intent": "ROLE_USER",
+      "expectedRoleRows": 0
+    },
+    {
+      "explicitHinebaFilter": true,
+      "selectionNoSend": true,
+      "exactMatch": true,
+      "foundry": 0,
+      "id": "64",
+      "setupClarificationOptions": 2,
+      "selectedUSER02": true,
+      "verdict": "PASS",
+      "http": 200,
+      "insertedEmailOnly": true,
+      "intent": "ROLE_USER",
+      "observedRows": 0,
+      "expectedRoleRows": 0
+    }
+  ],
+  "priorAttempts": [
+    {
+      "countedInVerdict": false,
+      "status": "NOT_ACCEPTANCE_ATTEMPT",
+      "promptForm": "“el usuario <correo>”",
+      "response": "clarify",
+      "foundry": 1,
+      "id": "63"
+    },
+    {
+      "countedInVerdict": false,
+      "status": "NOT_ACCEPTANCE_ATTEMPT",
+      "promptForm": "“el usuario <correo>”",
+      "response": "clarify",
+      "foundry": 1,
+      "id": "64"
+    },
+    {
+      "setupLackedExplicitApplicationContext": true,
+      "http": 502,
+      "id": "64",
+      "countedInVerdict": false,
+      "status": "INVALID_SETUP_ATTEMPT"
+    }
+  ],
+  "overall": "PARTIAL: case42 lacks full expected set; all other assigned exact relations pass",
+  "privacy": "Only synthetic markers, booleans, counts/HMACs; no PII/credentials/tokens"
+}

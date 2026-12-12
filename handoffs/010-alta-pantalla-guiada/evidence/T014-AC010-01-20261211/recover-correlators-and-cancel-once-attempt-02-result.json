@@ -1,0 +1,25 @@
+{
+  "task": "T014 AC-010-01 exact candidate correlator recovery and conditional single Cancel",
+  "startedAt": "2026-12-11T23:00:20.675Z",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "read": "COMPLETE",
+  "actorCount": 1,
+  "candidateCount": 1,
+  "candidate": {
+    "operationId": "A7B22E66-…-E26E6D4E5CC1",
+    "creationRequestId": "B1ED7AE2-…-05EEA5A6D902",
+    "conversationId": "1C397891-…-6AE76782682A",
+    "viewId": "8AD16EF9-…-C5C5A5137904",
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "targetApplicationIdNull": true,
+    "codeNull": true,
+    "routeNull": true,
+    "sameAsDocumentedCandidate": true
+  },
+  "stage": "STOPPED_AFTER_CANCEL_ATTEMPT",
+  "cancelRequestCount": 1,
+  "cancel": "REQUEST_FAILED",
+  "postcheck": "NOT_RUN",
+  "outcome": "CANCEL_NOT_VERIFIED"
+}

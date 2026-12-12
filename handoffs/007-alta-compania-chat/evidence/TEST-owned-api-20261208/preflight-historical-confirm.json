@@ -1,0 +1,31 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T01:02:03.2760345-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Status": "PRE_IN_QA_HISTORICAL_API_DEV",
+  "Authorization": "GO explícito Coordinator con exclusividad y UI quieta; backend noEnvia",
+  "HelperSha256": "EC0E6ACA760B12F12D2F993B702AEE96ADB61E9A34F83717CF95BCDEB5F9E903",
+  "RequestedRevision": 2,
+  "Fixture": "TEST-live-ui-20261208/fixture-manifest.json",
+  "CandidateCountFromHandoff": 1,
+  "HistoricalStateFromHandoff": "Vista obsoleta IsCurrentfalse/EXPIRED, sinCompanyId",
+  "GuardReview": [
+    "Manifest Run396 y operación/vista exactas trackeadas",
+    "Target/SET7/metadata/propiedad y candidato originalCOMMITTED1",
+    "Confirmación histórica409VIEW_EXPIRED, comparación intermedia sin cambios",
+    "Otra conversación GUID inexistente404genérico sin snapshot ni datos extra",
+    "HIST0/CompanyApps0/huellas8tablas intactas",
+    "Login propio A-CHAT y logout normal finally"
+  ],
+  "ForbiddenActions": [
+    "BEGIN",
+    "ChatSave",
+    "poda",
+    "Reset",
+    "SQL DML",
+    "cambioAU"
+  ],
+  "CandidateVersionFromHandoff": "751/SQLF906",
+  "NoBrowser": true
+}

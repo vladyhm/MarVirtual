@@ -1,0 +1,80 @@
+{
+  "DateLocal": "2026-12-05 America/Mexico_City",
+  "Candidate": {
+    "PackageSha256": "2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115",
+    "Tag": "mantarraya-dev:rel-2ab13ed45f1995c43a5d4e77b57f2813cebdf40d575729477E68DE5371263115"
+  },
+  "RealApi": {
+    "Clarification": {
+      "Result": "PASS",
+      "Http": 200,
+      "Foundry": 1,
+      "Action": "aclarar",
+      "AgentMessageValid": true,
+      "Generic": false,
+      "Items": 0
+    },
+    "OutOfScope": {
+      "Result": "PASS",
+      "Http": 200,
+      "Foundry": 1,
+      "Action": "fuera_de_alcance",
+      "AgentMessageValid": true,
+      "Generic": false,
+      "Items": 0
+    },
+    "NaturalNoMatch": {
+      "Result": "BLOCKED",
+      "AgentAction": "aclarar",
+      "Foundry": 1,
+      "CatalogRetry": "NOT_REQUESTED",
+      "Details": "El agente no produjo la rama NO_MATCH con el prompt sintético intentado."
+    },
+    "AcceptedRetryWithZeroRows": {
+      "Result": "FAIL_EXPECTED_NATURAL_NO_MATCH",
+      "Http": 200,
+      "Foundry": 1,
+      "AgentAction": "reintentar",
+      "CatalogRetry": "ACCEPTED",
+      "Items": 0,
+      "GenericMessageVisible": true,
+      "NaturalAgentMessageVisibility": "NOT_PROVEN",
+      "Details": "La respuesta visible fue el genérico conocido. El controlador no asigna RagChatAgentResponse.MensajeAlUsuario a RagChatIntent.NoMatchText; no hay asignaciones NoMatchText en la fuente fix21."
+    }
+  },
+  "ContractTests": {
+    "FoundryTests": {
+      "Result": "PASS",
+      "Passed": 17,
+      "Failed": 0,
+      "Log": "D:\\Proyectos\\API_dev\\staging\\T056-fix21-residual-foundry-contract-20261205.log",
+      "Sha256": "71F293D94CFC43F32E51966BF0B7795BB6CFCB1CD302D8316730C45DFF275D6D",
+      "Coverage": "JSON/shape/action invalid, clarification/out-of-scope classifier message preservation, one-call provider errors and identity scope; test doubles"
+    },
+    "FaultHarness": {
+      "Result": "PASS",
+      "Passed": 5,
+      "Failed": 0,
+      "Log": "D:\\Proyectos\\API_dev\\staging\\T056-fix21-residual-fault-harness-20261205.log",
+      "Sha256": "5DB5C6529616DEAE41E12FE4642D3EDD25E734CE7EB82A4BA00A82ADEA5BD5C5",
+      "Coverage": "Malformed JSON, HTTP429/5xx, timeout no retry, isolated SQL connection failure; test doubles"
+    },
+    "Unauthorized": {
+      "Result": "PARTIAL_BLOCKED",
+      "Passed": 2,
+      "Failed": 0,
+      "Log": "D:\\Proyectos\\API_dev\\staging\\T056-fix21-residual-auth-policy-20261205.log",
+      "Sha256": "A8D226FAD7A41826FD74572F3505D5E918C0AC4B314445C011757EF073ECF725",
+      "Coverage": "Policy predicate denies synthetic non-Faro/non-admin identities. No HTTP auth pipeline or repository/SP spy assertion; no isolated harness proves no data call."
+    }
+  },
+  "TestEvidence": {
+    "RealBranches": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\DEV-Q020-T056-fix21-foundry-branches-20261205.json",
+    "RealBranchesSha256": "A6B774EB3A728623B0AB2E6F228F58FD15B441633D5DF57EA89B8C104DD0BE8F",
+    "NoMatchProbe": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\DEV-Q020-T056-fix21-no-match-20261205.json",
+    "NoMatchProbeSha256": "4A5CBB5ACB91F877300DFE8DD59E849C5129100DFF709814A13D263371B6CA3E",
+    "ControllerSha256": "EA1F4402D4C5909A8B94F250E2FD4D80DDBF6B344FEB2DC48D3B99F8162B93E9"
+  },
+  "Result": "PARTIAL",
+  "TesterQa": "PENDIENTE"
+}

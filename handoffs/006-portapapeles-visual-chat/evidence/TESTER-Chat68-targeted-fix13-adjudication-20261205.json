@@ -1,0 +1,175 @@
+{
+  "recordType": "tester_candidate_functional_adjudication",
+  "recordedAt": "2026-12-04T20:35:00-06:00",
+  "timezone": "America/Mexico_City",
+  "scope": "Chat68 cases 03, 10, 15, 34, 35, 49, 50, 51, 54, 56 only",
+  "executionStatus": "FAIL",
+  "assignedCandidate": {
+    "packageSha256": "7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E",
+    "tag": "mantarraya-dev:rel-7c520f14aa64f383f0ac5490c1fa13a9057c439273a2cc75c4cb5c6571cc0c3e",
+    "localPackageHashVerified": true,
+    "runtimeTagOrManifestVerifiedByTester": false,
+    "runtimeImage": "mantarraya-dev:mac-arm64",
+    "runtimeManifestDigest": "sha256:8edd51c2b9d988f43c78922642cbfa4a689ab03cdd11919fc49ae5b5eb9bb615",
+    "runtimeVerified": true
+  },
+  "candidateConflict": "Resuelto por readback Docker informado por PO y confirmación de Development: imageId coincide con el manifest del último Enviar fix13; después sólo hubo Preparar pin5.",
+  "preflight": {
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "port4200Accessible": true,
+    "port15009Accessible": true,
+    "apiPackageSha256Observed": "7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E",
+    "gitBranch": "main",
+    "gitHead": "469a8b19274cc729180b4f3e11f6936b812d645d"
+  },
+  "observedCaseSummaries": [
+    {
+      "caseId": "03",
+      "http": 200,
+      "intent": "APPLICATION_USER",
+      "items": 1,
+      "foundry": 0,
+      "observedQ011EmailOnly": false
+    },
+    {
+      "caseId": "10",
+      "http": 200,
+      "intent": "clarify",
+      "items": 0,
+      "foundry": 1,
+      "twoSelectableUsers": false
+    },
+    {
+      "caseId": "15",
+      "http": 200,
+      "intent": "ROLE_USER",
+      "items": 1,
+      "foundry": 1,
+      "foundryExpectedZero": false
+    },
+    {
+      "caseId": "34",
+      "http": 200,
+      "intent": "clarify",
+      "items": 0,
+      "foundry": 0,
+      "expectedRoleUser": false
+    },
+    {
+      "caseId": "35",
+      "http": 200,
+      "intent": "clarify",
+      "items": 0,
+      "foundry": 0,
+      "expectedRoleUser": false
+    },
+    {
+      "caseId": "49",
+      "http": 200,
+      "intent": "APPLICATION_USER",
+      "presentation": "message",
+      "items": 0,
+      "foundry": 0,
+      "expectedSyntheticUsersPresent": false
+    },
+    {
+      "caseId": "50",
+      "http": 200,
+      "intent": "APPLICATION_USER",
+      "items": 6,
+      "foundry": 1,
+      "expectedAppAMarker": false,
+      "expectedAppBMarker": false
+    },
+    {
+      "caseId": "51",
+      "http": 503,
+      "intent": null,
+      "items": 0,
+      "foundry": 0
+    },
+    {
+      "caseId": "54",
+      "http": 200,
+      "intent": "clarify",
+      "items": 0,
+      "foundry": 1,
+      "twoSelectableUsers": false
+    },
+    {
+      "caseId": "56",
+      "http": 200,
+      "intent": "clarify",
+      "items": 0,
+      "foundry": 1,
+      "expectedVisibleScreensIntent": false
+    }
+  ],
+  "testerDisposition": "These are sanitized observations from the live Angular/API route, not PASS or FAIL dictamina for the assigned candidate. Preserve historical candidate-specific results unchanged until Coordinator obtains an exact active tag/manifest from Mantarraya DEV and confirms attribution.",
+  "nextAction": "Development diagnostica y corrige los diez FAIL en el alcance aprobado; caso51 requiere análisis de HTTP 503. Tester retestea cuando exista una nueva candidata identificada.",
+  "sourceEvidence": "TESTER-Chat68-targeted-fix13-20261205.json; PO Docker readback; Development confirmation of last Enviar manifest",
+  "personalDataPersisted": false,
+  "secretsPersisted": false,
+  "sqlFixtureOrDmlUsed": false,
+  "previousAttributionStatus": "BLOCKED_UNATTRIBUTED; estado anterior actualizado tras readback de Docker y confirmación de Development.",
+  "caseVerdicts": [
+    {
+      "caseId": "03",
+      "reason": "Q-011 insertionEmailOnly=false; selección sin envío sí.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "10",
+      "reason": "Sin dos usuarios seleccionables; Foundry=1.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "15",
+      "reason": "ROLE_USER correcto pero Foundry=1, expected 0.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "34",
+      "reason": "Aclaración vacía en vez del usuario esperado; Foundry=0.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "35",
+      "reason": "Aclaración en vez del resultado determinista vacío ROLE_USER; Foundry=0.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "49",
+      "reason": "0 usuarios vs 2 esperados tras seleccionar App A; Foundry=0.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "50",
+      "reason": "6 resultados no acreditan App A/B sintéticas; Foundry=1.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "51",
+      "reason": "Consulta de dispositivos HTTP 503, sin intent ni resultados; Foundry=0.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "54",
+      "reason": "Sin dos referencias USER; Foundry=1.",
+      "verdict": "FAIL"
+    },
+    {
+      "caseId": "56",
+      "reason": "No devuelve pantallas esperadas, presenta aclaración; Foundry=1.",
+      "verdict": "FAIL"
+    }
+  ],
+  "finalDisposition": "10 FAIL funcionales para fix13; no hay casos bloqueados por setup dentro de este lote. Los históricos fix12 no se alteran. Próximo paso: Development diagnostica/corrige; no se repiten consultas para adjudicar esta candidata.",
+  "runtimeReadback": {
+    "afterward": "Only Preparar pin5; no later Enviar reported",
+    "imageId": "sha256:8edd51c2b9d988f43c78922642cbfa4a689ab03cdd11919fc49ae5b5eb9bb615",
+    "source": "PO Docker readback; Development manifest confirmation",
+    "image": "mantarraya-dev:mac-arm64"
+  }
+}

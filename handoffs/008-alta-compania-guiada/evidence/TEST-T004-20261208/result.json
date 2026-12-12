@@ -1,0 +1,63 @@
+{
+  "task": "T004",
+  "producer": "Tester",
+  "date": "2026-12-08 America/Mexico_City",
+  "candidateUrl": "http://localhost:4200/login",
+  "qaAlias": "A-CHAT",
+  "authentication": {
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": 200
+  },
+  "method": {
+    "list": "application history loaded by the authenticated Angular page; only the three approved synthetic references were selected",
+    "open": "POST /api/RAG-MarVirtual/conversations/open",
+    "openReferenceGuard": "each request had to match the currently expected ID among the three approved IDs",
+    "canonicalHash": "SHA-256 uppercase hex over UTF-8 JSON.stringify(array), where each array item is DOM-order `${className}\\0${textContent.normalize('NFC')}` from `.ai-chat .ai-msg`; content was hashed in memory and not saved",
+    "businessEndpointsCalled": {
+      "chat": 0,
+      "view": 0,
+      "capture": 0,
+      "confirm": 0,
+      "reject": 0
+    }
+  },
+  "conversationChecks": [
+    {
+      "reference": "SPEC008-T004-F1",
+      "conversationId": "3a7d433e-f36b-1410-89c5-007abd9c3a9b",
+      "openStatus": 200,
+      "messageCount": 2,
+      "baselineSha256": "A6C48B178E94022223739259210B6D8BA4668C23013D36E171BE5D8F86FFECF8",
+      "testerSha256": "A6C48B178E94022223739259210B6D8BA4668C23013D36E171BE5D8F86FFECF8",
+      "matchesBaseline": true
+    },
+    {
+      "reference": "SPEC008-T004-F2",
+      "conversationId": "3e7d433e-f36b-1410-89c5-007abd9c3a9b",
+      "openStatus": 200,
+      "messageCount": 2,
+      "baselineSha256": "F8FE5910B039CEEF9C22D8E5E9E8DA0BE6CA09FB446432CD00C7CE78DF7AF9AA",
+      "testerSha256": "F8FE5910B039CEEF9C22D8E5E9E8DA0BE6CA09FB446432CD00C7CE78DF7AF9AA",
+      "matchesBaseline": true
+    },
+    {
+      "reference": "SPEC008-T004-F3",
+      "conversationId": "457d433e-f36b-1410-89c5-007abd9c3a9b",
+      "openStatus": 200,
+      "messageCount": 2,
+      "baselineSha256": "F0FED2644E513D875BE9B813517FABFB9D1DF24578F239D9E60CDA65DC985E41",
+      "testerSha256": "F0FED2644E513D875BE9B813517FABFB9D1DF24578F239D9E60CDA65DC985E41",
+      "matchesBaseline": true
+    }
+  ],
+  "openRequestGuards": [true, true, true],
+  "cleanup": {
+    "contextClearStatus": 204,
+    "logoutStatus": 200,
+    "browserClosed": true
+  },
+  "contentStored": false,
+  "writes": false,
+  "overall": "PASS_T004_INDEPENDENT_HISTORY_INTEGRITY"
+}

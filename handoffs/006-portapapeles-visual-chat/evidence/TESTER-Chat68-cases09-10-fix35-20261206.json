@@ -1,0 +1,228 @@
+{
+  "startedAt": "2026-12-06T07:45:49.560Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 09/10 homonyms; no SQL/DML/fixture changes",
+  "candidateVersion": "fix35 (Development handoff)",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateTag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814c17a32d332",
+  "candidatePackageSha256Observed": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateManifestSourceTarSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "candidateControllerSha256": null,
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 2,
+  "requestedCaseIds": [
+    "09",
+    "10"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "09",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "clarify": true,
+        "originalAnswerVisible": true,
+        "twoExpectedUserReferences": true,
+        "distinctOpaqueIds": true,
+        "bothRefsSelectable": true,
+        "typeAndIdsPreserved": true,
+        "bothCardsAndInsertionsEmailOnly": true,
+        "noAutoSend": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "FBB3C7CC8B16448EBF81C2AB12F64C3FBC7F7A1E01D53010C813F75229C2E9D1",
+      "selectableUi": {
+        "expectedUserCount": 2,
+        "observedUserCount": 2,
+        "expectedEmailSetExact": true,
+        "distinctOpaqueIds": true,
+        "first": {
+          "found": true,
+          "selectable": true,
+          "typeMatches": true,
+          "idMatchesReference": true,
+          "boxReady": true,
+          "cardEmailOnly": true,
+          "insertedEmailOnly": true,
+          "insertionMatchesExpected": true,
+          "noChatRequest": true
+        },
+        "second": {
+          "found": true,
+          "selectable": true,
+          "typeMatches": true,
+          "idMatchesReference": true,
+          "boxReady": true,
+          "cardEmailOnly": true,
+          "insertedEmailOnly": true,
+          "insertionMatchesExpected": true,
+          "noChatRequest": true
+        },
+        "finalUserBox": {
+          "present": true,
+          "emailOnly": true,
+          "matchesSecond": true,
+          "hasEntityId": true
+        },
+        "zeroChatRequestsFromSelection": true
+      },
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "D788621676344EBC2A03D04D19DB9C543CCAF66744C7EAF382ED10F673117ACB",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "1BFDC35A4694323460106D021E98EC8063A27E93F79D19B9E37238F9B2D2AD8A"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "073A527A3C22316794B243DF0C30FDF8D0F0380CBB3C5568B64F0BD236929F4B"
+        }
+      ],
+      "rawEmailFoundInCapture": true,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    },
+    {
+      "caseId": "10",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "clarify": true,
+        "twoExpectedUsers": true,
+        "distinctOpaqueIds": true,
+        "distinguishableReferences": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "CDED02818D9E76992618A11F4CCD6BA69AEB9B0786D3E6A47F4FC5C4ED6D5CFD",
+      "selectableUi": {
+        "expectedUserCount": 2,
+        "observedUserCount": 2,
+        "expectedEmailSetExact": true,
+        "distinctOpaqueIds": true,
+        "first": {
+          "found": true,
+          "selectable": true,
+          "typeMatches": true,
+          "idMatchesReference": true,
+          "boxReady": true,
+          "cardEmailOnly": true,
+          "insertedEmailOnly": true,
+          "insertionMatchesExpected": true,
+          "noChatRequest": true
+        },
+        "second": {
+          "found": true,
+          "selectable": true,
+          "typeMatches": true,
+          "idMatchesReference": true,
+          "boxReady": true,
+          "cardEmailOnly": true,
+          "insertedEmailOnly": true,
+          "insertionMatchesExpected": true,
+          "noChatRequest": true
+        },
+        "finalUserBox": {
+          "present": true,
+          "emailOnly": true,
+          "matchesSecond": true,
+          "hasEntityId": true
+        },
+        "zeroChatRequestsFromSelection": true
+      },
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "D788621676344EBC2A03D04D19DB9C543CCAF66744C7EAF382ED10F673117ACB",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "1BFDC35A4694323460106D021E98EC8063A27E93F79D19B9E37238F9B2D2AD8A"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "073A527A3C22316794B243DF0C30FDF8D0F0380CBB3C5568B64F0BD236929F4B"
+        }
+      ],
+      "rawEmailFoundInCapture": true,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    }
+  ],
+  "completedCases": 2,
+  "casesWithHttp200": 2,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX35_CASES09_10_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T07:45:55.091Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

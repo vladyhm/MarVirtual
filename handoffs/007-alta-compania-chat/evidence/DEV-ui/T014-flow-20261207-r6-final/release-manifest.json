@@ -1,0 +1,93 @@
+{
+  "producer": "Developer frontend",
+  "recordedAt": "2026-12-07T23:25:38-06:00",
+  "timezone": "America/Mexico_City",
+  "git": {
+    "head": "469a8b19274cc729180b4f3e11f6936b812d645d",
+    "commitCreated": false,
+    "branch": "main"
+  },
+  "change": "Observación Inter solo harness, cinco data attrs públicos del resumen y wrapper canónico clipboard negativo",
+  "focusedTests": {
+    "fullSuiteRepeated": false,
+    "passed": 2,
+    "command": "npm test -- --watch=false --include=src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.spec.ts",
+    "exitCode": 0,
+    "files": 1
+  },
+  "builds": {
+    "harness": {
+      "manifestSha": "D7B314F25BB18E46209D3AF5BDEA374F71BDFFEB9C38B72166B36DAF1B8DE3E1",
+      "manifest": "handoffs/007-alta-compania-chat/evidence/DEV-ui/T014-flow-20261207-r6-final/build-manifest.json",
+      "exitCode": 0,
+      "stylesIdenticalToR5": true
+    },
+    "production": {
+      "directory": "MarVirtualWeb/.angular/spec007-release-r6-final/browser",
+      "command": "npm run build -- --configuration production --output-path .angular/spec007-release-r6-final",
+      "exitCode": 0,
+      "files": {
+        "chunk-FHTCKQTW.js": "76D55858E09B5857B5BA4499CA8302A4381D9364C91BEAEE35A21EA11F9EE9E6",
+        "chunk-QNCGTZRC.js": "9CF8F14D65E96BBF564A3772E449E0271593A26C89824B08AB1653930EC9FDCC",
+        "chunk-TL6WMBA5.js": "80C328161A91CEFECB7EBEDFBB354A35AE32A569E0541EA1070A35FBDBF45B2E",
+        "index.html": "63C9171FDD651995A4C975BD60B660D8D1DAC7B4AAC5D584A0968CA93D2A3122",
+        "main-EQAM7M5S.js": "3276458001FCE3C8203770FD31C503B2A02A2DED675A053A41B0D3D8078CFE24",
+        "styles-CO3CFPTE.css": "CDE52F9155EA6FDFAEF54A7717B155718C9699EF10F3EFDB8E30F9D71F99DD42"
+      }
+    },
+    "development": {
+      "directory": "MarVirtualWeb/.angular/spec007-development-r6-final/browser",
+      "command": "npm run build -- --configuration development --output-path .angular/spec007-development-r6-final",
+      "exitCode": 0,
+      "files": {
+        "chunk-F6GP4OXX.js": "CA4ADC3C4451DF204FEDC154C42101FD6608DEFD142BDFEF9DBA66004F9DDD3E",
+        "chunk-FXY6ZYF3.js": "12EF27E4B6925420D621AA8B271E3A724E1E15C7500DA157AF15C6EF436E21D8",
+        "chunk-GRCUOE6I.js": "321ACEDB4F855EABD99777C68E44A86805DB0BC0FDB36EB3E4413ACFFE027FE6",
+        "chunk-MC4ECFYI.js": "FE3D4B1E75F9986D51A43DE5097206F4BA13970E47D69CB4E5A7F7D3E723B301",
+        "index.html": "51FCA896BDEF19E1A690400497969A45AD777D21185AA5A7CED4481A8A054BC6",
+        "main.js": "93306C7DA499E0A43204F81AC7D4FFEE3B8C537C32E2D39492DA3414179461E1",
+        "styles.css": "1B4852328FBBB28ECAF73A5685297F688C44FD7A895F7747321F9AC4F3CB70EE"
+      }
+    }
+  },
+  "productionExclusions": {
+    "__SPEC007_HARNESS__": true,
+    "SPEC007 UI sintética": true,
+    "SyntheticChat": true,
+    "spec007-counters": true,
+    "spec007-font-status": true,
+    "FONT_LOAD_FAILED": true,
+    "DevLoginSessionService": true,
+    "login-user": true,
+    "login-password": true,
+    "signInDev": true
+  },
+  "publicAttributesPresentInProduction": {
+    "data-company-conversation-id": true,
+    "data-company-view-id": true,
+    "data-company-operation-id": true,
+    "data-company-revision": true,
+    "data-company-state": true
+  },
+  "sourceHashes": {
+    "MarVirtualWeb/src/test-harness/spec007/main.ts": "BB4209918F3278CAFA5A85DCC204FDF8597076D6CE33BACA43E40DA3767F82E9",
+    "MarVirtualWeb/src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.ts": "E6BF8AA1B973CBF35C2D7278330892844953E0697A4791F1309778BB344F72D2",
+    "MarVirtualWeb/src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.spec.ts": "8D40DCE2397B04F28BD9BE355CA021CC6389A7B02B847BA84F9EA38190A95F18",
+    "handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1": "26172C28CD3C38B1C1DBEE1CD7CA60CAC7FE918C584BD73CC0955C39D6C1AB62",
+    "handoffs/007-alta-compania-chat/evidence/Stage-ASinChat-Clipboard.ps1": "356B3A2D8B1A4113FB74E842F9D612FBA4F6D64388290F9F68A3BBA943BDDCF5",
+    "handoffs/007-alta-compania-chat/evidence/Stage-ASinChat-Clipboard-reader-v001.ps1": "B43DECB334DC3632963ED0B3A2D1A44621D133304ECCAD98642AC96720CC1A55"
+  },
+  "clipboardWrapperParserErrorCount": 0,
+  "clipboardExecuted": false,
+  "browserExecutedByDeveloper": false,
+  "interBrowserResult": "PENDING_TESTER",
+  "fixtureCleanup": "PENDING_ROOT_ORDER_AFTER_ALL_QA",
+  "warnings": [
+    "Import original Inter anidado en scope permanece ignorado; fuente global original sin cambios",
+    "Initial 545.79kB supera warning500kB; budgets sin cambios",
+    "Estilos existentes login6.12kB/admin5.54kB superan warning4kB"
+  ],
+  "csp": [
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  ]
+}

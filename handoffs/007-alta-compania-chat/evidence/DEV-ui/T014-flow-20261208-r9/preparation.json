@@ -1,0 +1,83 @@
+{
+  "spec": "007",
+  "task": "T014",
+  "producer": "Developer",
+  "runId": "spec007-ui-2026-12-08T06-46-49-335Z-7b7748a0",
+  "recordedAt": "2026-12-08 00:46:49",
+  "timezone": "America/Mexico_City",
+  "mode": "SERVE_STATIC_MOCK",
+  "result": "PARTIAL",
+  "browserExecuted": false,
+  "testerQa": "NO_INICIADO",
+  "channel": "@Browser requerido; este runner no acredita por sí solo el canal/perfil del cliente.",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "viewportMode": "Viewport del iframe same-origin; no equivale a afirmar el tamaño de ventana del navegador.",
+  "cases": [
+    {
+      "id": "AC-007-01",
+      "status": "BLOCKED",
+      "reason": "Preparado; falta ejecución/observación de navegador."
+    },
+    {
+      "id": "AC-007-03",
+      "status": "BLOCKED",
+      "reason": "Preparado; falta ejecución/observación de navegador."
+    },
+    {
+      "id": "AC-007-04",
+      "status": "BLOCKED",
+      "reason": "Preparado; falta ejecución/observación de navegador."
+    },
+    {
+      "id": "AC-007-05-UI",
+      "status": "BLOCKED",
+      "reason": "Preparado; falta ejecución/observación de navegador."
+    }
+  ],
+  "isolation": {
+    "harness": "SPEC007 propio, proveedores sintéticos; no altera el harness006",
+    "proxy": "NO_EXISTE: servidor estático propio sin reenvío",
+    "apiAndSql": "No se usan API, SQL, cuentas, SECRET o sesión del PO",
+    "outbound": "CSP self-only; intentos /api y /auth rechazados por el servidor",
+    "fonts": "Solo fuentes públicas originales fonts.googleapis.com / fonts.gstatic.com; Tester verifica Inter renderizada",
+    "browserProfile": "No se crea ni reutiliza perfil desde el script; el ejecutor debe acreditar @Browser aislado"
+  },
+  "preservedSources": {
+    "src/test-harness/spec006/main.ts": "7DFF10126F338AD62037FD5007497FEB3F83DF2F3A430B16799CDAD78EE66824",
+    "scripts/spec006-clipboard-smoke.mjs": "CD9DC0D164679A9863461BE5097FCF68329BC8384415C856F208C7EF787A869C",
+    "angular.json": "62A3E9D359D9A8C036BFD5F73A25C45AD6AF06A7B79484257A2E584AA92696B9"
+  },
+  "candidateSources": {
+    "scripts/spec007-company-registration.mjs": "EFBCFAB96B4D8B066F4D82E6E5124BFA19475B3EB32B6B1914DECB29E9D5F108",
+    "src/app/features/access-admin/pages/access-admin-page.ts": "D359EE7C79E23DB0EE2E154B87B17B1CB95A0CA0848CBB6C9CC2146D29211B73",
+    "src/app/features/access-admin/pages/access-admin-page.html": "75207FCD2C794EFD486AA797DB89F330D8157196114B027AF8E741C4F2187D50",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts": "795AE2D7AA913FF133A276DE8AA5EDEC5D5B515097EA05ED7584D8B28D6D7ADF",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.html": "760806BBEF62CD1FB0970903FE4776AD545DF6ED50E40EF524C8C74EDCD7729E",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.scss": "85978ED5DB96A93258B3D092E9FD51B4F295E7BEB4CD1EA185BB4928BE99882D",
+    "src/app/features/access-admin/models/company-registration.models.ts": "9450FDA89AADC671213409BDB61D34FBC16A838FEBFB103FD9AFAF422DDFB81E",
+    "src/app/features/access-admin/services/company-registration-flow.ts": "D90D5FD24E7932ABD0A1C4EF61FA3A60ABE03D11F98A1F51D5235CDC8A12DC46",
+    "src/app/features/access-admin/services/access-admin-chat.service.ts": "C3B3A30BA5805F330F4DB553CCD0C0CAE125B2B54399E6E97D81AE35C862D7B0",
+    "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.ts": "E6BF8AA1B973CBF35C2D7278330892844953E0697A4791F1309778BB344F72D2",
+    "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.html": "4EE30290B89019D3CA98BE84F17DB1F64D839E8C847542FD6EBA8955B8C36B22",
+    "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.scss": "782DF7AD76B0F64A493C92A114BD6ACCBDE554727FC28255D8C4777924DC1D68",
+    "src/assets/template/company-registration-preclinic.scss": "C8AB2C68DB6CF10D51E6ABE211F3BAEA3AA7E0588A74B8A4AD115B6966A66AA0",
+    "src/assets/template/tabler-icons.css": "586A0101A0B1F1C44D6272B9EA18B12AC04328563E73F2283E740E148EF0D7E8",
+    "src/assets/template/fonts/tabler-icons.woff2": "C9DF3377CC2F7B2196C57A240FF01BAD34D7039ABBAF7380FCFB21F6D7D8EEE7",
+    "src/test-harness/spec007/main.ts": "F27389D518B00DAEB5A0C1802FA7D7DB58334DFB14941A3FD32F7DA0819CDD5D"
+  },
+  "limitations": [
+    "No prueba AC05-API ni guardado, servidor o autorización reales.",
+    "Computed/DOM no sustituyen la comparación aprobada, capturas, fuente renderizada o QA de Tester.",
+    "Los eventos de teclado sintéticos no acreditan Enter/Espacio: se observan eventos nativos isTrusted.",
+    "No se ejecuta ni modifica la suite SPEC006; se conservan sus hashes."
+  ]
+}

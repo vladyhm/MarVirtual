@@ -1,0 +1,62 @@
+{
+  "StartedUtc": "2026-12-04T23:04:56.6089936+00:00",
+  "CandidateSha256": "4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041",
+  "Layer": "Proxy Angular → API DEV → SQL/Foundry reales",
+  "Cases": [
+    {
+      "SemanticExpectedSatisfied": true,
+      "Result": "PASS",
+      "SyntheticMarkerFound": true,
+      "Case": "direct-company-apps",
+      "AgentAction": "",
+      "ErrorCode": null,
+      "EmptyExpectedSatisfied": true,
+      "IdentityError": "",
+      "Intent": "COMPANY_APPLICATION",
+      "Status": 200,
+      "ExpectedAgentCalls": "0",
+      "AnswerSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F",
+      "AgentCalls": "0",
+      "CatalogRetry": "",
+      "FailureClass": null
+    },
+    {
+      "SemanticExpectedSatisfied": true,
+      "Result": "PASS",
+      "SyntheticMarkerFound": true,
+      "Case": "direct-empty-no-agent",
+      "AgentAction": "",
+      "ErrorCode": null,
+      "EmptyExpectedSatisfied": true,
+      "IdentityError": "",
+      "Intent": "ROLE_USER",
+      "Status": 200,
+      "ExpectedAgentCalls": "0",
+      "AnswerSha256": "3C994072DDAC0385D87DC703D4FD0F9CB2A23EEDDA38F705BE3CF1BBA5075EA3",
+      "AgentCalls": "0",
+      "CatalogRetry": "",
+      "FailureClass": null
+    },
+    {
+      "SemanticExpectedSatisfied": false,
+      "Result": "FAIL",
+      "SyntheticMarkerFound": true,
+      "Case": "unresolved-agent",
+      "AgentAction": "aclarar",
+      "ErrorCode": null,
+      "EmptyExpectedSatisfied": true,
+      "IdentityError": "",
+      "Intent": "clarify",
+      "Status": 200,
+      "ExpectedAgentCalls": "1",
+      "AnswerSha256": "4C017E6F833AC9D9F4584B8BD46E5820D79C3AE7DB583FF0A647E18879AD48F3",
+      "AgentCalls": "1",
+      "CatalogRetry": "NOT_REQUESTED",
+      "FailureClass": null
+    }
+  ],
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-04T23:05:00.3565747+00:00"
+}

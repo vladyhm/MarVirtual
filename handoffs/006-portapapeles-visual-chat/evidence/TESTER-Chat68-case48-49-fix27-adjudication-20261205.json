@@ -1,0 +1,20 @@
+{
+  "testId": "TEST-006-079",
+  "date": "2026-12-05",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix27",
+  "candidatePackageSha256": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+  "imageManifest": "sha256:2ebdf8b77c4f2f47a1fa16056d953bb549de990c4febb67443ab416f3e07f334",
+  "candidateRuntimeDigestIndependentlyObserved": false,
+  "preflight": {"angularLoginHttp": 200, "swaggerHttp": 200, "qaLoginHttp": 200, "qaLogoutHttp": 200, "isolatedProfile": true},
+  "dataOperations": "none: no SQL, DML, fixture, Load, Reset or Verify",
+  "evidenceFile": "TESTER-Chat68-case48-49-fix27-20261205.json",
+  "evidenceSha256": "63BD3C6D525ABDF92E8647D16317C88F6B4068CDE658FA743610941CD9758A10",
+  "runnerFile": "TESTER-Chat68-case48-49-fix27-20261205.mjs",
+  "runnerSha256": "30694A677007FEDEE82FD01706D4ACDA89B9D3CB80BBE7982E7689BA6E9140E1",
+  "transientEmailDetectionFlag": true,
+  "rawEmailPersisted": false,
+  "case48": {"httpStatus":200,"intent":"ROLE_USER","foundryCalls":0,"resultItems":1,"expectedSingleAdminAppA":true,"user04AndAppASelected":true,"userBoxReferenceTypeAndIdPreserved":true,"userCardAndInsertionEmailOnly":true,"userFilterPreserved":true,"appFilterPreserved":true,"selectionClicksDidNotSend":true,"explicitSubmitSentOneRequest":true,"status":"PASS_FOCAL"},
+  "case49": {"httpStatus":200,"intent":"APPLICATION_USER","foundryCalls":0,"observedUserReferences":2,"expectedUser01Present":false,"expectedUser04Present":true,"appAFilterPreserved":true,"userReferencesEmailOnly":true,"selectedUser04CardAndInsertionEmailOnly":true,"distinctOpaqueIds":true,"selectionClicksDidNotSend":true,"expectedUserSetExact":false,"status":"FAIL_FOCAL_EXPECTED_SET_MISMATCH"},
+  "notes": ["Evidence persists only booleans, counts, HMACs and synthetic markers; no email literal, raw response, token or credential.","Runner stdout retains a legacy FIX26 label; candidate attribution is from metadata, local package hash and preflight.","Angular does not expose the served runtime digest; attribution follows the Development handoff."]
+}

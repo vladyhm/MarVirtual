@@ -1,0 +1,7 @@
+{
+  "query": "busca los roles de HINEBA",
+  "httpStatus": 200,
+  "intent": "APPLICATION_ROLE",
+  "xFaroAgentCalls": 0,
+  "angularDigest": "16552B57B5B29910552C5443E95A9D744018370DA0B4A60B9420180B45EF3AD9"
+}

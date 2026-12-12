@@ -1,0 +1,10 @@
+{
+  "experiment": "T061_SYNTHETIC_COMPARATOR_DIAGNOSIS",
+  "sameVisibleRowsDifferentOpaqueIds": true,
+  "semanticComparatorIgnoresResponseScopedIds": true,
+  "semanticComparatorIgnoresOrder": true,
+  "semanticComparatorDetectsChangedLabel": true,
+  "semanticComparatorPreservesMultiplicity": true,
+  "codeMarkerCannotMatchVisibleName": true,
+  "visibleMarkerMatchesLabel": true
+}

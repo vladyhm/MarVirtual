@@ -1,0 +1,11 @@
+Registro Tester — 2026-12-07, America/Mexico_City (UTC−06:00).
+Dos intentos de limpieza adicionales al finally del runner; ambos rechazados antes de ejecutar el comando.
+Intento 1: validación de ruta resuelta dentro de TEMP seguida de Remove-Item -LiteralPath del perfil exclusivo del runner con -Recurse -Force. Resultado observado: CreateProcess ... rejected: blocked by policy.
+Intento 2: ruta literal del único perfil previamente comprobado, sin procesos asociados ni reparse points.
+Comando intentado:
+Remove-Item -LiteralPath 'C:\Users\vlady\AppData\Local\Temp\spec005-chrome-92ff9a076198493b9270b6723920d8a3' -Recurse -Force -ErrorAction Stop
+Test-Path -LiteralPath 'C:\Users\vlady\AppData\Local\Temp\spec005-chrome-92ff9a076198493b9270b6723920d8a3'
+Salida exacta de la herramienta del intento 2:
+exec_command failed: CreateProcess { message: "Rejected(\"`\\\"C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.CodexPrimaryRuntime.v26-1205-1369-0_26.1205.1369.0_x64__3k8sg7r9htsxt\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\\\" -Command \\\"Remove-Item -LiteralPath 'C:\\\\Users\\\\vlady\\\\AppData\\\\Local\\\\Temp\\\\spec005-chrome-92ff9a076198493b9270b6723920d8a3' -Recurse -Force -ErrorAction Stop\\nTest-Path -LiteralPath 'C:\\\\Users\\\\vlady\\\\AppData\\\\Local\\\\Temp\\\\spec005-chrome-92ff9a076198493b9270b6723920d8a3'\\\"` rejected: blocked by policy\")" }
+Motivo proporcionado: rejected: blocked by policy. Sin explicación adicional.
+El runner no se repitió. No se intentó otro navegador ni otro mecanismo de borrado. El PO indicó cerrar el preflight con el residuo registrado; los pasos posteriores están en TEST_REPORT/HANDOFF_TESTER.

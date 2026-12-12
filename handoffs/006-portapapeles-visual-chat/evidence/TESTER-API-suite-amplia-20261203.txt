@@ -1,0 +1,247 @@
+PASS Parser extracts names from separate INE lines
+PASS Parser removes OCR spaces from CURP
+PASS Parser normalizes lowercase CURP
+PASS Parser does not apply speculative substitutions
+PASS Parser normalizes birth dates with slash dash and dot
+PASS Parser tolerates SECCION between birth label and value
+PASS Parser returns partial result for incomplete name evidence
+PASS Document Intelligence uses page lines before aggregate content
+PASS Document Intelligence falls back to aggregate content
+PASS Register validation maps invalid request to 400 without repository call
+PASS Register request validation accepts nullable second last name
+PASS Register request validation rejects future birth date
+PASS Register endpoint maps ResultCode values to expected HTTP codes
+PASS Register response exposes success for new and existing employees
+PASS Register script returns the existing EmployeeId for duplicate CURP
+FAIL Register contract documents success and reusable duplicate response: Could not find a part of the path 'D:\Proyectos\specs\003-biometric-enrollment-employee-finalization\contracts\rag-turnno.openapi.yaml'.
+PASS EmployeeBiometrics scripts define FK and unique Azure Person
+PASS Face enrollment service uses approved Key Vault secrets and states
+PASS Face enrollment endpoint uses the approved multipart fields
+PASS Repository uses only TURNNO.RegisterEmployee stored procedure for persistence
+PASS Contracts exclude numeroCelular and age from RegisterEmployeeRequest
+PASS OCR form binds exact multipart field image
+PASS Complete OCR does not send a second Azure request
+PASS Guerrero name-only goal still rejects competing full names
+PASS Partial CURP triggers one resized reading and recovers exact data
+PASS Incomplete retry does not trigger a third reading
+PASS Throttled retry preserves the first partial reading
+PASS Conflicting names are not combined across readings
+PASS Recovered CURP must agree with the known birth date
+PASS OCR controller forwards Azure 429 and Retry-After
+PASS OCR forwards throttling during polling without retrying
+PASS Caller cancellation propagates instead of starting a second reading
+PASS Retry image retains aspect ratio and caps the longest side at 3200
+PASS Enrollment reports the exact Key Vault stage without leaking values
+PASS Enrollment identifies missing person group configuration
+PASS Enrollment retains Azure status and controlled error code
+PASS Enrollment diagnostics ignore sensitive Azure error messages
+PASS Enrollment diagnostics tolerate malformed Azure error bodies
+PASS Enrollment diagnostics cap Azure error documents
+PASS Enrollment catches repository read failures without modifying unknown state
+PASS Enrollment identifies failure saving Azure association
+PASS Enrollment never marks an ENROLLED employee as FAILED
+PASS Enrollment cancellation propagates without mutation or diagnostics
+PASS Enrollment rejects unsafe endpoint configuration before Azure calls
+PASS Successful enrollment still uploads three poses and completes without diagnostics
+PASS Biometric status returns NONE for an employee without biometrics
+PASS Biometric status returns ENROLLED and blocks enrollment
+PASS Biometric status returns FAILED as enrollable
+PASS Biometric status returns ENROLLING as non-enrollable
+PASS Biometric status returns 404 for an unknown employee
+PASS Biometric status returns 400 for an invalid employee id
+PASS Biometric status repository contract uses the status method
+PASS Face identification detects, identifies and resolves the enrolled employee
+PASS Face identification rejects multiple faces before Identify
+PASS Face identification preserves Azure throttling metadata
+PASS Face identification never sends a threshold or Azure secret from the client contract
+PASS Face identification reports exact configuration stage without exposing secret values
+PASS Device signature accepts registered key and single nonce
+PASS Device signature rejects replay, wrong device and stale time
+PASS Spec013 signed photo accepts matching image attempt device and budget
+PASS Spec013 signed photo rejects changed image attempt or budget
+PASS Spec013 signed photo rejects crossed device and replay
+PASS Spec013 signed retry needs a fresh nonce and signature
+PASS Spec013 HTTP signed request registers exact bytes and caches terminal
+PASS Spec013 HTTP rejects invalid JWT multipart signature and replay
+PASS Spec013 HTTP serializes concurrent requests and does not duplicate commit
+PASS Spec013 HTTP reports downstream failures and commit uncertainty
+PASS Spec013 HTTP rejects crossed and replayed retries during uncertain commit
+PASS Spec013 HTTP stops on rejection cooldown and expired budget
+PASS Spec013 HTTP validates larger synthetic JPEG without changing signed bytes
+PASS Spec013 HTTP precommit failure caches terminal without attendance
+PASS Face access attempts isolate owner device and prevent duplicate sessions
+PASS Face access attempts retain no kiosk image after terminal state
+PASS Face access attempt commits only once and then retains its result
+PASS Face access attempt accepts 30 seconds but rejects longer budgets
+PASS Spec013 signed admission binds owner device photo and budget
+PASS Spec013 signed crossed callbacks cannot alter or confirm another attempt
+PASS Spec013 signed attempts expire without extending deadline or retention
+PASS Spec013 signed concurrent requests permit one commit and retain response
+PASS Spec013 signed timeout distinguishes precommit from uncertain commit
+PASS Spec013 signed precommit failure remains cached without commit
+PASS Spec013 signed unknown stays terminal through retention
+PASS Spec013 retention timer removes entries without further requests
+PASS Spec013 retention timer protects later attempts and late callbacks
+PASS Spec013 retention timer serializes cleanup with concurrent admission
+PASS Spec013 retention timer is disposed and clears entries
+PASS Azure Liveness uses a session image without receiving a kiosk photo
+PASS Azure Liveness reports only sanitized pending states
+PASS Liveness contract exposes only the three signed POST routes
+PASS Liveness completion contract excludes client-controlled attendance evidence
+PASS Swagger declares Bearer JWT explicitly for all Liveness routes
+PASS Face detection API keeps the approved route and multipart field
+PASS Face detection API rejects missing and oversized images before external calls
+FAIL Face detection API does not require Idempotency-Key: Could not find a part of the path 'D:\Proyectos\specs\006-continuous-face-identification-inout\contracts\face-detection.md'.
+PASS Face timing exports only safe request, stages and summary
+PASS Face timing excludes all other endpoints and methods
+PASS Face timing preserves failed and cancelled stages
+PASS Face timing rejects arbitrary client identifiers
+PASS Face timing isolates concurrent request contexts
+PASS Face timing disabled does not create headers or export
+PASS Face timing missing destination retains local diagnostics
+PASS Face timing invalid destination cannot block API
+PASS Face timing exporter failure cannot alter HTTP result
+PASS Face timing cancellation is recorded and propagated
+PASS Face timing singleton resolves without global telemetry services
+PASS SPEC005 POST rejects invalid JSON before consultation
+PASS SPEC005 GET and POST share five states and error responses
+PASS SPEC005 Michoacan front preserves permanent validity
+PASS SPEC005 Guerrero keeps full name without splitting identity
+PASS SPEC005 license fields distinguish absent illegible and ambiguous
+PASS SPEC005 unsupported document exposes no extracted identity
+PASS SPEC005 INE birth inferred from CURP requires explicit review
+PASS SPEC005 license preserves name accents and flags contradictory validity
+PASS Michoacan geometry associates shuffled column values without inventing identity
+PASS Michoacan ambiguous geometry requires review instead of selecting a value
+PASS Guerrero reflected title retains strict municipality and unsplit name
+PASS SPEC005 signed JWT application policy covers every RAG endpoint
+PASS SPEC005 first OCR timeout consumes a single 30 second budget
+PASS SPEC005 second OCR timeout returns usable partial without resetting budget
+PASS SPEC005 two OCR readings fit the shared budget
+PASS SPEC005 caller cancellation remains cancellation
+PASS SPEC005 competing OCR identities remain ambiguous without merging
+PASS SPEC005 OCR multipart supports legacy INE and explicit document selector
+PASS SPEC005 OCR rejects invalid files and total multipart overhead
+PASS SPEC005 OCR preserves upstream errors and timeout responses
+PASS SPEC005 partial OCR cannot register incomplete identity
+PASS SPEC005 Swagger preserves GET and documents additive POST OCR contracts
+PASS Phone HTTP validates textual values and preserves leading zero
+PASS Phone HTTP rejects JSON types locally without changing other errors
+PASS Phone HTTP preserves duplicate and failure responses
+PASS Multiapp HTTP logs in with canonical claims for two apps and catalog third
+PASS Multiapp HTTP rejects credentials membership inactive apps and account states
+PASS Multiapp HTTP isolates refresh and logout and rechecks membership
+PASS Multiapp HTTP preserves guest and authorized member without roles
+PASS Multiapp HTTP preserves input errors and controlled internal failure
+PASS Login overlaps independent reads but gates all writes on catalog and membership
+PASS OCR HTTP partial identity rejects incomplete then accepts manually completed identity
+PASS API Swagger and legacy registration remain compatible with additive phone
+PASS SPEC006 catalog search validates and forwards only authenticated scope
+PASS SPEC027 external application can use the three product read routes
+PASS SPEC027 real repository permits mobile reads and rejects mobile export before SQL
+PASS SPEC027 SQL authorization errors map to generic 403
+FAIL SPEC027 SQL installer and rollback stay within the three approved procedures: Could not find a part of the path 'D:\Proyectos\specs\027-catalogo-multiempresa\sql\001_catalog_application_scope.sql'.
+PASS SPEC006 catalog search enforces and reflects the three explicit query modes
+FAIL SPEC008 active search correction filters text results and result details safely: Could not find a part of the path 'D:\Proyectos\specs\008-baja-logica-producto\sql\030_catalog_active_search_filter.sql'.
+PASS SPEC006 catalog rejects invalid and caller-supplied identity fields
+PASS SPEC006 catalog maps unauthenticated and unauthorized callers
+PASS SPEC006 catalog projects exact groups and facets from seven result sets
+FAIL SPEC020 catalog export is body-only, complete, and protected in RAG-INVENTORY: Could not find a part of the path 'D:\Proyectos\specs\020-exportacion-catalogo-excel\sql\001_catalog_export.sql'.
+PASS SPEC006 catalog recent searches and Swagger stay in their approved contracts
+PASS SPEC007 catalog exposes detail, brands, and writes in RAG-INVENTORY
+PASS SPEC007 catalog rejects caller authority fields and enforces access
+PASS SPEC007 catalog maps missing and conflicting records without database details
+PASS SPEC008 catalog exposes protected product deactivation in RAG-INVENTORY
+PASS SPEC008 catalog rejects invalid IDs and caller-supplied authority
+PASS SPEC008 catalog maps delete errors without exposing database details
+PASS SPEC009 catalog creates products and details through protected body-only routes
+PASS SPEC009 catalog validates create bodies, authorization, and output errors
+PASS SPEC015 admin catalog request DTOs enforce filters, state, and strict payloads
+PASS SPEC015 admin catalog maps nullable UTC timestamps, ranges, and status
+PASS SPEC015 SQL errors map to stable status codes without leaking details
+PASS SPEC016 HINVENTAS cannot read admin catalog endpoints
+PASS SPEC017 description update identifies a family group by code and familyId
+FAIL SPEC017 detail response passes shared group quantity independently from productFamilyId: Could not find a part of the path 'D:\Proyectos\specs\017-cantidad-cabecera-catalogo\sql\004_reference_detail_group_general_quantity.sql'.
+FAIL SPEC017 search contract includes group quantity for a closed header: Could not find a part of the path 'D:\Proyectos\specs\006-catalogo-real\sql\008_catalog_search_modes.sql'.
+FAIL SPEC021 BI class and decimal migrations preserve contracts and safe catalog cardinality: Could not find a part of the path 'D:\Proyectos\specs\021-alphabot-alphaenvia-cantidadclase\sql\001_schema.sql'.
+FAIL SPEC013 B1 offline SQL contains additive idempotency migration safeguards: Could not find a part of the path 'D:\Proyectos\specs\013-movimientos-inventario-admin\sql\001_stock_movement_idempotency.sql'.
+FAIL SPEC013 B1 offline SQL serializes operation and balance with atomic conflict semantics: Could not find a part of the path 'D:\Proyectos\specs\013-movimientos-inventario-admin\sql\002_catalog_stock_balance.sql'.
+FAIL SPEC013 B1 verification and rollback scripts preserve existing data: Could not find a part of the path 'D:\Proyectos\specs\013-movimientos-inventario-admin\sql\003_verify_catalog_stock_balance.sql'.
+FAIL SPEC030 B1 reuses the stock procedure and fences durable photo cleanup: Could not find a part of the path 'D:\Proyectos\Database\Scripts\Migrations\20261120_spec030_001_preflight.sql'.
+PASS SPEC030 B2 keeps the web JSON request and adds body-only multipart inventory
+PASS SPEC030 B2 permits photo-free inventory without initializing Blob
+PASS SPEC013 B2 stock detail returns balance and exposes authenticated inventory operation
+PASS SPEC013 B2 stock operation validates input and enforces server-side authorization
+PASS SPEC013 B2 stock operation maps stable errors without exposing database details
+PASS Inventory API container validation shares success only within one instance
+PASS Inventory API container validation retries failures and cancellation
+PASS Inventory API cancelled waiter does not invalidate another validation
+PASS Inventory API timing correlates stages and is emitted once
+PASS Inventory API logging failure preserves result exception and cancellation
+PASS Inventory API no-photo save preserves scope lease and two phases
+PASS Inventory API denied reservation cannot confirm
+PASS Inventory API replay and busy reservation cannot duplicate writes
+PASS Inventory API ambiguous confirmation does not fail or clean reservation
+PASS Inventory API SQL authorization and lease failures retain HTTP status
+FAIL SPEC018 SQL schema contains only Alpha staging objects and required precision: Could not locate the HINEBA repository root.
+FAIL SPEC018 SQL procedures enforce transaction, idempotency, and 100-row batches: Could not locate the HINEBA repository root.
+FAIL SPEC018 SQL README declares the safe execution order and boundaries: Could not locate the HINEBA repository root.
+PASS SPEC018 B2 import/status use fixed body-only POST contracts
+PASS SPEC018 B2 import validates full Alpha lines before persistence
+PASS SPEC018 B2 import accepts variable quantities and normalized negatives
+PASS SPEC018 B2 validates variable corpus, duplicates and complete sequence before persistence
+PASS SPEC018 B2 status reads the import identifier only from body
+PASS SPEC018 B2 authorization is limited to authenticated HINEBA non-guests
+PASS SPEC018 B2 localhost HTTP enforces bearer, body-only routes, and safe errors
+FAIL SPEC018 B2 repository uses one transaction, 100-row TVP batches, and safe errors: Could not find a part of the path 'D:\Proyectos\API\Mantarraya.Auth.Api\Data\RagAlphaInventoryRepository.cs'.
+PASS SPEC019 B2 validates the BI body variant without changing the shared routes
+PASS SPEC004 RAG-MarVirtual allows Faro admin only
+PASS SPEC004 RAG-MarVirtual denies non-Faro and non-admin identities
+PASS SPEC005 Foundry returns allowlisted company-application relation
+PASS SPEC005 Foundry parses entity-only listing
+PASS SPEC005 Foundry returns allowlisted application-screen relation
+PASS SPEC005 Foundry returns allowlisted screen-role relation
+PASS SPEC005 Foundry returns allowlisted role-user relation
+PASS SPEC005 Foundry returns allowlisted application-user relation
+PASS SPEC005 Foundry returns allowlisted user-device relation
+PASS SPEC005 Foundry recognizes canonical effective-screen traversal
+PASS SPEC005 Foundry rejects unknown relation
+PASS SPEC005 Foundry rate limit remains a controlled 429
+PASS SPEC005 followup Roles retains selected user without Foundry classification
+PASS SPEC005 Faro screens clarification preserves application and accepts username
+PASS SPEC005 followup Pantallas on a user resolves effective screens
+PASS SPEC005 entity choice refines stored relation without Foundry classification
+PASS SPEC005 followup expired context requires a new selection
+PASS SPEC005 listing applications uses plural related entity
+PASS SPEC005 all-applications list clears only a generic model filter
+PASS SPEC005 presentation groups by identity, separates states and filters technical detail
+PASS SPEC005 named lookup ignores connector de and asks which account
+PASS SPEC005 role lookup keeps email and canonicalizes El Faro
+PASS SPEC005 role description query is resolved as a role and presented by application
+PASS SPEC006 role searches preserve screen/application scope
+PASS SPEC006 application user and role listings resolve deterministically
+PASS SPEC006 homonym clarification provides selectable user references
+PASS SPEC005 named user search preserves filter and asks to resolve homonyms
+PASS SPEC005 explicit user contact questions resolve email and phone without Foundry
+PASS SPEC005 contact presentation distinguishes accounts and omits missing values
+PASS SPEC006 catalog returns selectable application references
+PASS SPEC006 catalog maps all six entity types
+PASS SPEC006 catalog prompts resolve all six entity listings deterministically
+PASS SPEC006 filtered catalog prompts are not captured by generic listing
+PASS SPEC006 users by role preserve exact role and application
+PASS SPEC006 role labels split role and application from structured text
+PASS SPEC006 role lookup by email works across application groups
+PASS SPEC006 resolved role intents project the expected results
+PASS SPEC006 role-user grouping header and role rows remain independently selectable
+PASS SPEC006 catalog preserves homonymous result identity
+PASS SPEC006 catalog hides source keys and sensitive device identifiers
+PASS SPEC006 catalog keeps old responses compatible
+PASS SPEC006 catalog serializes and reopens selectable metadata
+PASS SPEC006 catalog serializes and reopens legacy history
+PASS SPEC004 FaultHarness rejects malformed Foundry structured JSON
+PASS SPEC004 FaultHarness classifies Foundry HTTP 429
+PASS SPEC004 FaultHarness reproduces Foundry timeout without retry
+PASS SPEC004 FaultHarness classifies Foundry HTTP 5xx
+PASS SPEC004 FaultHarness maps isolated SQL connection failure safely
+
+16 test(s) failed.

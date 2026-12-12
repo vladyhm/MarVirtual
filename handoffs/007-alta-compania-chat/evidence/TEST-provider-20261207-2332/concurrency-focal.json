@@ -1,0 +1,93 @@
+{
+  "Spec": "007",
+  "Producer": "Developer",
+  "Mode": "CONCURRENCY_FOCAL_LOCALDB",
+  "RecordedAt": "2026-12-07T23:34:37.2216347-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_34645b0e8fe24cd9a29d31959a51e9be",
+  "DatabaseDropped": true,
+  "MigrationSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "ApiAssemblySha256": "247B188E046283284839692CF2114B3DE0D042E9D77EE1F0164560C8E7537E2A",
+  "Cases": [
+    {
+      "Id": "F015-AC15-TWO-CONNECTIONS-SAME-CONFIRM",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "F016-AC16-ACREDITED-COMMIT-LOST-RESPONSE-RECOVERY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "F017-AC17-DISTINCT-OPERATIONS-CODE-RACE",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "F017-AC17-DISTINCT-OPERATIONS-NAME-RACE",
+      "Status": "PASS",
+      "Error": null
+    }
+  ],
+  "Observations": {
+    "F015": {
+      "Connections": 2,
+      "ReleasedFromSameGate": true,
+      "MatchingCompanies": 1,
+      "SameCompanyId": true,
+      "States": [
+        "COMMITTED",
+        "COMMITTED"
+      ],
+      "Replayed": [
+        true,
+        false
+      ]
+    },
+    "F016": {
+      "CommitAndRowVerifiedBeforeSuppression": true,
+      "ResponseSuppressedAfterActualCommit": true,
+      "RecoveredState": "COMMITTED",
+      "StatusState": "COMMITTED",
+      "Replayed": true,
+      "SameCompanyId": true,
+      "MatchingCompanies": 1,
+      "Mechanism": "Test client throws IOException only after real commit and durable row assertion; no network disconnect claimed."
+    },
+    "F017-Code": {
+      "Connections": 2,
+      "DistinctOperations": true,
+      "ReleasedFromSameGate": true,
+      "States": [
+        "COMMITTED",
+        "CAPTURING"
+      ],
+      "FieldErrors": [
+        null,
+        "CODE_EXISTS"
+      ],
+      "MatchingCompanies": 1,
+      "OtherFieldPreserved": true,
+      "PreservedField": "Name"
+    },
+    "F017-Name": {
+      "Connections": 2,
+      "DistinctOperations": true,
+      "ReleasedFromSameGate": true,
+      "States": [
+        "CAPTURING",
+        "COMMITTED"
+      ],
+      "FieldErrors": [
+        "NAME_EXISTS",
+        null
+      ],
+      "MatchingCompanies": 1,
+      "OtherFieldPreserved": true,
+      "PreservedField": "Code"
+    },
+    "CompanyApplicationsFinal": 0
+  },
+  "Limitation": "Real HTTP/controller/repository/SQL in own LocalDB; JWT signed with ephemeral in-memory test key, real JwtBearer validation and product authorization policy. No login/Google/SECRET/shared DEV/browser/production validation."
+}

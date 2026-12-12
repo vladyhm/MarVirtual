@@ -1,0 +1,97 @@
+{
+    "SchemaVersion":  1,
+    "Spec":  "007",
+    "RunId":  "932fdaaf-8a12-4e45-9beb-8117715824af",
+    "Target":  "Isolated",
+    "Server":  "(localdb)\\MSSQLLocalDB",
+    "Database":  "FaroSpec007_f326e8061d254295b5da0a44ba3add86",
+    "State":  "LOADED",
+    "LoadedAtUtc":  "2026-12-08T04:20:03.3755270",
+    "RecordedAt":  "2026-12-07T22:20:03.2115695-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Companies":  [
+                      {
+                          "Key":  "CONTROL",
+                          "Id":  "4DA45DA3-BEF2-F111-97FA-E41FD54DF5F7",
+                          "Code":  "S007_932fdaaf8a124e459beb8117715824af_CTRL",
+                          "Name":  "SPEC007 932fdaaf8a124e459beb8117715824af CONTROL",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T04:20:03.3727181"
+                      },
+                      {
+                          "Key":  "DUP_CODE_ACTIVE",
+                          "Id":  "4EA45DA3-BEF2-F111-97FA-E41FD54DF5F7",
+                          "Code":  "S007_932fdaaf8a124e459beb8117715824af_CA",
+                          "Name":  "SPEC007 932fdaaf8a124e459beb8117715824af DUP_CODE_ACTIVE",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T04:20:03.3727181"
+                      },
+                      {
+                          "Key":  "DUP_CODE_INACTIVE",
+                          "Id":  "4FA45DA3-BEF2-F111-97FA-E41FD54DF5F7",
+                          "Code":  "S007_932fdaaf8a124e459beb8117715824af_CI",
+                          "Name":  "SPEC007 932fdaaf8a124e459beb8117715824af DUP_CODE_INACTIVE",
+                          "IsActive":  false,
+                          "CreatedAt":  "2026-12-08T04:20:03.3727181"
+                      },
+                      {
+                          "Key":  "DUP_NAME_ACTIVE",
+                          "Id":  "50A45DA3-BEF2-F111-97FA-E41FD54DF5F7",
+                          "Code":  "S007_932fdaaf8a124e459beb8117715824af_NA",
+                          "Name":  "SPEC007 932fdaaf8a124e459beb8117715824af DUP_NAME_ACTIVE",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T04:20:03.3727181"
+                      },
+                      {
+                          "Key":  "DUP_NAME_INACTIVE",
+                          "Id":  "51A45DA3-BEF2-F111-97FA-E41FD54DF5F7",
+                          "Code":  "S007_932fdaaf8a124e459beb8117715824af_NI",
+                          "Name":  "SPEC007 932fdaaf8a124e459beb8117715824af DUP_NAME_INACTIVE",
+                          "IsActive":  false,
+                          "CreatedAt":  "2026-12-08T04:20:03.3727181"
+                      },
+                      {
+                          "Key":  "LIMIT_49_99",
+                          "Id":  "52A45DA3-BEF2-F111-97FA-E41FD54DF5F7",
+                          "Code":  "S007_932fdaaf8a124e459beb8117715824af_49aaaaaaaaa",
+                          "Name":  "SPEC007 932fdaaf8a124e459beb8117715824af 99aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T04:20:03.3727181"
+                      },
+                      {
+                          "Key":  "LIMIT_50_100",
+                          "Id":  "53A45DA3-BEF2-F111-97FA-E41FD54DF5F7",
+                          "Code":  "S007_932fdaaf8a124e459beb8117715824af_50bbbbbbbbbb",
+                          "Name":  "SPEC007 932fdaaf8a124e459beb8117715824af 100bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T04:20:03.3727181"
+                      }
+                  ],
+    "Candidate":  {
+                      "Key":  "NEW",
+                      "Code":  "S007_932fdaaf8a124e459beb8117715824af_NEW",
+                      "Name":  "SPEC007 932fdaaf8a124e459beb8117715824af New company",
+                      "Id":  "54A45DA3-BEF2-F111-97FA-E41FD54DF5F7",
+                      "IsActive":  true,
+                      "CreatedAt":  "2026-12-08T04:20:03.6106171"
+                  },
+    "Boundaries":  {
+                       "Code51":  "S007_932fdaaf8a124e459beb8117715824af_51ccccccccccc",
+                       "Name101":  "SPEC007 932fdaaf8a124e459beb8117715824af 101ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                       "CodeLowerCase":  "s007_932fdaaf8a124e459beb8117715824af_ca",
+                       "CodeWithSpaces":  " S007_932fdaaf8a124e459beb8117715824af_CA ",
+                       "NameWithSpaces":  " SPEC007 932fdaaf8a124e459beb8117715824af DUP_NAME_ACTIVE "
+                   },
+    "Identity":  {
+                     "OperatorUserId":  "336d1f5d-af3f-43f1-93e1-ec5e12006894",
+                     "OperatorApplicationId":  "7d69539a-a1aa-4ef7-83d6-237da3f5b476",
+                     "ConversationId":  "faddf8b2-c1f8-4169-a03d-751730419ff3"
+                 },
+    "Views":  [
+
+              ],
+    "Operations":  [
+
+                   ],
+    "LastVerification":  "2026-12-08T04:20:03.6301019"
+}

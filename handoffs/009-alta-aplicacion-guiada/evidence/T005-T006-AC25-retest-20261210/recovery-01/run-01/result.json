@@ -1,0 +1,24 @@
+{
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "listStatus": 200,
+  "targetInOwnedList": true,
+  "targetVisibleInRecentItems": true,
+  "selectedDetailStatus": 200,
+  "selectedExactTarget": true,
+  "applicationPanelVisible": false,
+  "cancelClicked": false,
+  "cancelStatus": null,
+  "cancelState": null,
+  "cleanupSql": "RESIDUAL_OR_MISMATCH",
+  "cleanupCounts": {
+    "lifecycle": 1,
+    "cancelled": 0,
+    "tombstone": 0,
+    "conversations": 1,
+    "messages": 2,
+    "views": 1,
+    "operations": 0
+  },
+  "stage": "TARGET_SELECTED_CANCEL_NOT_EXPOSED"
+}

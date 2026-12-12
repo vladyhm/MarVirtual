@@ -1,0 +1,30 @@
+{
+  "feature": "SPEC006 Portapapeles visual del chat",
+  "runAt": "2026-12-03T02:17:26.156Z",
+  "mode": "Functional",
+  "applicationUrl": "http://127.0.0.1:4306/administracion-accesos",
+  "result": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "externalGoogleFonts": "blocked",
+  "service": "synthetic Angular harness; no Mantarraya/Google/browser profile dependency",
+  "checks": [
+    "six empty boxes and headings",
+    "three history fixtures and synthetic admin role",
+    "synthetic admin and non-admin identity fixtures",
+    "historical grouped result remains selectable without sending",
+    "legacy history readable and selection-free",
+    "synthetic history-open error state",
+    "fixture reset clears selection, request counters and failure mode",
+    "result list → application selection → box, with result retained",
+    "same-type replacement",
+    "all six entity boxes",
+    "homonym distinction",
+    "homonym clarification exposes selectable users without sending",
+    "draft insertion at caret without sending",
+    "user box and insertion keep email while response keeps original label",
+    "clear on chat exit and reentry",
+    "clear on reload",
+    "logout returns to login and next chat starts with empty boxes"
+  ],
+  "screenshotPaths": []
+}

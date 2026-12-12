@@ -1,0 +1,100 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-114",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix36",
+  "candidatePackageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "sourceExecution": "evidence/TESTER-Chat68-fix36-approved-cases-20261206.json",
+  "sourceExecutionSha256": "80BDEAD6DDF8063313E8AF37FF85C6444B55C5791F6F0DA8FDF854804B8467D3",
+  "repeatedQueries": 0,
+  "summary": "Sin cambio de dictámenes: 5 PARTIAL conservados. Se adjudicaron subchecks respaldados por raw y se enumeraron señales faltantes para resolver el resto.",
+  "cases": [
+    {
+      "caseId": "03",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "previousVerdict": "PARTIAL",
+      "rawReadjudication": "No se puede decidir la igualdad answer↔párrafo dedicado: el raw conserva answerHmac y el flag `answerRenderedFromApi=false` comparado contra toda la burbuja; no conserva el texto/HMAC del párrafo dedicado.",
+      "acceptedSignals": {
+        "oneExpectedSyntheticUser": true,
+        "userReferenceTypeAndOpaqueId": true,
+        "emailOnlyReferenceAndInsertion": true,
+        "idPreserved": true,
+        "selectionNoSend": true,
+        "foundryZero": true
+      },
+      "missing": "apiAnswerMatchesDedicatedAnswerParagraph",
+      "requiresFocalQuery": true,
+      "nextStep": "Una consulta focal en Angular; comparar en memoria answer con primer párrafo de respuesta, excluir controles, persistir solo booleano/HMAC."
+    },
+    {
+      "caseId": "55",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "previousVerdict": "PARTIAL",
+      "rawReadjudication": "Hay dos referencias USER tipadas, IDs distintos y opciones teclado; noRawEmail=false confirma que se muestra correo, coherente con Q-011. El runner buscó USER01/USER02 en el texto de las opciones, que Q-011 oculta. No registró asociación correo↔ID ni selección/inserción, por lo que no prueba el expected completo.",
+      "acceptedSignals": {
+        "twoUserRefs": true,
+        "distinctOpaqueIds": true,
+        "keyboardSelectable": true,
+        "emailVisibleInOptions": true,
+        "clicksCreatedNoRequest": true,
+        "foundryZero": true
+      },
+      "missing": "expectedEmailPerUserReferenceAndSelectedCardInsertionEmailOnlyNoSend",
+      "requiresFocalQuery": true,
+      "nextStep": "Una consulta focal; ubicar las dos opciones por correo esperado y verificar en memoria tipo/ID, ficha, inserción y no-send; guardar solo flags/conteos."
+    },
+    {
+      "caseId": "57",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "previousVerdict": "PARTIAL",
+      "rawReadjudication": "El raw confirma los dos usuarios esperados, referencias/fichas/inserciones email-only, IDs preservados, selección sin envío y Foundry=0. fullAnswerRenderedUnchanged=false compara answer con la burbuja completa; no se conserva el booleano contra el párrafo dedicado.",
+      "acceptedSignals": {
+        "expectedUsers": true,
+        "typedUserRefsAndDistinctIds": true,
+        "emailOnlyCardsAndInsertions": true,
+        "selectionNoSend": true,
+        "foundryZero": true
+      },
+      "missing": "apiAnswerMatchesDedicatedAnswerParagraph",
+      "requiresFocalQuery": true,
+      "nextStep": "Una consulta focal en Angular; comparar answer con el párrafo dedicado y excluir controles, persistir solo booleano/HMAC."
+    },
+    {
+      "caseId": "59",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "previousVerdict": "PARTIAL",
+      "rawReadjudication": "El raw muestra COMPANY_APPLICATION, itemCount=2, groupCount=1, marcadores App A y App B visibles, Foundry=0; setup seleccionó COMPANY y el clic no produjo request. El raw no coteja que la pregunta enviada sea el follow-up aprobado, ni vincula el EntityId de compañía seleccionada con el filtro final/refs de salida.",
+      "acceptedSignals": {
+        "companyApplicationIntent": true,
+        "expectedAppAMarker": true,
+        "expectedAppBMarker": true,
+        "itemCountTwo": true,
+        "companySelectionNoSend": true,
+        "foundryZero": true
+      },
+      "missing": "approvedFollowupFormAndSelectedCompanyFilterIdPreservedAndTypedApplicationRefsExact",
+      "requiresFocalQuery": true,
+      "nextStep": "Una ejecución focal con setup y prompt de seguimiento aprobado; comparar dos refs APPLICATION exactas y booleano de preservación de la compañía, sin persistir valores crudos."
+    },
+    {
+      "caseId": "61",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "previousVerdict": "PARTIAL",
+      "rawReadjudication": "El raw muestra COMPANY_APPLICATION, itemCount=2, groupCount=1, marcadores App A y App B visibles, Foundry=0; setup seleccionó COMPANY y el clic no produjo request. No acredita que «Todas» se ejecutara como continuación del contexto aprobado ni preservación del filtro/refs tipadas.",
+      "acceptedSignals": {
+        "companyApplicationIntent": true,
+        "expectedAppAMarker": true,
+        "expectedAppBMarker": true,
+        "itemCountTwo": true,
+        "companySelectionNoSend": true,
+        "foundryZero": true
+      },
+      "missing": "approvedContinuationPromptAndSelectedCompanyFilterIdPreservedAndTypedApplicationRefsExact",
+      "requiresFocalQuery": true,
+      "nextStep": "Una ejecución focal con el contexto y continuación «Todas» aprobados; cotejar el set de dos refs APPLICATION y compañía filtro con booleanos solamente."
+    }
+  ],
+  "qaPassed": "NO",
+  "readyToClose": "NO"
+}

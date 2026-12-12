@@ -1,0 +1,42 @@
+{
+  "test":"TEST-006-134",
+  "spec":"SPEC006",
+  "case":"Chat68-04",
+  "date":"2026-12-06 America/Mexico_City",
+  "candidate":{
+    "fix":"fix44",
+    "packageSha256":"8F2D79E2CB4DCA3AA8A658467F65C12F715E67D42BF7E6694C988AB4DE16499D",
+    "manifestSha256":"f810adff7f2e642b83e5f084705c16051f1758cbb6392ecc7beb593cada32013",
+    "developerSmokeEvidence":"DEV-Chat68-case04-fix44-api-smoke-run03-20261206.json",
+    "developerSmokeSha256":"5B4F98FA8C2DE63A20805DB0F3FE16B1B4526BC4ACA2AE203683B6C149F7F5F1"
+  },
+  "preflight":{
+    "candidateAndManifestFromDeveloperHandoffVerified":true,
+    "independentAngularBrowserPreflight":"BLOCKED",
+    "iabAvailable":false,
+    "onlyAvailableChromeProfile":"vladimir",
+    "profileIsolated":false,
+    "loginOrCredentialUsed":false,
+    "newConversationOpened":false
+  },
+  "execution":{
+    "preparationSentCount":0,
+    "followupSentCount":0,
+    "chatRequestsSentByTester":0,
+    "httpStatus":"NOT_OBSERVED",
+    "xFaroAgentCalls":"NOT_OBSERVED",
+    "verdict":"BLOCKED_PRECONDITION"
+  },
+  "blocker":"No hay una sesión Angular aislada disponible: el IAB no está disponible y el único Chrome expuesto está en el perfil personal vladimir. No se usó esa sesión ni su autenticación.",
+  "scope":{
+    "case03Reopened":false,
+    "sqlOrDmlUsed":false,
+    "fixturesChanged":false,
+    "productChanged":false,
+    "foundryOrPinChanged":false,
+    "productionTouched":false,
+    "otherCasesRun":false
+  },
+  "qaGlobal":"NO",
+  "readyToClose":"NO"
+}

@@ -8,6 +8,13 @@ export const routes: Routes = [
       import('./features/login/pages/login-page').then((module) => module.LoginPage),
   },
   {
+    path: 'spec007-integration',
+    canActivate: [faroAccessGuard],
+    loadChildren: () => import('../test-harness/spec007-integration/integration.routes').then(
+      (module) => module.INTEGRATION_ROUTES,
+    ),
+  },
+  {
     path: 'administracion-accesos',
     canActivate: [faroAccessGuard],
     loadComponent: () =>

@@ -1,0 +1,126 @@
+{
+  "case": "T028 / AC-010-10/11",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "phases": [
+    "OPEN_PENDING",
+    "CANCELLED"
+  ],
+  "messages": [
+    {
+      "event": "OPEN_INITIAL_PROMPT",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollTop": 0,
+      "scrollHeight": 425,
+      "clientHeight": 425,
+      "hasOverflow": false,
+      "atBottom": true,
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "chatRect": {
+        "top": 411,
+        "bottom": 836
+      },
+      "composerRect": {
+        "top": 849,
+        "bottom": 887
+      }
+    },
+    {
+      "event": "OPEN_INITIAL_PROMPT",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollTop": 0,
+      "scrollHeight": 186,
+      "clientHeight": 115,
+      "hasOverflow": true,
+      "atBottom": false,
+      "lastMessageVisible": false,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "chatRect": {
+        "top": 665,
+        "bottom": 780
+      },
+      "composerRect": {
+        "top": 793,
+        "bottom": 831
+      }
+    }
+  ],
+  "screenshots": [
+    "dual-OPEN_INITIAL_PROMPT-1440x900.png",
+    "dual-OPEN_INITIAL_PROMPT-390x844.png"
+  ],
+  "checks": {
+    "unicode": "NOT_RUN",
+    "autoscroll": "NOT_RUN",
+    "composer": "PASS_FOCAL",
+    "cancel": "PASS_FOCAL",
+    "postcheck": "PASS_FOCAL"
+  },
+  "cleanup": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "failure": "SEARCH_NO_VALID_HINEBA_MATCH",
+  "currentStage": "APPLICATION_SEARCH_RESPONSE_RECEIVED",
+  "failureStage": "APPLICATION_SEARCH_RESPONSE_RECEIVED",
+  "failureCode": "NO_VALID_HINEBA_ITEM",
+  "httpStatuses": {
+    "open": 200,
+    "applicationSearch": 200
+  },
+  "searchNetwork": {
+    "requestCount": 1,
+    "responseStatuses": [
+      200
+    ],
+    "failureCodes": []
+  },
+  "searchItems": {
+    "type": "array",
+    "count": 2,
+    "hasValidGuidNameCodeItem": false,
+    "hasExactNameCodeMatch": "NOT_CAPTURED_SEPARATELY",
+    "hasExactNameCodeMatchWithValidGuid": false
+  },
+  "limitations": [
+    "La sesión se abrió en escritorio y luego se midió móvil tras cambiar el viewport; la métrica móvil de prompt inicial no representa autoscroll tras un mensaje nuevo.",
+    "La respuesta solo se conservó como resumen permitido. No se registró si algún item tenía name/code exactos HINEBA/HINEBA separado de la validez del GUID."
+  ],
+  "postcheckPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "postcheck": {
+    "operationCount": 1,
+    "status": "CANCELLED",
+    "currentStep": "APPLICATION",
+    "resultScreenId": null,
+    "screenCount": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  },
+  "outcome": "PARTIAL"
+}

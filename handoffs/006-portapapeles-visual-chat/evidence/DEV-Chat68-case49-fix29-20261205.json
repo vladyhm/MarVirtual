@@ -1,0 +1,55 @@
+{
+  "execution": "SPEC006-case49-fix29",
+  "timestampLocal": "2026-12-05 17:26:46 -06:00",
+  "environment": "Mantarraya DEV",
+  "runtime": {
+    "estado": "Swagger responds",
+    "dockerConfig": "sha256:3ce291f31a8802ed20d3a1823e07fc7bd14f67e79e0dde68c48d0df984c34154",
+    "releaseTag": "mantarraya-dev:rel-64ebc61874cae53812886443cde352176c87e31d4dd65eb3b505d5cb5f253fc7",
+    "deploy": "runbook Enviar validated",
+    "ociManifestList": "sha256:7c886b239a74e4833aa574f875243d71dbdc7b785ccc5d77efb6d580a9584622",
+    "packageSha256": "64EBC61874CAE53812886443CDE352176C87E31D4DD65EB3B505D5CB5F253FC7"
+  },
+  "buildAndTests": [
+    {
+      "result": "PASS",
+      "gate": "API Release build",
+      "warnings": 6,
+      "errors": 0
+    },
+    {
+      "result": "PASS",
+      "gate": "SPEC006 tests",
+      "passed": 73
+    },
+    {
+      "result": "PASS",
+      "gate": "SPEC005 tests",
+      "passed": 35
+    },
+    {
+      "result": "PASS",
+      "gate": "SPEC004 fault harness",
+      "passed": 7
+    },
+    {
+      "result": "PASS",
+      "gate": "Angular access-admin tests",
+      "passed": 17
+    },
+    {
+      "result": "PASS",
+      "gate": "Angular production build",
+      "warnings": [
+        "initial bundle exceeds budget by 9.50 kB",
+        "access-admin-page.scss exceeds budget by 1.35 kB"
+      ]
+    }
+  ],
+  "functionalSmoke": {
+    "result": "BLOCKED",
+    "pending": "Tester debe confirmar en Angular DEV la consulta APPLICATION_USER/App A, conjunto esperado USER01+USER04, referencias email-only con tipo/ID, y que la selección no envíe automáticamente.",
+    "reason": "No se ejecutó petición autenticada por API normal: este entorno no dispone de una sesión QA autorizada ni de un mecanismo aprobado para obtener su token; no se usó sesión personal."
+  },
+  "previousRejectedPackage": "El primer staging fue rechazado por el validador antes de carga porque incluía rutas de PublishProfiles/ServiceDependencies; no se desplegó. El paquete actual fue reempaquetado sin esas rutas."
+}

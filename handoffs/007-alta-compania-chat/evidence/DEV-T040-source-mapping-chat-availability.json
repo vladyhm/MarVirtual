@@ -1,0 +1,18 @@
+{
+  "case": "DEV-T040-source-mapping-chat-availability",
+  "timestamp": "2026-12-07T22:10:04.3536661-06:00",
+  "timezone": "America/Mexico_City",
+  "sourceReview": "read-only",
+  "testerObservationReceivedVia": "Coordinator message; not an independent Developer browser run",
+  "loginRedirectObserved": true,
+  "conversationHistoryLoadedWithoutVisibleError": true,
+  "chatQueryMessage": "El asistente no está disponible en este momento.",
+  "chatHttpStatusObserved": false,
+  "providerErrorCodeObserved": false,
+  "listSameAuthorizationPolicy": true,
+  "listPolicyIncludesChatAssert": true,
+  "sqlAccessByDeveloper": false,
+  "secretReadByDeveloper": false,
+  "secondLoginAttempted": false,
+  "productChanges": false
+}

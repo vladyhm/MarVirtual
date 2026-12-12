@@ -1,0 +1,28 @@
+{
+  "StartedUtc": "2026-12-04T23:06:32.5948258+00:00",
+  "CandidateSha256": "4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041",
+  "Layer": "Proxy Angular → API DEV → SQL/Foundry reales",
+  "Cases": [
+    {
+      "ErrorCode": "ACCESS_DATA_UNAVAILABLE",
+      "AgentCalls": "0",
+      "IdentityError": "",
+      "SyntheticMarkerFound": true,
+      "EmptyExpectedSatisfied": true,
+      "AgentAction": "",
+      "AnswerSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "FailureClass": null,
+      "ExpectedAgentCalls": "1",
+      "Case": "unresolved-agent",
+      "Intent": null,
+      "SemanticExpectedSatisfied": false,
+      "Status": 503,
+      "Result": "FAIL",
+      "CatalogRetry": ""
+    }
+  ],
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-04T23:06:32.9410177+00:00"
+}

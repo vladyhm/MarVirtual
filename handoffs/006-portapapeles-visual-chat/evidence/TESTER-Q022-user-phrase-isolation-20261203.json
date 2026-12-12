@@ -1,0 +1,55 @@
+{
+  "startedAt": "2026-12-04T04:24:03.247Z",
+  "suite": "SPEC006 / Q-022 / T066",
+  "baseUrl": "http://localhost:4200",
+  "candidateSha256DeclaredByCoordinator": "74516206CDEA143184597C87BD609BCD8084863950D8C686C49C11EDA6E60FE5",
+  "candidateIndependentlyVerified": false,
+  "testerOwnAngularSession": true,
+  "isolatedEdgeProfile": true,
+  "fixtureReadOnly": true,
+  "mode": "TARGETED:GLOBAL-USER-01",
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "credentialsOrTokensStored": false,
+  "rawPromptsOrAnswersOrRowsStored": false,
+  "hmacKeyStored": false,
+  "agentCallHeader": "X-Faro-Agent-Calls",
+  "cases": [
+    {
+      "id": "GLOBAL-USER-01",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 72,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "4F139C02D256C0DBDC9A4733F6F2CA5C295B2DDCB2BF4650236FAAB691361ED7",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "promptSha256": "05342CE2690683E57A5954529BCE62AF00C7F4AFA4211BB9A5B8CC7930EB77A9",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    }
+  ],
+  "result": "FAIL_Q022_T066",
+  "angularLoginRouteStatus": 200,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "matrix": {
+    "globalFormsPerEntity": 17,
+    "globalEntities": 6,
+    "globalCases": 102,
+    "relationFormsPerOperation": 17,
+    "directedOperations": 13,
+    "relationCases": 221,
+    "focusedCases": -322
+  },
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAt": "2026-12-04T04:24:04.884Z"
+}

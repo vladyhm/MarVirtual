@@ -1,0 +1,114 @@
+{
+  "startedAt": "2026-12-06T02:16:16.016Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 approved synthetic cases; no SQL/DML/fixture changes",
+  "candidateVersion": "fix32 (reported by Development)",
+  "candidatePackageSha256": "1C58E93BEE651172B5985D5FF734B6EBF2CAA0CC9473A0C012486F6951505F89",
+  "candidateTag": "mantarraya-dev:rel-1c58e93bee651172b5985d5ff734b6ebf2caa0cc9473a0c012486f6951505f89",
+  "candidateIndependentlyVerified": true,
+  "candidateManifestListSha256": "f6c4e7f89ee524eeb34a8938257aba87bd9222755d13520a6773602ec903ff58",
+  "candidateConfigSha256": "212176916de7648a72d5e2d9860f0cc54c2307a408841a99c000d1a0444cb4ef",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "21"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "candidatePackageSha256Observed": "1C58E93BEE651172B5985D5FF734B6EBF2CAA0CC9473A0C012486F6951505F89",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "21",
+      "candidateSha256": "1C58E93BEE651172B5985D5FF734B6EBF2CAA0CC9473A0C012486F6951505F89",
+      "exactMatch": false,
+      "acceptanceChecks": {
+        "roleDescriptionIntent": true,
+        "fourStructuredRoles": true,
+        "expectedVisibleRoleNamesExact": false,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "DFDFD5C4406C115A6C11B2C435F15CF08991A27D7A1F2996F0926303AEC7E180",
+      "selectableUi": null,
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "79E734D7873735BA4929D945300DAB611485ED32F0C26CA54F99B32CA5EBCAB5",
+      "structuredReferences": [
+        {
+          "type": "ROLE",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "9C17EFD94FD689979BEDF4A072B6D2024757D20BBA0DB74BBE009D3221D199F4"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "63A0595C2B07A4F43C9593573D14A5350219AF0FA1519BD6C3229562E6C90577"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN-TURNNO",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN-TURNNO",
+          "screenCode": null,
+          "valueHmac": "16C6117D7EDB4C6A3D0923FE7F1FD3EB2442B890AEC183CAFBA210B427D50AA0"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "9B7A4CEB70BA48A5A05D7E3D6FBBF5C20EE7374DDBEEFCDB9797D61FAFF2C3B4"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_DESCRIPTION",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 4,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "FAIL",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX32_CHAT68_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T02:16:19.608Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

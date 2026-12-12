@@ -1,0 +1,63 @@
+{
+  "testId": "TEST-006-108",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "manifestSha256": "sha256:d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "preflightEvidenceSha256": "811AC7A6B5F8CDB6E24C00E88F73B4089FAB88947E814E61A88FC33D0EBFAE42",
+  "executionEvidenceSha256": "A0DF85F468F1F7298A2BB549F021F695060A566FF2C7805DA94EC6A732B80276",
+  "runnerSha256": "C1DD6EC814238389A39E37DE8CCEEEF96343AAE2E5775C8AA1D4CA30D7380CB7",
+  "cases": [
+    {
+      "caseId": "09",
+      "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "responseVisible": true,
+      "foundryCalls": 0,
+      "answerHmac": "D788621676344EBC2A03D04D19DB9C543CCAF66744C7EAF382ED10F673117ACB",
+      "queryHmac": "FBB3C7CC8B16448EBF81C2AB12F64C3FBC7F7A1E01D53010C813F75229C2E9D1",
+      "checks": {
+        "clarificationVisible": true,
+        "expectedSyntheticAccountSet": true,
+        "distinctOpaqueIds": true,
+        "bothSelectableAndTyped": true,
+        "idsPreservedIntoSelection": true,
+        "cardsAndInsertionsEmailOnly": true,
+        "clicksDoNotSend": true,
+        "foundryZero": true
+      },
+      "verdict": "PASS_FOCAL"
+    },
+    {
+      "caseId": "10",
+      "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "responseVisible": true,
+      "foundryCalls": 0,
+      "answerHmac": "D788621676344EBC2A03D04D19DB9C543CCAF66744C7EAF382ED10F673117ACB",
+      "queryHmac": "CDED02818D9E76992618A11F4CCD6BA69AEB9B0786D3E6A47F4FC5C4ED6D5CFD",
+      "checks": {
+        "clarificationVisible": true,
+        "expectedSyntheticAccountSet": true,
+        "distinctOpaqueIds": true,
+        "bothSelectableAndTyped": true,
+        "idsPreservedIntoSelection": true,
+        "cardsAndInsertionsEmailOnly": true,
+        "clicksDoNotSend": true,
+        "foundryZero": true
+      },
+      "verdict": "PASS_FOCAL"
+    }
+  ],
+  "piiPersisted": false,
+  "sqlDmlFixtureLoadResetVerify": "NOT_EXECUTED",
+  "qaPassedGlobal": false,
+  "readyToClose": false
+}

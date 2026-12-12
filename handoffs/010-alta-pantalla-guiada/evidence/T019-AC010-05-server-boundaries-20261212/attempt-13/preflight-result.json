@@ -1,0 +1,5 @@
+{
+  "observedAt": "2026-12-12T03:48:44.0936900Z",
+  "command": "node 'handoffs/009-alta-aplicacion-guiada/evidence/T034-20261210/sql-preflight.mjs'",
+  "output": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0"
+}

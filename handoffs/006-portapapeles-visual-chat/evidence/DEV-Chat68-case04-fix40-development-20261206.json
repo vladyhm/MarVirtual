@@ -1,0 +1,33 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "candidate": "fix40",
+  "packageSha256": "B7771B63BE77A732677F15A8CC03389CBA1ABC7EB240E12094B265333C2FC7EA",
+  "imageTag": "mantarraya-dev:rel-b7771b63be77a732677f15a8cc03389cba1abc7eb240e12094b265333c2fc7ea",
+  "preparedManifest": "sha256:ff6852e4d4ad1aac3ca3327542aa03b2941380c8615eef4f115d280f9b518bc4",
+  "controllerSha256": "76A2CF224E6115F8EE30C95433FC657C66D17CFB2B8EAC87707151E495FB2B63",
+  "activePullSha256": "BE11ADB6FD6FDD4F7B788C19C9816956DCFB9478C17EC227C831B989C4006C67",
+  "activeControllerSha256": "76A2CF224E6115F8EE30C95433FC657C66D17CFB2B8EAC87707151E495FB2B63",
+  "activeSourceMatchesCandidate": true,
+  "devRunbookStatus": "Swagger responds; active source pulled from DEV matches fix40 controller",
+  "apiFunctionalSmoke": "NOT_RUN",
+  "focusedRegression": "PASS 1/1: approved prep resolves APPLICATION_USER/RIGHT_TO_LEFT, subject Carlos Delgado, explicit application REVANNCHA; bare Delgado followup preserves relation, subject, and application context",
+  "priorFollowupRegressionSuite": "PASS 7/7 as previously recorded before fix40 second parser correction",
+  "deploymentScope": "Mantarraya DEV only",
+  "untouched": [
+    "SQL/SP",
+    "datos",
+    "fixtures",
+    "UI",
+    "Foundry",
+    "pin",
+    "producción"
+  ],
+  "git": "MarVirtualPlatform main 469a8b19274cc729180b4f3e11f6936b812d645d; API_dev NO_DISPONIBLE",
+  "timestampLocal": "2026-12-06 America/Mexico_City",
+  "qaStatus": "WAITING_FOR_INDEPENDENT_TESTER",
+  "notes": "Fix39 test TEST-006-129 did not find USER reference because explicit application suffix was parsed as subject; followup was not sent. Fix40 adds generic recognized-application suffix extraction; no surname/app hardcoding.",
+  "activeSourceFileCount": 127,
+  "candidateSourceFileCount": 127,
+  "activeSourceComparedToCandidate": "127/127 files identical; 0 differences"
+}

@@ -1,0 +1,30 @@
+{
+  "testId": "TEST-006-125",
+  "spec": "SPEC006",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix38",
+  "caseId": "04",
+  "verdict": "BLOCKED",
+  "preconditionCheck": {
+    "searchedExistingConversationHistoryFor": "Carlos Delgado",
+    "matchingConversationFound": false,
+    "case03ConversationAvailable": false,
+    "syntheticUserSelectionAvailable": false,
+    "expectedFilterAndEntityConfirmableInSameConversation": false
+  },
+  "action": {
+    "followUpSent": false,
+    "followUpText": null,
+    "case03ReopenedOrRepeated": false
+  },
+  "missing": [
+    "La conversación original del caso03 en la misma sesión",
+    "La selección sintética USER conservada en esa conversación",
+    "Confirmación del filtro/entidad esperado a partir del contexto original"
+  ],
+  "nextStep": "Reanudar solo si la conversación original del caso03 con la selección sintética sigue disponible; entonces enviar únicamente 'Delgado.' una vez. Si no, mantener BLOCKED.",
+  "privacy": "No se guardaron preguntas/respuestas, correos, identificadores ni tokens; la búsqueda fue solo en el historial de conversaciones.",
+  "qaGlobal": "NO",
+  "readyToClose": "NO"
+}

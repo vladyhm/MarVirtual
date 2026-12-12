@@ -1,0 +1,14 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T01:02:59.0813504-06:00",
+  "TimeZone": "America/Mexico_City",
+  "HelperSha256": "EC0E6ACA760B12F12D2F993B702AEE96ADB61E9A34F83717CF95BCDEB5F9E903",
+  "SourceUnchanged": true,
+  "JwtPatternFound": false,
+  "EmailPatternFound": false,
+  "BearerHeaderFound": false,
+  "ExclusiveReturnedToRoot": true,
+  "NoAdditionalApiOrSqlAfterRelease": true,
+  "NoFixtureReset": true,
+  "NoBrowser": true
+}

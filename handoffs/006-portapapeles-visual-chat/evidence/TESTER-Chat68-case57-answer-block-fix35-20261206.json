@@ -1,0 +1,114 @@
+{
+  "startedAt": "2026-12-06T06:26:57.882Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "apiProxyTarget": "http://127.0.0.1:15009",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 fix35 case57 answer block",
+  "candidateVersion": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateTag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814c17a32d332",
+  "candidatePackagePath": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case27-39-57-fix35-20261206.tar.gz",
+  "candidateManifestSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "candidateSource": "Developer DEV_REPORT and runtime record; local package SHA rechecked by Tester",
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, temporary isolated profile",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "57"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset or Verify",
+  "candidatePackageSha256Observed": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "57",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "applicationUserIntent": true,
+        "twoExpectedSyntheticUsers": true,
+        "exactSyntheticEmailSet": true,
+        "emailOnlyApiReferences": true,
+        "distinctOpaqueUserIds": true,
+        "answerParagraphPresent": true,
+        "apiAnswerMatchesDedicatedAnswerParagraph": true,
+        "responseVisible": true,
+        "bothCardsEmailOnly": true,
+        "bothInsertionsEmailOnly": true,
+        "bothEntityIdsPreserved": true,
+        "noSendOnEitherSelection": true,
+        "noExtraChatRequests": true,
+        "oneChatRequest": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "D5AB82CFD35C4D501C83F19F70859B9B30CC23FCC7377A4D22269E145ACF7E21",
+      "selectableUi": null,
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "case57Selections": {
+        "usersPresent": true,
+        "distinctOpaqueIds": true,
+        "apiReferencesEmailOnly": true,
+        "first": {
+          "cardEmailOnly": true,
+          "insertedEmailOnly": true,
+          "expectedInsertionMatch": true,
+          "idsPreserved": true,
+          "noSend": true
+        },
+        "second": {
+          "cardEmailOnly": true,
+          "insertedEmailOnly": true,
+          "expectedInsertionMatch": true,
+          "idsPreserved": true,
+          "noSend": true
+        },
+        "noExtraChatRequests": true
+      },
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "A26DD742E131768BE49802F3D5FDF4DFFD1C11C596494049894A91B210A220B2",
+      "structuredReferenceCount": 2,
+      "rawEmailFoundInCapture": true,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_USER",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "The two expected synthetic identities were compared in memory; only the exactMatch boolean and counts persist."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX35_CASE57_ANSWER_BLOCK_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T06:27:02.002Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

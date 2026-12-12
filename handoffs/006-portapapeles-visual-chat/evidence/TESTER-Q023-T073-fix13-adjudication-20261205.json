@@ -1,0 +1,69 @@
+{
+  "spec": "SPEC006",
+  "testId": "TEST-006-059",
+  "recordedAtUtc": "2026-12-05T15:54:21Z",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "versionLabel": "fix13/pin4",
+    "codeSha256": "7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E",
+    "rollbackPackageSha256": "0C78631EA01DCE769407F426F4E0A85454B6C785DDC21ACBA0CF61FDBFCD1459",
+    "runtimeImageId": "sha256:b4f22335dc1b999eeb1ac83a82236d907bbb1d162d2ea8d8f84286283b433c9e",
+    "identitySource": "DEV_REPORT rollback entry and DEV-Q020-T056-post-rollback-diagnosis-20261205.json; tester re-hashed local rollback tar; own HTTP preflight proves availability, not Docker inspection",
+    "angularBuildSha256": "NO_DISPONIBLE"
+  },
+  "preflight": {
+    "angularLoginRoute": 200,
+    "swagger": 200,
+    "qaLogin": 200,
+    "qaLogout": 200,
+    "isolatedEdgeProfile": true,
+    "profileCleaned": true,
+    "googleFontsBlocked": true
+  },
+  "q023T073NonDevice": {
+    "rawEvidence": "TESTER-Q023-T073-fix13-nondevice-20261205.json",
+    "rawEvidenceSha256": "35C49A1BBD35B3856280040A17C5ECA4A6FCB24FE1517D753138FE9C03C8B8B5",
+    "rawRunnerSha256": "5603E1CD7144C131B6FB85EE672560A532B37C4E2EC37A774E7B8A56EB32CBFC",
+    "rawObservedSubmissions": 56,
+    "distinctCases": 28,
+    "sameResultHmacAcrossPairs": 28,
+    "initialAssertionsPassed": 54,
+    "initialAssertionsFailed": 2,
+    "initialFailure": "Q023-11 marker checked for display name, contrary to Q-011 email-only display/insertion",
+    "focusedRetest": "TESTER-Q023-11-email-only-fix13-20261205.json",
+    "focusedRetestSha256": "5DA722339C2B59F27F9C18672353B407047870065DDBA874478EEF1D096179B0",
+    "focusedRunnerSha256": "A912FFE006C765F87AF24CE2F32D957FD7B538888177BCEB5E3037A0F5202AB4",
+    "focusedRetestResult": "PASS_BOTH_FORMULATIONS",
+    "focusedChecks": ["ROLE_USER", "App A filter", "ROLE marker", "USER reference", "email-only display and insertion", "Foundry=0", "HTTP 200", "visible response"],
+    "adjudicatedNonDeviceResult": "PASS_56_OF_56_ASSERTIONS; 28_OF_28_PAIRS; Q023-11 assertion corrected under Q-011, no product or SDD change",
+    "held": ["Q023-13 USER_DEVICE: two formulations held with Chat68 case51", "Q023-24 DEVICE_USER: two formulations held with Chat68 case52"],
+    "runnerAggregatorNote": "Raw runner reports matrix.casePairs=30 from static rows length despite target subset; independently counted 28 distinct observed case IDs. Raw evidence preserved unchanged."
+  },
+  "q023Supplemental": {
+    "evidence": "TESTER-Q023-T073-fix13-supplemental-20261205.json",
+    "evidenceSha256": "E84C142B17F48DC3EBC72BECAB9817AC873AC0B260E037FFAD6F62E46C6CE907",
+    "result": "PASS_10_OF_10",
+    "foundryCalls": 0
+  },
+  "chat68Independent": {
+    "cases": ["43", "44", "46", "57"],
+    "evidence": "TESTER-Chat68-fix13-independent-relations-20261205.json",
+    "evidenceSha256": "1B9EF349E09F120294E9C48AB7CB918D623BB37BEAEB97BB445E034EB421398C",
+    "runnerSha256": "712C37FBB585FA1EE50C8C242CAE11696DF38D86A2C598DB305828FCA7CDCA2E",
+    "result": "PASS_4_OF_4_FOCAL",
+    "expectedContentVerified": true,
+    "foundryCalls": 0,
+    "sqlOrFixtureMutation": false
+  },
+  "blockedOrHeld": {
+    "chat68Case51": "BLOCKED by Coordinator gate SIN_COINCIDENCIAS; not executed in this pass; prior fix13 HTTP 503 evidence remains historical",
+    "chat68Case52": "BLOCKED until case51 provides a synthetic selectable DEVICE reference; no inverse lookup executed",
+    "t056": "No Tester QA; pin5 smoke FAIL, awaits Development correction and new candidate + smoke API PASS",
+    "chat68Case42": "Not executed: no complete independently approved expected screen-set; historical PARTIAL retained",
+    "chat68Cases63And64": "Not executed: depend on homonym clarification/selection that is not currently demonstrated on fix13"
+  },
+  "mutations": {"sql": false, "dml": false, "load": false, "reset": false, "verify": false, "fixture": false, "api": false, "angular": false},
+  "personalDataOrSecretsPersisted": false,
+  "overallT073": "PARTIAL: 56/60 base formulations and 10/10 supplement passed; four device formulations held",
+  "globalSpec006Qa": "NOT_PASSED"
+}

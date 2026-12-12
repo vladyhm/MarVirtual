@@ -1,0 +1,393 @@
+{
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "HISTORY_ALLOWED",
+    "loginStatus": 200,
+    "historyStatus": 200
+  },
+  "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+  "clientViewNonce": "37284e9d-5086-4e15-aa53-280d99326f98",
+  "syntheticName": "T033 Application visual 565cb121",
+  "openRequest": {
+    "status": "SENT",
+    "flowKind": "APPLICATION_REGISTRATION",
+    "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+    "clientGeneratedRequestId": "9b15748d-892c-4bc8-a267-718fc1fb58b3"
+  },
+  "openResponse": {
+    "status": 200,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "state": "OPEN",
+    "conversationId": "467e433e-f36b-1410-89c5-007abd9c3a9b",
+    "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+    "replayed": false,
+    "errorCode": null
+  },
+  "panelOpened": true,
+  "captureEvents": [
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/view",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/capture",
+      "status": 200
+    }
+  ],
+  "nonCaptureCatalogRequests": [],
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentScrollY": 0,
+    "state": {
+      "nameAccepted": true,
+      "codePending": true
+    },
+    "panel": {
+      "rect": {
+        "x": 84,
+        "y": 340,
+        "width": 335.5,
+        "height": 615
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "timeline": {
+      "rect": {
+        "x": 134.953125,
+        "y": 420,
+        "width": 233.59375,
+        "height": 188
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "acceptedMarker": {
+      "rect": {
+        "x": 133.453125,
+        "y": 420,
+        "width": 233.59375,
+        "height": 94
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+      "borderWidth": "0px 0px 0px 1px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "pendingMarker": {
+      "rect": {
+        "x": 133.453125,
+        "y": 514,
+        "width": 88.0625,
+        "height": 94
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+      "borderWidth": "0px 0px 0px 1px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "chat": {
+      "rect": {
+        "x": 432.5,
+        "y": 411,
+        "width": 980.5,
+        "height": 480
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "chatOnly": {
+      "promptVisible": true,
+      "syntheticNameVisible": true,
+      "messageCount": 4
+    },
+    "panelDoesNotRepeatPrompt": true,
+    "panelHasName": true,
+    "panelHasCodePending": true
+  },
+  "mobilePanel": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentScrollY": 0,
+    "state": {
+      "nameAccepted": true,
+      "codePending": true
+    },
+    "panel": {
+      "rect": {
+        "x": 0,
+        "y": 417,
+        "width": 390,
+        "height": 285
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "timeline": {
+      "rect": {
+        "x": 78.203125,
+        "y": 497,
+        "width": 233.59375,
+        "height": 188
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "acceptedMarker": {
+      "rect": {
+        "x": 76.703125,
+        "y": 497,
+        "width": 233.59375,
+        "height": 94
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+      "borderWidth": "0px 0px 0px 1px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "pendingMarker": {
+      "rect": {
+        "x": 76.703125,
+        "y": 591,
+        "width": 88.0625,
+        "height": 94
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+      "borderWidth": "0px 0px 0px 1px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "chat": {
+      "rect": {
+        "x": 13,
+        "y": 838,
+        "width": 364,
+        "height": 480
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "chatOnly": {
+      "promptVisible": true,
+      "syntheticNameVisible": true,
+      "messageCount": 4
+    },
+    "panelDoesNotRepeatPrompt": true,
+    "panelHasName": true,
+    "panelHasCodePending": true
+  },
+  "mobileChat": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentScrollY": 474,
+    "state": {
+      "nameAccepted": true,
+      "codePending": true
+    },
+    "panel": {
+      "rect": {
+        "x": 0,
+        "y": -57,
+        "width": 390,
+        "height": 285
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "timeline": {
+      "rect": {
+        "x": 78.203125,
+        "y": 23,
+        "width": 233.59375,
+        "height": 188
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "acceptedMarker": {
+      "rect": {
+        "x": 76.703125,
+        "y": 23,
+        "width": 233.59375,
+        "height": 94
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+      "borderWidth": "0px 0px 0px 1px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "pendingMarker": {
+      "rect": {
+        "x": 76.703125,
+        "y": 117,
+        "width": 88.0625,
+        "height": 94
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+      "borderWidth": "0px 0px 0px 1px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "chat": {
+      "rect": {
+        "x": 13,
+        "y": 364,
+        "width": 364,
+        "height": 480
+      },
+      "color": "rgb(10, 27, 57)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderColor": "rgb(10, 27, 57)",
+      "borderWidth": "0px",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    "chatOnly": {
+      "promptVisible": true,
+      "syntheticNameVisible": true,
+      "messageCount": 4
+    },
+    "panelDoesNotRepeatPrompt": true,
+    "panelHasName": true,
+    "panelHasCodePending": true
+  },
+  "cancellation": {
+    "method": "UI_CANCEL",
+    "status": 200,
+    "state": "CANCELLED_AND_DELETED",
+    "replayed": false,
+    "panelClosed": true,
+    "syntheticNameAbsentFromChat": true
+  },
+  "errorStage": null,
+  "apiEvents": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/view",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/cancel",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/context/clear",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ]
+}

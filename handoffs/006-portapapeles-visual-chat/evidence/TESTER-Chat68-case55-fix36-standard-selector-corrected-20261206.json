@@ -1,0 +1,115 @@
+{
+  "startedAt": "2026-12-06T18:48:44.609Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "apiProxyTarget": "http://127.0.0.1:15009",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 fix36 semantic retest cases 21/22/50",
+  "candidateVersion": "fix36",
+  "candidatePackageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateTag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814C17A32D332",
+  "candidatePackagePath": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case14-fix36-20261206.tar.gz",
+  "candidateManifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "candidateSource": "Developer DEV_REPORT and runtime record; local package SHA rechecked by Tester",
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, temporary isolated profile",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "55"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset or Verify; expected values from approved synthetic test description, not fixture",
+  "candidatePackageSha256Observed": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "exactMatch": false,
+      "acceptanceChecks": {
+        "clarification": true,
+        "twoUserReferences": true,
+        "expectedUser01And02Exact": true,
+        "distinctOpaqueIds": true,
+        "apiRefsEmailOnly": false,
+        "selectedIdsPreserved": true,
+        "cardsAndInsertionsEmailOnly": true,
+        "noSendEitherSelection": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "DB773BBB7330021D9E087C167A68FC2602CDC2A1AAFB45EFA6FFF7499A5A580C",
+      "selectableUi": {
+        "expectedEmailRefsPresent": true,
+        "distinctApiIds": true,
+        "first": {
+          "found": true,
+          "idOpaque": true,
+          "idMatchesReference": true,
+          "boxIdMatchesReference": true,
+          "cardEmailOnly": true,
+          "clipboardBoxEmailOnly": true,
+          "insertedEmailOnly": true,
+          "expectedInsertionMatch": true,
+          "noChatRequest": true
+        },
+        "second": {
+          "found": true,
+          "idOpaque": true,
+          "idMatchesReference": true,
+          "boxIdMatchesReference": true,
+          "cardEmailOnly": true,
+          "clipboardBoxEmailOnly": true,
+          "insertedEmailOnly": true,
+          "expectedInsertionMatch": true,
+          "noChatRequest": true
+        },
+        "noExtraChatRequests": true
+      },
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "case57Selections": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "DA230321EC0F78219A77291F08DAA170800F6DC40A92F45BD6818E529D987439",
+      "structuredReferenceCount": 2,
+      "rawEmailFoundInCapture": true,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "FAIL",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX36_CHAT68_FOCAL_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T18:48:59.339Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

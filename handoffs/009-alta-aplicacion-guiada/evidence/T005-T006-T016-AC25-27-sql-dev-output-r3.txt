@@ -1,0 +1,20 @@
+﻿FixtureScope|AppExpireRequest|AppDraftCode
+------------|----------------|------------
+OWNED_FIXTURE_IDS|5957DC19-6BC0-403A-917E-98ECF1951F62|S9TADFBCADC205D471B92F1E0C56DC55EDF
+FixtureScope|AppOpenCancelRequest
+------------|--------------------
+OWNED_FIXTURE_IDS|1B03AE6E-D223-4E43-BA22-F99969AA9919
+FixtureScope|CompanyExpireRequest|CompanyDraftCode
+------------|--------------------|----------------
+OWNED_FIXTURE_IDS|14B0D720-E41F-48DD-8A27-D9C6924CEEAF|S9C146EC4D08EF5455D8EA77D73366A9E73
+ConversationId|ViewId|OperationId|Revision|State|Code|Name|CodeErrorCode|NameErrorCode|ExpiresAtUtc|CompanyId|ResultCode|ResultName|Replayed|IsCurrent
+--------------|------|-----------|--------|-----|----|----|-------------|-------------|------------|---------|----------|----------|--------|---------
+DA7D433E-F36B-1410-89C5-007ABD9C3A9B|5EDD343A-63FC-4E0B-B9DC-D7BF76E387E0|08E0F217-7B68-4D4F-B36C-D94F55D7A505|1|CAPTURING|NULL|SPEC009 synthetic company EBB9179F-9A7F-4A18-8B13-A247FBCAE4CC|FIELD_REQUIRED|NULL|2026-12-02 00:00:00.0000000|NULL|NULL|NULL|0|1
+ConversationId|ViewId|OperationId|Revision|State|Code|Name|CodeErrorCode|NameErrorCode|ExpiresAtUtc|CompanyId|ResultCode|ResultName|Replayed|IsCurrent
+--------------|------|-----------|--------|-----|----|----|-------------|-------------|------------|---------|----------|----------|--------|---------
+DA7D433E-F36B-1410-89C5-007ABD9C3A9B|5EDD343A-63FC-4E0B-B9DC-D7BF76E387E0|08E0F217-7B68-4D4F-B36C-D94F55D7A505|2|READY|S9C146EC4D08EF5455D8EA77D73366A9E73|SPEC009 synthetic company EBB9179F-9A7F-4A18-8B13-A247FBCAE4CC|NULL|NULL|2026-12-02 00:00:00.0000000|NULL|NULL|NULL|0|1
+ConversationId|ViewId|OperationId|Revision|State|Code|Name|CodeErrorCode|NameErrorCode|ExpiresAtUtc|CompanyId|ResultCode|ResultName|Replayed|IsCurrent
+--------------|------|-----------|--------|-----|----|----|-------------|-------------|------------|---------|----------|----------|--------|---------
+DA7D433E-F36B-1410-89C5-007ABD9C3A9B|5EDD343A-63FC-4E0B-B9DC-D7BF76E387E0|08E0F217-7B68-4D4F-B36C-D94F55D7A505|2|READY|S9C146EC4D08EF5455D8EA77D73366A9E73|SPEC009 synthetic company EBB9179F-9A7F-4A18-8B13-A247FBCAE4CC|NULL|NULL|2026-12-02 00:00:00.0000000|NULL|NULL|NULL|0|1
+Msg 3930, Level 16, State 1, Server MSSQLSERVER, Procedure MARVIRTUAL.Chat_CompanyRegistration, Line 32
+The current transaction cannot be committed and cannot support operations that write to the log file. Roll back the transaction.

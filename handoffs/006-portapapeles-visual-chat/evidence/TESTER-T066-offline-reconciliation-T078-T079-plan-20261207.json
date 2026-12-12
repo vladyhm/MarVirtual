@@ -1,0 +1,571 @@
+{
+  "recordType": "TESTER_OFFLINE_RECONCILIATION_AND_QA_PLAN",
+  "date": "2026-12-07 America/Mexico_City",
+  "spec": "SPEC006",
+  "candidateReview": {
+    "candidate": "fix36 historical evidence only",
+    "packageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "scope": "No evidence transferred to fix65 or current candidate."
+  },
+  "sourceFiles": {
+    "TESTER-Q022-fix36-application-screen-rtl-20261206.json": "4CD7B5D71A69307066E4DB86C5A6143D1FB18333742CE5B3483C425E3B133E70",
+    "TESTER-Q022-fix36-company-application-rtl-20261206.json": "07F7436EB5A054363165AE0500EDFD9BA8568D17FA34A78172926897C9521821",
+    "TESTER-Q022-fix36-focused-20261206.json": "694D06BF4417B54470B77D7CFA2C8AB5556C0951FC6494251AE93AC03ED8E7C1",
+    "TESTER-Q022-fix36-focused-continuation-20261206.json": "C082FD2EB3419A781068F228663112A61C639EEFAC0315755E36EB9B0139D6F9",
+    "TESTER-Q022-fix36-full-20261206.json": "0FF00164484ACDF96EAAEF3F1823D9153B6B861BC913E245473AF3F450735EA5",
+    "TESTER-Q022-fix36-global-device-20261206.json": "85DEA86F7DA982E34AE6CBAE2714D95227E97E4B92EED37A0D43AD0D6E4A602E",
+    "TESTER-Q022-fix36-rel-application-screen-ltr-20261206.json": "1D6DFE909E0BF4CBCE73EFEA8120F15D664EB35616DD7FF0001B8279C5359B6A",
+    "TESTER-Q022-fix36-rel-application-user-ltr-20261206.json": "7882C3AFBFCB2220CB7F589072DE5A90E9DDAF4A01EDBADB5C1474B4EA3AF983",
+    "TESTER-Q022-fix36-rel-application-user-rtl-20261206.json": "153FED4C8CF00B778E556DA7D96B023D0C4AE69C14D22361F722C87CB4043F28",
+    "TESTER-Q022-fix36-rel-company-application-ltr-20261206.json": "994D4816052938E1BBC3BD51B8C2F32AC4F1B2BA752D8942FBE0E73EEBC80EB9",
+    "TESTER-Q022-fix36-rel-role-user-rtl-20261206.json": "712AB7B84FB6F9EED8EA18136A84665346DB4C4742C54EB49FA7ECE0100C2198",
+    "TESTER-Q022-fix36-rel-screen-role-ltr-20261206.json": "160DA40B21DBD01D924A596C1E447285A40FA78BA8528399FCDA1499E0EEF7AA",
+    "TESTER-Q022-fix36-rel-screen-role-rtl-20261206.json": "A365ADFD2CC8AC3DCC000CE07C667480EF96134C95DEFE00472977B81229F2C6",
+    "TESTER-Q022-fix36-rel-user-device-rtl-20261206.json": "5AF6B77A74EAEF54984223FE7AE99225047E1EDD2FE8DEBFB4F9E6F2C7EDFDE3",
+    "TESTER-Q022-fix36-rel-user-visible-screens-ltr-20261206.json": "F7320DC6CE28C04FBAF3243EE2F879C667295FD5AEF0DB341A7A784A083D5339",
+    "TESTER-Q022-fix36-role-user-ltr-20261206.json": "89BDA74E11DEB59F4207AC8C1BF52EBBC7D80FCCC7EF1A976B7BD17F95C8DB43",
+    "TESTER-Q022-fix36-user-device-ltr-20261206.json": "F266B577354412E4FAA33EC21ADC5CEF5E28A3B4870FBF8F7C0CE21F11380A96",
+    "TESTER-Q022-fix36-user10-20261206.json": "CC87D59A294B470DA5575BC655061071C5732F8D240D25A8BA3D355A81D62164"
+  },
+  "sourceLimitations": {
+    "rawPromptsOrAnswersOrRowsStored": false,
+    "hmacKeyStored": false,
+    "exactSetMatchesFlagPresent": false,
+    "filterValuesPreserved": false,
+    "directionStoredInEachCase": false,
+    "agentCalls": "0 in reviewed T066 batches",
+    "httpStatus": "200 in reviewed batches",
+    "note": "HMAC equality can compare outputs across forms but cannot recover members; hiddenFilterKeys=[] does not prove explicit filter values."
+  },
+  "reviewObservationCount": 329,
+  "newQueriesExecuted": 0,
+  "families": [
+    {
+      "scope": "GLOBAL COMPANY",
+      "raw": "GLOBAL-COMPANY-01..17",
+      "expected": "Catálogo COMPANY exacto autorizado en fixture sintético; sin filtro/contexto.",
+      "observed": "HTTP 200; actual intent COMPANY vs expectedIntent COMPANY_APPLICATION; output COMPANY, count 5, Foundry 0, marker visible.",
+      "raw_proof": "No miembros ni exactSetMatches; hiddenFilterKeys=[] no demuestra filtro/value.",
+      "verdict": "PARTIAL; conserva FAIL del asertor como discrepancia del harness/oráculo, no como defecto probado."
+    },
+    {
+      "scope": "GLOBAL APPLICATION",
+      "raw": "GLOBAL-APPLICATION-01..17",
+      "expected": "Catálogo APPLICATION exacto autorizado; global, sin filtro/contexto.",
+      "observed": "HTTP 200; intent COMPANY_APPLICATION, output APPLICATION, count 11, Foundry 0; marcadores App A/B presentes.",
+      "raw_proof": "No miembros/exactSetMatches; solo flags de marcador y HMAC no reversible.",
+      "verdict": "PARTIAL; PASS bruto de categoría no prueba catálogo global exacto/intención global."
+    },
+    {
+      "scope": "GLOBAL SCREEN",
+      "raw": "GLOBAL-SCREEN-01..17",
+      "expected": "Catálogo SCREEN exacto autorizado; global, sin filtro/contexto.",
+      "observed": "HTTP 200; intent APPLICATION_SCREEN, output SCREEN, count 27, Foundry 0; marcador App A/B.",
+      "raw_proof": "No miembros/exactSetMatches; no set de pantallas ni ausencia de extras.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "GLOBAL ROLE",
+      "raw": "GLOBAL-ROLE-01..17",
+      "expected": "Catálogo ROLE exacto autorizado, incluyendo solo roles definidos; sin usuarios asignados como sustituto.",
+      "observed": "HTTP 200; ROLE_DESCRIPTION, output ROLE, count 23, Foundry 0; marcador sintético.",
+      "raw_proof": "Sin miembros ni flag exactSet; no prueba IDs/descripciones ni exclusividad.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "GLOBAL USER",
+      "raw": "GLOBAL-USER-01..10 + user10 separado; 11..17 no ejecutados",
+      "expected": "Solo usuarios sintéticos aprobados del fixture; nunca listado global de personas reales.",
+      "observed": "Diez observaciones: HTTP 200, APPLICATION_USER, USER count 60, Foundry 0, marcador sintético false y marcadores App A/B false; 11..17 no corrieron.",
+      "raw_proof": "No members; ausencia explícita de marcador sintético; identidad/set no verificables.",
+      "verdict": "BLOCKED por alcance/datos no demostrados. Sin reconsulta global."
+    },
+    {
+      "scope": "GLOBAL DEVICE",
+      "raw": "GLOBAL-DEVICE-01..17",
+      "expected": "Catálogo de registros DEVICE del fixture autorizado; exact-set, sin ampliar a datos ajenos.",
+      "observed": "HTTP 200; USER_DEVICE, DEVICE count 97, Foundry 0, marker visible.",
+      "raw_proof": "Marker=true prueba presencia de al menos un sintético, no que las 97 filas sean autorizadas/exactas. Sin miembros/exactSet.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "COMPANY_APPLICATION LTR",
+      "raw": "17 forms",
+      "expected": "Aplicaciones vinculadas al company anchor sintético; filtro CompanyQuery conservado.",
+      "observed": "HTTP 200, intent esperado, APPLICATION count 2, markers App A/B=true, Foundry 0.",
+      "raw_proof": "No anchor/filter values ni miembros; HMAC equality only supports same hashed output among forms.",
+      "verdict": "PARTIAL; exact-set/filtro no acreditados."
+    },
+    {
+      "scope": "COMPANY_APPLICATION RTL",
+      "raw": "17 forms",
+      "expected": "Companies vinculadas al application anchor; ApplicationQuery conservado.",
+      "observed": "HTTP 200, COMPANY count 2, Foundry 0.",
+      "raw_proof": "Sin exact members/filter value; no marker esperado.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "APPLICATION_SCREEN LTR",
+      "raw": "17 forms",
+      "expected": "Screens del application anchor; ApplicationQuery.",
+      "observed": "HTTP 200, SCREEN count 1, marker App A=true/App B=false, Foundry 0.",
+      "raw_proof": "Marker y hash equality no demuestran identidad/exclusividad de screen ni valor de filtro.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "APPLICATION_SCREEN RTL",
+      "raw": "17 forms",
+      "expected": "Applications del screen anchor; SubjectQuery del lado screen.",
+      "observed": "HTTP 200, APPLICATION count 1, marker App A=true, Foundry 0.",
+      "raw_proof": "Sin miembro ni filtros efectivos guardados.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "SCREEN_ROLE LTR",
+      "raw": "17 forms",
+      "expected": "Roles autorizados en screen anchor; application filter cuando aplica.",
+      "observed": "HTTP 200, ROLE count 1, marker App A=true, Foundry 0.",
+      "raw_proof": "Sin IDs/miembros ni valor de SubjectQuery/ApplicationQuery.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "SCREEN_ROLE RTL",
+      "raw": "17 forms",
+      "expected": "Screens permitidas para role anchor; app filter donde aplique.",
+      "observed": "HTTP 200, SCREEN count 1, marker App A=true, Foundry 0.",
+      "raw_proof": "Sin miembros/filtro efectivo.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "ROLE_USER LTR",
+      "raw": "17 forms",
+      "expected": "Usuarios asignados al role anchor; filtros SubjectQuery rol + app cuando aplica.",
+      "observed": "HTTP 200, USER count 1, Foundry 0, expectedMarkerVisible=false, App A/B=false; raw registra FAIL.",
+      "raw_proof": "No identidad de miembro ni filtro values; flag negativa es anomalía que no identifica cuál fila.",
+      "verdict": "PARTIAL con anomalía FAIL raw preservada; falta exact member/filter proof."
+    },
+    {
+      "scope": "ROLE_USER RTL",
+      "raw": "17 forms",
+      "expected": "Roles del user anchor y filtro de aplicación cuando aplique.",
+      "observed": "HTTP 200, ROLE count 1, marker App A=true, Foundry 0.",
+      "raw_proof": "Sin miembro exacto ni valores de filtro.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "APPLICATION_USER LTR",
+      "raw": "17 forms",
+      "expected": "Membresías directas de usuarios en app anchor; ApplicationQuery; no sustituir por ROLE_USER.",
+      "observed": "HTTP 200, USER count 2, Foundry 0, marker esperado false y App A/B=false; raw registra FAIL.",
+      "raw_proof": "Sin miembros ni valor de filtro; no prueba el set sintético de 2 USER esperado para App A.",
+      "verdict": "PARTIAL con anomalía FAIL raw preservada; exact-set pendiente."
+    },
+    {
+      "scope": "APPLICATION_USER RTL",
+      "raw": "17 forms",
+      "expected": "Apps a las que pertenece el user anchor; SubjectQuery.",
+      "observed": "HTTP 200, APPLICATION count 6, markers App A/B=true, Foundry 0.",
+      "raw_proof": "Sin lista exacta ni correo/ID/valor de SubjectQuery (raw no almacena PII).",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "USER_DEVICE LTR",
+      "raw": "17 forms",
+      "expected": "Registros de dispositivo del user anchor; SubjectQuery por usuario/valor expuesto, no PK DEVICE.",
+      "observed": "HTTP 200, DEVICE count 1, marker visible, Foundry 0.",
+      "raw_proof": "No identity/member/filter values ni exactSet.",
+      "verdict": "PARTIAL."
+    },
+    {
+      "scope": "USER_DEVICE RTL",
+      "raw": "17 forms",
+      "expected": "T066 antiguo esperaba DEVICE→USER; T071/Q023 posterior declara dirección inversa no permitida y explicación local sin consulta.",
+      "observed": "HTTP 200, clarify, zero output, Foundry 0 en fix36; test reporta FAIL vs esperado antiguo.",
+      "raw_proof": "Raw predates rule reconciliation; no request/result members.",
+      "verdict": "BLOCKED por conflicto de criterio Q022 vs Q023, no defecto confirmado ni PASS."
+    },
+    {
+      "scope": "USER_VISIBLE_SCREENS LTR",
+      "raw": "17 forms",
+      "expected": "Pantallas visibles para user anchor + app scope; solo LTR autorizada.",
+      "observed": "HTTP 200 clarify, no items, Foundry 0, marker false, hiddenFilterKeys=[].",
+      "raw_proof": "No query/output members ni scope/filter values; cannot distinguish no anchor vs resolver miss.",
+      "verdict": "BLOCKED/PARTIAL: operación no demostrada; falta expected anchor scope evidence."
+    },
+    {
+      "scope": "Chat68 19",
+      "raw": "No case-specific T066 row",
+      "expected": "Exactamente HINEBA, HINEBAAPP, SPEC006CHAT68QA App A, SPEC006CHAT68QA App B para company HINEBA.",
+      "observed": "El raw T066 general no contiene prompt/answer/miembros; criterio aprobado manualmente PO en otro dictamen.",
+      "raw_proof": "No per-case exactSetMatches, status/filter/Foundry. Prior offline TEST-006-139 BLOCKED.",
+      "verdict": "BLOCKED como QA exact-set; la aceptación manual PO existe por separado."
+    },
+    {
+      "scope": "Chat68 20",
+      "raw": "No case-specific T066 row",
+      "expected": "Exactamente HINADMIN, HINVENTAS, SPEC006CHAT68QA_ADMIN definidos para app HINEBA; no user assignments.",
+      "observed": "El raw T066 general no contiene prompt/answer/miembros ni vínculo role-user.",
+      "raw_proof": "No exactSetMatches, app filter, status/Foundry ni prueba sin asignaciones. Prior offline TEST-006-139 BLOCKED.",
+      "verdict": "BLOCKED como QA exact-set; la aceptación manual PO existe por separado."
+    }
+  ],
+  "cases19and20ManualAcceptanceSeparate": true,
+  "t078": {
+    "state": "BLOCKED_PENDING_DEVELOPMENT_GATE",
+    "scenarios": [
+      {
+        "n": 1,
+        "prompt": "Busca al usuario {NOMBRE_SINTÉTICO}",
+        "box": "Usuarios",
+        "typeDirection": "búsqueda directa Name",
+        "control": "Name coincide; UserName no",
+        "filter": "filtro sintético aprobado cuando aplique",
+        "expected": "un ID USER único; sin aclarar; Foundry=0"
+      },
+      {
+        "n": 2,
+        "prompt": "Tráeme el usuario de {NOMBRE_SINTÉTICO}",
+        "box": "Usuarios",
+        "typeDirection": "búsqueda directa Name",
+        "control": "mismo sujeto que escenario1",
+        "filter": "mismo filtro",
+        "expected": "mismo ID/result set"
+      },
+      {
+        "n": 3,
+        "prompt": "Traime el usuario {NOMBRE_SINTÉTICO}",
+        "box": "Usuarios",
+        "typeDirection": "búsqueda directa Name",
+        "control": "mismo sujeto que escenario1",
+        "filter": "mismo filtro",
+        "expected": "mismo ID/result set"
+      },
+      {
+        "n": 4,
+        "prompt": "Tráeme usuarios",
+        "box": "Usuarios",
+        "typeDirection": "listado plural sin término",
+        "control": "plural sin término",
+        "filter": "global sintético restringido",
+        "expected": "comportamiento existente no reinterpretado como búsqueda directa"
+      },
+      {
+        "n": 5,
+        "prompt": "Busca al usuario {NOMBRE_SOLO}",
+        "box": "Usuarios",
+        "typeDirection": "búsqueda directa Name",
+        "control": "solo Name coincide",
+        "filter": "sin filtro salvo expected sintético",
+        "expected": "una coincidencia; Foundry=0"
+      },
+      {
+        "n": 6,
+        "prompt": "Busca al usuario {USERNAME_SOLO}",
+        "box": "Usuarios",
+        "typeDirection": "búsqueda directa UserName",
+        "control": "solo UserName coincide",
+        "filter": "sin filtro salvo expected sintético",
+        "expected": "una coincidencia; Foundry=0"
+      },
+      {
+        "n": 7,
+        "prompt": "Busca al usuario {TÉRMINO_EN_AMBOS_CAMPOS}",
+        "box": "Usuarios",
+        "typeDirection": "búsqueda directa identidad única",
+        "control": "Name y UserName del mismo ID",
+        "filter": "sin filtro",
+        "expected": "count=1 por ID, Foundry=0"
+      },
+      {
+        "n": 8,
+        "prompt": "Busca al usuario {TÉRMINO_HOMÓNIMO}",
+        "box": "Usuarios",
+        "typeDirection": "búsqueda directa ambigua",
+        "control": "dos IDs sintéticos distintos",
+        "filter": "filtro sintético aprobado",
+        "expected": "aclaración mínima entre ambos, no listado global"
+      },
+      {
+        "n": 9,
+        "prompt": "Busca al usuario {TÉRMINO_SIN_COINCIDENCIA}",
+        "box": "Usuarios",
+        "typeDirection": "directa no-match",
+        "control": "query exitosa con cero filas",
+        "filter": "filtro sintético aprobado",
+        "expected": "no-match, HTTP distinto a error; Foundry=0"
+      },
+      {
+        "n": 10,
+        "prompt": "Mismo patrón de búsqueda con fallo técnico inducido en harness autorizado",
+        "box": "Usuarios",
+        "typeDirection": "directa/error control",
+        "control": "fallo técnico",
+        "filter": "igual a caso9",
+        "expected": "error, no presentarlo como cero coincidencias"
+      },
+      {
+        "n": 11,
+        "prompt": "Busca al ussuario {ALIAS_SINTÉTICO} en {APP_SINTÉTICA}",
+        "box": "Usuarios",
+        "typeDirection": "typo ussuario; posible v5/retry",
+        "control": "consulta directa sin typo con mismo sujeto/filtro",
+        "filter": "app sintética exacta preservada",
+        "expected": "token corregido, sujeto/filtro preservados, v5 una llamada/retry catálogo máximo1, Foundry según T078 aprobado"
+      },
+      {
+        "n": 12,
+        "prompt": "Busca al ususario {ALIAS_SINTÉTICO} en {APP_SINTÉTICA}",
+        "box": "Usuarios",
+        "typeDirection": "typo ususario; posible v5/retry",
+        "control": "consulta directa sin typo con mismo sujeto/filtro",
+        "filter": "app sintética exacta preservada",
+        "expected": "igual al caso11; como máximo una llamada y retry de catálogo"
+      },
+      {
+        "n": 13,
+        "prompt": "Busca al usuario {NOMBRE_COMPLETO_SINTÉTICO}",
+        "box": "Usuarios",
+        "typeDirection": "directa nombre completo",
+        "control": "misma identidad sintética",
+        "filter": "filtro sintético aprobado",
+        "expected": "USER exacto único, Foundry=0"
+      },
+      {
+        "n": 14,
+        "prompt": "Busca al usuario {APELLIDO_SINTÉTICO} en {APP_SINTÉTICA}",
+        "box": "Usuarios",
+        "typeDirection": "directa apellido+filtro",
+        "control": "misma persona de escenario13",
+        "filter": "app exacta conservada",
+        "expected": "misma identidad/result set; Foundry=0"
+      },
+      {
+        "n": 15,
+        "prompt": "Busca al usuario {TÉRMINO_SINTÉTICO} en {APP_SINTÉTICA}",
+        "box": "Usuarios",
+        "typeDirection": "control directo filtrado/global limitado",
+        "control": "identidad sintética aprobada",
+        "filter": "app sintética exacta",
+        "expected": "fixture-only exact set"
+      },
+      {
+        "n": 16,
+        "prompt": "Validar DOM del resultado de los escenarios anteriores",
+        "box": "Usuarios",
+        "typeDirection": "render/visible response",
+        "control": "texto answer vs párrafo dedicado",
+        "filter": "igual a cada escenario",
+        "expected": "sin placeholder final; resultado/aclaración/error real visible"
+      }
+    ],
+    "requestCount": "15 functional submits plus DOM checks (scenario16 is observation, not a new request); exact synthetic values required from Development."
+  },
+  "t079": {
+    "state": "BLOCKED_PENDING_DEVELOPMENT_GATE",
+    "forms22": [
+      "Tráeme {entidad}",
+      "Traime {entidad}",
+      "Dame {entidad}",
+      "Dime {entidad}",
+      "Pásame {entidad}",
+      "Muéstrame {entidad}",
+      "Enséñame {entidad}",
+      "Lístame {entidad}",
+      "Enumérame {entidad}",
+      "Quiero ver {entidad}",
+      "¿Qué {entidad} tenemos?",
+      "¿Cuáles son {entidad}?",
+      "¿Con qué {entidad} contamos?",
+      "Lista de {entidad}",
+      "Catálogo de {entidad}",
+      "{entidad} disponibles",
+      "{alias_plural}",
+      "Busca {entidad}",
+      "Búscame {entidad}",
+      "Buscame {entidad}",
+      "Encuentra {entidad}",
+      "Localiza {entidad}"
+    ],
+    "baseForms17": [
+      "Tráeme {entidad}",
+      "Traime {entidad}",
+      "Dame {entidad}",
+      "Dime {entidad}",
+      "Pásame {entidad}",
+      "Muéstrame {entidad}",
+      "Enséñame {entidad}",
+      "Lístame {entidad}",
+      "Enumérame {entidad}",
+      "Quiero ver {entidad}",
+      "¿Qué {entidad} tenemos?",
+      "¿Cuáles son {entidad}?",
+      "¿Con qué {entidad} contamos?",
+      "Lista de {entidad}",
+      "Catálogo de {entidad}",
+      "{entidad} disponibles",
+      "{alias_plural}"
+    ],
+    "added5": [
+      "Busca {entidad}",
+      "Búscame {entidad}",
+      "Buscame {entidad}",
+      "Encuentra {entidad}",
+      "Localiza {entidad}"
+    ],
+    "boxes": [
+      "Compañías",
+      "Aplicaciones",
+      "Pantallas",
+      "Roles",
+      "Usuarios sintéticos",
+      "Dispositivos sintéticos"
+    ],
+    "operationDirections": [
+      [
+        "GLOBAL COMPANY",
+        "COMPANY/global",
+        "sin filtro"
+      ],
+      [
+        "GLOBAL APPLICATION",
+        "APPLICATION/global",
+        "sin filtro"
+      ],
+      [
+        "GLOBAL SCREEN",
+        "SCREEN/global",
+        "sin filtro"
+      ],
+      [
+        "GLOBAL ROLE",
+        "ROLE/global",
+        "sin filtro"
+      ],
+      [
+        "GLOBAL USER",
+        "USER/global sintético solamente",
+        "ninguno; nunca listar personas reales"
+      ],
+      [
+        "GLOBAL DEVICE",
+        "DEVICE/registro global autorizado",
+        "ninguno"
+      ],
+      [
+        "COMPANY_APPLICATION LTR",
+        "APPLICATION result ← COMPANY anchor",
+        "CompanyQuery exacto"
+      ],
+      [
+        "COMPANY_APPLICATION RTL",
+        "COMPANY result ← APPLICATION anchor",
+        "ApplicationQuery exacto"
+      ],
+      [
+        "APPLICATION_SCREEN LTR",
+        "SCREEN result ← APPLICATION anchor",
+        "ApplicationQuery exacto"
+      ],
+      [
+        "APPLICATION_SCREEN RTL",
+        "APPLICATION result ← SCREEN anchor",
+        "SubjectQuery del lado SCREEN"
+      ],
+      [
+        "SCREEN_ROLE LTR",
+        "ROLE result ← SCREEN anchor",
+        "SubjectQuery screen + ApplicationQuery cuando aplique"
+      ],
+      [
+        "SCREEN_ROLE RTL",
+        "SCREEN result ← ROLE anchor",
+        "SubjectQuery role + ApplicationQuery cuando aplique"
+      ],
+      [
+        "ROLE_USER LTR",
+        "USER result ← ROLE anchor",
+        "SubjectQuery role + ApplicationQuery cuando aplique"
+      ],
+      [
+        "ROLE_USER RTL",
+        "ROLE result ← USER anchor",
+        "SubjectQuery user + ApplicationQuery"
+      ],
+      [
+        "APPLICATION_USER LTR",
+        "USER result ← APPLICATION anchor",
+        "ApplicationQuery"
+      ],
+      [
+        "APPLICATION_USER RTL",
+        "APPLICATION result ← USER anchor",
+        "SubjectQuery user"
+      ],
+      [
+        "USER_DEVICE LTR",
+        "DEVICE result ← USER anchor",
+        "SubjectQuery user/valor expuesto"
+      ],
+      [
+        "USER_DEVICE RTL",
+        "NO APLICA: dirección no permitida por regla Q023/T071 posterior",
+        "Ninguno; explicación local, Foundry=0"
+      ],
+      [
+        "USER_VISIBLE_SCREENS LTR",
+        "SCREEN result ← USER anchor",
+        "SubjectQuery user + ApplicationQuery"
+      ]
+    ],
+    "plannedRows": "418 core decisions (22 forms × 19 global/directed categories); 3 specific TURNNO formulations + 1 synthetic positive control = 422 planned checks before documented semantic NO APLICA rows. This is a plan count, not executions.",
+    "turnno": [
+      {
+        "prompt": "¿Qué pantallas tiene TURNNO?",
+        "box": "Pantallas",
+        "typeDirection": "APPLICATION_SCREEN LTR",
+        "control": "positive synthetic application with screens",
+        "filter": "TURNNO",
+        "expected": "authorized empty or listed set as T079 oracle; Foundry=0"
+      },
+      {
+        "prompt": "traime las pantallas de TURNNO",
+        "box": "Pantallas",
+        "typeDirection": "APPLICATION_SCREEN LTR",
+        "control": "same as prior",
+        "filter": "TURNNO",
+        "expected": "same as canonical; Foundry=0"
+      },
+      {
+        "prompt": "dime las pantallas de TURNNO",
+        "box": "Pantallas",
+        "typeDirection": "APPLICATION_SCREEN LTR",
+        "control": "same as prior",
+        "filter": "TURNNO",
+        "expected": "same as canonical; Foundry=0"
+      }
+    ],
+    "positiveControl": "¿Qué pantallas tiene {APP_SINTÉTICA_CON_PANTALLAS}? expected exact synthetic screen set; Foundry=0",
+    "dataPrereq": "Development must provide a non-sensitive exact synthetic anchor/set matrix for every applicable family/direction and a per-case expected output before QA; no shared-fixture edits."
+  },
+  "t056": {
+    "state": "BLOCKED_PENDING_FIX65_IDENTITY_AND_POSTDEPLOY_SMOKE",
+    "candidate": "fix65 package noted by Development as C633…2451; full hash not present in handoff available to Tester here. Pull 126/126 source files and source hashes matching establish source equivalence, not active container/image. State returns Swagger only.",
+    "requiredGate": "full package SHA + manifest/image/tag and deployment record tied to active DEV, plus post-deploy Development smoke PASS on same candidate. Then one synthetic Angular request with correlation matching v5 effective version, typo correction and term/filter preservation (booleans/hash only), Foundry count, retry accepted, actual result and visible dedicated paragraph. If UI lacks version/retry telemetry, Developer provides temporary allowlisted booleans plus correlation ID, no content/PII; no query before gate."
+  },
+  "readiness": {
+    "t066FurtherRequests": 0,
+    "t078PlannedFunctionalSubmits": 15,
+    "t079PlannedChecks": 422,
+    "t056PlannedRequestsAfterGate": 1,
+    "blockedByDataOrDecision": [
+      "T066 19 exact app membership",
+      "T066 20 exact role membership and no assignment",
+      "global USER fixture-only scope and forms11–17",
+      "USER_DEVICE RTL direction conflict Q022 vs Q023/T071",
+      "multiple relation/global exact sets have no preserved output membership/filter value",
+      "T078/T079 synthetic matrix exact anchor/result identities from Development"
+    ],
+    "evidenceOnlyCount": 329,
+    "qaQueriesExecutedThisUpdate": 0
+  }
+}

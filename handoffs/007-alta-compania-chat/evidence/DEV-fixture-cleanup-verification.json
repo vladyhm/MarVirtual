@@ -1,0 +1,54 @@
+{
+  "Producer": "Developer",
+  "RecordedAt": "2026-12-07T22:23:20.9065012-06:00",
+  "TimeZone": "America/Mexico_City",
+  "LocalDbOnly": true,
+  "Databases": [
+    {
+      "Database": "FaroSpec007_34332a3d33a64db38f690622b65e14aa",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    },
+    {
+      "Database": "FaroSpec007_6ac52d0ef6104797a4e18308ece2cc9d",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    },
+    {
+      "Database": "FaroSpec007_9b2198cf3f6e43e7b13b3fe7982a2e29",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    },
+    {
+      "Database": "FaroSpec007_b2167ca404d94c43a07569e1073c9b2b",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    },
+    {
+      "Database": "FaroSpec007_00171967cecd4e388a1d6767a4ba00b1",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    },
+    {
+      "Database": "FaroSpec007_f326e8061d254295b5da0a44ba3add86",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    },
+    {
+      "Database": "FaroSpec007_652f9aeedf904987a4e3abf41a603234",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    },
+    {
+      "Database": "FaroSpec007_14aa9a48cc0f4e9a800e442e5ab16a35",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    },
+    {
+      "Database": "FaroSpec007_2869946855cd4a9e842fb00a3c655c24",
+      "Exists": 0,
+      "OriginalReportRemoved": true
+    }
+  ],
+  "Remaining": 0
+}

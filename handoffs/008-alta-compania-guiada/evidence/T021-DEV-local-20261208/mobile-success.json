@@ -1,0 +1,21 @@
+{
+  "environment": "Angular AccessAdminPage + SPEC008 T021 synthetic-only harness; no DEV/API/SQL/SECRET",
+  "state": "success",
+  "route": "/administracion-accesos",
+  "viewport": {
+    "width": 607,
+    "height": 1312
+  },
+  "alertCount": 1,
+  "alertClasses": [
+    "alert py-2 px-3 mb-0 alert-success"
+  ],
+  "roles": [
+    "alert"
+  ],
+  "text": [
+    "Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen"
+  ],
+  "duplicateLeftAlertCount": 0,
+  "entitiesVisible": true
+}

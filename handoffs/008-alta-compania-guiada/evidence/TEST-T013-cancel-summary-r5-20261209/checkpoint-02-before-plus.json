@@ -1,0 +1,12 @@
+{
+  "stage": "before-plus",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [],
+  "checks": {
+    "freshChatEmpty": true
+  }
+}

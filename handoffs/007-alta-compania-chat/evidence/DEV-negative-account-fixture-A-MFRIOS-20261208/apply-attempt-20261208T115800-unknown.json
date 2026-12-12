@@ -1,0 +1,16 @@
+{
+  "productor": "Developer",
+  "alias": "A-MFRIOS",
+  "approval": "PO-007-DEV-026",
+  "mode": "Apply",
+  "status": "APPLY_OUTCOME_UNKNOWN",
+  "runnerExitCode": 1,
+  "safeErrorCategory": "CLEANUP_SERIALIZATION_ERROR_PSCUSTOMOBJECT_CLEAR",
+  "rowsChanged": null,
+  "membershipCount": null,
+  "applicationRoleCount": null,
+  "manifestExists": false,
+  "credentialsEmitted": false,
+  "identityValuesEmitted": false,
+  "nextAction": "Read-only database Preview before any Apply retry"
+}

@@ -1,0 +1,125 @@
+{
+  "startedAt": "2026-12-05T22:06:35.556Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→proxy→Mantarraya DEV fix27; Chat68 case55 Q-011-only",
+  "candidatePackageSha256": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+      "queryHmac": "C758496F6E7DE1622F4825F5612B77BC12FB535BC3CF76D286F6E0259272E4BD",
+      "selectableUi": {
+        "count": 2,
+        "allUser": true,
+        "allKeyboard": true,
+        "distinctIds": true,
+        "fixture01": true,
+        "fixture02": true,
+        "syntheticEmailsOnly": true,
+        "firstSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true,
+          "cardEmailOnly": true,
+          "matchEmailOnly": true,
+          "insertedHasUsername": false
+        },
+        "secondSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true,
+          "cardEmailOnly": true,
+          "matchEmailOnly": true,
+          "insertedHasUsername": false
+        },
+        "boxReplacement": {
+          "oneUserBox": true,
+          "showsSecond": true,
+          "doesNotShowFirst": true
+        },
+        "zeroExtraChatRequests": true,
+        "followups": []
+      },
+      "q011UserDisplayInsertion": {
+        "unexpectedEmailPresent": false,
+        "structuredDisplayEmailOnly": true,
+        "structuredInsertionEmailOnly": true,
+        "user01CardEmailOnly": true,
+        "user01MatchEmailOnly": true,
+        "user01InsertedHasUsername": false,
+        "user02CardEmailOnly": true,
+        "user02MatchEmailOnly": true,
+        "user02InsertedHasUsername": false,
+        "followups": []
+      },
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "984A097C58A233CF385B8A9C14083FFA966B8518C8F121273651856FD1A452E7",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "6CF32B2339DAC3018DE05AFF6CFFB62F69A54B77A0BA29A2CEA5009890E1D05B"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "AE21820E71AAD82D2575F104AF408CA5C04797C05847306D6A6CAF5A45D5405C"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected clarification and no-send selection; Q-011 also requires USER card and insertion to show email only."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "CASE55_PASS",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T22:06:38.891Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

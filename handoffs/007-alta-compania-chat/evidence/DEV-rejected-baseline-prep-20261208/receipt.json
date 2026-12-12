@@ -1,0 +1,29 @@
+{
+  "RecordedAt": "2026-12-08T01:55:21.6847541-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Sources": [
+    {
+      "Path": "specs/007-alta-compania-chat/tests/Assert-Spec007DevRejectedFixtureBaseline.ps1",
+      "SHA256": "418D9A58F126BC624742152670743570B69D918FA733B6E31B0BD333504D4CA9"
+    },
+    {
+      "Path": "specs/007-alta-compania-chat/tests/Assert-Spec007DevResetBaselineGeneric.ps1",
+      "SHA256": "268D5546657D17BA8E362F2B2A88DAA82A1079D7A5D1B840140CC207190BA2FB"
+    },
+    {
+      "Path": "specs/007-alta-compania-chat/tests/Invoke-Spec007DevRace.ps1",
+      "SHA256": "1EC4D3E60A0FE9A3EFCC169B88DA177E4EA17E1E35ABEC5A82E2A75192FDAF1E"
+    },
+    {
+      "Path": "specs/007-alta-compania-chat/tests/Spec007DevRace.Core.ps1",
+      "SHA256": "BE9F42B08C2D83D7F607F1D9069979662E62D491514FFB2B969B30FB6EC77DCF"
+    }
+  ],
+  "ManifestNegativeGuards": 22,
+  "SelfTest": "PASS",
+  "SelfTestToolChunk": "92ddaf",
+  "PreparationOnly": true,
+  "SecretRead": false,
+  "SqlOpened": false,
+  "ApiCalled": false
+}

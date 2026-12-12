@@ -1,0 +1,49 @@
+{
+  "task": "T019 / AC-010-05 — límites y conservación; selector previo ya verificado; sin Confirm",
+  "observedAt": "2026-12-11T19:38:06.632Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "stage": "CODE_81_INVALID",
+  "outcome": "PARTIAL",
+  "openStatus": 200,
+  "selector": {
+    "noResults": null,
+    "ambiguous": null,
+    "unique": {
+      "resultCount": 2,
+      "exactMatchCount": 1
+    },
+    "noAutoSelect": null,
+    "labels": []
+  },
+  "invalid": {
+    "code81": {
+      "correctionMessage": false,
+      "captureCalls": 1,
+      "applicationRetained": true
+    },
+    "route201": null,
+    "title121": null
+  },
+  "accepted": {
+    "code80": null,
+    "route200": null,
+    "title120": null,
+    "sortOrderOmitted": null,
+    "reviewSummary": null
+  },
+  "generalChatRequestsDuringCapture": 0,
+  "captureStatusCodes": [
+    200
+  ],
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED",
+  "operationIdMatch": true,
+  "postcheck": "PASS_FOCAL",
+  "noConfirm": true,
+  "errorCode": "CODE_81_VALIDATION_FAILED"
+}

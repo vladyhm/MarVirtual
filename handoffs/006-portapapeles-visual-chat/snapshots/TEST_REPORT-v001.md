@@ -1,0 +1,46 @@
+# Reporte Tester independiente — SPEC 006
+
+- **SPEC / bloque / ejecución QA:** SPEC 006 · preprueba sintética de arranque solicitada por PO · TEST-006-001 / retest TEST-006-002.
+- **Nivel:** L3.
+- **Autor / última ejecución / zona:** Tester · 2026-12-02T16:55:45-06:00 · America/Mexico_City.
+- **Autorización / HMS:** `PO-006-DEV-001`; asignación preliminar `COORD-006-004` en `EXECUTIONS.md`; alcance limitado al runner Angular sintético, antes de la puerta formal.
+- **DEV_REPORT / criterios revisados:** `DEV_REPORT.md`; matriz `specs/006-portapapeles-visual-chat/tests/test-plan.md`; runner `MarVirtualWeb/scripts/spec006-clipboard-smoke.mjs`; fixture `MarVirtualWeb/src/test-harness/spec006/main.ts`.
+- **Estado Git:** raíz `D:/Proyectos/MarVirtualPlatform`; rama `main`; HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; árbol con cambios previos. Para `D:\Proyectos\API_dev`, Git `NO_DISPONIBLE` según DEV_REPORT.
+- **Candidato de integración/API:** `NO_VERIFICABLE`; no hubo paquete/imagen/API DEV ni prueba HTTP.
+
+## Preprueba de arranque — separada de la puerta IN_QA
+
+- **Entorno/dispositivo:** proceso aislado local del Tester; Microsoft Edge headless, perfil temporal nuevo. No se usó el navegador ni una sesión del PO.
+- **Servidor:** Angular `spec006-harness` en loopback; datos sintéticos; dominios `fonts.googleapis.com` y `fonts.gstatic.com` bloqueados.
+- **Fixture/reset:** `SyntheticAccessAdminChatService` y `SyntheticAuthSessionService`; nuevas instancias de servidor/navegador/perfil al ejecutar el comando. No representa usuarios/roles ni acceso de API real.
+- **Referencias:** Figma y fuentes revisadas en SDD/DEV_REPORT; sin cotejo visual/computed en esta ejecución.
+- **Comando ejecutado desde `MarVirtualWeb/`:**
+
+```powershell
+$env:SPEC006_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-angular-smoke.json'
+node scripts/spec006-clipboard-smoke.mjs
+```
+
+- **Primer intento:** `FAIL`, exit code 1. Las nueve aserciones funcionales alcanzaron PASS (cajas vacías, lista→selección→caja, reemplazo, seis tipos, homónimos, inserción conservando borrador sin enviar, salida, recarga y logout); al borrar el perfil, Edge aún bloqueaba `es-ES-3-0.bdic` y Node terminó con `EBUSY`. Evidencia cruda `evidence/TESTER-angular-smoke.json` se conserva junto con este resultado.
+- **Hallazgo/corrección:** Development recibió el defecto, esperó el cierre del árbol Edge/Angular antes de borrar el perfil y movió la escritura del JSON después de la limpieza. No hubo cambios del Tester al código.
+- **Retest independiente 1:** `PASS`, exit code 0, 9/9 assertions y limpieza completa; evidencia `evidence/TESTER-angular-smoke-retest.json`. No se reutilizó el JSON de Development.
+- **Retest independiente 2:** tras agregar la comprobación explícita de logout y reentrada, `PASS`, exit code 0, 9/9 assertions y limpieza completa; verifica que las seis cajas están vacías tras abrir de nuevo el chat. Evidencia más reciente `evidence/TESTER-angular-smoke-retest-02.json`.
+- **Acuse CT-006-26 / IN_QA:** `BLOCKED`. No se verificó candidato inmutable con build/SHA/URL, acceso real a rol/canal, manifiesto/fixture integral ni referencias visuales. Esta preprueba anterior a READY_FOR_QA no equivale al acuse contractual.
+
+## Resultados propios y límites
+
+| Comprobación | Resultado | Evidencia / productor | Límite |
+|---|---|---|---|
+| Arranque Angular aislado y render inicial | PASS | Ejecución Tester; `evidence/TESTER-angular-smoke.json` | Workspace local, no candidato inmutable. |
+| Lista→selección→caja; reemplazo; seis cajas; homónimos | PASS | Retest independiente; `evidence/TESTER-angular-smoke-retest.json` | Datos sintéticos del harness, sin backend/autorización real. |
+| Inserción en borrador conservado sin enviar | PASS | Valor final y contador de mensajes comprobados en Edge en el retest | Sólo cursor final; no rango, límite ni fallback de cursor ausente. |
+| Limpieza al salir, recargar y cerrar sesión | PASS | Retest más reciente: navegación fuera/dentro, reload y logout seguido de nueva entrada | No prueba historial de API ni storage/request con inspección de red completa. |
+| Terminación y retiro de perfil temporal | PASS en ambos retests; FAIL en primer intento | Tres ejecuciones propias; primera `EBUSY`, dos retests exit code 0 | El arreglo fue realizado por Development y comprobado independientemente después. |
+| Comparación visual/computed | BLOCKED | No ejecutada | Falta comparar referencia autorizada/fuentes originales, móvil/escritorio y computed. |
+| API/DEV e integración real | BLOCKED | No ejecutada | Forward HTTP/API no verificado; falta candidato, cuenta/canal y datos del proveedor. |
+
+Las comprobaciones sintéticas del recorrido pedido pasan en el retest Tester más reciente; no es cobertura completa CT-006-01..25 ni preflight contractual CT-006-26. El comando de arranque fue ejecutado por Tester por su cuenta, pero no se declara `READY_FOR_QA` ni `IN_QA`: faltan candidato inmutable/build/SHA/URL, comparación visual/computed, fixtures formales e integración autenticada API/DEV. Evidencia inicial y fallo `EBUSY` permanecen conservados.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Completar candidato/manifest/cuenta/fixture y preflight contractual para QA L3 | Coordinator / Development / proveedor autorizado | Recorrido sintético ejecutado por Tester y retest del caso logout/reentrada PASS; CT-006-26 formal y CT-006-27 siguen BLOCKED; no IN_QA | Ninguna para resolver recursos ya autorizados; requerir nueva autorización si se amplía destino/cuenta/SQL/`Enviar`. |

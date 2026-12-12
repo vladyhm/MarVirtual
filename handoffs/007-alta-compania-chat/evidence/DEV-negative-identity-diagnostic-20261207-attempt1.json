@@ -1,0 +1,26 @@
+﻿{
+    "productor":  "Developer tecnico",
+    "alias":  "A-SIN-CHAT",
+    "fecha":  "2026-12-07T22:51:56-06:00",
+    "zona":  "America/Mexico_City",
+    "operacion":  "SQL read-only parametrizado; agregados y booleanos",
+    "etapa":  "LECTOR",
+    "dictamen":  "BLOCKED",
+    "destinoVerificado":  false,
+    "principalVerificado":  false,
+    "lecturaQaPassword":  false,
+    "valoresEmitidos":  false,
+    "querySha256":  "C5C248C7E92D9DB318C6639F4CEA68A4B45E163ECDF84CD7A0D3EBAA8366472C",
+    "permisos":  {
+
+                 },
+    "conteos":  {
+
+                },
+    "condicion":  "SECRET_SECTION_MISSING",
+    "sqlErrorNumber":  null,
+    "escrituras":  false,
+    "cuentasModificadas":  false,
+    "permisosModificados":  false,
+    "loginReintentado":  false
+}

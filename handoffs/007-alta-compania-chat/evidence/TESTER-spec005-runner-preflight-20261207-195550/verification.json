@@ -1,0 +1,81 @@
+{
+  "Productor": "Tester",
+  "Fecha": "2026-12-07T19:57:58.2188876-06:00",
+  "Zona": "America/Mexico_City",
+  "ResultadoConsolidado": "BLOCKED: cierre del preflight por limpieza residual",
+  "EjecucionRunner": "Completada una vez con código 0",
+  "ReportJsonValido": true,
+  "VisualOnly": true,
+  "Navegador": "Chrome/158.0.8127.108",
+  "Capturas": [
+    {
+      "Caso": "T028-desktop",
+      "ResultadoOriginal": "CAPTURED",
+      "Archivo": "T028-desktop.png",
+      "Ancho": 1440,
+      "Alto": 900,
+      "Bytes": 58631,
+      "Sha256": "BD91654D0F5714ACBF313EF07107609B724011567BA189BAF36CCFD44AC90401",
+      "CoincideSha256Report": true,
+      "InspeccionPropia": "Tester abrió la captura: Angular legible y mapa renderizado; sin cotejo de fidelidad ni aceptación SPEC007"
+    },
+    {
+      "Caso": "T028-narrow",
+      "ResultadoOriginal": "CAPTURED",
+      "Archivo": "T028-narrow.png",
+      "Ancho": 390,
+      "Alto": 844,
+      "Bytes": 46368,
+      "Sha256": "6B0706F3BF3C053A17FA9D680208C7E78903941C4050D18B1B14CFB8BA96ECE4",
+      "CoincideSha256Report": true,
+      "InspeccionPropia": "Tester abrió la captura: Angular legible y mapa renderizado; sin cotejo de fidelidad ni aceptación SPEC007"
+    },
+    {
+      "Caso": "T028-narrow-end",
+      "ResultadoOriginal": "PASS",
+      "Archivo": "T028-narrow-end.png",
+      "Ancho": 390,
+      "Alto": 844,
+      "Bytes": 45334,
+      "Sha256": "8A4955701BF06D9ABD53C3D1DCC8A4C5D54E0312BFA95B91D2C2A3BEE188B050",
+      "CoincideSha256Report": true,
+      "InspeccionPropia": "Tester abrió la captura: Angular legible y mapa renderizado; sin cotejo de fidelidad ni aceptación SPEC007"
+    }
+  ],
+  "Assets": [
+    {
+      "Archivo": "MarVirtualWeb/dist/spec005-harness/browser/styles.css",
+      "Sha256": "C5F62BFA26EE6117CE4A4E58CAF80254A1635491B8A7F5F37AF722C5C93667CB",
+      "CoincideSha256Report": true
+    },
+    {
+      "Archivo": "MarVirtualWeb/dist/spec005-harness/browser/main.js",
+      "Sha256": "CA29728F96C6A995E77C5980A888927ED258BE7972A037E54748C9AAAB51D946",
+      "CoincideSha256Report": true
+    },
+    {
+      "Archivo": "MarVirtualWeb/dist/spec005-harness/browser/index.html",
+      "Sha256": "F9040A98B5F5F76DA0286930F9210F47F82F37E3B149842479E82BE5AEF142B8",
+      "CoincideSha256Report": true
+    }
+  ],
+  "Perfil": "TEMP/spec005-chrome-92ff9a076198493b9270b6723920d8a3",
+  "PerfilResidualExiste": true,
+  "ValidacionPreviaLimpieza": "Ruta absoluta resuelta dentro de TEMP; coincide exactamente; 235 elementos; 0 reparse points; 0 procesos asociados",
+  "AvisoOriginalLimpiezaConservado": true,
+  "ErrorOriginalLimpieza": "The process cannot access the file Default/Cache/No_Vary_Search/journal.baj because it is being used by another process.",
+  "IntentosLimpiezaAdicionales": 2,
+  "ErrorExactoControl": "rejected: blocked by policy",
+  "DetalleControl": "exec_command rechazó antes de CreateProcess la limpieza con ruta validada y después la limpieza con ruta literal; no se ejecutaron esos dos comandos; no se intentó otro mecanismo de borrado",
+  "ProcesosResiduales": [],
+  "PuertoServidor": 4114,
+  "ListenersServidorRestantes": 0,
+  "SolicitudesApiEnLogLocal": 0,
+  "SolicitudesMutacionEnLogLocal": 0,
+  "LimiteRed": "Inspección estática y log del servidor local; no captura exhaustiva de red. Recursos públicos CSS/fuentes Google presentes; accounts.google.com bloqueado por runner.",
+  "IncidenciaServidor": "ConnectionAbortedError: [WinError 10053] Se ha anulado una conexión establecida por el software en su equipo host; se preserva el log sin afirmar causa ni corrección",
+  "CasosSpec007Ejecutados": 0,
+  "T003": "NO_EJECUTADA",
+  "EstadoQaFuncionalSpec007": "NO_INICIADO",
+  "HashRunner": "84C9A9E3C2DF6376A2C9F78DCD65EF0AD2E3B8569FFDAF0274482B3EBB0835B7"
+}

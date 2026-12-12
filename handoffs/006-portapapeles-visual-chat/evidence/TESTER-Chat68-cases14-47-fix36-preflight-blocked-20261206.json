@@ -1,0 +1,34 @@
+{
+  "testId": "TEST-006-110",
+  "spec": "SPEC006",
+  "block": "Chat68",
+  "dateLocal": "2026-12-06 America/Mexico_City",
+  "observedUtc": "2026-12-06T08:34:14Z",
+  "candidate": {
+    "packageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "packageRehash": "PASS",
+    "manifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+    "runtimeIdentity": "Development-reported; not independently observed through Angular"
+  },
+  "developmentEvidenceReviewed": {
+    "case14ApiSmoke": "evidence/DEV-Chat68-case14-fix36-api-smoke-run02-20261206.json",
+    "regressions": "evidence/DEV-Chat68-case14-47-fix36-regressions-20261206.json"
+  },
+  "testerPreflight": {
+    "apiTunnelPort15009": "LISTEN",
+    "angularBuildAndStartup": "PASS; standard npm start with proxy.mantarraya-dev.json compiled and started",
+    "angularAuthenticatedPreflight": "BLOCKED; no isolated browser available",
+    "browserInventory": "Only Chrome extension profile vladimir was available; Edge and IAB unavailable",
+    "personalSessionUsedForQa": false,
+    "temporaryChromeNavigation": "ERR_CONNECTION_REFUSED before Angular startup; task-created tab closed; no login or query",
+    "angularServerAfterAttempt": "STOPPED; port 4200 closed"
+  },
+  "cases": [
+    {"caseId":"14","formulations":2,"status":"BLOCKED","queriesExecuted":false,"blocker":"No isolated QA browser session to perform the required Angular preflight and test; personal Chrome profile not used."},
+    {"caseId":"47","formulations":1,"status":"BLOCKED","queriesExecuted":false,"blocker":"No isolated QA browser session to inspect selectableContent ROLE heading and SCREEN item in Angular."}
+  ],
+  "minimalUnblock": "Make an isolated Edge/QA browser surface available to CUA (or provide an existing dedicated QA browser session). Then repeat Tester preflight and run only cases 14 and 47.",
+  "forbiddenOperations": "No login, test query, SQL, DML, Load, Reset, Verify, fixture or product changes executed.",
+  "qaPassedGlobal": false,
+  "readyToClose": false
+}

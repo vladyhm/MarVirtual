@@ -1,0 +1,6 @@
+{
+  "command": "node tools/faro-qa-runner/src/t016-http-fixture.mjs",
+  "state": "PASS",
+  "code": null,
+  "scope": "SQL preflight only; destination and permissions checked by existing DB-DEV reader/runner"
+}

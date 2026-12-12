@@ -1,0 +1,59 @@
+{
+  "test": "TEST-006-131",
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "candidate": {
+    "fix": "fix41",
+    "packageSha256": "E861233FAD6917F7AE5E61053BA3C71A0BF1BB367E25CE2E88D5A448F56940CD",
+    "manifestSha256": "a5536cbf7c340081f243ad893295f6823e5c4519aec913db6175a3374b3e4ef3",
+    "controllerSha256": "BFBBB58154E3402A603B788D6EA09C3E00D0B1C6ED47B7BA1657AA1D12CF6A72",
+    "activePullTarSha256": "9F9A0FC133EB048A0C2AAFE51D0FAB3E7C90E5DC1D732C8F69F534D4AAFC272C",
+    "candidateSourceFiles": 127,
+    "activeSourceFiles": 127,
+    "matchingSourceFiles": 127,
+    "sourceDifferences": 0
+  },
+  "preflight": {
+    "angularDevAvailable": true,
+    "conversationWasNew": true,
+    "runbookSwaggerAvailable": true,
+    "candidatePackageHashVerified": true,
+    "activeSourceMatchesCandidate": true
+  },
+  "preparation": {
+    "requestSentCount": 1,
+    "expectedSyntheticUserVisible": true,
+    "unexpectedAdditionalUserOptionVisible": true,
+    "userOptionCount": 2,
+    "ambiguous": true,
+    "revannchaContextVisible": false,
+    "httpStatus": 200,
+    "xFaroAgentCalls": 0,
+    "chatPostCount": 1,
+    "totalFetchXhrCount": 2,
+    "retryCount": 0,
+    "networkCaptured": true
+  },
+  "followUp": {
+    "userReferenceSelected": false,
+    "delgadoRequestSentCount": 0,
+    "result": "BLOCKED_PRECONDITION"
+  },
+  "verdict": "FAIL_PREPARATION_BLOCKED_FOLLOW_UP",
+  "limitations": [
+    "La preparación devolvió una opción adicional fuera del conjunto esperado y no confirmó REVANNCHA como contexto visible.",
+    "No se seleccionó USER ni se envió Delgado.",
+    "No se guardaron cuerpo de solicitud/respuesta, texto de opciones, correos, IDs, tokens ni credenciales."
+  ],
+  "scope": {
+    "case03Reopened": false,
+    "sqlOrDmlUsed": false,
+    "fixturesChanged": false,
+    "productChanged": false,
+    "foundryOrPinChanged": false,
+    "productionTouched": false
+  },
+  "qaGlobal": "NO",
+  "readyToClose": "NO",
+  "date": "2026-12-06 America/Mexico_City"
+}

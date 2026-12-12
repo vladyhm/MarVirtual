@@ -1,0 +1,112 @@
+{
+    "SchemaVersion":  1,
+    "Spec":  "007",
+    "RunId":  "1b125621-707c-44ec-8708-aa10f8fd7143",
+    "Target":  "Dev",
+    "Server":  "127.0.0.1,11433",
+    "Database":  "MarVirtualDb_Dev",
+    "State":  "RESET",
+    "LoadedAtUtc":  "2026-12-08T05:28:36.5122289",
+    "RecordedAt":  "2026-12-07T23:28:36.4430208-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Companies":  [
+                      {
+                          "Key":  "CONTROL",
+                          "Id":  "FD7B433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_1b125621707c44ec8708aa10f8fd7143_CTRL",
+                          "Name":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 CONTROL",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T05:28:36.5122289"
+                      },
+                      {
+                          "Key":  "DUP_CODE_ACTIVE",
+                          "Id":  "007C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_1b125621707c44ec8708aa10f8fd7143_CA",
+                          "Name":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 DUP_CODE_ACTIVE",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T05:28:36.5122289"
+                      },
+                      {
+                          "Key":  "DUP_CODE_INACTIVE",
+                          "Id":  "037C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_1b125621707c44ec8708aa10f8fd7143_CI",
+                          "Name":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 DUP_CODE_INACTIVE",
+                          "IsActive":  false,
+                          "CreatedAt":  "2026-12-08T05:28:36.5122289"
+                      },
+                      {
+                          "Key":  "DUP_NAME_ACTIVE",
+                          "Id":  "067C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_1b125621707c44ec8708aa10f8fd7143_NA",
+                          "Name":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 DUP_NAME_ACTIVE",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T05:28:36.5122289"
+                      },
+                      {
+                          "Key":  "DUP_NAME_INACTIVE",
+                          "Id":  "097C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_1b125621707c44ec8708aa10f8fd7143_NI",
+                          "Name":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 DUP_NAME_INACTIVE",
+                          "IsActive":  false,
+                          "CreatedAt":  "2026-12-08T05:28:36.5122289"
+                      },
+                      {
+                          "Key":  "LIMIT_49_99",
+                          "Id":  "0C7C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_1b125621707c44ec8708aa10f8fd7143_49aaaaaaaaa",
+                          "Name":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 99aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T05:28:36.5122289"
+                      },
+                      {
+                          "Key":  "LIMIT_50_100",
+                          "Id":  "0F7C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_1b125621707c44ec8708aa10f8fd7143_50bbbbbbbbbb",
+                          "Name":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 100bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T05:28:36.5122289"
+                      }
+                  ],
+    "Candidate":  {
+                      "Key":  "NEW",
+                      "Code":  "S007_1b125621707c44ec8708aa10f8fd7143_NEW",
+                      "Name":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 New company",
+                      "Id":  "127C433E-F36B-1410-89C5-007ABD9C3A9B",
+                      "IsActive":  true,
+                      "CreatedAt":  "2026-12-08T05:32:45.9752010"
+                  },
+    "Boundaries":  {
+                       "Code51":  "S007_1b125621707c44ec8708aa10f8fd7143_51ccccccccccc",
+                       "Name101":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 101ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                       "CodeLowerCase":  "s007_1b125621707c44ec8708aa10f8fd7143_ca",
+                       "NameUpperCase":  "SPEC007 1B125621707C44EC8708AA10F8FD7143 DUP_NAME_ACTIVE",
+                       "CodeWithSpaces":  " S007_1b125621707c44ec8708aa10f8fd7143_CA ",
+                       "NameWithSpaces":  " SPEC007 1b125621707c44ec8708aa10f8fd7143 DUP_NAME_ACTIVE ",
+                       "CodeUnaccented":  "S007_1b125621707c44ec8708aa10f8fd7143_Mapa",
+                       "CodeAccented":  "S007_1b125621707c44ec8708aa10f8fd7143_Mápa",
+                       "NameUnaccented":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 Mapa",
+                       "NameAccented":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 Mápa",
+                       "CodeSurrogatePair50":  "S007_1b125621707c44ec8708aa10f8fd7143_Ssssssssss🚀",
+                       "NameSurrogatePair100":  "SPEC007 1b125621707c44ec8708aa10f8fd7143 Sssssssssssssssssssssssssssssssssssssssssssssssssssssssss🚀",
+                       "Blank":  "   "
+                   },
+    "Identity":  {
+                     "OperatorUserId":  "88fd12d9-5033-4557-8805-eb02f16cfd28",
+                     "OperatorApplicationId":  "b412433e-f36b-1410-89c1-007abd9c3a9b",
+                     "ConversationId":  "fa7b433e-f36b-1410-89c5-007abd9c3a9b"
+                 },
+    "Views":  [
+                  "DD3C01F7-90B6-45E7-B373-445995733D1C",
+                  "07686821-F20A-41C3-8A24-5E04D54337B0",
+                  "F5FF0C57-707A-4740-A6C1-7AC1BE5EC04B",
+                  "19F35589-DBE5-4B37-A1F4-8C49EB481B5A"
+              ],
+    "Operations":  [
+                       "2160A806-4592-4C06-BADD-1023CD4FC281",
+                       "8BA6C294-98E3-4895-ADC7-1F3434BEDE86",
+                       "28AC49C0-BCCD-4B14-A9FA-5CC7C313A42E",
+                       "142AF5D7-124D-4D20-8834-B4E5ED7B2962"
+                   ],
+    "CompanyApplicationsDigest":  "08FADF99AFE17AAE90D4058356C1A375E6231E7CBF7B43AE614F94AB15564F73",
+    "LastVerification":  "2026-12-08T05:34:16.3082321"
+}

@@ -1,0 +1,36 @@
+{
+  "SchemaVersion": 1,
+  "CapturedAt": "2026-12-08T06:49:41.3759497-06:00",
+  "Role": "Developer frontend",
+  "Task": "T036/D-005",
+  "Status": "SOURCE_FROZEN_FOR_COORDINATOR_REVIEW",
+  "ControllerSha256": "7064C8D8F2DE968B46482DEB9E90E96175ED8D18A391D8B1F480E546603396C7",
+  "Report": {
+    "Path": "handoffs/007-alta-compania-chat/evidence/DEV-d005-application-role-20261208.md",
+    "SHA256": "B23BF9D68E7D8C7299100D5BA9F4493397F4E70C262587BA19D29BE093DD357C"
+  },
+  "DevReport": {
+    "Path": "handoffs/007-alta-compania-chat/DEV_REPORT.md",
+    "Section": "DEV-D005-T036-20261208",
+    "Line": 598,
+    "SHA256AtHandoff": "F14F5DB1319F11989C43AD2441F6CDD5E1F2F69E7090275F51A8A12CB4305078"
+  },
+  "Manifest": {
+    "Path": "handoffs/007-alta-compania-chat/evidence/DEV-d005-20261208/manifest.json",
+    "SHA256": "F5D08DD3114A016BD28FDEF300DD5829C5165956E8F65BA3A73E574179C95EB0"
+  },
+  "Tests": {
+    "Spec007": "23/23 PASS",
+    "D005": "6/6 PASS",
+    "Spec006": "91/91 PASS",
+    "Release": "0 errors, 68 warnings"
+  },
+  "PackageOwner": "Developer backend",
+  "PackageState": "Preparación inactiva asignada; recibo y SHA de paquete se entregan por su responsable",
+  "RequiredBeforeSend": "Revisión Coordinator y GO explícito del paquete exacto",
+  "FrontendAgentLiveApiCalls": 0,
+  "FrontendAgentSqlCalls": 0,
+  "FrontendAgentBrowserCalls": 0,
+  "SecretReads": 0,
+  "SendExecuted": false
+}

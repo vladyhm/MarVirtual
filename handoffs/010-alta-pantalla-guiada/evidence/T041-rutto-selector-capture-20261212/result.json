@@ -1,0 +1,34 @@
+{
+  "task": "T041 / AC-010 selector único RUTTO WEB y Capture de Aplicación; sin Confirm",
+  "observedAt": "2026-12-12T06:52:25.784Z",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "routePath": "/administracion-accesos",
+  "search": {
+    "status": 200,
+    "resultCount": 1,
+    "exactMatchCount": 1,
+    "name": "RUTTO WEB",
+    "code": "RUTTO"
+  },
+  "selection": {
+    "requestCount": 1,
+    "requestField": "APPLICATION",
+    "requestValueMatchesSearchId": false,
+    "status": 200,
+    "responseState": "PENDING",
+    "responseStep": "CODE",
+    "responseIdMatchesSearchId": true
+  },
+  "chatRequests": 0,
+  "confirmRequests": 0,
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED",
+  "cancelOperationMatches": true,
+  "postcheck": "PASS_FOCAL",
+  "outcome": "PARTIAL",
+  "error": "APPLICATION_CAPTURE_NOT_CONFIRMED",
+  "cancelAttempted": true,
+  "helperSha256": "b617396c0c2bf0081379bf57efdf32fae31b6afcc3d13f8f015d5402aae7803f"
+}

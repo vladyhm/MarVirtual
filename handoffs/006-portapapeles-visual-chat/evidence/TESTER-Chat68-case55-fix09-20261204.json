@@ -1,0 +1,106 @@
+{
+  "startedAt": "2026-12-04T23:15:45.597Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix09→MarVirtualDb_Dev",
+  "candidatePackageSha256": "A7AD21BF332A7F4D86C8DA180DDBB9F4682E8179629947EC698DEAD8C2FACEE5",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "A7AD21BF332A7F4D86C8DA180DDBB9F4682E8179629947EC698DEAD8C2FACEE5",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "A7AD21BF332A7F4D86C8DA180DDBB9F4682E8179629947EC698DEAD8C2FACEE5",
+      "queryHmac": "1BB5045339E91650D4422D86194539F8A77B876A150DB80FEBD3FE425451977F",
+      "selectableUi": {
+        "count": 2,
+        "allUser": true,
+        "allKeyboard": true,
+        "distinctIds": true,
+        "fixture01": true,
+        "fixture02": true,
+        "noRawEmail": true,
+        "firstSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true
+        },
+        "secondSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true
+        },
+        "boxReplacement": {
+          "oneUserBox": true,
+          "showsSecond": true,
+          "doesNotShowFirst": true
+        },
+        "zeroExtraChatRequests": true
+      },
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "A96E0B146FAC733A93B784CE10F0A52837A7ECD259E652B073EAC2DDD36D4E37",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_USER01 (Spec006 Chat68 Homonimo)",
+          "syntheticInsertion": "SPEC006CHAT68QA_USER01",
+          "valueHmac": "682BA06ECBCE919C3AD2D962D1F6EFEB183F79B8223A2F3AC4AEED2720F2DFA7"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_USER02 (Spec006 Chat68 Homonimo)",
+          "syntheticInsertion": "SPEC006CHAT68QA_USER02",
+          "valueHmac": "0D628CA80E2CF09A5CD4D8977FEA803AFD7B2DE13E569FDAA6C761E57C3DCB7D"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected clarification with two distinct selectable synthetic USER references; verify insertion, replacement and no automatic send."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "CASE55_PASS",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-04T23:15:49.148Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

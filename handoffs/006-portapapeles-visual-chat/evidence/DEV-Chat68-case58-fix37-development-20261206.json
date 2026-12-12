@@ -1,0 +1,88 @@
+{
+  "spec": "SPEC006",
+  "block": "Chat68",
+  "caseId": "58",
+  "candidate": "fix37",
+  "dateLocal": "2026-12-06 America/Mexico_City",
+  "diagnosis": {
+    "cause": "Resolver no reconocía la forma de borrador ROLE + correo USER explícito + aplicación. La gramática general tomaba la frase como APPLICATION_ROLE antes de que pudiera conservar el usuario seleccionado.",
+    "correctedPath": "RagMarVirtualController.ResolveDeterministicIntent: resolver estricto del borrador USER/email+application antes del parser de catálogo/relación general.",
+    "changedRuntimeFiles": [
+      "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs"
+    ],
+    "baseControllerSha256": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916",
+    "candidateControllerSha256": "017CC29D79342CD4E993C1B4312C99FC730AFDA3DB54B212D5EE9958F3B5057F",
+    "testSourceSha256": "F5CD437A32B7DF42F3C45E93D2AD06D62D293A4BAA5C3A96090EA4307961E0EC"
+  },
+  "tests": [
+    {
+      "name": "SPEC006 Chat68 case58 inserted USER email plus application resolves ROLE_USER without changing bare followups",
+      "result": "PASS",
+      "count": 1
+    },
+    {
+      "name": "SPEC006 Q023 relation suite",
+      "result": "PASS",
+      "count": 11
+    },
+    {
+      "name": "SPEC005 regression suite",
+      "result": "PASS",
+      "count": 35
+    },
+    {
+      "name": "SPEC006 Chat68 case14 equivalent role forms",
+      "result": "PASS",
+      "count": 1
+    },
+    {
+      "name": "API Release build",
+      "result": "PASS",
+      "errors": 0,
+      "warnings": 6,
+      "warningSummary": "existing SixLabors.ImageSharp package advisories"
+    }
+  ],
+  "pull": {
+    "action": "Traer",
+    "packageSha256": "BA4C03F795892339E2AAB4F5AA64108EC3F00CF3638D4096F51D518EF4C27A91",
+    "baselineControllerSha256": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916",
+    "matchesApiDevBeforeEdit": true
+  },
+  "package": {
+    "path": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case58-fix37-20261206.tar.gz",
+    "sha256": "39D7420A5E18581E61B6D8DD7E734A7C944F8E59F04E1D2722FBC2BBB60C6B88",
+    "shaStableBeforeAfterPrepare": true,
+    "manifestList": "sha256:b970a1881ad1e5f19d4c188520e0e2c5904499e42f570b9ae331a9d31bc5a04e",
+    "imageConfig": "sha256:42c7e416244f3f51f1b90b0d6dbfe0371103adda0bb19b0a8c0f40a13554ab90",
+    "tag": "mantarraya-dev:rel-39d7420a5e18581e61b6d8dd7e734a7c944f8e59f04e1d2722fbc2bbb60c6b88",
+    "runtimeFilesCompared": 127,
+    "changedRuntimeFiles": 1,
+    "changedRuntimeFile": "RagMarVirtualController.cs",
+    "utileriasDiffs": 0,
+    "alphaInventoryDiffs": 0
+  },
+  "preparation": {
+    "result": "PASS_PREPARED_ONLY",
+    "swaggerBeforePrepare": 200,
+    "runtimeChanged": false,
+    "activeCandidate": "fix36",
+    "activePackageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "deployment": "NOT_SENT",
+    "reason": "Tester mantiene T066 Angular sobre fix36; evitar alterar la candidata durante su QA."
+  },
+  "smoke": {
+    "result": "PENDING_DEPLOY_AND_NORMAL_API_SMOKE",
+    "queryRawStored": false,
+    "expected": "ROLE_USER/RIGHT_TO_LEFT, sujeto USER sintético y ApplicationQuery App A; un resultado rol ADMIN de App A; Foundry=0",
+    "requiredNext": "Tras liberación del runtime por Tester: Enviar fix37, Estado, ejecutar smoke por API normal y, si pasa, handoff Tester focal case58."
+  },
+  "impact": {
+    "T072": "PASS fix36 no transferible por SHA; cambio estrecho al formato explícito de borrador USER/email+app. Retest focal ROLE_USER/RTL sobre fix37 después del smoke; no cambia las otras 18 direcciones ni los 11 límites.",
+    "T073": "PASS fix36 no transferible por SHA. Hacer retest focal de Chat68 case58 y la celda ROLE_USER/RTL equivalente; no cambia layout, referencias ni respuestas de las demás relaciones.",
+    "T066": "Q022 global catalog path no coincide con matcher nuevo (requiere correo + app después de “roles”); no altera catálogos generales. Si matriz relacional T066 incluye exactamente ese formato, retestear solo esa celda en nueva SHA; mantener PASS fix36 histórico."
+  },
+  "t056": "Sin cambios, sin llamada adicional ni instrumentación. En fix36/pin5 sigue FAIL genérico tras un retry aceptado y 0 filas; distinguir agente vs guarda requiere la aprobación PO específica de telemetría booleana anotada en CURRENT_TASK.",
+  "rollback": "Conservar snapshot de fix36 en C:/Users/vlady/Mantarraya-Dev-Acceso/case58-fix36-active-source-20261206. Rollback manual si smoke falla: Empacar ese snapshot en un tar nuevo, comprobar SHA, Preparar/Enviar mediante Mantarraya-Dev.ps1 solo a mantarraya-dev y confirmar Estado/Swagger; no rollback automático.",
+  "privacy": "No se conserva texto de respuesta, correo, pregunta, token, secreto ni ID personal. Solo se incluyó correo sintético en el test local, no en evidencia."
+}

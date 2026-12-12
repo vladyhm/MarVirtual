@@ -1,0 +1,15 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:46:34.4065043-06:00",
+  "TimeZone": "America/Mexico_City",
+  "HelperSha256After": "E68F2F302A0FED96875BE2C723382A73F0AB6ADF25BF69FB943601F738DDF44E",
+  "HelperUnchangedDuringRetest": true,
+  "JwtPatternFound": false,
+  "EmailPatternFound": false,
+  "BearerHeaderFound": false,
+  "MembershipResetAttempted": false,
+  "BrowserUsed": false,
+  "GoogleTested": false,
+  "CatalogInvariantScope": "Solo conteos, no fingerprint de filas/ops",
+  "LogoutScope": "200 del endpoint normal con refresh propio; no afirma revocación global de otros tokens"
+}

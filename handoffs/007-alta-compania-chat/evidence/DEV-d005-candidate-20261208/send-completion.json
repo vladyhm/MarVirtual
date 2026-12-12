@@ -1,0 +1,40 @@
+{
+  "spec": "007",
+  "change": "D005/T036",
+  "authorization": "PO-007-DEV-011 + Coordinator GO",
+  "recordedAt": "2026-12-08T06:54:35.7830126-06:00",
+  "timezone": "America/Mexico_City",
+  "action": "Enviar",
+  "runbook": "C:\\Users\\vlady\\Mantarraya-Dev-Acceso\\Mantarraya-Dev.ps1",
+  "invocation": "pwsh.exe -NoProfile -File <runbook> -Accion Enviar -Paquete <package>",
+  "package": "D:\\Proyectos\\API_dev\\comparaciones\\20261208-064242-spec007-d005-before-change\\SPEC007-D005-candidate.tar.gz",
+  "packageShaBefore": "F39BC2AD3B22E2C4D67FB9D258FA9F0F84AE4D0F2D344BDDCA57BEFFB3E3E9FE",
+  "packageShaAfter": "F39BC2AD3B22E2C4D67FB9D258FA9F0F84AE4D0F2D344BDDCA57BEFFB3E3E9FE",
+  "sendNativeExitCode": 0,
+  "sendOutputExact": "Despliegue DEV validado por Swagger: f39bc2ad3b22e2c4d67fb9d258fa9f0f84ae4d0f2d344bddca57beffb3e3e9fe",
+  "estadoNativeExitCode": 0,
+  "estadoOutputExact": "Mantarraya DEV: Swagger responde en la Mac",
+  "containerOutput": [
+    "Container mantarraya-dev Recreate",
+    "Container mantarraya-dev Recreated",
+    "Container mantarraya-dev Starting",
+    "Container mantarraya-dev Started"
+  ],
+  "transientOutput": "curl: (52) Empty reply from server",
+  "rollbackObserved": false,
+  "dockerBuild": {
+    "tag": "mantarraya-dev:rel-f39bc2ad3b22e2c4d67fb9d258fa9f0f84ae4d0f2d344bddca57beffb3e3e9fe",
+    "platformManifestDigest": "sha256:058207050356c108b60b81daac3958290065eaa9cccc96f0933a9b7099e6e25e",
+    "attestationDigest": "sha256:3732fe2c196601f379f85ef39fb79a29b664b4838863f50e49be65cf0540bbd2",
+    "configDigest": "sha256:3f720183b1a18398a4fdce0621b10e8708ce9d5b2c7dbacb3ca8b710dfed66be",
+    "digestSource": "Docker build output during Enviar; no later image/container inspect",
+    "manifestListDigest": "sha256:f8318da2aa4b777a407f9145cb8d8127edc27e5b2eae12851d9df373aa7d0190"
+  },
+  "sendCount": 1,
+  "sqlUsed": false,
+  "authenticationUsed": false,
+  "fixtureReset": false,
+  "functionalQa": false,
+  "production": false,
+  "status": "DEPLOYED_DEV_SWAGGER_VALIDATED_AWAITING_QA"
+}

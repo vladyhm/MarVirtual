@@ -1,0 +1,100 @@
+{
+  "testId": "TEST-006-076",
+  "createdAt": "2026-12-05",
+  "candidateVersion": "fix23/pin5",
+  "candidatePackageSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "candidateManifestSha256": "477bad339259f76278867bbc3647a2c88aaf05a1b943399e9a03ceb6841be872",
+  "candidateRuntimeDigestIndependentlyObserved": false,
+  "preflight": {
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "isolatedEdgeProfile": true,
+    "qaLogoutHttp": 200,
+    "qaLoginHttp": 200
+  },
+  "dataMutation": "none; no SQL, DML, Load, Reset, Verify",
+  "cases": [
+    {
+      "intent": "ROLE_USER",
+      "expectedRoleRefs": 5,
+      "caseId": "36",
+      "http": 200,
+      "foundry": 0,
+      "status": "PASS_FOCAL",
+      "visible": true,
+      "itemCount": 5
+    },
+    {
+      "intent": "ROLE_USER",
+      "expectedRoleRefs": 5,
+      "caseId": "37",
+      "http": 200,
+      "foundry": 0,
+      "status": "PASS_FOCAL",
+      "visible": true,
+      "itemCount": 5
+    },
+    {
+      "intent": "ROLE_USER",
+      "expectedRoleRefs": 5,
+      "caseId": "38",
+      "http": 200,
+      "foundry": 0,
+      "status": "PASS_FOCAL",
+      "visible": true,
+      "itemCount": 5
+    },
+    {
+      "exactExpectedOutput": true,
+      "initialWait18s": "NO_RESPONSE",
+      "caseId": "40",
+      "http": 200,
+      "status": "PASS_FOCAL_AFTER_RETEST",
+      "exactDraft": true,
+      "retestWait60s": "PASS",
+      "selectionNoSend": true,
+      "itemCount": 2,
+      "foundry": 0,
+      "runnerTopLevelLabelMismatch": "PARTIAL_CASE40_FIX23_WAIT60 inherited case42 label",
+      "intent": "COMPANY_APPLICATION"
+    },
+    {
+      "foundry": 0,
+      "expectedCompanyRefs": 2,
+      "http": 200,
+      "caseId": "41",
+      "itemCount": 2,
+      "intent": "COMPANY_APPLICATION",
+      "status": "PASS_FOCAL"
+    },
+    {
+      "caseId": "49",
+      "http": 200,
+      "status": "FAIL_FOCAL",
+      "appSelectionNoSend": true,
+      "itemCount": 0,
+      "expectedSyntheticMemberships": 2,
+      "foundry": 0,
+      "fixtureFilter": "App A",
+      "intent": "APPLICATION_USER",
+      "expectedUsers": "USER01 and USER04 synthetic fixture markers"
+    }
+  ],
+  "sources": [
+    {
+      "runner": "TESTER-Chat68-independent36-41-49-fix23-20261205.mjs",
+      "file": "TESTER-Chat68-independent36-41-49-fix23-20261205.json",
+      "runnerSha256": "955F8147A0DD2E0972BCCBE4E8EEDCE76F9A6D744EE9FDB46E84956C0D3C5301",
+      "sha256": "699ADD438DFB56C2EDF2A224F8F5F6EB3F85A48B75486BFC161CEEA9324037D5"
+    },
+    {
+      "runner": "TESTER-Chat68-case40-fix23-wait60-20261205.mjs",
+      "file": "TESTER-Chat68-case40-fix23-wait60-20261205.json",
+      "runnerSha256": "2545C6A0F3BDD14B615E1406678F6C15E7C2D9D85A1F70489A34A830AD026C5F",
+      "sha256": "046144016FBEFE58617D584209550A7012E3DC9FBEFBFE30CC3BB87C333031D3"
+    }
+  ],
+  "privacy": "No raw response bodies, real-user data, tokens, or credentials are included; query data was synthetic and represented by HMACs in raw runs.",
+  "result": "PARTIAL_CHAT68_INDEPENDENT_FIX23",
+  "note": "The case40 initial 18-second no-response attempt is preserved as historical; the 60-second retest satisfied content assertions. The retest JSON top-level PARTIAL label is inherited from a runner hardcoded to case42; case40 subrecord is PASS. Case49 is a product-level expected-content mismatch, not a transport-only PASS."
+}

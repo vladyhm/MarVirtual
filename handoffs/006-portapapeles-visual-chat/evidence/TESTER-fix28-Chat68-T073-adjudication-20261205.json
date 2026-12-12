@@ -1,0 +1,124 @@
+{
+  "spec": "SPEC006",
+  "testId": "TEST-006-083",
+  "testerRole": "Tester",
+  "date": "2026-12-05",
+  "candidate": "fix28",
+  "candidatePackageSha256": "ECB64EC90C8B89895F098B15534CC081D74E5A31F3C4BBCFF335158511796946",
+  "candidatePlatformManifestSha256": "bb7784adbd260a82e5db33c7696025eaaf2e788f621e815e8412dafcf579810a",
+  "runtimeDigestObservableFromAngular": false,
+  "preflight": {
+    "result": "PASS",
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "chatRoutePresent": true,
+    "protectedRouteUnauthenticatedHttp": 401,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200,
+    "isolatedEdgeProfile": true,
+    "profileCleaned": true,
+    "sqlOrFixtureMutation": false
+  },
+  "t073": {
+    "result": "PASS_FOCAL",
+    "pairCount": 30,
+    "angularSubmissions": 60,
+    "passedByAvailableOracle": 60,
+    "failed": 0,
+    "allHttp200": true,
+    "foundryCallsZero": true,
+    "expectedIntentAndType": true,
+    "expectedMarkerOrExplanation": true,
+    "noHiddenFilters": true,
+    "pairedOutputsEquivalent": true,
+    "limitation": "No se verificó cardinalidad/lista exacta completa de cada resultado; no afirmar full-set exact.",
+    "rawEvidence": "TESTER-Q023-T073-Angular-fix28-20261205.json",
+    "rawEvidenceSha256": "BDE948D04F32DD7789A33F175E5A81F8014460DD5E686B54D878E8F1D773D9F6",
+    "runner": "TESTER-Q023-T073-fix28-angular-20261205.mjs",
+    "runnerSha256": "F189FD36A574C71D0572D28DB87BAE04080BD53F165BA4772071858234208BA5"
+  },
+  "chat68": {
+    "case03": {
+      "result": "PASS_FOCAL",
+      "intent": "APPLICATION_USER",
+      "foundryCalls": 0,
+      "apiReferenceType": "USER",
+      "referenceIdPreserved": true,
+      "apiReferenceAndClipboardEmailOnly": true,
+      "insertionEmailOnly": true,
+      "originalAnswerPreserved": true,
+      "clickSendsRequest": false,
+      "evidence": "TESTER-Chat68-case03-fix28-Q011-clarified-20261205.json",
+      "evidenceSha256": "AFA3081EF0F5827EB57EF47D3A72DCA16456CE4FE34A1C19C69DE2D5B4C75341",
+      "runnerSha256": "4CA04B751E96B2D90AA14D58FEA29157581DB0BD543AC3799FB4C1AE190DCAEF"
+    },
+    "case48": {
+      "result": "PASS_FOCAL",
+      "intent": "ROLE_USER",
+      "expectedItemCount": 1,
+      "expectedRoleAndApplicationPresent": true,
+      "applicationAndUserFiltersPreserved": true,
+      "foundryCalls": 0,
+      "evidence": "TESTER-Chat68-case48-49-fix28-20261205.json",
+      "evidenceSha256": "B4A5CB566D26867D89977CC74C377392A72D97EDCA1905A8587657FACBE1B103",
+      "runnerSha256": "DFB37FB22345934A431867B440BEE99E3F70BE0ABCF733DE8C60496957BC2EEB"
+    },
+    "case49": {
+      "result": "FAIL_FOCAL",
+      "intent": "APPLICATION_USER",
+      "returnedReferences": 2,
+      "foundryCalls": 0,
+      "expectedSyntheticUsersPresent": false,
+      "expectedUser01Present": false,
+      "expectedUser04Present": true,
+      "applicationFilterPreserved": true,
+      "distinctUserIds": true,
+      "explanation": "Falta uno de los dos usuarios sintéticos esperados aunque la cardinalidad es dos.",
+      "evidence": "TESTER-Chat68-case48-49-fix28-20261205.json",
+      "evidenceSha256": "B4A5CB566D26867D89977CC74C377392A72D97EDCA1905A8587657FACBE1B103"
+    },
+    "q023_07_11_19_q011": {
+      "result": "PARTIAL_FAIL_ANGULAR_PRESENTATION",
+      "formulations": 6,
+      "foundryCallsZero": true,
+      "userReferencesEmailOnly": true,
+      "clipboardCardsEmailOnly": true,
+      "insertionsEmailOnly": true,
+      "entityTypeAndIdPreserved": true,
+      "clickSendsRequest": false,
+      "apiHasExpectedSyntheticDisplayName": true,
+      "apiUserEmailAbsent": true,
+      "angularVisibleMessageHasExpectedUsernameOrDisplayName": false,
+      "note": "Base T073 narrow oracle rows PASS; this supplement finds answer-vs-rendered-message discrepancy under Q-011. Exact combined-identity check alone was overstrict; diagnostic booleans are kept.",
+      "evidenceFiles": [
+        {
+          "name": "TESTER-Q023-Q011-07-11-19-fix28-r2-20261205.json",
+          "sha256": "5D66F9FBA7A2FD89442534758E4DB77F3B1FE37F0362DFA0766FA83418B21793"
+        },
+        {
+          "name": "TESTER-Q023-Q011-answer-diagnostic-fix28-20261205.json",
+          "sha256": "1799D6CD889D251536DD01FA0719908F94F2DCD61B1ABF3C7304A84BF4003060"
+        },
+        {
+          "name": "TESTER-Q023-Q011-dom-diagnostic-07-fix28-20261205.json",
+          "sha256": "30D36E5A85EFF8B1003D792DCE44DD2588CE78A8E7166B2FDEFA708FCA1EACC6"
+        }
+      ]
+    }
+  },
+  "excludedCases": [
+    "39",
+    "45",
+    "50",
+    "56",
+    "51",
+    "52",
+    "22"
+  ],
+  "dataMutation": false,
+  "rawPiiPersisted": false,
+  "credentialsOrTokensPersisted": false,
+  "specGlobalQa": "NOT_PASSED",
+  "qaPassed": false,
+  "readyToClose": false
+}

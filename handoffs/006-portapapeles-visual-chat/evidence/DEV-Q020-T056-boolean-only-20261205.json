@@ -1,0 +1,20 @@
+{
+  "StartedUtc": "2026-12-05T18:35:31.3494638+00:00",
+  "DiagnosticPackageSha256": "54593768B94C27EA37EA4AFF61AC9A83E6BF0BB4A979BF902E42FB6FF49FF8FF",
+  "RuntimeTag": "mantarraya-dev:rel-54593768b94c27ea37ea4aff61ac9a83e6bf0bb4a979bf902e42fb6ff49ff8ff",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "HttpStatus": 200,
+  "AgentCalls": "1",
+  "AgentAction": "reintentar",
+  "CatalogRetry": "ACCEPTED",
+  "Intent": "ROLE_USER",
+  "ItemCount": 0,
+  "MessagePresent": true,
+  "EqualsFallback": false,
+  "PassesSafetyGuard": false,
+  "FallbackSelected": true,
+  "GenericAnswer": true,
+  "Result": "PASS_DIAGNOSTIC",
+  "FinishedUtc": "2026-12-05T18:35:36.5620880+00:00"
+}

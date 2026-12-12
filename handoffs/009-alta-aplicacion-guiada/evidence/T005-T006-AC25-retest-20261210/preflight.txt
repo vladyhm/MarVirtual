@@ -1,0 +1,5 @@
+AC-009-25-RETEST — preflight
+Fecha: 2026-12-10 America/Mexico_City
+Web preflight oficial: FORM_HTTP=200 FORM_VISIBLE=true (exit 0).
+SQL preflight oficial por secret-reader.mjs alias DB-DEV: SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev (exit 0).
+El escenario usa runLocalQaCase/A-CHAT, genera y persiste creationRequestId y cancelRequestId sintéticos antes de pulsar «+», y limita rutas a POST open/cancel/capture. El cuerpo de respuesta se proyecta a campos permitidos; no conserva cuerpo crudo ni token.

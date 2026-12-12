@@ -1,0 +1,18 @@
+{
+  "StartedUtc": "2026-12-05T18:15:18.7243810+00:00",
+  "RuntimeCandidateSha256": "2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "HttpStatus": 200,
+  "AgentCalls": "1",
+  "AgentAction": "reintentar",
+  "CatalogRetry": "ACCEPTED",
+  "Intent": "ROLE_USER",
+  "GroupCount": 0,
+  "ItemCount": 0,
+  "HasNaturalNoMatchText": false,
+  "GenericMessage": true,
+  "TriggerGate": "PASS",
+  "Result": "TRIGGER_CONFIRMED_ON_FIX21",
+  "FinishedUtc": "2026-12-05T18:15:26.2150559+00:00"
+}

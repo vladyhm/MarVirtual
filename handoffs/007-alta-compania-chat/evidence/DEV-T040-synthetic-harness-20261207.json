@@ -1,0 +1,44 @@
+{
+  "task": "T040",
+  "checkedAt": "2026-12-07 America/Mexico_City",
+  "unitTest": {
+    "result": "2/2 PASS: allows Faro admin; denies non-Faro/non-admin identities",
+    "command": "dotnet run --no-restore --project D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj -- --filter \"SPEC004 RAG-MarVirtual\"",
+    "scope": "ClaimsPrincipal sintéticos y policy estática; sin JWT HTTP/SQL/identidades A-CHAT/A-SIN-CHAT",
+    "exitCode": 0
+  },
+  "sqlHarness": {
+    "source": "DataBase/RAG-MarVirtual/002_RAGMarVirtual_ChatProcedures.sql",
+    "guard": "THROW 51600 unless DB_NAME() = MarVirtualDb_Dev",
+    "localdbProbe": "Spec007CompanyRegistrationTests uses isolated GUID LocalDB and generic security.GeneralCompanies probe; it explicitly does not execute final chat authorization SP",
+    "procedure": "MARVIRTUAL.Chat_AssertFaroAdmin",
+    "reason": "Real procedure refuses every DB name except prohibited MarVirtualDb_Dev; adapting it would no longer test the existing procedure",
+    "canRunUnchangedInAllowedSyntheticDb": false,
+    "sourceSha256": "86990D6797830FCE6FCBA854533BF2DD687796724E77FE0756EDB181F9ECCE83"
+  },
+  "secret": {
+    "productsAvailable": "No se identificó producto o almacén llamado SECRET",
+    "valueRead": false,
+    "readerTool": "Get-Secret/Get-SecretInfo/Get-SecretVault absent",
+    "modules": "Microsoft.PowerShell.SecretManagement/SecretStore unavailable per Coordinator on LAPTOP-IB8A5DHH",
+    "required": "PO (Vladimir) must provision/enable authorized reader in the environment that holds approved QA entries; no credential values in chat",
+    "tools": "No reader found in ALL_TOOLS"
+  },
+  "runtime": {
+    "bind": "not started",
+    "devQaEndpoint": "not implemented",
+    "defaultOff": "not testable until endpoint exists",
+    "marVirtualDbDevUsed": false,
+    "sqlDevAccessed": false,
+    "releaseAbsence": "not testable for future endpoint; current source contains no DevQA handler",
+    "productCodeChanged": false
+  },
+  "sourceSha256": {
+    "testRunner": "DD35002015CF4FECFC3745E2085C65F2C4875B497B0CA7A792276EAA6A0154B9",
+    "policy": "E97554B846158D48D89425267974A63491C4190CBC9E6F172BF69EBE0773767B",
+    "policyTest": "93356956EE45624FA31C820724A9B2DD8686550F760743AB9FF80181EE4CBF9D",
+    "sqlProcedure": "86990D6797830FCE6FCBA854533BF2DD687796724E77FE0756EDB181F9ECCE83"
+  },
+  "blocker": "Existing SP has a database-name guard to MarVirtualDb_Dev, which is expressly prohibited; no separate local synthetic DB can execute the unmodified SP. Authorized secret product/tool is not identifiable or available. No DevQA runtime exists.",
+  "next": "PO (Vladimir) must identify/provision the authorized SECRET reader and authorize a safe local fixture strategy that does not execute or modify MarVirtualDb_Dev. Do not fabricate credentials or claims."
+}

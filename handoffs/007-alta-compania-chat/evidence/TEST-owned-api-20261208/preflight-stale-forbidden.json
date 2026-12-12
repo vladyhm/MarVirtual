@@ -1,0 +1,37 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T00:43:09.0226345-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Status": "PRE_IN_QA_FOCAL_API_DEV",
+  "Authorization": "GO explícito Coordinator, UI raíz en reposo y exclusividad cedida",
+  "HelperSha256": "2E84BAF37DE3A0B085B47D4784F21DC5F3FB5FBDED32407FA067F4FB987A4A09",
+  "CandidateFromHandoff": "751",
+  "SqlSha256FromHandoff": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "Fixture": "TEST-live-ui-20261208/fixture-manifest.json",
+  "RootVerification": "TEST-live-ui-20261208/verify-current-revision4.json",
+  "RequestedRevisions": {
+    "StaleConfirm": 2,
+    "ForbiddenPayloads": 4
+  },
+  "CurrentStateFromHandoff": "READY",
+  "CurrentRevisionFromHandoff": 4,
+  "Scope": "Solo dos probes sobre propuesta propia acreditada, sin alta nueva ni UI",
+  "GuardReview": {
+    "SqlTargetAndSet7": true,
+    "ExplicitAccessProjections": true,
+    "NormalFinallyLogout": true,
+    "ExactManifestCandidate": true,
+    "PostOperationAndCatalogUnchanged": true,
+    "Ownership": true,
+    "NormalLoginIdentity": true,
+    "OutputCreateNew": true,
+    "NoExpiredProposal": true
+  },
+  "Limits": [
+    "Guardas efectivas propias se acreditarán por el resultado del helper antes de cada solicitud",
+    "No prueba WEB ni Google",
+    "No ejecuta CommittedReplay hasta nuevoGO",
+    "Etiqueta751 procede de handoff, no de observación remota de imagen"
+  ]
+}

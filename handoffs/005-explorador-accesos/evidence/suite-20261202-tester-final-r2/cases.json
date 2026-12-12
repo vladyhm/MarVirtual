@@ -1,0 +1,27 @@
+[
+  {
+    "Phase": "Mantarraya-build",
+    "Status": "FAIL",
+    "Case": "Ejecutor terminó con código 1. Consultar log."
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "BLOCKED",
+    "Case": "No compiló la candidata."
+  },
+  {
+    "Phase": "Angular",
+    "Status": "PASS",
+    "Case": "SPEC005 Angular chat T005-27/28 muestra un encabezado de SPEC005PQA_APP_A y distingue dos homónimos"
+  },
+  {
+    "Phase": "Angular",
+    "Status": "PASS",
+    "Case": "SPEC005 Angular chat T005-28 mantiene los estados variables junto a cada resultado"
+  },
+  {
+    "Phase": "Angular",
+    "Status": "PASS",
+    "Case": "SPEC005 Angular chat T005-29 muestra el mensaje vacío sin grupos"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "spec": "SPEC006",
+  "testId": "TEST-006-059-addendum",
+  "recordedAtUtc": "2026-12-05T15:57:20Z",
+  "timezone": "America/Mexico_City",
+  "supersedesConsolidation": "TESTER-Q023-T073-fix13-adjudication-20261205.json (preserved unchanged)",
+  "candidate": {
+    "versionLabel": "fix13/pin4",
+    "codeSha256": "7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E",
+    "rollbackPackageSha256": "0C78631EA01DCE769407F426F4E0A85454B6C785DDC21ACBA0CF61FDBFCD1459",
+    "runtimeImageId": "sha256:b4f22335dc1b999eeb1ac83a82236d907bbb1d162d2ea8d8f84286283b433c9e",
+    "identitySource": "DEV_REPORT rollback and post-rollback diagnostic; Tester re-hashed local tar. Own preflight confirms routes, not direct Docker identity inspection."
+  },
+  "chat68IndependentCases": {
+    "cases": ["40", "41", "43", "44", "46", "57"],
+    "result": "PASS_6_OF_6_FOCAL",
+    "httpStatus": 200,
+    "expectedContentAndFilters": true,
+    "selectionInsertionWithoutChatSend": true,
+    "foundryCalls": 0,
+    "evidence": [
+      {"file": "TESTER-Chat68-fix13-context-relations-20261205.json", "sha256": "40206602CDBD4D3496F6652221FD0A6B8CFFC06656D3337D8C6BEFF171935605", "cases": ["40", "41"]},
+      {"file": "TESTER-Chat68-fix13-independent-relations-20261205.json", "sha256": "1B9EF349E09F120294E9C48AB7CB918D623BB37BEAEB97BB445E034EB421398C", "cases": ["43", "44", "46", "57"]}
+    ]
+  },
+  "t073": {
+    "nonDeviceBase": "PASS_56_OF_56_AFTER_Q011_ADJUDICATION",
+    "supplemental": "PASS_10_OF_10",
+    "fullTask": "PARTIAL; four device formulations withheld",
+    "case51": "BLOCKED by Coordinator condition SIN_COINCIDENCIAS; not executed; prior HTTP 503 remains historical",
+    "case52": "BLOCKED pending selectable synthetic DEVICE from case51",
+    "case42": "NOT_RUN, complete expected screen set unavailable",
+    "cases63_64": "NOT_RUN, depend on homonym selection not demonstrated"
+  },
+  "chat68OtherBlocked": {
+    "case42": "NOT_RUN: complete expected screen set unavailable",
+    "cases63_64": "NOT_RUN: homonym clarification prerequisite unavailable",
+    "t056": "No QA until Development fixes smoke and supplies candidate with smoke API PASS"
+  },
+  "mutations": {"sql": false, "dml": false, "load": false, "reset": false, "verify": false, "fixture": false, "api": false, "angular": false},
+  "piiOrSecretsPersisted": false,
+  "globalQa": "QA_PASSED=NO; READY_TO_CLOSE=NO"
+}

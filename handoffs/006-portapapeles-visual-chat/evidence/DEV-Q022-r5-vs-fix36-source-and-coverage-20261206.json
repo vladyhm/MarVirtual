@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "scope": "Read-only SHA comparison; no tests, source changes or deployment",
+  "artifactIdentity": {
+    "r5QaPackagePath": "evidence/SPEC006-Q022-20261203-r5.tar.gz",
+    "r5QaPackageSha256": "47E3BDE243B405EA5C5C2D8BE8DFA80D19073C66C0BEF9A405BA1D9F24FC6CEF",
+    "namedActiveSourceArchive": "evidence/SPEC006-Q022-r5-active-source-20261203.tar.gz",
+    "namedActiveSourceArchiveSha256": "6ED6628AB06FF3E0805DF4349C12E48B41B989AF907B1F6D7318564CEEDB854B",
+    "r5ProvenanceEvidenceSha256": "A7A3ECC454E1A14C3C2B495ED50AB163D636DBEF6FAE356FB6F659F9F1E861F4",
+    "activeSourceMatches": 126,
+    "manifestEntries": 126,
+    "candidateShaInProvenance": "47E3BDE243B405EA5C5C2D8BE8DFA80D19073C66C0BEF9A405BA1D9F24FC6CEF",
+    "fix36PackageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "fix36ManifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+    "fix36CurrentRuntimePullSha256": "85026C98D40F7185EC279AD37E180AA2D8EE271332677F65628101D4849486F3",
+    "fix36ControllerSha256": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916"
+  },
+  "q022RelevantFiles": [
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "status": "DIFF",
+      "r5": "22AAAD2ABCF934BF78B7A26B57A897D8DC1B91035999F2FFE670C96CA488E84A",
+      "fix36": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualPresentation.cs",
+      "status": "DIFF",
+      "r5": "EFB61CCCB3418AA8511BF434FEF93F128B450322E82FA40CF96180F2D50E06EB",
+      "fix36": "1A53B819309ECA59DF98DAC5D1E4491599929C09E32BE597F14EA93D35CC7091"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualSelectablePresentation.cs",
+      "status": "DIFF",
+      "r5": "2AE5A20B9703695AAD044A47E8CDDE5CBD3BC39E3E856603E82D33C1FA924C7D",
+      "fix36": "DB0E9BDC47A981F918EE92D3306525126430B36F862E26FCB66783172732A407"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/RagMarVirtualRepository.cs",
+      "status": "DIFF",
+      "r5": "8B37CFF4418063D353059EFDC48E5AB0F69BA6BF53356E613026D598807E18B6",
+      "fix36": "370BCAAE82C5EDDFC358C94330EEF253E6AA14E7D2805859AC8AC14273CB7B6B"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj",
+      "status": "SAME",
+      "r5": "7DBA0CACA66AF95CFA0E00B091375D2B5947B2CD31DA24EFA9697692F5BFB966",
+      "fix36": "7DBA0CACA66AF95CFA0E00B091375D2B5947B2CD31DA24EFA9697692F5BFB966"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/RagMarVirtual/RagChatContracts.cs",
+      "status": "DIFF",
+      "r5": "415353F5887BD692F2F993E08BC1D1A15DBCAF7BD368DF1E440F76735363F91F",
+      "fix36": "4155B92E1C86011AE452D87AB7010124E355954081C60A7D7ED045C52121AE97"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Program.cs",
+      "status": "SAME",
+      "r5": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+      "fix36": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/FoundryRagChatIntentClassifier.cs",
+      "status": "DIFF",
+      "r5": "5FD20BA5C7408E7ECA1BA789C0A34D7267B11AFB43BAEB744C639DB4CCBDB074",
+      "fix36": "DE63387DCDAA0EAAFBDB682A99F02F30FFEC76D78302305DA8FAAF139F12F325"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/IRagChatIntentClassifier.cs",
+      "status": "SAME",
+      "r5": "2F67CFC2BB1E0540891F44323DEB617382E12D92A74AC2058779C8666964F364",
+      "fix36": "2F67CFC2BB1E0540891F44323DEB617382E12D92A74AC2058779C8666964F364"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+      "status": "DIFF",
+      "r5": "316CC9091C84AB1CC3A1570ABCA6CE0DA6138B8D5032C5ACAC2A90EDE65FB260",
+      "fix36": "2724FF31F2836057D0147EA24145F0F3627B3FEC9D2CEBD25F0CF1363B0905C9"
+    },
+    {
+      "path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/RagMarVirtualAccessPolicy.cs",
+      "status": "SAME",
+      "r5": "E97554B846158D48D89425267974A63491C4190CBC9E6F172BF69EBE0773767B",
+      "fix36": "E97554B846158D48D89425267974A63491C4190CBC9E6F172BF69EBE0773767B"
+    }
+  ],
+  "pinImpact": {
+    "r5": "x-agent-version-override: 4",
+    "fix36": "x-agent-version-override: 5",
+    "controllerOrder": "ResolveDeterministicIntent runs before classifier; classifier is called only when deterministic intent is null (except an explicitly incomplete USER filter, which is deliberately rejected). Therefore a successfully recognized Q022 route is not routed differently by the version pin. Unrecognized inputs can reach v5 and violate the Q022 Foundry=0 criterion if parser coverage is incomplete.",
+    "configuredPinChangesDoNotAffectRecognizedRoutes": true
+  },
+  "historicalT066": {
+    "candidateSha256": "47E3BDE243B405EA5C5C2D8BE8DFA80D19073C66C0BEF9A405BA1D9F24FC6CEF",
+    "summary": "evidence/TESTER-Q022-r5-summary-20261203.json",
+    "summarySha256": "2A5768C78B7DA60E8D74D264CAE2ED008EE94BB13CD343106B9195EF6A3D8A65",
+    "result": "PASS_Q022_T066_ACCEPTANCE",
+    "globalCases": 102,
+    "globalPassed": 102,
+    "relationalCases": 221,
+    "relationalPassed": 221,
+    "directedOperations": 13,
+    "languageFormsPerGlobalAndOperation": 17,
+    "focusedCases": 13,
+    "focusedPassed": 13,
+    "smokeCases": 19,
+    "smokePassed": 19,
+    "nonzeroFoundryCalls": 0
+  },
+  "fix36Coverage": {
+    "T072": {
+      "evidence": "evidence/DEV-Q023-T072-api-exactdata-fix36-full-20261206.json",
+      "sha256": "7DD504771E32D78A1B288DD73DC57909A1F8159FBC2C27B22F091118B0D16250",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "result": "PASS_T072_30_APPROVED_CRITERIA",
+      "apiCases": 30,
+      "directedOperationCases": 19,
+      "limits": 11,
+      "foundryZero": 30,
+      "scope": "API exact result sets/directions and explanations, not Tester Angular and not 17 text realizations"
+    },
+    "T073": {
+      "evidence": "evidence/TESTER-Q023-T073-fullset-Angular-fix36-20261206.json",
+      "sha256": "BF0DF1D050F21BCB5C13291CAE4C6BCBEEDAAFD77AB676F9BCCFBA3F5E0A905B",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "result": "FAIL_Q023_T073_ANGULAR_MATRIX",
+      "angularFormulations": 60,
+      "casesPass": 22,
+      "casesFail": 38,
+      "foundryZero": 60,
+      "scope": "Q023 30 cases x 2 formulations; this is not the 17-form T066 matrix and 38 functional cases fail"
+    },
+    "historicalT066TransfersToFix36": false,
+    "neededForSameCandidate": "After QA reaches a stable fix36 candidate, run T066 from Angular against that exact SHA: 102 global combinations (6 entities x 17 approved forms), 221 directed combinations (13 operations x 17 forms), plus required focused precedence/ambiguity/unsupported/no-match checks and zero Foundry. Do not count historic r5 PASS as fix36 PASS."
+  }
+}

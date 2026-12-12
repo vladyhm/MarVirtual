@@ -1,0 +1,375 @@
+{
+  "startedAt": "2026-12-04T04:57:30.783Z",
+  "suite": "SPEC006 / Q-022 / T066",
+  "baseUrl": "http://localhost:4200",
+  "candidateSha256DeclaredByCoordinator": "47E3BDE243B405EA5C5C2D8BE8DFA80D19073C66C0BEF9A405BA1D9F24FC6CEF",
+  "candidateIndependentlyVerified": false,
+  "testerOwnAngularSession": true,
+  "isolatedEdgeProfile": true,
+  "fixtureReadOnly": true,
+  "mode": "RELATION_BATCH:ROLE_USER/LTR",
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "credentialsOrTokensStored": false,
+  "rawPromptsOrAnswersOrRowsStored": false,
+  "hmacKeyStored": false,
+  "agentCallHeader": "X-Faro-Agent-Calls",
+  "cases": [
+    {
+      "id": "REL-ROLE_USER/LTR-01",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "F6D89AB55DF8F3DA83051C508FACCF1BA9D312317C7E8BA8CB3E1C6EBC0F19CE",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-02",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "7FA75A684C0E0DCC6306D50FD1B6CDB28C3685A4899469A32C0E4184E60E5193",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-03",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "A3C5ABE029609C01793F11CD5DC16BD40FE203A45A3856E9AD173FB5A3F99C37",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-04",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "1B390E992D6FE24F05B4361FA98F7108061D7B739EC5AD1F10BD3002AC2DB678",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-05",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "1B2D250A99F657EDB3A13B2573645DBF4D939D21A0F9DC77F6C4795B2A884245",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-06",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "9597FF91A41DC62B91D1B62914CB650EFEC678EB42B842F9436B45113F16A413",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-07",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "EAECD53428FDC022A8AAF1AF87F169A9E74E0D7FDD3528530C65088F287DECA7",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-08",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "6F69B29C3D9CB159A8517828DFEB04BFD50A96DD942FCAA79303A9FFC1974CC5",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-09",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "7324BF79F8E72ECDBBAE50460EBEB4527F1B82E3ACA43AC4389C7301488E2878",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-10",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "9FD94E550296EA155A9B1D742DFDC257679D123DA4776679A2BCF24C3B21CD67",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-11",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "DA9A6ADB04689121BFDA612A169291CCB4B2BB4196596EC9EC854E896F860281",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-12",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "FD2FCFCDE278D95013094EBBA54FE915DF6FE338CE9C338E2A64CC55BC0B8E68",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-13",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "8C00A2ACE096CD1B85A0A3071910D7D7361DBE2064462D92DA5B042C0724FACB",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-14",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "7F86D2AED467DCE41624B2DC9D90721A31F18A8E6FD1AE0DC4841F0D78B546E6",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-15",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "255734E6C733D538F51F5E9C338653A3D8EE24D4D780002990FE2597E20CAD3D",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-16",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "567029B03AF106D84D4F6C083F56A4B92A1A1262036AFD61FC91F083814C1EAD",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    },
+    {
+      "id": "REL-ROLE_USER/LTR-17",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "7DBFAEA489F72C9844CFDBFBD42118DBA536C4DFF4E3262AAE0C5B5F01B1CBDF",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "EC0AB28E518AE11523CE9BF3F3F13D1A3EAD9258E79A0C96C576BAD47E1BA413",
+      "operation": "ROLE_USER/LTR",
+      "sameResultAsFirstVariant": true
+    }
+  ],
+  "result": "PASS_Q022_T066_ACCEPTANCE",
+  "angularLoginRouteStatus": 200,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "matrix": {
+    "globalFormsPerEntity": 17,
+    "globalEntities": 0,
+    "globalCases": 0,
+    "relationFormsPerOperation": 17,
+    "directedOperations": 1,
+    "relationCases": 17,
+    "focusedCases": 0
+  },
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAt": "2026-12-04T04:57:38.850Z"
+}

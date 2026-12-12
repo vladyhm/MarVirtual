@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "task": "T013 synthetic successful save; cancellation scenario stopped before capture",
+  "observedAt": "2026-12-09",
+  "environment": "Faro Angular localhost:4200 + Mantarraya DEV",
+  "candidateAttribution": "observado en DEV; imagen exacta no verificada",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "saveScenario": {
+    "syntheticCompany": {
+      "name": "QA SPEC008 T013 0C50BC55C1",
+      "code": "QA80C50BC55C1",
+      "applicationsOrAccesses": "none"
+    },
+    "plusCommandPosts": 1,
+    "viewStatus": 200,
+    "nameCaptureStatus": 200,
+    "codeCaptureStatus": 200,
+    "readySummary": true,
+    "saveEnabled": true,
+    "timelineBothComplete": true,
+    "singleConfirmRequest": true,
+    "confirmStatus": 200,
+    "serverSuccessMessageVisible": true,
+    "registrationClosedAfterSave": true,
+    "historyVisibleAfterSave": true,
+    "infoAlertRestored": true,
+    "businessWrites": 1,
+    "relationshipOrAccessWrites": 0
+  },
+  "cancelScenario": {
+    "viewStatus": 200,
+    "exactCommandPostCount": 0,
+    "captures": 0,
+    "confirmRequests": 0,
+    "rejectRequests": 0,
+    "result": "BLOCKED_BEFORE_CAPTURE; active conversation caused plus to open view without the expected command POST; no cancellation was claimed"
+  },
+  "cleanup": "runLocalQaCase closes its own context in finally; callback's early return caused no cleanup result object to be returned",
+  "harnessFinalization": "The driver attempted to read session.cleanup, but runLocalQaCase returns the callback result, not a session object. Raw run ended with TypeError after the Save and after the cancel precondition stop. This normalized receipt was reconstructed from exclusive checkpoints.",
+  "evidenceSources": {
+    "runnerSha256": "764E9DFC2B4F988C86482AD39E041F8F01F41EF1EAB2C26D13275996347C46CF",
+    "checkpoint01AuthenticatedSha256": "E1F6CAF5C8FF002637E43AF57F9A9BCD011B7D10357B0DE6E759C8745BBA81DD",
+    "checkpoint05BeforeConfirmSha256": "C281E6CF2A02AE4366CFFF9586CD065C36BCAB17B0979299E25CB225A21A4745",
+    "checkpoint06AfterConfirmSha256": "D48199FED0A529FDAE561713887967E1532D6C1702265DD84A536854CBB8FC98",
+    "checkpoint08CancelStartSha256": "17826BAF8C082061E292BC52E2793A2FC3FC17186CB31FA59F84B443A9A05D6B",
+    "summaryScreenshotSha256": "C26453F4B3DD968FA7810274C768FEA1E3A79592812ADEAA05CCC5E2167399B2",
+    "saveResultScreenshotSha256": "94F29D033093CC4982E8C3A501D1A031CE12FCE1719A3BB6334DA692DA05CC03"
+  }
+}

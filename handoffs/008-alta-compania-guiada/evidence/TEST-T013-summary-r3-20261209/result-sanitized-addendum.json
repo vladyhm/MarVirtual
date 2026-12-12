@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "task": "Sanitized interpretation addendum for the immutable r3 retest receipt",
+  "sourceReceipt": "result.json",
+  "sourceReceiptSha256": "CAD2FB86990D5DFB4767C95932DE60A79243D4074F847428706AE8A30B449363",
+  "note": "The original receipt's errorCode property came from the generic body.code field although HTTP was 200. That value is response data, not a typed error, so it is omitted here and must not be interpreted as an error code.",
+  "captureCodeOperation": {
+    "httpStatus": 200,
+    "typedErrorCode": null,
+    "responseValueRecorded": false,
+    "classification": "successful capture; summary READY"
+  },
+  "summary": {
+    "visible": true,
+    "saveEnabled": true,
+    "timelineBothGreen": true,
+    "successAlertRetained": true
+  },
+  "saveOrConfirmPerformed": false
+}

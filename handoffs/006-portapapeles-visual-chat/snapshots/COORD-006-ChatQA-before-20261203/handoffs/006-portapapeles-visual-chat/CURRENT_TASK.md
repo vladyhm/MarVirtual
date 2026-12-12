@@ -1,0 +1,522 @@
+## Estado vigente — Coordinator tras DEV-006-036
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **SPEC/nivel:** SPEC006 · L3. Matriz actualizada: `evidence/CHAT68_MATRIX_20261203.md`. Snapshots previos: `snapshots/DEV-006-036-before-20261203/`.
+- **Corrección probada:** lista de usuarios HINEBA con frase completa, búsqueda «Carlos Delgado» cuando existe segundo nombre y roles por correo filtrados a REVANNCHA. Build 0 errores/6 avisos preexistentes; SPEC006 23/23, LocalDB sintética 45/45 y SPEC004 7/7 PASS. Ver DEV-006-036, DEF-006-010 y `evidence/DEV-T042-*.txt`.
+- **Candidato local:** `evidence/SPEC006-T042-20261203-r1.tar.gz`, SHA exacto `22E06AB878C618D7227B20DA46AE3E2815A278373052BAA3CEE9EE3F949CC640`; 145 entradas, 0 rutas prohibidas. Se obtuvo el código actual de DEV; r6 sigue activo con tar SHA `7C8C67AD5C74EA7A8BF05D6DB40CBCF048ED203A10FF4881845E85F7F73D8B65`. El controller T042 fue desplegado; SHA de fuente `8B5D1FB23093CE2B37DA1BF1FB81CE00FCBFEC490A2A788A4F27FE837CB5853B`.
+- **Despliegue:** PO aprobó el SHA exacto T042; `Preparar` y `Enviar` finalizaron exit 0 y Swagger respondió 200. Ver DEV-006-037. Retest Tester integrado pendiente de identidad QA y fixture/reset sintético.
+- **Matriz Chat68:** entradas 03, 14 y 65 tienen resultado A sintético exacto PASS; resultado integrado global sigue PARTIAL. Totales globales 0 PASS / 46 PARTIAL / 22 BLOCKED; capa A 25/22/21, B 2/36/30, C 0/0/68. Las 68 preguntas todavía no se han ejecutado por el chat integrado.
+- **Suite API amplia:** 16 fallos de verificaciones de otros SPEC/repositorios por archivos/raíces ausentes; las focalizadas relevantes pasan. Evidencia Tester `evidence/TESTER-API-suite-amplia-20261203.txt`. No se declara PASS de suite total.
+- **Bloqueo QA:** falta identidad sintética autorizada y fixture/reset para probar vía Angular→API en DEV; responsable: administrador/proveedor QA y proveedor de datos. No cuentas personales, SQL DEV, producción, cambios de permisos, commit o push.
+- **Gates:** `READY_FOR_QA=NO`, `IN_QA=NO`, `QA_PASSED=NO`, `READY_TO_CLOSE=NO`. No cerrar SPEC006.
+
+## Estado vigente — Coordinator, Chat68 y T038–T041
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **SPEC/nivel:** SPEC006 · L3.
+- **Código:** T038–T041 corregidos localmente; regresiones de contexto preservadas. Development: API SPEC006 23/23, LocalDB 41/41, regresiones SPEC005 43/43 y SPEC004 7/7. Tester repitió LocalDB 41/41 y Angular Preflight 3/3 + All 22/22. Ver DEV-006-030/031, TEST-006-014/015 y DEF-006-007/008.
+- **Candidato API:** tar `evidence/SPEC006-T038-T041-20261202-r6.tar.gz`, SHA-256 `7C8C67AD5C74EA7A8BF05D6DB40CBCF048ED203A10FF4881845E85F7F73D8B65`, saneado 145 entradas. Falta aprobación PO del hash exacto bajo la instrucción adjunta antes de `Preparar`/`Enviar`; T037 sigue activo en DEV.
+- **Tester independiente:** Angular manifest `604DC4E6A5E423BE0A7CE7F416BF63C4AE6BE5996F3ECA1C9CD53C286459A50C`; Preflight 3/3, All 22/22 PASS. Únicamente respuestas/fixture Angular sintéticos; no acredita consultas API/SQL.
+- **Chat68:** matriz `evidence/CHAT68_MATRIX_20261202.md` contiene las 68 entradas, contextos, expected/observed, capas, comandos y evidencias. Hay PARTIAL/BLOCKED sin inventar PASS de casos no ejecutados. Auditoría estática de flujos retirados: cero coincidencias; equivalentes actuales todavía sin recorrido Angular.
+- **Bloqueo C:** `127.0.0.1:11433` no responde; falta canal/identidad QA y reset de fixture. Responsable: administrador/proveedor QA; condición: túnel disponible + cuenta sintética + reset autorizado, después smoke y Tester integrado.
+- **Gates:** `READY_FOR_QA=NO`, `IN_QA=NO`, `QA_PASSED=NO`, `READY_TO_CLOSE=NO`. No cierre. No se consultaron cuentas reales, ni se modificó SQL/SP, permisos, infraestructura o producción; no commit/push.
+
+## Handoff vigente — Tester → Coordinator TEST-006-015
+
+Tester acredita Angular sintético Preflight 3/3 + All 22/22 (TEST-006-014) y LocalDB T041 41/41 independiente (TEST-006-015). CT-49/50 PASS sólo A sintética; dictamen integrado PARTIAL. Mantener C bloqueada y Chat68 según matriz.
+
+## Handoff pendiente — paquete API DEV r6
+
+El usuario autorizó desplegar las correcciones, y la instrucción adjunta exige presentar cada paquete nuevo con SHA exacto. Paquete r6 quedó creado/saneado; r4 y r5 fueron supersedidos antes de preparar; no se ejecutó Preparar ni Enviar hasta recibir la aprobación exacta. Tras aprobación: Preparar, verificar candidato/imagen; Enviar a `mantarraya-dev` `.188`, comprobar Swagger; luego asignar a Tester integración si el canal/fixture C se recupera.
+## Handoff histórico — Development → Coordinator T038–T040
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **Nivel:** L3. **Estado:** implementación local completada; pruebas Development sintéticas PASS. `READY_FOR_QA=NO`, `IN_QA=NO`, `QA_PASSED=NO`.
+- **Resultado:** corregidos los listados «dame las compañías/aplicaciones/pantallas/roles/usuarios/dispositivos»; los prompts con filtros específicos conservan su ruta. La consulta «usuarios con rol FARO_ADMIN de HINEBA» conserva rol+aplicación y no mezcla ELFARO. «dame/roles/dime los roles de <correo>» lista roles del usuario exacto agrupados por aplicación.
+- **Verificación local Development:** SPEC006 23/23, SPEC005 regresión 43/43, SPEC004 regresión 7/7; comandos exactos y límites en `DEV_REPORT.md` Addendum DEV-006-029. Advertencias de build existentes NU1902/NU1903 de ImageSharp y nullability, sin cambios de dependencias.
+- **Paquete:** `handoffs/006-portapapeles-visual-chat/evidence/SPEC006-T038-T040-20261202-sanitized.tar.gz`; SHA-256 `A197363F3EADE82731505E9627184A3ABC38A3414C416C754E953A954B5B7896`. Preparación/inspección empaquetada local PASS, 156 entradas; perfiles y configuraciones excluidos. No se ejecutó `Preparar` ni `Enviar` a DEV.
+- **Puerta de despliegue:** PO-006-DEV-006 autoriza sólo T037 SHA `C2BB989FD338B618F8CE5B71BF28B66BFD92A0996F5004349834FF02981FEC28`. PO-006-SDD-004 cubre T038–T040 localmente, no envío. Solicitar aprobación para el SHA exacto indicado arriba antes de ejecutar runbook en `mantarraya-dev` (`192.168.3.188`).
+- **QA:** CT-006-37..48: Development sintético PASS; Tester BLOCKED hasta que la versión nueva esté activa y pueda arrancar candidato propio. No declarar READY_FOR_QA ni asignar QA todavía. Tras autorización/envío exitosos, confirmar versión por Swagger y preparar handoff independiente a Tester.
+- **Evidencias:** `evidence/T038-T040-api-suite-final-23.txt`, `T038-T040-SPEC005-regression-verified.txt`, `T038-T040-SPEC004-regression-verified.txt`, `EVIDENCE_INDEX.md`. Reportes de Tester anteriores sólo cubren T037 y no validan este delta.
+## Handoff vigente — Tester → Coordinator: retest independiente T037
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **SPEC/nivel:** SPEC006 · L3. **Estado:** Development completó T037; paquete exacto aprobado/desplegado a DEV y Swagger verificado. Tester confirmó su arranque independiente. `READY_FOR_QA=YES`, `IN_QA=YES` sólo para los casos sintéticos disponibles; CT-29 integrado real sigue `BLOCKED`.
+- **Reproducibilidad:** UI local `http://localhost:4200/administracion-accesos`. API fuente activa de Mac obtenida mediante `Traer` coincide por SHA con `API_dev`; túnel local 15009 apunta a `192.168.3.188` (la cadena `HostKeyAlias=192.168.3.152` sólo selecciona la host key). No se modifica el túnel.
+- **Criterios T037:** (1) `Tráeme todos los usuarios de HINEBA` => `APPLICATION_USER/RIGHT_TO_LEFT`, `ApplicationQuery=HINEBA`, `ListEntityOnly=true`, listar USER y no aplicaciones; (2) “El usuario vladyhm@gmail.com, ¿qué roles tiene en la aplicación EL FARO?” => `ROLE_USER/RIGHT_TO_LEFT`, sujeto email exacto, aplicación `ELFARO`; (3) encabezado USER agrupador ROLE_USER es seleccionable, sube sólo email a Usuarios; botón ROLE cambia sólo Roles; ninguna respuesta llena cajas por sí misma.
+- **Handoffs:** Development → Coordinator recibido; Coordinator → Tester recibido; Tester → Coordinator entrega dictamen focalizado `PARTIAL`.
+- **Destino/límites:** `MarVirtualWeb/` y fuente API oficial `D:\Proyectos\API_dev`; DEV Mac `.188`. Sin cambios visuales, SQL/SP, permisos, producción, secretos, commit ni push. T037 enviado con autorización PO exacta de SHA.
+- **DEV verificado:** Angular unitario 16/16; SPEC006 API pertinente PASS (suite completa 16 fallos por referencias ajenas a T037/rutas hermanas ausentes); Angular synthetic All PASS 22/22; Swagger RAG 200/v1 con referencias seleccionables. Detalles `DEV_REPORT.md` T037 y `evidence/T037-*`.
+- **API candidata/desplegada:** tar `evidence/SPEC006-T037-20261202-2150.tar.gz`, SHA-256 `C2BB989FD338B618F8CE5B71BF28B66BFD92A0996F5004349834FF02981FEC28`; imagen manifest digest `sha256:ab4ed64f0678921d7b932df281aeee7e116564e834962dfcbb1d7291fbc463bb`.
+- **Candidato Angular Tester:** `evidence/suite-All-20261202-214504/candidate.json`, manifest SHA-256 `FAB701824E269CF384F75E194C6DE04A482C20899707E656CAAA4AF968091AD3`; salida aislada/reiniciable, Edge headless, sin Google ni sesión del PO. Comando: `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-214504\candidate.json'`.
+- **Túnel:** local forward 15009 al peer `.188`; `HostKeyAlias=.152` es sólo alias de host key. Sigue abierto, sin cambios.
+- **Acuse Tester:** `Preflight` PASS 3/3 propio, 2026-12-02 · America/Mexico_City; evidencia `evidence/retest-Preflight-20261202-214827/Preflight-evidence.json`. Verificó manifest exacto y arranque en Edge headless aislado.
+- **QA:** Preflight propio PASS 3/3 y All propio PASS 22/22 en el candidato exacto; dictamen `PARTIAL` para SPEC006 integrado. CT-29 integrado con datos de catálogo real permanece BLOCKED por falta de identidad/canal/fixture-reset QA autorizados; no usar usuarios reales. Suite API amplia tiene 16 pruebas fallidas por rutas externas ausentes. No `QA_PASSED`, `READY_TO_CLOSE` ni cierre. No reutilizar PASS anteriores T036 de CT-31/34 como evidencia para la expectativa revisada.
+
+## Estado anterior — T036 (histórico; criterios reabiertos por PO)
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **Nivel:** L3. **Handoffs:** Tester → Coordinator (TEST-006-012) y Development → Coordinator (DEV-006-027), mismo chat. Tester confirma Preflight propio PASS 3/3, Functional 19/19, All 20/20 y Angular unitarios 16/16. Development confirma envío autorizado a DEV con Swagger PASS.
+- **Candidato final exacto:** `spec006-angular-20261202-210214`; CandidatePath `D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-210214\candidate.json`; manifest SHA-256 `F9D22E44A3DA7138B695CC8498D2FBCBF94573E2E3960A8A616A67475C9F3B8B`; URL aislada `http://127.0.0.1:4306/administracion-accesos`.
+- **Preflight:** `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-210214\candidate.json'`.
+- **Functional:** mismo comando `-Mode Functional -CandidatePath` al manifest exacto. Ejecutar en procesos/perfil Tester propios, sin Google ni sesión/browser del PO. Registrar comandos, Edge, hash, reset y evidencia en `TEST_REPORT.md`.
+- **CT focalizados:** CT-28/30 `ADMIN-TURNNO` y reemplazo; CT-31/32 clasificación API sintética (sin catálogo/SQL real); CT-33 correo sólo con ámbito; CT-34 respuesta ROLE_USER agrupada: header USER sin action, mantiene USER previo; botón ROLE cambia sólo Roles, cero solicitudes. Tester puede repetir Angular unitarios: `npm run test -- --watch=false`; caso nuevo en `access-admin-page.spec.ts`. Repetir API SPEC006 sólo si ayuda a verificar el cambio, pero desarrollo y Tester ya la ejecutaron 17/17.
+- **DEV evidence:** DEV-006-025/026/027; unitarios Angular 16/16, smoke 19/19, suite All 20/20 en manifest final. API tar `302226FD04A495F97AE9E6FC5459C1012417ACB68EBEC6C48E8A648C40E4646B` enviado bajo autorización PO exacta; runbook PASS y posverificación Swagger HTTP 200/contrato PASS. Detalle `DEV_REPORT.md` y `evidence/T036-api-deploy.txt`.
+- **Evidencia Tester:** `TEST_REPORT.md`, TEST-006-012; `QA_COVERAGE.md`; `evidence/retest-Preflight-20261202-210521/`, `retest-Functional-20261202-210542/`, `retest-All-20261202-210654/`, `TEST-006-012-angular-unit.txt`. CT-31/32 PASS sólo E-API sintética; CT-33/34 PASS UI sintética; CT-28/30 PASS por fixture sintético. CT-29 catálogo real permanece BLOCKED.
+- **Resultado T036 histórico:** los casos sintéticos previos no cubrían la dirección correcta del listado HINEBA ni la frase con usuario como prefijo. CT-31/34 se reabren por la corrección de criterio de producto; la imagen activa T036 se mantiene hasta que un paquete nuevo sea aprobado y enviado. CT-29 y CT-23 conservan sus bloqueos originales.
+
+## Handoff anterior — Coordinator → Development: cubrir CT-006-34 en Angular
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **Nivel:** L3. **Responsable:** Development.
+- **Handoff:** Tester → Coordinator reportó `TEST-006-011`: Preflight propio 3/3, Functional 19 checks y API SPEC006 17/17 PASS; CT-31/32 PASS sólo sintético; CT-33 PASS; CT-28/30 PASS sintético; CT-34 PARTIAL porque falta escenario Angular `ROLE_USER/RIGHT_TO_LEFT` que confirme que el encabezado USER no cambia Usuarios y el rol sí se selecciona. CT-29 real sigue BLOCKED.
+- **Trabajo:** agregar prueba Angular unitaria/harness para respuesta ROLE_USER con heading USER sin referencia y sólo ROLE en items; iniciar con caja Usuarios preseleccionada, activar encabezado y confirmar que queda idéntica; activar rol y confirmar que sólo cambia Roles. Sin cambios de template/estilos ni backend en este pase.
+- **Verificación requerida:** `npm run test -- --watch=false`; regenerar candidato inmutable All/Functional y ejecutar smoke Development; demostrar la aserción CT-34. Añadir DEV-006-026. Luego Coordinator transfiere a Tester para retest del nuevo manifest y acuse.
+- **Candidato Tester anterior (histórico tras la regeneración):** `spec006-angular-20261202-205235`, manifest `B92F2D1DD9E530FE145C463099DF1F4B4F15D57445E360E308F5397E7678EAA0`; reporte `TEST_REPORT.md` TEST-006-011.
+- **Gates:** CT-34 todavía PARTIAL; `READY_FOR_QA=NO`, `IN_QA=NO` para el retest final T036. CT-29 real permanece BLOCKED; no `QA_PASSED` ni cierre.
+
+## Handoff anterior — Coordinator → Tester: retest focalizado T036
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **SPEC/nivel:** SPEC006 · L3.
+- **Handoff:** Coordinator → Tester, mismo chat; Tester primero entrega acuse autónomo Preflight. Hasta ese acuse, `READY_FOR_QA=NO`, `IN_QA=NO`.
+- **Candidato exacto:** `spec006-angular-20261202-205235`; manifest SHA-256 `B92F2D1DD9E530FE145C463099DF1F4B4F15D57445E360E308F5397E7678EAA0`; `candidate.json` en `evidence/suite-All-20261202-205235/`; URL aislada `http://127.0.0.1:4306/administracion-accesos`.
+- **Acuse Preflight solicitado:** desde raíz del repo, ejecutar `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-205235\candidate.json'`. Edge/profile propios, sin Google ni sesión del PO; registrar comando, hash, reset y resultado en `TEST_REPORT.md`/evidencia.
+- **Después del acuse:** Functional focalizado sobre el mismo `CandidatePath`; retestar CT-28/30 y CT-31..34 donde aplique. Para E-API, repetir por cuenta Tester los casos sintéticos: `dotnet run --no-restore --project D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj -- --filter SPEC006`; no consulta SQL, no catálogo real.
+- **Criterios T036:** la lista `Tráeme todos los usuarios de HINEBA` queda asociada a su query API sintética, que devuelve `APPLICATION_USER/LEFT_TO_RIGHT` con filtro HINEBA; “qué roles tiene TURNNO” devuelve `ROLE_DESCRIPTION/LEFT_TO_RIGHT`; referencia USER con username/aplicación sube sólo correo sin mutar mensaje/tipo/ID; encabezado USER de `ROLE_USER/RIGHT_TO_LEFT` no selecciona y el rol sí.
+- **Referencias:** SDD en `specs/006-portapapeles-visual-chat/{spec.md,clarify.md,plan.md,tasks.md,tests/test-plan.md}`; cambios y smoke Development en `DEV_REPORT.md`, DEV-006-025; API package preparado SHA `302226FD04A495F97AE9E6FC5459C1012417ACB68EBEC6C48E8A648C40E4646B` sin `Enviar`.
+- **Límites:** integración de catálogo API real sigue BLOCKED por falta de identidad/canal/fixture QA acreditados. No activar la API sin autorización del SHA exacto; no SQL/SP/permisos/producción/cambios visuales.
+
+## Handoff anterior — Coordinator → Development: T036, defectos de consulta y selección
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **Nivel:** L3. **Responsable:** Development.
+- **Origen:** reportes PO con capturas de: `Tráeme todos los usuarios de HINEBA` devuelve aplicaciones; `qué roles tiene TURNNO` devuelve cero; USER de rol al seleccionarse no debe llenar Usuarios; label USER de la caja debe ser sólo correo incluso con username y aplicación; referencias de rol mantienen selección sólo en Roles.
+- **Destino:** `D:\Proyectos\API_dev` (API compartida, fuente oficial), `MarVirtualWeb/` (Angular) y evidencia `handoffs/006-portapapeles-visual-chat/`. T036 y casos CT-31..34 registrados en SPEC/Tasks/Test Plan.
+- **Preflight API:** `Mantarraya-Dev.ps1 -Accion Traer -MacIP 192.168.3.188` PASS; paquete `evidence/api-active-before-fixes-20261202-retry1.tar.gz`, SHA-256 `BCEE69C84480ABFB2D739D4307DBB56C2561C5CDDF1C876F73C148CCEFB443F3`. El `RagMarVirtualController.cs` descargado coincide con la fuente `API_dev` (SHA-256 `03B13B2FEC77D2389D3B587274C0A6FC9278CC4B9CF9817BA1EE3A16A5B136C7`). `git status` sobre `D:\Proyectos\API_dev` no disponible por permisos; no se inicializa ni modifica Git.
+- **Trabajo autorizado:** resolver consultas deterministas `APPLICATION_USER/LEFT_TO_RIGHT` para usuarios de aplicación y `ROLE_DESCRIPTION/LEFT_TO_RIGHT` para roles de TURNNO; normalizar caja/inserción USER al correo mientras la respuesta mantiene su texto/identidad; suprimir sólo la referencia USER agrupadora en `ROLE_USER/RIGHT_TO_LEFT`. Mantener tipo/ID, filtros explícitos, lista/mensajes, request y permisos.
+- **Pruebas requeridas:** API sintéticas SPEC006; regresiones SPEC005/SPEC004; Angular unitario y smoke aislado; revisar selecciones Q-009 y etiqueta USER con sufijo de aplicación. Sin Google ni datos/identidades reales.
+- **Límites:** sin SQL/SP, permisos, Foundry al seleccionar, cambios visuales, producción, secretos, commit o push. La API `Enviar` no está autorizada para ningún paquete nuevo; requiere confirmación PO del SHA exacto. Sin ejecutar `Enviar`.
+- **Gates:** `READY_FOR_QA=NO`, `IN_QA=NO` para T036 hasta que Development cierre preflight/smoke y entregue candidato exacto a Coordinator; CT de integración autenticada permanecen bloqueados si faltan canal/cuenta/fixture QA.
+
+## Delta aprobado — T035 / roles por aplicación
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City.
+- **Solicitud PO:** quitar `Estado de los resultados` de respuestas ROLE; seleccionar un rol llena Roles con `ROL-APLICACION` (ej. `ADMIN-TURNNO`); la pregunta por usuario en REVANNCHA filtra esa aplicación y no las demás.
+- **Artefactos:** Q-006..Q-008, FR-026..028, SC-011..012, B-006-008/T035 y CT-006-28..30 están en `clarify.md`, `spec.md`, `plan.md`, `tasks.md` y `tests/test-plan.md`.
+- **Analyze Coordinator:** sin conflictos críticos de cobertura/arquitectura/dependencias. La prueba real de aplicación requiere identidad/canal y fixture-reset QA; no se presenta un mock como resultado de catálogo.
+- **Aprobación:** `PO-006-SDD-003`, respuesta «autorizado» al delta T035. Cubre implementación local Angular/API fuente y verificación técnica sintética en `MarVirtualWeb/` y `D:\Proyectos\API_dev`.
+- **Resultado Development:** T035 implementado localmente; API SPEC006 15/15, regresión SPEC005 43/43 y Angular 14/14 PASS. Fuentes y hashes, comandos y límites están en `DEV_REPORT.md` y `evidence/T035-verification.txt`.
+- **Estado:** API T035 desplegada en `mantarraya-dev`; SHA-256 `2AB53D2DEF08F35D891BC1BA8670E2A3BE709BFE297D78802EC65CFB44B2E990`; manifest posterior `sha256:d98eb3e890674699e3b96d6faa8bafc131f46aa1b5cb6b05e8f7434b3f803256`. QA de CT-28/30 en curso tras preflight Tester PASS; CT-29 consulta real permanece bloqueado.
+- **Destino:** Angular `MarVirtualWeb/` y API fuente `D:\Proyectos\API_dev`; sin SQL/SP, permisos, cambios visuales ni producción. `Enviar` de cualquier paquete T035 requiere autorización del SHA exacto.
+
+## Asignación anterior — Coordinator → Development: fixture QA T035
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **SPEC/nivel:** SPEC006 · L3.
+- **Handoff:** Coordinator → Development, mismo chat.
+- **Origen/destino:** `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts` y su `.spec.ts`, más `src/test-harness/spec006/` y runner `scripts/spec006-clipboard-smoke.mjs`. Se autoriza el ajuste funcional de normalización junto al fixture sintético, porque Tester detectó que la igualdad obligatoria `fragment.text === reference.displayLabel` descarta referencias T035 donde el mensaje conserva “ADMIN · Descripción…” y la caja debe mostrar `ADMIN-TURNNO`. Sin cambios HTML/CSS/layout/colores/tipografía/íconos, API, SQL/SP ni permisos.
+- **Entrada:** `PO-006-SDD-003`, T035 aprobado; API ya desplegada bajo PO-006-DEV-005. Hallazgo Tester TEST-006-009: el fixture Angular actual emite ROLE genérico `Operador` sin ámbito; no puede demostrar `ADMIN-TURNNO`.
+- **Trabajo:** aceptar `displayLabel` como label estructurado independiente del texto del fragmento, conservando tipo/UUID/label/insertion validados y el texto visible original. Extender fixture/runner para ROLE con texto “ADMIN · Descripción: Administrador TURNNO” + label/insertion `ADMIN-TURNNO`, e igual nombre para otra aplicación con ID distinto. Comprobar omisión de `Estado de los resultados`, click que llena sólo Roles, reemplazo entre aplicaciones, inserción sin envío y cero requests mientras borrador/lista permanecen.
+- **Límites:** datos totalmente sintéticos y aislados; no incluir datos personales/credenciales ni consultar catálogo real. No cambiar decisiones ni propiedades de la UI aprobada.
+- **Verificación Development:** unitarios Angular/smoke runner, build/manifiesto candidato nuevo con hash y smoke del candidato; adjuntar evidencia Development en `DEV_REPORT.md`.
+- **Gates:** T035 sigue `IN_DEVELOPMENT`; no declarar `READY_FOR_QA` hasta entregar el candidato accesible para Tester. CT-29 real permanece bloqueado por identidad/canal y fixture-reset QA.
+
+## Handoff anterior — Coordinator → Tester: preflight independiente T035
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **SPEC/nivel:** SPEC006 · L3.
+- **Asignación:** Coordinator → Tester, mismo chat. Preflight/acuso de arranque propio realizado; ver TEST-006-010.
+- **Candidato Angular:** `spec006-angular-20261202-202523`; manifest SHA-256 `1BB168A7830F7B813CA54E8442C91D577697F8700EF0435C0C1A89551222CA45`; ruta `D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-Functional-20261202-202523\candidate.json`; URL aislada `http://127.0.0.1:4306/administracion-accesos`.
+- **API DEV vigente:** release/tag `rel-2ab53d2def08f35d891bc1ba8670e2a3be709bfe297d78802ec65cfb44b2e990`; tar SHA `2AB53D2DEF08F35D891BC1BA8670E2A3BE709BFE297D78802EC65CFB44B2E990`; manifest posterior `sha256:d98eb3e890674699e3b96d6faa8bafc131f46aa1b5cb6b05e8f7434b3f803256`. Fuente: DEV_REPORT DEV-006-023. Swagger Tester HTTP 200/v1/campos T035 observado, pero no enlaza hash al runtime.
+- **Preflight command:** `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-Functional-20261202-202523\candidate.json'`.
+- **Comprobación esperada:** Tester abre sus propios procesos/perfil Edge, bloquea Google Fonts, valida manifest/URL/fixture/reset y recorrido inicial lista→selección→caja→inserción sin envío. Evidencia propia en `TEST_REPORT.md`.
+- **Prerequisitos:** fixture incluye respuesta visible `ADMIN · Descripción: Administrador TURNNO` con label/insertion `ADMIN-TURNNO`, y rol ADMIN de REVANNCHA con UUID distinto; usa sólo datos sintéticos.
+- **DEV evidence:** `DEV_REPORT.md` DEV-006-024; npm 14/14, Candidate Functional 19/19 y Preflight Development 3/3.
+- **Gates al cierre de asignación:** `READY_FOR_QA=YES`, `IN_QA=YES` desde 2026-12-02T20:28-06:00 sólo para QA focalizada T035 disponible. CT-29 real sigue bloqueado por falta de identidad/canal/fixture QA autenticados.
+
+## Handoff vigente — Coordinator → Tester: QA focalizada CT-28/30
+
+- **Fecha/zona:** 2026-12-02T20:28-06:00 · America/Mexico_City. Mismo chat.
+- **Gate:** Tester CT-006-26 PASS, Preflight 3/3, candidato verificado. `READY_FOR_QA=YES`; `IN_QA=YES` para los casos disponibles. No equivale a QA_PASSED ni cierre.
+- **Candidato:** `spec006-angular-20261202-202523`, URL loopback `http://127.0.0.1:4306/administracion-accesos`, manifest SHA-256 `1BB168A7830F7B813CA54E8442C91D577697F8700EF0435C0C1A89551222CA45`; ruta CandidatePath enlazada arriba.
+- **API:** T035 reportado/desplegado SHA `2AB53D2DEF08F35D891BC1BA8670E2A3BE709BFE297D78802EC65CFB44B2E990`, manifest `sha256:d98eb3e890674699e3b96d6faa8bafc131f46aa1b5cb6b05e8f7434b3f803256`; RAG Swagger 200/v1 y contrato T035 observable. Swagger no expone hash runtime.
+- **Asignación Tester:** ejecutar Functional 19 checks con `-CandidatePath` al mismo manifiesto. Añadir evidencia propia sobre CT-28 (mensaje ROLE sin frase genérica, texto visible conservado, label/insertion `ADMIN-TURNNO`, tipo/ID/app) y CT-30 (selección y reemplazo por homónimo `ADMIN-REVANNCHA`, caja Roles, otras cinco cajas intactas, borrador/mensaje conservados y cero envío/requests).
+- **CT-29:** BLOCKED hasta que proveedor habilite identidad/canal QA y fixture/reset autenticados. La simulación local no puede demostrar filtro del catálogo real.
+- **Responsabilidades:** Tester actualiza sólo `TEST_REPORT.md`/evidencia propia; Coordinator concilia `QA_COVERAGE.md` y estados. No usar datos personales reales ni credenciales.
+
+## Handoff anterior — Tester entrega retest T035 al Coordinator
+
+- **Fecha/zona:** 2026-12-02T20:18-06:00 · America/Mexico_City.
+- **Acuse Tester:** Preflight propio PASS 3/3 y Functional PASS 17/17, Edge 158.0.4370.45, Google Fonts bloqueado; manifiesto Angular `848952BECB9833855DF470DD82811C6EEA4DF28C60AA33927E7C2CDAAB19F2A8`. Swagger propio HTTP 200/v1, contiene `selectionVersion`, `selectableContent`, `displayLabel`, `insertionText`.
+- **Evidencia Tester:** `TEST_REPORT.md`, TEST-006-009; `evidence/retest-Preflight-20261202-201701/` y `evidence/retest-Functional-20261202-201722/`.
+- **Limitación:** harness Angular usa fixtures sintéticos genéricos, sin rol `ADMIN-TURNNO` ni aplicación asociada en la respuesta; no integra el servicio API. Swagger prueba disponibilidad/contrato, no resultados. Sin identidad/canal/fixture autenticados no se probaron roles reales.
+- **CT:** CT-006-26 PASS como arranque del harness Angular; no acredita el flujo T035 con API. CT-006-28/30 BLOCKED por falta de fixture de rol y aplicación T035; CT-006-29 BLOCKED por ausencia de cuenta/canal/fixture QA.
+- **Gates T035:** `READY_FOR_QA=NO`; `QA_PASSED=NO`; el SPEC no está cerrado. T034 conserva su estado histórico de QA.
+- **Acción desbloqueadora:** Development prepara fixture/candidato sintético `ADMIN`–`TURNNO` y otro rol/aplicación; proveedor/Coordinator habilita identidad/canal y fixture-reset QA para CT-29. Tester retoma únicamente con los insumos correspondientes.
+
+## Handoff histórico — Tester entrega retest CT-006-26/T034 a Coordinator
+
+- **Fecha/zona:** 2026-12-02T19:26-06:00 · America/Mexico_City.
+- **Alcance confirmado:** compañía GeneralCompanies para “Dame las aplicaciones de HINEBA”; roles disponibles de HINEBA y catálogo de roles de TURNNO; relación pantalla→roles para “Los roles de ConsultaCatalogo”; aclaración de homónimos como referencias USER seleccionables. El PO retiró el último alcance rol→pantallas/etiqueta ADMIN completa, y se eliminó antes de la corrida final.
+- **Referencia DEV:** `Traer` y comparación documentados arriba; sin SQL incluido ni cambio de SQL.
+- **Resultados DEV:** API SPEC006 15/15; regresiones chat SPEC005 43/43; Angular unitarios 14/14; smoke Functional 17/17 en Edge aislado. Evidencia y comandos en `DEV_REPORT.md`, `evidence/T034-api-SPEC006.txt`, `evidence/T034-api-SPEC005.txt` y `evidence/suite-Functional-20261202-190550/`.
+- **Candidato Angular sintético:** `spec006-angular-20261202-190550`, manifiesto SHA-256 `848952BECB9833855DF470DD82811C6EEA4DF28C60AA33927E7C2CDAAB19F2A8`.
+- **API DEV:** PO-006-DEV-003 autorizó el tar SHA-256 `E920737966A7D08A197EA0E5337729BAAEBE4A8783E21DF31C7BF49D46ECA7F4`. Enviar PASS; release `e920737966a7d08a197ea0e5337729baaebe4a8783e21df31c7bf49d46eca7f4`; manifest digest posterior al envío `sha256:18275507032d44c9e5b4f782a90045e72fb551272745be22782a2431907c57f4`. No hubo rollback.
+- **Límite de evidencia:** pruebas sintéticas verifican clasificación/filtros; no se consultó Mantarraya/SQL DEV ni se demostró la respuesta con roles reales TURNNO. El smoke no valida datos del catálogo.
+- **Verificación:** runbook/Estado PASS; Auth Swagger y RAG Swagger HTTP 200; RAG v1 incluye `selectionVersion` y `selectableContent`. El primer health check devolvió respuesta vacía al iniciar; el reintento interno del runbook pasó. No se hizo consulta autenticada de roles reales TURNNO.
+- **Residual:** primer tar rechazado por rutas con espacios pudo dejar carga `carga.*` en Mac DEV; no contenía credenciales, pero el wrapper no ofrece limpieza. Detalles en DEV_REPORT.md.
+- **Acuse Tester:** CT-006-26 PASS, Preflight 3/3 para el candidato vigente; Functional sintético 17/17 PASS en Edge 158.0.4370.45. Ambos comandos y evidencia propia en `TEST_REPORT.md`, `evidence/retest-Preflight-20261202-192530/` y `evidence/retest-Functional-20261202-192619/`.
+- **Candidato verificado:** `spec006-angular-20261202-190550`, manifest SHA-256 `848952BECB9833855DF470DD82811C6EEA4DF28C60AA33927E7C2CDAAB19F2A8`. Perfil temporal Tester, sin Google ni sesión/browser PO. Preflight abrió sus propios procesos y completó lista→selección→caja→inserción sin envío.
+- **Límite:** smoke usa respuesta sintética y no consulta la API real ni valida los roles reales TURNNO. CT-006-27 BLOCKED por identidad/canal/fixture de QA ausentes; no se registra PASS para la búsqueda real.
+- **Estado Coordinator:** `READY_FOR_QA=YES`, `IN_QA=YES` para continuar casos independientes del candidato T034; CT-006-27 y demás CT conservan sus estados específicos, no es QA_PASSED ni cierre.
+# HMS vigente — SPEC 006 Portapapeles visual del chat
+
+## Handoff completado — Coordinator recibe Tester T029 / QA en curso
+
+- **Fecha/zona:** 2026-12-02T18:30-06:00 · America/Mexico_City.
+- **Candidato exacto:** `spec006-angular-20261202-182207`; hash SHA-256 del manifiesto `F88E3E4604AA77F6C48F4AE75F4593373A6ACD909BE49D105DC5E7A10C620703`.
+- **Evidencia:** `handoffs/006-portapapeles-visual-chat/evidence/suite-All-20261202-182207/` (All 17/17); Functional con `-CandidatePath` sin rebuild: `handoffs/006-portapapeles-visual-chat/evidence/retest-Functional-20261202-182724/` (16/16). Unitarios Development 14/14.
+- **Comando Tester (desde raíz del workspace):** `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-182207\candidate.json'`.
+- **Requisitos del preflight:** Edge aislado, servidor sólo `127.0.0.1:4306`, integridad del manifiesto, fixtures/rol/reset sintéticos y recorrido inicial lista→selección→caja→inserción sin envío. Registrar su propio reporte/evidencia como Tester.
+- **Estado de tareas:** T002 PARTIAL por renderer Arial (Inter no cargó con Google Fonts bloqueado); T003/T004 PASS técnico; T005 PARTIAL porque no hay consulta autenticada ni acceso/canal/fixture QA acreditado. T026 sólo desplegó API conforme a la autorización previa; Angular permanece local.
+- **Gates:** `READY_FOR_QA=YES`, `IN_QA=YES` desde 2026-12-02T18:32-06:00, tras acuse independiente T029. CT-006-26 PASS; los demás casos conservan sus resultados reales.
+# HMS vigente — SPEC 006 Portapapeles visual del chat
+
+## Asignación anterior — completar preparación local (cerrada por DEV-006-017)
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City.
+- **Handoff:** Coordinator → Development, mismo chat.
+- **Alcance:** continuar T002, T003 y T004 según `specs/006-portapapeles-visual-chat/tasks.md`; para T005 ejecutar sólo el smoke independiente que no requiera acceso/cuenta real y registrar proveedor/acción faltante de integración.
+- **Destino:** workspace local `MarVirtualWeb/`; evidencia en el handoff SPEC006. Sin nuevo despliegue, SQL, producción ni cambios API fuera del paquete API ya autorizado.
+- **Insumos:** Figma nodo 1:40 ya leído; badge existente `badge bg-secondary`; selector Inter de plantilla; fixtures sintéticos existentes y Angular harness.
+- **Entrega esperada:** mediciones/computed y capturas disponibles; reset/fixtures ampliados; runner reproducible Preflight/Functional/All que genere manifest, resultado por caso y limpie únicamente procesos/perfiles propios. Si una medición depende de red de fuentes o de referencia no disponible, conservar PARTIAL con evidencia y causa.
+- **Gates:** no `READY_FOR_QA` ni `IN_QA` hasta candidato, recursos QA y acuse Tester definidos en el plan vigente.
+
+## Actualización vigente — cierre T033
+
+- **Fecha/zona:** 2026-12-02T18:02-06:00 · America/Mexico_City.
+- **Handoff:** Development → Coordinator, mismo chat.
+- **Resultado:** T033 PASS en Development. En la caja Usuarios y al insertar
+  queda sólo el correo; la respuesta original conserva el nombre entre
+  paréntesis. Se mantienen el tipo/ID y no cambia el request ni el perfil.
+- **Verificación Development:** Angular unitarios 14/14 PASS; smoke sintético
+  Edge headless 10/10 PASS, sin Google Fonts. Comando desde
+  `MarVirtualWeb/`: `node scripts/spec006-clipboard-smoke.mjs`. Evidencia:
+  `evidence/DEV-006-angular-smoke-user-email-box-final.json`.
+- **Retest Tester:** ejecución independiente del runner actualizado, 10/10 PASS;
+  caja e inserción sólo correo y respuesta original intacta. Evidencia:
+  `evidence/TESTER-angular-smoke-user-email-box-retest.json`; dictamen registrado
+  en `TEST_REPORT.md` y conciliado en `QA_COVERAGE.md`.
+- **Estado de SPEC:** `IN_DEVELOPMENT`. El cambio de interfaz está en el
+  workspace; no se desplegó Angular. API Mantarraya correspondiente a SPEC006
+  sí fue desplegada previamente a DEV bajo PO-006-DEV-002.
+- **Puertas:** no se declara `READY_FOR_QA` ni `IN_QA`. La verificación
+  reportada por Development no sustituye Tester ni cubre el candidato Angular
+  contractual, integración autenticada, comparación visual/computed ni el
+  preflight independiente requerido por L3.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Completar candidato Angular, preflight contractual y cobertura L3 independiente; resolver visuales/computed | Coordinator coordina; Development prepara los insumos faltantes; Tester ejecuta tras asignación | T033 PASS; gates formales continúan 0 PASS, 13 PARTIAL, 14 BLOCKED; `READY_FOR_QA=NO`, `IN_QA=NO` | No se requiere para las tareas ya autorizadas; sólo si cambia alcance/destino o para ordenar el cierre formal |
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City.
+- **SPEC/nivel:** `specs/006-portapapeles-visual-chat/`, L3.
+- **Origen/destino actual:** Development → Coordinator, mismo chat; T025/T026 desplegados a DEV y verificados, con gates de QA independientes pendientes.
+- **Estado:** `IN_DEVELOPMENT`. B-006-001 conserva tareas parciales de recursos/fixture/runner/integración; hay implementación local aprobada en API/Angular. No se declara bloque consumidor listo para QA.
+- **Último ciclo:** PO aprobó el paquete e inicio el 2026-12-02T16:04:20-06:00 · America/Mexico_City; aprobación `PO-006-DEV-001`. B-006-001 entra a `READY_FOR_DEV` y luego `IN_DEVELOPMENT`; estado y autorización registrados en `EXECUTIONS.md`.
+- **Autorización:** `PO-006-DEV-001` para SPEC/Plan/Tasks y `PO-006-DEV-002` para T026 `Enviar` únicamente del paquete con SHA registrado a `mantarraya-dev`; SQL, producción, `.env.dev`/Azure, commit/push y otros destinos excluidos.
+- **Referencias:** SPEC/Clarify/Plan/Tasks, `contracts/clipboard-chat.md`, `data-model.md`, `research.md`, `visual-map.md`, `quickstart.md`, `tests/test-plan.md`, `analysis.md` en el paquete.
+- **Criterios:** FR-001..024 y SC-001..009; 27 casos CT-006-01..27. Checklist documental 16/16.
+- **Decisiones:** sólo selecciones temporales; historial/contexto/borrador/chat actual conservados. Badge plano nativo `badge bg-secondary` de plantilla por Q-003; no Primary ni estilos inventados.
+- **Evidencia actual:** lecturas/comparación Mac y reportes de Development en `DEV_REPORT.md`; Tester ejecutó el flujo, registró fallo inicial `EBUSY` y retest corregido 9/9 PASS en `TEST_REPORT.md`; ambos JSON en `evidence/`. Tester ejecutó independientemente el arranque sintético, sin acuse de candidato exacto.
+- **Bloque en curso:** B-006-007/QA preflight tras T025/T026 PASS. `Preparar` creó candidata y `Enviar` activó la mejora en DEV con rollback disponible; `Estado` y Swagger Auth responden. Swagger RAG en `127.0.0.1:15009` devuelve HTTP 200 y expone `selectionVersion`/`selectableContent`. Integración funcional autenticada y QA independiente sobre candidato todavía no ejecutadas.
+- **Avance por bloque (sin elevar a QA):** B-006-001 PARTIAL (suite runner formal/manifiesto, reset y visuales pendientes); B-006-002 PARTIAL (contrato compilado/desplegado, pruebas sintéticas 13/13, CT QA 21/22 no ejecutados por Tester); B-006-003/004/005 PARTIAL (smoke Tester 9/9 y unitarios 13/13; matriz formal/browser/historial completa pendiente); B-006-006 PARTIAL (Badge/fuente integrados, computed/capturas y teclado visual pendientes); B-006-007 PARTIAL/BLOCKED (API desplegada, pero preflight contractual/candidato Angular/fixture y QA de integración faltan). No se promueve ningún bloque como QA_ACCEPTED.
+- **Siguiente responsable:** Coordinator debe encargar a Tester la suite de arranque independiente sobre el candidato accesible y registrar las dependencias faltantes de fixture/cuenta y visuales; no `READY_FOR_QA` hasta satisfacer el preflight declarado.
+
+## Asignación Tester — preflight sintético solicitado por PO
+
+- **Asignación/alcance:** `PO-006-DEV-001` también pide demostración Tester del flujo completo Angular sintético sin Google ni navegador del PO. Coordinator asigna a Tester en el mismo chat una comprobación independiente del runner de preparación, anterior a la puerta formal, limitada al arranque y CT-006-01..20 aplicables al recorrido descrito. No autoriza cambiar código ni probar el forward HTTP/API/DEV.
+- **Comando desde `MarVirtualWeb/`:**
+
+```powershell
+$env:SPEC006_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-angular-smoke.json'
+node scripts/spec006-clipboard-smoke.mjs
+```
+
+- **HMS/referencias:** `DEV_REPORT.md`, `specs/006-portapapeles-visual-chat/tests/test-plan.md`, `TEST_REPORT.md`. El runner abre Edge headless con perfil temporal, usa fixtures sintéticos, bloquea Google Fonts, y cierra sus propios procesos. Evidencia Developer es sólo referencia, no ejecución Tester.
+- **Límite de puerta:** es una preprueba puntual del arranque por instrucción PO, no `READY_FOR_QA`, no `IN_QA`, no acuse contractual CT-006-26 (falta candidato inmutable/manifiesto/hash, referencia visual completa y reset/cuentas conforme al test-plan), y no PASS de CT-006-01..25 como suite completa. Tester registra sólo lo que ejecute y las limitaciones.
+
+### Retest final del caso de logout
+
+Development agregó la verificación de que, tras cerrar sesión y reabrir el chat,
+las cajas están vacías. Development smoke PASS 9/9. Tester repitió el comando
+de manera independiente con `SPEC006_EVIDENCE_PATH` en
+`evidence/TESTER-angular-smoke-retest-02.json`; exit code 0, 9/9 PASS y limpieza
+completa. Las dos ejecuciones previas permanecen como historial. TEST_REPORT y
+QA_COVERAGE recibieron la actualización. La puerta formal sigue cerrada.
+
+### Retest después de corrección del runner
+
+Development corrigió el cierre del árbol Edge/Angular y la eliminación del perfil;
+el retest Developer pasó (DEV_REPORT/evidence Developer). Tester repitió por su
+cuenta el comando, con `SPEC006_EVIDENCE_PATH` en
+`evidence/TESTER-angular-smoke-retest.json`; exit code 0 y 9/9 checks PASS. El
+primer intento `EBUSY` y su JSON quedan conservados. Esta demostración satisface
+que Tester puede arrancar el arnés local autónomamente, pero no los insumos de
+CT-006-26: candidato inmutable/manifiesto/hash, referencias/computed, identidad
+QA/canal y reset formal. `READY_FOR_QA=NO` e `IN_QA=NO`. Tester entregó
+`TEST_REPORT.md`; Coordinator recibió el resultado y conserva la asignación QA
+formal para después de resolver esas dependencias.
+- **Snapshots:** `snapshots/` conserva SPEC/Clarify previos a correcciones, Plan/Research/Tasks/mapa visual previos a Q-003, selector previo y estado general previo. No se sobrescribió evidencia ajena.
+- **Snapshots del ciclo SDD-006-002:** SPEC-v003, CLARIFY-v003, PLAN-v002, RESEARCH-v002, TASKS-v002, TEST_PLAN-v001, CONTRACT-v001, ANALYSIS-v001 y registros previos, todos en `snapshots/`. Los cambios de contrato de esta revisión son documentales, no código.
+- **Git observado:** `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`, árbol previo con cambios; no commit/push/rama nueva.
+
+## Preflight y acuse antes de QA
+
+| Insumo | Estado / dueño |
+|---|---|
+| Peer SSH para referencia Mac | PASS: `Traer` por `192.168.3.188`, identidad fijada, copia válida y comparación registrada en DEV_REPORT. |
+| Forward local de API Mantarraya DEV | Disponibilidad PASS: Swagger `RAG-MarVirtual` HTTP 200 en `127.0.0.1:15009`; proxy continúa a Mac `127.0.0.1:15008`. Eso no prueba que SPEC006 esté desplegado (campos no observados) ni integración con candidato. |
+| Candidato exacto / manifiesto / build / SHA / imagen / URL | BLOCKED: todavía no implementado/entregado. Development. |
+| Identidad sintética de pruebas | Diseñada para harness; no disponible. Development prepara, Tester comprueba. |
+| Cuenta/canal propio de integración DEV | No entregado; Development/proveedor autorizado, sin secretos en repositorio. |
+| Fixture/reset | F6/H6 definidos en matriz, runner por implementar T003/T004. |
+| Referencias | Figma y capturas PO disponibles; Badge nativo localizado; Inter de plantilla aprobado y aplicado por Q-004. Capturas/computed de referencia y comparación siguen pendientes T002/T023. |
+| Smoke Development sintético | PASS: `node scripts/spec006-clipboard-smoke.mjs`; 9 checks, Edge headless y Google Fonts bloqueado. Evidencia Development en `evidence/DEV-angular-smoke.json`. |
+| HTTP/API contra DEV Mac | Forward disponible (Swagger 200); integración funcional/código SPEC006 no verificados. `192.168.3.188` identifica al peer SSH; forward local permanece `127.0.0.1:15009` → Mac `127.0.0.1:15008`. |
+| Asignación/acuses Tester | Preprueba sintética completada; no existe acuse contractual del candidato para IN_QA. |
+| Preparación / smoke funcional local | Smoke Development PASS y preprueba sintética independiente Tester PASS 9/9; preflight formal del candidato/API/visuales BLOCKED; no READY_FOR_QA. |
+
+## Comando contractual para el futuro preflight
+
+Runner disponible para arranque y recorrido sintético Angular en Edge headless:
+
+```powershell
+node scripts/spec006-clipboard-smoke.mjs
+```
+
+Development y Tester ejecutaron el comando cada uno en perfil aislado; los
+resultados propios están separados en `DEV_REPORT.md` y `TEST_REPORT.md`. Tester
+demostró que puede iniciar el arnés sin Google ni sesión PO. El comando no
+identifica un candidato inmutable ni prueba el forward API DEV/comparación
+tipográfica, que siguen bloqueando la puerta formal.
+
+## API / SQL
+
+Development implementó extensión aditiva de proyección RAG en `../API_dev/`,
+manteniendo request/endpoints/autorización; 10 pruebas sintéticas API pasan. No
+se hizo SQL nuevo ni lectura SQL DEV. T025 validará mapping/paquete SHA/Preparar;
+T026 Enviar sólo con alcance DEV aprobado; T031 comprueba integración Angular y
+conserva límites de integración.
+El preflight SQL permanente se exige si un alcance posterior lo necesita; no
+se toma como satisfecho por reportes anteriores.
+
+## Addendum de coordinación — decisión de fuentes y avance vigente
+
+**2026-12-02 · America/Mexico_City.** El PO emitió PO-006-VIS-003: seguir las
+fuentes de la plantilla. Coordinator integró Q-004 en SPEC/Clarify/mapa/Tasks;
+Development aplicó Inter a los cuatro selectores del componente, quitó los
+imports exclusivos de Instrument Sans/Wix y obtuvo `npm run build --
+--configuration development` PASS. No se cambiaron otros valores visuales.
+Al momento de esta nota, T009 había llegado a 12 pruebas API (incluye serialización/reapertura y legacy);
+En ese corte T006 seguía PARTIAL; la actualización posterior DEV-006-008 lo elevó a PASS. CT-006-23/24 permanece BLOCKED por
+candidato/referencia, mediciones/capturas desktop/mobile y teclado; no se exige
+descargar tres familias anteriores. T006/T009 quedan PASS para Development con
+13/13 pruebas de contrato; T010 queda PASS: 12 catálogo/compatibilidad en su corrida inicial,
+43 SPEC005, 7 SPEC004 y 5 multi-app. Las corridas de Tester anteriores al
+cambio de fuente siguen siendo sólo evidencia funcional sintética y no cubren
+fidelidad visual del nuevo candidato. `READY_FOR_QA=NO`, `IN_QA=NO`.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Coordinar cierre de preparación, gates de integración y eventual handoff QA L3 | Coordinator | `IN_DEVELOPMENT`; preprueba Tester 9/9 PASS; Swagger disponible; API funcional y fuentes/computed visuales pendientes | Ninguna para verificación local; no T026 `Enviar` ni ampliar destino. |
+
+## Actualización Development — 2026-12-02 17:17-06:00
+
+T011 PASS. Angular unitarios 8/8: referencias/versión inválida legibles sin
+acción, etiqueta discordante, ID/tipo/textos inválidos, estructura inválida,
+caret/rango conservando texto, inserción al final, reemplazo por tipo, límite y
+cero llamada a sendMessage. T014/T015 siguen PARTIAL: falta cursor inicial y
+obsoleto, además de inspección formal de requests/storage. La suite API actual
+queda 13/13 para T006/T009; T010 PASS con regresiones locales declaradas.
+Resultados en DEV_REPORT addenda DEV-006-008/009. CT formales no se elevan por
+estos checks de Development; READY_FOR_QA=NO e IN_QA=NO.
+
+## Actualización final de fuente y retest — 2026-12-02 17:25-06:00
+
+La pila del componente coincide literalmente con la plantilla: `Inter, sans-serif`.
+Build con salida temporal única y unitarios Angular 8/8 PASS. Tester repitió el
+arranque/flujo sobre el workspace actual: 9/9 PASS con Google Fonts bloqueado;
+evidencia `TESTER-angular-smoke-fonts-retest-02.json`. El intento previo de
+copiar a `dist` acabó EPERM y no se registra como PASS; no afectó build temporal,
+pruebas ni smoke. T002 sigue PARTIAL por falta de computed/capturas comparativas;
+`READY_FOR_QA=NO`, `IN_QA=NO`.
+
+## Continuación solicitada por PO — 2026-12-02 17:31-06:00
+
+HMS: Coordinator → Development para completar los casos unitarios locales;
+retorno a Coordinator para sincronizar esta guía. Tareas T014/T015 ampliaron
+los unitarios Angular a 13/13: seis tipos/reemplazo independiente, cursor
+inicial, caret obsoleto al final, rango/texto conservado, límite, activación
+por teclado sin submit, cero escritura a Storage y respuesta tardía ignorada
+al destruir el chat. Build Development en salida temporal única PASS.
+
+El smoke Development lanzado desde `MarVirtualWeb/scripts/spec006-clipboard-smoke.mjs`
+sirvió el harness, pero Edge no estableció CDP dentro de esta sesión; se detuvo
+sin JSON ni PASS. No afecta el resultado independiente Tester 9/9 en
+`evidence/TESTER-angular-smoke-fonts-retest-02.json`. La guía quickstart ahora
+apunta al comando actualmente ejecutable y separa sus límites del preflight
+contractual. T002–T005 continúan PARTIAL; T014/T015/T017/T019/T020 quedan
+PARTIAL hasta completar la suite formal navegador; CT-006-23/24/26/27 siguen
+pendientes. `READY_FOR_QA=NO`, `IN_QA=NO`.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Preparar runner/candidato inmutable, manifiesto/reset/referencias y completar la cobertura browser; luego reintentar preflight independiente | Development / proveedor de candidato; Tester tras asignación Coordinator | `IN_DEVELOPMENT`; build y 13 unitarios PASS; smoke de Development no completó CDP; Tester previo PASS 9/9 sintético | Ninguna para reparar runner/cubrir localmente. No ejecutar `Enviar`, usar SQL/producción ni ampliar destino. |
+
+## Corrección del smoke de Development — 2026-12-02 17:35-06:00
+
+El primer intento descrito arriba no completó CDP; al reintentarlo con la ruta
+explícita de Edge y loopback local habilitado, Development obtuvo PASS 9/9 y
+guardó su propio JSON `evidence/DEV-006-angular-smoke-final.json`. Esta evidencia
+es separada de Tester y sólo demuestra el recorrido sintético. Build + unitarios
+13/13 + smoke propio 9/9 pasan. `T002–T005` conservan pendientes formales;
+T014/T015/T017/T019/T020 siguen parciales por cobertura no completa. CT formal
+QA permanece 0 PASS / 13 PARTIAL / 14 BLOCKED; `READY_FOR_QA=NO`, `IN_QA=NO`.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Entregar candidato inmutable, matriz/reset contractual, referencias/computed y preparar integración; después asignar preflight | Development / proveedor; Coordinator y Tester en sus pasos | Smoke Developer 9/9 y smoke Tester 9/9 independientes; no candidato formal, no comparación visual ni CT-006-26/27 | Ninguna para terminar preparación local. No `Enviar`, SQL, producción ni ampliación de destino. |
+
+## Despliegue DEV autorizado y verificado — 2026-12-02
+
+El PO autorizó T026 por `PO-006-DEV-002`; Plan, Tasks y `AUTHORIZATIONS.md`
+quedaron actualizados antes de invocar el runbook. T025 `Preparar` y T026
+`Enviar` completaron con el mismo paquete local
+`evidence/SPEC006-candidate-local.tar.gz`, SHA-256
+`289E88BADC3C8DE8512386642243564626AAFF168007AFEE78ED6251C53215B5`.
+La candidata preparada fue `rel-289e88badc3c8de8512386642243564626aaff168007afee78ed6251c53215b5`;
+`Enviar` reportó despliegue validado por Swagger. El runbook conservó la imagen
+anterior y su health check pasó tras un primer curl vacío durante el arranque;
+rollback no requerido.
+
+Verificación posterior: `Estado` respondió “Mantarraya DEV: Swagger responde en
+la Mac”; GET `/swagger/RAG-MarVirtual/swagger.json` por `127.0.0.1:15009` dio
+HTTP 200, 11.586 bytes, versión `v1`, con `selectionVersion` y
+`selectableContent`. SHA del tar permanece igual. No se hizo consulta autenticada
+ni prueba funcional contra cuentas/datos DEV. No SQL, Azure, `.env.dev`,
+producción, commit o push.
+
+`READY_FOR_QA=NO`, `IN_QA=NO`: falta el runner/preflight contractual T029,
+referencias/computed visuales y fixture/cuenta autorizada para la integración
+CT-006-27; Tester debe ejecutar por su cuenta en la versión exacta y reportar.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Completar preflight y suite L3 independiente; preparar datos/canal QA y cotejo visual | Coordinator asigna; Tester ejecuta; proveedor habilita fixture/cuenta y Development aporta candidato/manifest | T025/T026 PASS; API DEV activa y Swagger validado; QA formal sigue 0 PASS, 13 PARTIAL, 14 BLOCKED | La autorización T026 ya registrada sólo cubre este paquete y `mantarraya-dev`. No requiere nueva aprobación para las pruebas locales declaradas; cualquier cambio de alcance/destino requerirá registro propio. |
+
+## Estado de T024/T025 y límite de aprobación — 2026-12-02 17:45-06:00
+
+T024 quedó PASS para build Angular/API, regresiones locales y revisión de
+requests/storage; detalles en DEV-006-013. T025 validó localmente el staging
+saneado y creó `evidence/SPEC006-candidate-local.tar.gz` (146 archivos,
+SHA-256 `289E88BADC3C8DE8512386642243564626AAFF168007AFEE78ED6251C53215B5`).
+Tres archivos difieren del snapshot Mac, exactamente DTO y proyecciones SPEC006;
+los componentes Utilerias y AlphaInventory coinciden. Los perfiles de
+publicación, ServiceDependencies, launchSettings y artefactos sensibles se
+excluyeron.
+
+El intento que iba a ejecutar `Preparar` (enviar paquete a `192.168.3.188` para
+compilar candidata, sin activarla) fue rechazado por auto-review por falta de
+confirmación explícita visible del payload/destino. No se repitió por otro medio.
+T025 queda PARTIAL; T026 `Enviar` sigue fuera del alcance. Hace falta la
+aprobación explícita del PO sólo para la operación `Preparar` del tar y SHA
+registrados. `READY_FOR_QA=NO`, `IN_QA=NO`.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Autorizar o rechazar `Preparar` para el paquete saneado; después completar visual/candidato y preflight formal de Tester | Product Owner para autorización; Development para preparar; Coordinator/Tester según handoff | T025 PARTIAL; tar local validado; candidato remoto no compilado; QA formal 0 PASS / 13 PARTIAL / 14 BLOCKED | Confirmar específicamente envío de `SPEC006-candidate-local.tar.gz` SHA-256 `289E88BADC3C8DE8512386642243564626AAFF168007AFEE78ED6251C53215B5` a Mac `192.168.3.188` para `Preparar`; esto no incluye `Enviar`. |
+
+
+## Acuse Tester — T029 / inicio QA independiente
+
+- **Fecha/zona:** 2026-12-02T18:31-06:00 · America/Mexico_City.
+- **Candidato:** `spec006-angular-20261202-182207`, URL loopback `http://127.0.0.1:4306/administracion-accesos`, manifest SHA-256 `F88E3E4604AA77F6C48F4AE75F4593373A6ACD909BE49D105DC5E7A10C620703`.
+- **Comprobación propia:** Preflight 3/3 PASS; All 17/17 PASS en Edge 158.0.4370.45, perfil temporal y Google Fonts bloqueado. Evidencia: `evidence/retest-Preflight-20261202-183014/` y `evidence/retest-All-20261202-183050/`; dictamen completo en `TEST_REPORT.md`, TEST-006-007.
+- **Acuse:** puedo iniciar las comprobaciones del candidato local con fixtures sintéticos y reset; CT-006-26 PASS como acuse de preparación. CT-006-27 de integración autenticada sigue BLOCKED por insumos QA proveedor no acreditados; la fuente tipográfica renderizada fue Arial, por lo que la fidelidad Inter sigue PARTIAL. No promuevo el resto de casos.
+
+## Estado histórico de fase — Coordinator (2026-12-02T18:32-06:00; supersedido por TEST-006-017)
+
+`READY_FOR_QA=YES`, `IN_QA=YES` desde 2026-12-02T18:32-06:00. Tester acreditó
+el arranque autónomo y recorrido sintético del candidato exacto. CT-006-26 PASS
+sólo como preparación; CT-006-23 PARTIAL, CT-006-24 y CT-006-27 BLOCKED.
+Cobertura formal actual: 1 PASS / 16 PARTIAL / 10 BLOCKED. No `QA_PASSED` ni
+cierre de SPEC.
+
+## Estado vigente — Chat68 TEST-006-017
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. Coordinator → Tester → Coordinator, mismo chat.
+- **A/B sintéticos:** LocalDB 41/41 y SPEC006 23/23 PASS; Angular manifest `604DC4E6A5E423BE0A7CE7F416BF63C4AE6BE5996F3ECA1C9CD53C286459A50C`, Preflight 3/3 + All 22/22 PASS. Ver `TEST_REPORT.md` TEST-006-017 y `evidence/CHAT68_MATRIX_20261202.md`.
+- **Visual:** CT-006-23 FAIL por padding de Badge distinto a PreClinic; `DEF-006-009` abierto, siguiente responsable Development para corrección con valor nativo; Tester retesta. La familia Inter queda PARTIAL: Google Fonts bloqueado y no hay archivo local revisado.
+- **Integración DEV:** preflight C BLOCKED; loopback 4200, 15009 y 11433 cerrados desde este entorno. Admin/proveedor QA debe habilitar forward, identidad de prueba y fixture sintético reiniciable por canal autorizado. Development identifica/prepara la API tras aprobación exacta del SHA r6. Sin cambios SQL, producción, secretos ni sesiones personales.
+- **Conteos Chat68:** global 0 PASS / 44 PARTIAL / 24 BLOCKED; C 68 BLOCKED. Las suites por capa no se promueven como preguntas integradas.
+- **Gates:** permanecer `IN_DEVELOPMENT`; `READY_FOR_QA=NO`, `IN_QA=NO`, `QA_PASSED=NO`, `READY_TO_CLOSE=NO`. SPEC006 sigue abierto.
+
+## Handoff Development → Tester — retest visual focalizado T023
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City; mismo chat.
+- **Candidato Angular exacto:** `spec006-angular-20261202-234318`; manifiesto `evidence/suite-All-20261202-234318/candidate.json`; SHA del manifiesto `DA67FAADCB517C621A80912B3F7A64E4F027FE70745CCA5652F383985ED9CD1A`; URL `http://127.0.0.1:4306/administracion-accesos`; Edge 158.0.4370.45; Google Fonts bloqueado. Candidato estático/sintético, no DEV API.
+- **Cambio Development:** Q-003 aplicado en Badge: padding `4px 7.2px`, `vertical-align: middle`; smoke propio build + All 22/22 PASS. Valores post-fix registrados en `evidence/suite-All-20261202-234318/visuals/computed-styles.json`.
+- **Asignación Tester:** ejecutar desde proceso/perfil propio Preflight 3/3 y All focalizado sobre el `candidate.json` exacto; repetir computed y cotejo de CT-006-23 con plantilla/Figma, confirmar que el click inserta sin enviar y conserva el texto. Registrar dictamen y screenshots propios en TEST_REPORT/evidencia.
+- **Límites/gates:** sólo retest T023 sintético; no `IN_QA` ni `READY_FOR_QA` para integración. Fallback Arial persiste porque Inter llega de Google y no hay asset local revisado; reportar PARTIAL. Preflight C continúa bloqueado. No cierre.
+
+
+
+
+
+
+
+
+
+## Actualización del handoff — TEST-006-018
+
+Coordinator recibió el retest independiente del candidato `spec006-angular-20261202-234318` (manifest SHA-256 `DA67FAADCB517C621A80912B3F7A64E4F027FE70745CCA5652F383985ED9CD1A`): Preflight 3/3 y All 22/22 PASS. El recorrido cubre lista sintética → selección → caja → inserción conservando borrador sin envío y limpieza al salir, recargar o cerrar sesión. El cotejo confirma el padding/alineación nativos; CT-006-23 sigue PARTIAL por Inter no renderizada offline y estados/foco no cotejados. La API sintética conserva 41/41 y 23/23. La capa C continúa BLOCKED: servicios loopback 4200/15009/11433 cerrados; responsable administrador/proveedor QA, requisito mínimo forward + identidad de prueba por canal aprobado + fixture sintético reiniciable. No se usaron sesiones personales, secretos, SQL ni producción. r6 queda en espera de aprobación del SHA exacto. `READY_FOR_QA=NO`; no cerrar SPEC006.
+
+## Estado vigente — despliegue r6 y retest Tester (TEST-006-019)
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **SPEC/nivel:** SPEC006 · L3.
+- **Handoff:** Coordinator → Development → Coordinator → Tester → Coordinator, mismo chat.
+- **DEV:** r6 `7C8C67AD5C74EA7A8BF05D6DB40CBCF048ED203A10FF4881845E85F7F73D8B65` preparado y enviado con aprobación PO exacta; runbook confirmó Swagger válido, no rollback. Image manifest de Enviar `sha256:b63fa74939011aa8c529aa9cb93cd8b08719d32653ec5c4595006cac972f0441`. Ver DEV-006-034 y logs `DEV-r6-{Preparar,Enviar}-20261203.txt`.
+- **Tester:** Swagger RAG-MarVirtual HTTP 200, ruta chat presente; POST vacío sin credenciales devuelve 401. No se hizo query funcional. Evidencia `TESTER-r6-DEV-smoke-20261203.txt` y TEST-006-019.
+- **C/CT-006-27:** release y disponibilidad ya confirmadas; la prueba integrada sigue BLOCKED porque `localhost:4200` está cerrado y faltan identidad/canal de QA y fixture sintético reiniciable. Requisito mínimo: habilitar Angular/proxy 4200, entregar identidad por canal autorizado y fixture con procedimiento reset. SQL no se consultó.
+- **Chat68:** global 0 PASS / 44 PARTIAL / 24 BLOCKED; A 22/23/23, B 2/36/30, C 0/0/68. El smoke de disponibilidad no promueve consultas. CT-006-23 PARTIAL: padding/alineación correctos en candidato local; Inter y estados/foco pendientes.
+- **Gates:** `READY_FOR_QA=NO`, `IN_QA=NO`, `QA_PASSED=NO`, `READY_TO_CLOSE=NO`. SPEC006 abierto; sin cierre.
+
+## Corrección ambiental postdeploy — 2026-12-03
+
+- **Disponible:** SSH/Estado de mantarraya-dev, proxy API `15009`, Swagger RAG HTTP 200 y TCP `11433`.
+- **Pendiente seguro:** el preflight SQL de autenticación no se ejecutó: SSMS abierto y `Get-Secret` ausente. No se cerró la sesión ni se accedió a secretos.
+- **Pendiente de QA:** Angular `4200` cerrado; no se dispone de identidad/canal QA ni fixture sintético con reset. Chat68 C continúa 68 BLOCKED.
+- **Acción requerida:** cerrar SSMS y habilitar el almacén aprobado para que Development complete el preflight; administrador/proveedor QA debe habilitar Angular/proxy e identidad/fixture. No consulta SQL todavía.
+
+## Resultado adicional Tester TEST-006-021
+
+CT-006-24 pasó de BLOCKED a PARTIAL: Enter/Espacio seleccionan referencias sintéticas sin enviar. Conteo formal vigente 1 PASS / 17 PARTIAL / 9 BLOCKED. Chat68 permanece 0 PASS / 44 PARTIAL / 24 BLOCKED global y C=68 BLOCKED. La tarea sigue abierta.
+
+## Estado actual — revalidación de localhost, 2026-12-03
+
+Angular está disponible en `localhost:4200` y el proxy `/api` alcanza la ruta protegida (HTTP 401 sin credenciales). El listener sólo está enlazado a `::1`; `127.0.0.1:4200` no responde. Se resolvió el requisito 1. Sigue bloqueada la consulta funcional integrada por falta de identidad QA autorizada y fixture sintético reiniciable. El preflight SQL autenticado también espera SSMS cerrado y almacén de secretos autorizado. No se ejecutó SQL.
+
+## COORD-006-044 — despliegue T042 y handoff QA
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. Paquete SHA `22E06AB878C618D7227B20DA46AE3E2815A278373052BAA3CEE9EE3F949CC640` desplegado en `mantarraya-dev` tras aprobación PO exacta. `Preparar`/`Enviar` exit 0; manifest `sha256:a8150bc64e05ec94da92706af7c1c38d52a443c17b5682dd8f728581f86832df`; Swagger HTTP 200 y ruta de chat presente. Evidencia `evidence/DEV-T042-deploy-20261203.txt`, DEV-006-037.
+- La matriz conserva 0/46/22 global y C 0/0/68 hasta que Tester ejecute los casos integrados; ahora Angular/proxy y API están disponibles. Los casos objetivo 03, 14 y 65 quedan listos para retest sobre el SHA desplegado, sin convertir A sintética en C PASS.
+- **Bloqueo real restante:** identidad de QA autorizada para `localhost:4200` y fixture sintético con mecanismo de reset para los datos HINEBA, Carlos Delgado y roles REVANNCHA; responsable: administrador/proveedor QA y proveedor de datos. Acción: habilitar la identidad y reset, luego Tester ejecuta los tres prompts exactos vía proxy. No se usará cuenta personal.
+- Gates SPEC006: `READY_FOR_QA=NO` hasta cumplir el preflight/insumos de prueba exigidos por L3; `QA_PASSED=NO`, `READY_TO_CLOSE=NO`. No cierre.
+
+
+
+## COORD-006-045 — comprobación de acceso y preflight Chat68
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. Coordinator ejecutó comprobaciones no destructivas sobre API DEV T042, tar SHA `22E06AB878C618D7227B20DA46AE3E2815A278373052BAA3CEE9EE3F949CC640`.
+- Angular login y ruta protegida HTTP 200; challenge OAuth ELFARO por proxy HTTP 200 (nonce descartado); POST anónimo al chat HTTP 401. El flujo existente puede iniciar el challenge, pero no se confirmó sesión de ADMIN ni permiso exclusivo de chat.
+- Preflight SQL no ejecutado: al momento de la ejecución, SSMS estaba abierto; el destino y TCP eran accesibles, pero no se intentó autenticación SQL ni lectura de datos. No cerrar SSMS en nombre del usuario.
+- No hay cargador/reset DEV Chat68; el fixture T025 existente revierte su transacción y no sirve a una API externa. No se crearon datos en DEV.
+- Requisitos externos: custodio de identidad habilita la identidad Google existente de ADMIN por Secret Manager conectado y confirma scope chat-only; usuario cierra SSMS; Development/proveedor QA valida seed/reset sintético y Tester lo ejecuta de forma independiente. C=68 BLOCKED; no `READY_FOR_QA`, `QA_PASSED` ni cierre. Evidencia: `evidence/COORD-Chat68-access-preflight-20261203.md`.
+
+## Cambio de criterio del preflight SQL DEV: SSMS puede permanecer abierto
+
+Por indicación del PO del 2026-12-03, se elimina el requisito de cerrar SSMS. Esto sustituye las indicaciones previas de cierre de SSMS en este handoff; los registros de ejecuciones anteriores conservan su valor histórico.
+
+Development debe ejecutar el preflight de solo lectura desde su propio proceso, con sqlcmd y la credencial de marvirtual_dev provista por un lector autorizado. No reutilizar la sesión de SSMS ni la sesión personal del PO. Registrar el resultado real, base y usuario efectivos, sin secretos. Si no puede ejecutarse, registrar el impedimento concreto (túnel, lector autorizado, autenticación o permisos). SSMS abierto no es motivo de bloqueo. No se ha ejecutado el preflight mediante este cambio documental y los demás requisitos de QA siguen vigentes.

@@ -1,0 +1,157 @@
+# Tasks — SPEC 007 Alta de compañía desde Faro
+
+**Fecha/zona:** 2026-12-07 · America/Mexico_City. **Nivel:** L3. **Estado HMS:** DRAFT hasta completar B-007-001; paquete aprobado por el PO (PO-007-DEV-011), 39 tareas incluidas, ninguna marcada ejecutada por este documento.
+
+Todos los paths siguientes parten de la raíz del proyecto. Los archivos de
+implementación007 son futuros: nombrarlos no acredita que existan. Developer
+posee T001..031; Tester T032..038; Coordinator T039. Las tareas de roles no
+crean roles de producto. «PO» es responsable funcional del catálogo.
+
+## Fase 1 — Preparación común, B-007-001
+
+**Resultado:** insumos verificables antes de sus consumidores, sin fingir candidata o acceso. **Riesgo:** trabajar sobre fuente/datos/referencia equivocados. **Salida:** T001..004 y manifiestos recuperables; cada dependencia faltante bloquea solo su consumidor.
+
+- [ ] T001 Revalidar Git/selector y traer referencia Mac a carpeta separada antes del primer cambio API, comparar y registrar mapeo Auth/Utilerias/AlphaInventory y baseline006 por SHA/caso en `handoffs/007-alta-compania-chat/evidence/DEV-source-manifest.md`; no sobrescribir `../API_dev` ni heredar QA006.
+- [ ] T002 [P] Preparar referencias inmutables de cinco recuadros, «+» debajo dentro, foco nativo y dos confirmaciones desde `specs/007-alta-compania-chat/references/elementos-visuales.md`, con capturas/computed light1440×900/390×844, Inter real y fuente exacta, en `handoffs/007-alta-compania-chat/evidence/DEV-visual-baseline/`; bloquear solo la pieza sin referencia resuelta.
+- [ ] T003 [P] Acreditar cuentas sintéticas A-CHAT/A-SIN-CHAT por canal privado, herramientas aisladas y manifiesto de fixture propio/guardas/reset en `handoffs/007-alta-compania-chat/evidence/DEV-fixture-manifest.md`; no crear roles/permisos ni usar sesión del PO. Si falta acceso, registrar requisito concreto y bloqueo.
+- [ ] T004 [P] Completar preflight SQL autenticado, permisos mínimos CREATE TABLE/PROCEDURE y ALTER de schema/tabla, dependencias21 FK, SET/determinismo de escritores e impacto canónico, en `handoffs/007-alta-compania-chat/evidence/DEV-sql-preflight.md`; solo lecturas en esta preparación, sin elevar principal ni considerar capacidad técnica como aprobación de migrar.
+
+## Fase 2 — Proveedor SQL/API completo, B-007-002
+
+**Resultado:** contrato de registro completo comprobable por API/SQL, antes de sus consumidores Angular. **Dependencias:** B001/T001/T003/T004; el trabajo visual B003 no depende de este proveedor. **Riesgo:** integridad, permisos, estados y compatibilidad de tabla compartida. **Salida:** contrato+pruebas técnicas, fixture verificable y SQL DEV solo si está autorizado; los AC de recorrido Angular completo no se declaran cerrados por pruebas de proveedor.
+
+- [ ] T005 Preparar pruebas representativas aisladas de migración, unicidad, estados, vista/revisión y rollback en `../API_dev/Mantarraya.Auth.Api.Tests/Spec007CompanyRegistrationTests.cs`, con el esquema real y dobles solo del ejecutor; demostrar conflictos canónicos sin modificar DEV.
+- [ ] T006 Implementar `../API_dev/DataBase/RAG-MarVirtual/SPEC007/001_CompanyRegistration.sql` conforme al modelo/contrato: claves PERSISTED e índices globales, tablas operativas y SP allowlist. Aplicar «Code obligatorio máximo50 UTF-16», «Name obligatorio máximo100 UTF-16», «ambos únicos CI_AS incluyendo inactivos», «recorte U+0020», «alta activa», «Revision int positivo», «State CAPTURING/READY/CANCELLED/COMMITTED/EXPIRED», «IsPending consistente con State y único pendiente por ViewId», «15min desde BEGIN sin renovación silenciosa», «nonce único por operador/aplicación y una vista vigente por conversación», «ClientRequestId único por ViewId», «FK operativas sin cascada y sin FK a ChatConversations», «COMMITTED con resultado durable, sin caducidad». Conservar Id/CreatedAt/defaults/UQ Code/filas; parámetros nvarchar(max) antes de validar, preflight bajo exclusión e idempotencia por versión, sin limpiar datos.
+- [ ] T007 Implementar DTO v1 y proveedor HTTP tipado en `../API_dev/Mantarraya.Auth.Api/Models/RagMarVirtual/CompanyRegistrationContracts.cs`, parcial `Controllers/Rag/RagMarVirtualCompanyRegistration.cs` y métodos de `Data/RagMarVirtualRepository.cs`; misma autorización del CHAT, datos/estados en SP, sin IA escribiendo, y consultas existentes compatibles.
+- [ ] T008 Integrar y ejecutar contrato de proveedor/autoridad/historial y entrada de suite007 en `../API_dev/Mantarraya.Auth.Api.Tests/Program.cs` y `Spec007CompanyRegistrationTests.cs`; comprobar OPEN_VIEW/BEGIN idempotentes, vista vieja, poda de historial, revisión exacta, nombres/códigos duplicados y cero asignaciones; no confundir schema fake con DEV.
+- [ ] T009 Implementar fixture/verificador propio Load/Verify/Reset en `specs/007-alta-compania-chat/tests/Invoke-Spec007Fixture.ps1` y `tests/fixtures/CompanyRegistration.Dev.sql`, con RunId/manifiesto, datos de frontera50/100, Code/Name duplicados activos/inactivos y registros de control; solo identidades sintéticas propias y cuentas ya autorizadas, sin tocar fixture006 compartido ni limpiar por prefijo amplio.
+- [ ] T010 Tras aprobación del bloque SQL, repetir preflight/SET/duplicados bajo exclusión, probar scripts en base aislada y aplicar solo migración aprobada a DEV; acreditar compilación SP, objetos/firmas/tipos, invariantes y reversión conservadora en `handoffs/007-alta-compania-chat/DEV_REPORT.md` y runbook `../API_dev/DataBase/RAG-MarVirtual/SPEC007/002_CompanyRegistrationRollback.md`; conservar resultados COMMITTED, sin rollback destructivo automático.
+
+## Fase 3 — US1: disparador y cinco recuadros, B-007-003 (P1)
+
+**Resultado:** comando preparado sin envío, iconos homologados y otras altas sin acción. **Dependencias:** T002/T003 y contrato UI; independiente de SQL. **Prueba independiente:** AC01/03/04 y subcaso UI de AC05 en Angular aislado. B003 no cierra AC05 completo: su subcaso servidor se prepara en B004 y cierra en B005. **Riesgo:** pérdida de borrador, submit accidental o rediseño no autorizado.
+
+- [ ] T011 [P] [US1] Añadir casos de comando exacto, borrador intacto, teclado y cero solicitudes/altas de otras entidades en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts` y harness futuro `MarVirtualWeb/src/test-harness/spec007/main.ts`; preservar casos006 existentes.
+- [ ] T012 [US1] Reutilizar `.entity-icon.green` de Usuarios y `ti ti-plus` debajo dentro en `MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.html`, sus archivos `.scss` y `.ts` del mismo componente, con única acción integrada COMPANY y nombre accesible; cuatro «+» sin acción, Dispositivos conservado, sin botón Primary independiente ni cambios de badges/conectores.
+- [ ] T013 [US1] Preparar el comando en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts`, con aviso/vaciado voluntario y no duplicación, retorno de foco y cero HTTP; no mezclar eventos de referencia. Aplicar en `.html` y configuración de Compañías los dos textos exactos Q-004 conservando estilos.
+- [ ] T014 [US1] Implementar modo UI aislado del runner `MarVirtualWeb/scripts/spec007-company-registration.mjs`, ejecutar AC01/03/04 y AC05-UI con baselineT002 en ambos tamaños, incluir contadores y evidencia en `handoffs/007-alta-compania-chat/evidence/DEV-ui/`; no declarar AC05 completo ni su subcaso servidor probado desde este harness.
+
+## Fase 4 — US2: captura y resumen, B-007-004 (P1)
+
+**Resultado:** persona con CHAT puede capturar, corregir y ver resumen exacto sin alta todavía. **Dependencias:** proveedor B002, UI B003 e insumos T002/T003/T009. **Prueba independiente:** capturar a partir de propuesta sintética, incluyendo faltantes y duplicados independientes de cada campo. **Riesgo:** interpretar consultas como datos o aceptar reglas distintas a SQL.
+
+- [ ] T015 [US2] Añadir pruebas cliente de respuestas/errores tipados, campos faltantes, colisión Code y Name y resumen correcto en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts`, sin duplicar reglas SQL como autoridad.
+- [ ] T016 [US2] Extender modelos y HttpClient v1 de `MarVirtualWeb/src/app/features/access-admin/models/access-admin-chat.models.ts` y `services/access-admin-chat.service.ts`, conservando contratos006; no aceptar actor/asignaciones como datos de alta y no serializar fichas como filtros ocultos.
+- [ ] T017 [US2] Crear presentación de resumen en `MarVirtualWeb/src/app/features/access-admin/components/company-registration-summary/` con TS/HTML/SCSS separados, datos/eventos sin HTTP, y `btn btn-outline-success` / `btn btn-outline-primary` de PreClinic originales; integrar módulo original de estilos/dependencias con alcance local y tokens originales, sin recrear CSS ni cambiar composer. «Code máximo50 UTF-16», «Name máximo100 UTF-16», ambos visibles.
+- [ ] T018 [US2] Integrar captura y feedback en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts` y su plantilla `access-admin-page.html`; preservar dato válido, resumen/versión y consultas normales. Probar AC02/06..10 contra proveedor y registrar resultados reales en `handoffs/007-alta-compania-chat/DEV_REPORT.md`.
+
+## Fase 5 — US3: confirmar y cancelar, B-007-004 (P1)
+
+**Resultado:** solo resumen vigente acepta/rechaza; historial no reactiva. **Prueba independiente:** fixture READY y cuentas autorizada/no autorizada, revisión vieja y vista reemplazada. **Riesgo:** aceptar otra persona/conversación, replay viejo o falsa cancelación tras commit.
+
+- [ ] T019 [US3] Añadir pruebas de vista nueva/reintento antiguo, resúmenes reemplazados, expiración, recarga, conversación ajena y carreras Aceptar/Rechazar en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts` y `../API_dev/Mantarraya.Auth.Api.Tests/Spec007CompanyRegistrationTests.cs`.
+- [ ] T020 [US3] Integrar ciclo de vista/nonce y revisión en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts`; abrir historial como lectura de acciones, inicializar vista tipada sin pregunta fabricada, invalidar capacidades locales al editar/salir/cambiar conversación y no persistirlas en storage.
+- [ ] T021 [US3] Conectar Aceptar/Rechazar al HttpClient en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts`, su plantilla `access-admin-page.html` y servicio del dominio `services/access-admin-chat.service.ts`, con una solicitud activa, disabled nativo y rechazo de datos/revisiones ajenas; no usar texto del modelo como confirmación.
+- [ ] T022 [US3] Verificar AC11/12/14/19/23, incluyendo poda de tres conversaciones y rechazo posterior a commit, en `MarVirtualWeb/scripts/spec007-company-registration.mjs`; enlazar evidencias y casos en `handoffs/007-alta-compania-chat/DEV_REPORT.md`, sin alterar matrices SDD de decisión.
+
+## Fase 6 — US4: guardado real, recuperación e invariantes, B-007-004 (P1)
+
+**Resultado:** guardado único y veraz, sin accesos; errores conservan identidad. **Prueba independiente:** proveedor completo y fixture de commit/fallo, dos conexiones y datos nuevos reservados. **Riesgo:** falso éxito, duplicación y fixture contaminado.
+
+- [ ] T023 [US4] Preparar inyección exclusivamente en el ejecutor `../API_dev/Mantarraya.Auth.Api.Tests/Spec007CompanyRegistrationTests.cs`: barrera de dos conexiones, fallo después de escritura antes de commit y pérdida de respuesta después de commit acreditado; no flags peligrosos en producto ni timeout ambiguo como prueba.
+- [ ] T024 [US4] Implementar estados guardando/error/resultado incierto y recuperación en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts` y su plantilla `access-admin-page.html`; éxito solo COMMITTED y mensaje exacto de no asignación, sin nuevo inicio automático ni doble mensaje de éxito al recuperar.
+- [ ] T025 [US4] Completar verificador de compañía/asignaciones y reset de operaciones/vistas propias en `specs/007-alta-compania-chat/tests/Invoke-Spec007Fixture.ps1`; comparar identidades sintéticas e invariantes antes/después, no solo conteos, y conservar CompanyApplications=0 para la compañía creada, sin exportar datos personales.
+- [ ] T026 [US4] Ejecutar AC13/15..18/20/24 en entorno aislado e integrar modo DEV de `MarVirtualWeb/scripts/spec007-company-registration.mjs`, preparando también AC05-API contra E-DEV tras B002 y T025; demostrar rechazo de alta de otra entidad y cero escrituras mediante invariantes. Publicar resultados por subcaso y comandos/límites mediante handoff a Coordinator para `specs/007-alta-compania-chat/quickstart.md`, sin atribuir pruebas aún no realizadas.
+
+## Fase 7 — Candidata y salida Development, B-007-004
+
+- [ ] T027 Ejecutar build Angular/.NET, pruebas del cambio y regresiones HINEBA/Faro relevantes; registrar fuente/hash, contrato, fixture/rollback y errores conocidos en `handoffs/007-alta-compania-chat/DEV_REPORT.md`; no proponer READY_FOR_QA con fallo crítico.
+- [ ] T028 Preparar staging validado Auth/Utilerias/AlphaInventory y paquete congelado desde `../API_dev`, ejecutar Preparar Mac dentro del alcance aprobado y registrar SHA/imagen/mapeo en `handoffs/007-alta-compania-chat/evidence/DEV-candidate-manifest.md`; sin sustitución de paquete posterior.
+- [ ] T029 Verificar compatibilidad de SQL DEV contra ese paquete y permisos/firmas/collation/SET definitivos, y actualizar `handoffs/007-alta-compania-chat/evidence/DEV-sql-preflight.md`; bloquear consumidor si falta objeto o cambia esquema.
+- [ ] T030 Solo con despliegue DEV autorizado en el paquete SDD y respetando cualquier condición de SHA, ejecutar Enviar del mismo paquete y verificar imagen/Swagger/rollback por runbook; registrar en `handoffs/007-alta-compania-chat/DEV_REPORT.md`. No producción, Azure, secretos ni nuevas autorizaciones rutinarias fuera de lo exigido por la aprobación vigente.
+- [ ] T031 Ejecutar smoke Angular→API→SP→DEV del candidato exacto, referencias/cuentas/reset/fallos accesibles y fidelidad visual de elementos afectados; entregar comandos reproducibles y manifiesto en `handoffs/007-alta-compania-chat/DEV_REPORT.md` y acuse de entrega a Coordinator para actualizar HMS.
+
+## Fase 8 — QA independiente y regresión, B-007-005
+
+**Resultado:** dictamen por caso sobre candidato exacto, con cobertura y pendientes reales. **Dependencias:** B004 candidato/smoke y B001..003 insumos. **Salida:** todos los casos obligatorios con resultado real o bloqueo identificado; cierre normal requiere todos PASS y orden PO aparte.
+
+- [ ] T032 Tester verifica candidato, acceso A-CHAT/A-SIN-CHAT, reset y referencias desde perfil propio; deja acuse pre-IN_QA en `handoffs/007-alta-compania-chat/CURRENT_TASK.md`, separado del resultado, sin sesión del PO.
+- [ ] T033 Tester ejecuta AC01..04 y AC05-UI en ambos tamaños/estados; ejecuta AC05-API sobre la candidata E-DEV preparada por T026/T031 y verifica rechazo/cero escrituras. Solo ambas comprobaciones permiten cerrar el padre AC05. Registrar evidencia propia en `handoffs/007-alta-compania-chat/TEST_REPORT.md` y `evidence/TEST-ui/`, sin tomar evidencia DEV como ejecución suya.
+- [ ] T034 Tester ejecuta AC06..10, incluidos Code/Name activos/inactivos, límites y conservación del otro válido, en `handoffs/007-alta-compania-chat/TEST_REPORT.md`; solo acceso actual al CHAT autoriza alta.
+- [ ] T035 Tester ejecuta AC11..20/23/24, con confirmación ajena/vieja, revocación, commit/fallo y concurrencia real, y registra resultados/invariantes en `handoffs/007-alta-compania-chat/TEST_REPORT.md`.
+- [ ] T036 Tester ejecuta AC21/22 y regresión de superficies006 afectadas por SHA/caso, conservando pendientes previos, en `handoffs/007-alta-compania-chat/TEST_REPORT.md`; no trasladar PASS de fix36 a otra candidata.
+- [ ] T037 Tester registra defectos reproducibles en `handoffs/007-alta-compania-chat/DEFECTS.md`; Coordinator asigna correcciones cubiertas por los bloques y Tester hace retest/impacto tras nueva entrega DEV, sin ampliar alcance ni editar DEV_REPORT.
+- [ ] T038 Tester consolida cobertura y evidencia propia en `handoffs/007-alta-compania-chat/QA_COVERAGE.md`, `EVIDENCE_INDEX.md` y `TEST_REPORT.md`, preservando snapshots y PASS/FAIL/PARTIAL/BLOCKED, productor, versión y limitaciones.
+- [ ] T039 Coordinator concilia cobertura/excepciones, HMS, ejecuciones y métricas reales en `handoffs/007-alta-compania-chat/CURRENT_TASK.md` y recomienda READY_TO_CLOSE solo si corresponde; CLOSED requiere orden expresa del PO. No commit/push sin autorización.
+
+## Dependencias proveedor → consumidor
+
+| Bloque | Tasks | Proveedor / condición de inicio | Criterio de salida / evidencia | Estado documental |
+|---|---|---|---|---|
+| B-007-001 Preparación | T001..004 | Q-001..004 y paquete/bloque aprobados | Manifiestos, acceso/metadata/SET y referencias resueltas; sin fingir ejecución funcional | Propuesto, no despachado |
+| B-007-002 Motor SQL/API | T005..010 | B001, contratos y fixture base; DDL solo autorizado | Backend completo, scripts probados, fixture/verificador y evidencia técnica | Propuesto, no despachado |
+| B-007-003 Disparador | T011..014 | B001 visual/cuentas; no necesita SQL | AC01/03/04 y AC05-UI demostrables en Angular aislado; no cierra el padre AC05 | Propuesto, no despachado |
+| B-007-004 Flujo integrado/candidata | T015..031 | B002 y B003; proveedor completo antes de consumidor | Smoke/candidato exacto y DEV_REPORT sin bloqueo crítico; no QA implícita | Propuesto, no despachado |
+| B-007-005 QA/regresión | T032..039 | B004 y acuse independiente | Matriz/evidencia por caso, defectos/retest y recomendación de cierre | Propuesto, no despachado |
+
+```mermaid
+flowchart LR
+  P["B001 Preparación"] --> S["B002 Motor SQL/API"]
+  P --> U["B003 Disparador"]
+  S --> I["B004 Flujo integrado y candidata"]
+  U --> I
+  I --> Q["B005 QA y regresión"]
+```
+
+Sin ciclos. Preparar mecanismos de fallo/fixture del proveedor no depende de
+haber aceptado su consumidor: T005/T009/T023 los crean antes de su prueba.
+No convertir la salida backend en aceptación de un criterio Angular→DEV.
+
+## Decisiones materiales resueltas
+
+| ID | Regla vigente | Estado |
+|---|---|---|
+| Q-001 / D-002 | Toda persona con acceso vigente al CHAT puede iniciar/confirmar, revalidado; sin permiso adicional | RESUELTA |
+| Q-002 / D-001 | PO responsable funcional; mecanismo nuevo propuesto API compartida/SP, aprobación SDD antes de implementar | RESUELTA |
+| Q-003 / D-003 | Code50/Name100 UTF-16 obligatorios, trim U+0020, escritura conservada, activa; ambos únicos CI_AS global | RESUELTA |
+| Q-004 / D-004 | Dos microcopias exactas aprobadas; solo cinco iconos y dos confirmaciones según referencias | RESUELTA |
+
+## Preparación por criterio y orden de entrega
+
+La [matriz ejecutable](tests/test-plan.md) conserva todos los AC con datos,
+cuentas, reset, capa, evidencia y dueño. T002/T003/T004/T009/T023 son proveedores
+de preparación, con condiciones de salida anteriores a sus consumidores.
+Ningún caso se elimina o difiere sin PO. Candidato accesible no equivale a flujo
+ejecutable; T031 y T032 son verificaciones distintas.
+
+Paralelo permitido: T001/T002/T003/T004 trabajan sobre evidencias distintas;
+con sus insumos listos, B002 y B003 pueden avanzar por separado. Dentro de US1,
+runner/CDP y pruebas de proveedor usan archivos separados. US2/US3/US4 modifican
+la misma página/contrato: secuenciar T016→018→020→021→024. No ejecutar fixtures
+mutables en paralelo salvo los casos explícitos de concurrencia con barrera.
+
+MVP técnico: US1 demuestra preparación del comando; no es alta terminada ni
+cierra la SPEC. Entrega funcional mínima: US1..US4, proveedor completo y QA L3.
+No se hace commit después de cada tarea: autorización expresa sigue requerida.
+
+## Trazabilidad de requisitos y criterios
+
+| Requisitos | Tasks principales | Criterios de éxito / casos |
+|---|---|---|
+| FR-001, FR-023, FR-029 | T002/T012/T013/T014/T033 | SC-007; AC01/03 |
+| FR-002, FR-024 | T011/T012/T014/T033 | SC-004; AC05 |
+| FR-003, FR-004 | T011/T013/T014/T033 | SC-001; AC03/04 |
+| FR-005, FR-025 | T001/T011/T016/T020/T022/T036 | SC-008; AC21/22 |
+| FR-006, FR-014 | T006/T007/T008/T019/T034/T035 | SC-004; AC06/14 |
+| FR-007, FR-008, FR-009 | T005/T006/T007/T015/T018/T034 | SC-002; AC07/08/09 |
+| FR-010 | T017/T018/T034 | SC-003; AC10 |
+| FR-011, FR-012 | T006/T008/T019/T020/T021/T035 | SC-004; AC11/19 |
+| FR-013, FR-017 | T006/T019/T021/T022/T035 | SC-004; AC12/23 |
+| FR-015, FR-016 | T005/T006/T008/T023/T025/T026/T035 | SC-005; AC15/16/17/18 |
+| FR-018 | T024/T026/T035 | SC-006; AC16/18 |
+| FR-019, FR-020 | T006/T007/T025/T026/T035 | SC-003; AC13/20 |
+| FR-021 | T004/T006/T010/T029/T035 | SC-004; AC24 |
+| FR-022, FR-027 | T001/T002/T014/T017/T027/T028/T030/T031/T033 | SC-007; AC01/02 |
+| FR-026 | T003/T007/T027/T031/T035/T038 | SC-006; AC18/20 |
+| FR-028 | T003/T009/T023/T025/T031/T032/T037/T038/T039 | SC-001..008, preparación/acuse/evidencia comunes |
+

@@ -1,0 +1,49 @@
+{
+  "task": "T019 / AC-010-05 — Code81 inválido y corrección Code80; sin Confirm",
+  "observedAt": "2026-12-11T19:44:35.841Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "stage": "CANCEL",
+  "outcome": "PASS_FOCAL",
+  "openStatus": 200,
+  "selector": {
+    "noResults": null,
+    "ambiguous": null,
+    "unique": {
+      "resultCount": 2,
+      "exactMatchCount": 1
+    },
+    "noAutoSelect": null,
+    "labels": []
+  },
+  "invalid": {
+    "code81": {
+      "correctionMessage": true,
+      "captureCalls": 0,
+      "applicationRetained": true,
+      "codeStillPending": true
+    }
+  },
+  "accepted": {
+    "code80": true
+  },
+  "generalChatRequestsDuringCapture": 0,
+  "captureStatusCodes": [
+    200,
+    200
+  ],
+  "testLengths": {
+    "code81": 81,
+    "code80": 80
+  },
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED",
+  "operationIdMatch": true,
+  "postcheck": "PASS_FOCAL",
+  "noConfirm": true,
+  "errorCode": null
+}

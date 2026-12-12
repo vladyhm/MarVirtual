@@ -1,0 +1,51 @@
+{
+  "testId": "TEST-006-139",
+  "spec": "SPEC006",
+  "casos": ["16", "17"],
+  "fecha": "2026-12-07",
+  "rol": "Tester",
+  "navegador": "@browser (ChatGPT in-app browser)",
+  "url": "http://localhost:4200/administracion-accesos",
+  "preflight": {
+    "chatInicialVacio": true,
+    "candidatoPaqueteShaVerificado": false,
+    "entornoAisladoConDosRolesUserSinteticosVerificado": false,
+    "conversacionesPreviasAbiertas": false,
+    "identidadQAVisible": false
+  },
+  "consultasEjecutadasUnaVezCadaUna": [
+    {
+      "caso": "16",
+      "pregunta": "Dame la descripción del ROL User",
+      "observado": "Una tarjeta Descripciones de roles, User · TPRefacciones, con descripción visible.",
+      "esperado": "Distinguir los dos roles User sintéticos por app/descripción o pedir elegir app.",
+      "statusHttp": "NO_OBSERVADO",
+      "foundryCalls": "NO_OBSERVADO",
+      "resultado": "BLOCKED_POR_PRECONDICION_DE_DATOS_Y_CANDIDATO"
+    },
+    {
+      "caso": "17",
+      "pregunta": "Dame la descripción del ROL User en EL FARO",
+      "observado": "No encontré registros activos que coincidan con esa consulta.",
+      "statusHttp": "NO_OBSERVADO",
+      "foundryCalls": "NO_OBSERVADO",
+      "resultado": "BLOCKED_POR_AUSENCIA_NO_VERIFICADA_DEL_ROL_SINTETICO"
+    },
+    {
+      "caso": "17",
+      "pregunta": "Dame la descripción del ROL User en ELFARO",
+      "observado": "No encontré registros activos que coincidan con esa consulta.",
+      "statusHttp": "NO_OBSERVADO",
+      "foundryCalls": "NO_OBSERVADO",
+      "resultado": "BLOCKED_POR_AUSENCIA_NO_VERIFICADA_DEL_ROL_SINTETICO"
+    }
+  ],
+  "limites": [
+    "El tablero visible muestra catálogo compartido (5 aplicaciones, 13 roles definidos, 93 usuarios globales); no acredita runtime aislado.",
+    "No se enviaron datos de fixture ni se escribieron datos.",
+    "El resultado es una observación independiente de Angular, pero no permite juzgar el comportamiento contra el expected de los dos roles sintéticos porque esas filas no están demostradas en esta instancia.",
+    "No se verificó SHA/manifest, status HTTP ni contador X-Faro-Agent-Calls.",
+    "No se usaron contenidos de conversaciones anteriores ni se seleccionaron referencias."
+  ],
+  "siguienteRequisito": "Development/Coordinator debe entregar un Angular→API DEV aislado que contenga exactamente las dos filas sintéticas User previamente documentadas, más SHA/manifest de la candidata activa. Después Tester repetirá solo las consultas afectadas."
+}

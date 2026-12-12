@@ -1,0 +1,49 @@
+{
+  "scenario": "T021-NORMAL-READONLY",
+  "state": "OBSERVED",
+  "url": "http://localhost:4200/administracion-accesos",
+  "viewport": { "width": 1440, "height": 900 },
+  "browserVersion": "159.0.8154.6",
+  "auth": {
+    "alias": "A-CHAT",
+    "login": 200,
+    "myScreens": 200,
+    "history": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "cleanup": { "contextClear": 204, "logout": 200, "browserClosed": true }
+  },
+  "nonAuthAllowlist": ["POST /api/RAG-MarVirtual/conversations/list"],
+  "registrationFlowOpened": false,
+  "registrationEndpointsAllowed": false,
+  "applicationFixture": null,
+  "tabFocus": {
+    "initial": "body",
+    "tab": [
+      { "tag": "button", "ariaLabel": "Abrir menú de perfil", "focusVisible": true, "outline": "auto 1px rgb(16, 16, 16)" },
+      { "tag": "a", "href": "/administracion-accesos", "focusVisible": true, "outline": "auto 1px rgb(16, 16, 16)" },
+      { "tag": "button", "ariaLabel": "Dar de alta una compañía", "focusVisible": true, "outline": "auto 1px rgb(16, 16, 16)" },
+      { "tag": "button", "ariaLabel": "Dar de alta una aplicación", "focusVisible": true, "outline": "auto 1px rgb(16, 16, 16)" },
+      { "tag": "input", "ariaLabel": "Buscar conversación", "focusVisible": true, "outline": "none 0px" },
+      { "tag": "a", "role": "listitem", "label": "conversation item 1", "focusVisible": true, "outline": "auto 1px rgb(16, 16, 16)" },
+      { "tag": "a", "role": "listitem", "label": "conversation item 2", "focusVisible": true, "outline": "auto 1px rgb(16, 16, 16)" },
+      { "tag": "a", "role": "listitem", "label": "conversation item 3", "focusVisible": true, "outline": "auto 1px rgb(16, 16, 16)" },
+      { "tag": "input", "ariaLabel": "Consulta para el asistente", "focusVisible": true, "outline": "none 0px", "boxShadow": "none" },
+      { "tag": "body", "focusVisible": false }
+    ],
+    "shiftTabReturnedTo": { "tag": "input", "ariaLabel": "Consulta para el asistente", "focusVisible": true }
+  },
+  "computedStyles": {
+    "pageTitle": { "color": "rgb(10, 27, 57)", "background": "rgb(245, 246, 248)", "contrastRatio": 15.8, "fontSize": "20px", "fontWeight": "700" },
+    "entityHeading": { "color": "rgb(75, 85, 99)", "background": "rgb(255, 255, 255)", "contrastRatio": 7.56, "fontSize": "12px", "fontWeight": "500" },
+    "applicationAction": { "color": "rgb(4, 120, 87)", "background": "rgb(236, 253, 245)", "contrastRatio": 5.21, "fontSize": "18px", "fontWeight": "400" },
+    "cssTokens": { "--bs-body-color": "#6c7688", "--bs-body-bg": "#f5f6f8", "--bs-primary": "#2e37a4", "--bs-success": "#27ae60", "--border-color": null }
+  },
+  "screenshot": "normal-entities-1440x900.png",
+  "captureState": "not opened; no plus click, business API call, or save",
+  "apiIdentityReference": {
+    "T032Tag": "mantarraya-dev:rel-5a1adc7d126f5227fd6f70281cc26df0c5e9defe82cc99e7986b3bb409bcf2bc",
+    "T032ManifestSha256": "6693f4428136a24cd347c48c9d67aba5843c1f37c4c90110e97eaa7615c24dca",
+    "runtimeIndependentlyVerified": false
+  },
+  "webPackage": { "version": "0.0.0", "angularDependency": "^22.0.0", "runtimeBuildId": null }
+}

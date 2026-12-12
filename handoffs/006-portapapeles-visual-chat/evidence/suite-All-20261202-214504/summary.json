@@ -1,0 +1,18 @@
+{
+  "mode": "All",
+  "result": "PASS",
+  "candidateId": "spec006-angular-20261202-214504",
+  "manifestSha256": "FAB701824E269CF384F75E194C6DE04A482C20899707E656CAAA4AF968091AD3",
+  "candidatePath": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-All-20261202-214504\\candidate.json",
+  "evidencePath": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-All-20261202-214504\\All-evidence.json",
+  "casesJson": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-All-20261202-214504\\cases.json",
+  "casesCsv": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-All-20261202-214504\\cases.csv",
+  "browserVersion": "Edg/158.0.4370.45",
+  "checkCount": 22,
+  "computedStyles": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-All-20261202-214504\\visuals\\computed-styles.json",
+  "screenshots": [
+    "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-All-20261202-214504\\visuals\\angular-desktop.png",
+    "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-All-20261202-214504\\visuals\\badge-context.png",
+    "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-All-20261202-214504\\visuals\\angular-mobile.png"
+  ]
+}

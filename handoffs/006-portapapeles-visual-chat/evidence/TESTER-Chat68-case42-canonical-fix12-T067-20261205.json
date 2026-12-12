@@ -1,0 +1,112 @@
+{
+  "startedAt": "2026-12-05T01:38:33.436Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix12→MarVirtualDb_Dev",
+  "candidatePackageSha256": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 22,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "42",
+      "candidateSha256": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+      "exactMatch": false,
+      "acceptanceChecks": {
+        "applicationScreenIntent": true,
+        "expectedScreenCount": true,
+        "expectedCodesExact": false,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": false,
+      "queryHmac": "11CCBEA4EACB35C5A9642570680D90EA713B5DF016649B76755C32D9FE1A4678",
+      "selectableUi": null,
+      "q011Selection": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "6E18809A9721708F5BE4640A481BC08FB315D72A1349D070D519AD76F543F914",
+      "structuredReferences": [
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "588B146BECBBFCC2272BF655B0FB4222D3E7943D247D7ECDFFFA991A8C4E3167"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "ConsultaCatalogo",
+          "valueHmac": "64917FA5A00FA9963E0076F7747FCEFB73E390AD8F45EF21CA1C01AC1DD1A6DB"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "Familias",
+          "valueHmac": "C91B648469B988932CC2FA573FC37E952997A0A6033ACF9EB275B54B99147E3E"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "Marcas",
+          "valueHmac": "1EA70F27927B63460370C62AF47EB55C9C44DFA529154D73933B60A60ABB0FE3"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen HINEBA",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen HINEBA",
+          "screenCode": "SPEC006CHAT68QA Screen HINEBA",
+          "valueHmac": "1F9B699CEC92C28BB2B5D10B4F066D189B6263C2A7447825F4973255D3E6EB2C"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_SCREEN",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 4,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "FAIL",
+      "contentReason": "The expected HINEBA screen fixture marker was checked in memory; full active catalog equivalence is not credited without an authorized expected-set baseline."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "INDEPENDENT_PENDING_FIX12_INCOMPLETE",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T01:38:37.000Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

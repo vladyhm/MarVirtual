@@ -1,0 +1,72 @@
+diff --git "a/D:\\Proyectos\\MarVirtualPlatform\\handoffs\\007-alta-compania-chat\\evidence\\DEV-d005-20261208\\RagMarVirtualController.cs.before" b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+index d95b468..50d306a 100644
+--- "a/D:\\Proyectos\\MarVirtualPlatform\\handoffs\\007-alta-compania-chat\\evidence\\DEV-d005-20261208\\RagMarVirtualController.cs.before"
++++ b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+@@ -204,6 +204,8 @@ public sealed partial class RagMarVirtualController : ControllerBase
+                 intent = NormalizeRoleUserLookup(question, intent);
+                 intent = NormalizeEntityListing(question, intent);
+             }
++            intent = await RefineImplicitRoleSourceAsync(question, intent,
++                (entityType, token) => _repository.ListEntitiesAsync(userId, appId, entityType, token), ct);
+             if (intent.Intent == "query" && intent.RelationCode == "USER_VISIBLE_SCREENS" &&
+                 string.IsNullOrWhiteSpace(intent.SubjectQuery))
+             {
+@@ -391,6 +393,58 @@ public sealed partial class RagMarVirtualController : ControllerBase
+         return intent is null ? null : NormalizeRoleUserLookup(question, intent);
+     }
+ 
++    private static async Task<RagChatIntent> RefineImplicitRoleSourceAsync(
++        string question, RagChatIntent intent,
++        Func<RagChatEntityType, CancellationToken, Task<IReadOnlyList<RagExplorerRow>>> listCatalog,
++        CancellationToken ct)
++    {
++        if (intent is not { Intent: "query", RelationCode: "SCREEN_ROLE", DirectionCode: "LEFT_TO_RIGHT",
++                SourceEntityType: RagChatEntityType.SCREEN, NeedsClarification: false } ||
++            intent.CatalogEntityType is not null || intent.ListEntityOnly || !string.IsNullOrWhiteSpace(intent.ApplicationQuery))
++            return intent;
++
++        // Only the original implicit "roles de X" frame is eligible. Explicit
++        // screen/application/user frames keep their existing resolver and filters.
++        var match = Regex.Match(question.Trim(),
++            @"^¿?\s*(?:(?:que|qué|cuales\s+son|cuáles\s+son|dime|dame|busca|muestra|muestrame|muéstrame|lista|listame|lístame|trae|traeme|tráeme)\s+)?(?:los\s+)?roles?\s+de\s+(?<identifier>.+?)[?.!]*$",
++            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
++        if (!match.Success) return intent;
++        var identifier = match.Groups["identifier"].Value.Trim();
++        if (identifier.Length is 0 or > 100 || Regex.IsMatch(identifier,
++            @"^(?:(?:la|el)\s+)?(?:pantalla|vista|aplicacion|aplicación|app)\s+",
++            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) return intent;
++
++        var applications = await listCatalog(RagChatEntityType.APPLICATION, ct);
++        var exactApplications = applications.Where(row =>
++            string.Equals(row.LeftCode, identifier, StringComparison.OrdinalIgnoreCase)).ToArray();
++        if (exactApplications.Length == 0) return intent;
++        if (exactApplications.Length > 1)
++            return ImplicitRoleSourceClarification("¿Cuál es el código único de la aplicación que quieres consultar?");
++
++        var screens = await listCatalog(RagChatEntityType.SCREEN, ct);
++        return ResolveImplicitApplicationRoleSource(intent, exactApplications[0].LeftCode!, screens);
++    }
++
++    private static RagChatIntent ResolveImplicitApplicationRoleSource(
++        RagChatIntent original, string applicationCode, IReadOnlyList<RagExplorerRow> screens)
++    {
++        if (screens.Any(row => string.Equals(row.LeftCode, applicationCode, StringComparison.OrdinalIgnoreCase) ||
++            string.Equals(row.LeftName, applicationCode, StringComparison.OrdinalIgnoreCase)))
++            return ImplicitRoleSourceClarification($"¿Te refieres a la aplicación {applicationCode} o a la pantalla {applicationCode}?");
++
++        return original with
++        {
++            RelationCode = "APPLICATION_ROLE", DirectionCode = "LEFT_TO_RIGHT",
++            SourceEntityType = RagChatEntityType.APPLICATION, OutputEntityType = RagChatEntityType.ROLE,
++            ApplicationQuery = applicationCode, SubjectQuery = null, ScreenQuery = null
++        };
++    }
++
++    private static RagChatIntent ImplicitRoleSourceClarification(string text) => new("query", null, null, null)
++    {
++        RelationCode = "NONE", NeedsClarification = true, ClarificationText = text
++    };
++
+     private async Task<IReadOnlyList<RagExplorerRow>> ListRoleDescriptionsAsync(
+         Guid userId, Guid appId, RagChatIntent intent, CancellationToken ct)
+     {

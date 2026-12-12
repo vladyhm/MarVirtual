@@ -1,0 +1,111 @@
+# Tasks — SPEC 006 Portapapeles visual del chat
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. **Nivel:** L3. **Estado:** `DRAFT`.  
+**Autorización vigente:** sólo elaboración SDD hasta Analyze. Todas las tareas de implementación/verificación siguientes están pendientes de aprobación PO. No se ejecutó ninguna.
+
+## Bloques funcionales, aceptación y dependencias
+
+| Bloque | Resultado / historias | Depende de / proveedor | Inicio verificable | Terminación / evidencia | Riesgo y mitigación |
+|---|---|---|---|---|---|
+| B-006-001 | Preparación de baseline, recursos, datos y runner | PO; fuentes originales; Development | Aprobación del paquete y de tareas preparatorias; raíz/destinos confirmados | T001–T005 documentan fuentes, fixtures/reset, comando y smoke del harness. Sin casos dependientes sin dueño. | Recurso/ambiente inexistente: conservar BLOCKED y no despachar consumidores. |
+| B-006-002 | Contrato y proyección segura — US1/US3 | B-001; API compartida | Snapshot activo comparado, contratos/fixtures disponibles | Seis tipos/IDs opacos; serialización/reapertura compatibles; pruebas CT-006-21/22. | Fuga/ruptura de contrato: whitelist, fallback, regresiones HINEBA/Faro. |
+| B-006-003 | Lista → selección → seis cajas — US1/US3 | B-001/B-002; recursos visuales exactos | Contrato/fixture aceptados y pieza aprobada/localizada | CT-006-01..07: máximo un elemento por tipo, lista intacta, cero consultas. | Clasificación por texto/homónimos: referencias tipadas y etiquetas API. |
+| B-006-004 | Caja → inserción sin envío — US2 | B-003 | Composer y referencias disponibles | CT-006-08..14: texto conservado, posición/foco y cero envío. | Pérdida de texto/submit: inserción no destructiva y acciones no-submit. |
+| B-006-005 | Selecciones temporales / chat preservado — US4 | B-003; baseline historial | Fixture legacy/nuevo y ruta de salida aislada preparados | CT-006-15..20/25: limpieza sólo de selecciones; historial/contexto conservados. | Persistencia accidental o efectos tardíos: estado de instancia, prueba storage/request/lifecycle. |
+| B-006-006 | Pieza exacta y accesibilidad — US5 | B-001/B-003/B-004/B-005 | Badge Q-003 fijado; fuentes/acciones/foco y referencias preparados | CT-006-23/24, recortes y computed; cero diferencias no autorizadas. | Aproximación de Badge/fuentes: detener sólo elemento dependiente. |
+| B-006-007 | Candidato y QA autónoma — US6 | B-002..006 | Preflight/smoke DEV, candidato/hash/URL y materiales preparados | Startup propio Tester antes de READY_FOR_QA; después casos obligatorios y reporte independiente. | Falso PASS por build/mock/sesión PO: separar capas, acuse y dictamen. |
+
+Grafo: `B-001 → B-002 → B-003 → B-004`; `B-003 → B-005`;
+`B-001/B-003/B-004/B-005 → B-006`; `B-002..006 → B-007`. Sin ciclos.
+Los bloques que no dependan de una pieza visual faltante pueden avanzar sólo
+cuando exista su aprobación y preparación propia. Esta tabla no los promueve.
+
+## Decisiones materiales
+
+| ID | Bloque | Escenario | Regla / aceptación | Estado |
+|---|---|---|---|---|
+| D-006-01 | Todos | Temporalidad frente a solicitud inicial | Q-001 prevalece; sólo selección en memoria, historial/contexto sin cambio. CT-006-15..19. | RESUELTA |
+| D-006-02 | B-002/003 | Tipo e identidad/homónimos | Contrato aditivo, UUID opaco, etiquetas servidor; no parsear texto. CT-006-03/06/21/22. | RESUELTA |
+| D-006-03 | B-004 | Cursor/rango y tamaño | Insertar sin borrar; fallback final; máximo 2.000 sin truncar. CT-006-08..11. | RESUELTA |
+| D-006-04 | B-003/004 | Consulta involuntaria | Selección no modifica borrador; caja sólo inserta; cero red/submit hasta envío explícito. CT-006-12..14. | RESUELTA |
+| D-006-05 | B-006 | Variante solicitada | Q-003 posterior: «usa lo que esta en la plantilla»; Badge plano nativo `badge bg-secondary`, Cyan/Secondary #00D3C7 y reglas originales. Resuelve GAP-VIS-001 sin rediseñar cajas. | RESUELTA |
+| D-006-06 | B-007 | Arranque propio antes de promoción | CT-006-26, comando/reset/candidato/evidencia Tester; no READY_FOR_QA sin acuse. | RESUELTA |
+
+## B-006-001 — Preparación, fase inicial
+
+- [ ] T001 Development revalida raíz, variables SPECIFY, Git/rama/HEAD y baseline de SPEC 005; antes del primer cambio API trae referencia Mac a carpeta aparte y compara sin sobrescribir `../API_dev/`. Registra fuentes en `handoffs/006-portapapeles-visual-chat/DEV_REPORT.md` tras aprobación; delimita destinos sin limpiar cambios previos ni usar QA pendiente como PASS.
+- [ ] T002 Development prepara el Badge plano nativo `badge bg-secondary` de Q-003 y recursos exactos de acción/foco; preserva capturas/computed y fuentes Inter/Instrument Sans/Wix locales para QA, con mapeo de archivo/clase/token en `handoffs/006-portapapeles-visual-chat/DEV_REPORT.md`. Coordinator actualiza sólo `specs/006-portapapeles-visual-chat/visual-map.md` con evidencia/referencia. GAP-VIS-001 está resuelta; resolver GAP-FONT-001 antes del caso dependiente, sin cambiar valores nativos.
+- [ ] T003 Development prepara fixtures deterministas de seis tipos/homónimos/historial/errores y bootstrap `MarVirtualWeb/src/test-harness/spec006/main.ts` con dobles sólo de pruebas y reset por caso; separa configuración en `MarVirtualWeb/angular.json`. Prohíbe llamadas a Google/Foundry/SQL real o sesión del PO. Identidad sintética admin y no-admin exclusivamente del harness.
+- [ ] T004 Development implementa `specs/006-portapapeles-visual-chat/tests/Invoke-Spec006ClipboardSuite.ps1` y `tests/Serve-Spec006Harness.py`, modos Preflight/Functional/All y BrowserPath, URL 127.0.0.1:4306, perfil temporal limpio, manifiesto/hash de todos los assets, versión navegador, contadores, reset, reportes/capturas; sólo procesos propios y rutas temporales comprobadas. Sin paquete tecnológico nuevo.
+- [ ] T005 Development hace smoke técnico del harness con candidato de preparación, fuentes/fixture/reset y referencias, y prepara la dependencia de acceso/candidato/datos sintéticos para integración DEV en `handoffs/006-portapapeles-visual-chat/DEV_REPORT.md`. Si faltan cuenta/canal o fixture existente autorizado, asigna proveedor/acción sin usar sesión del PO, inventar acceso ni ejecutar SQL fuera de alcance; consumidores correspondientes siguen BLOCKED.
+
+## B-006-002 — Fundamentos de contrato
+
+- [ ] T006 Development añade pruebas de proyección/contrato en `../API_dev/Mantarraya.Auth.Api.Tests/` para seis tipos, identidades distintas/ámbito, ambas direcciones, homónimos, autorización y ausencia de secretos; casos CT-006-21/22 antes de implementar DTO/proyección.
+- [ ] T007 Development agrega DTOs opcionales `selectionVersion=1` y `selectableContent` en `../API_dev/Mantarraya.Auth.Api/Models/RagMarVirtual/RagChatContracts.cs`, conservando todos los strings/request actuales; aplica enum cerrado, UUID opaco no vacío y textos planos no vacíos de máximo 2.000 caracteres de `data-model.md`.
+- [ ] T008 Development construye fragmentos/referencias desde filas/identidades ya autorizadas en `../API_dev/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualPresentation.cs`; mismo ID por identidad/ámbito en una respuesta, referencias distintas para homónimos, distinción visible segura y ningún PK/token de dispositivo. Sin editar SP, classifier ni permisos.
+- [ ] T009 Development verifica serialización/reapertura de metadata opcional y fallback legacy mediante pruebas en `../API_dev/Mantarraya.Auth.Api.Tests/`, usando el mecanismo actual `PresentationJson` de `Data/RagMarVirtualRepository.cs`; no serializa selecciones ni agrega tabla/columna/SP.
+- [ ] T010 Development verifica contrato legacy y regresiones de autorización/consumidores HINEBA/Faro con las pruebas existentes pertinentes en `../API_dev/Mantarraya.Auth.Api.Tests/` y registra ejecución/límites en `handoffs/006-portapapeles-visual-chat/DEV_REPORT.md`.
+
+## B-006-003 — US1/US3: resultados y cajas
+
+- [ ] T011 [US1] Development tipa DTOs opcionales en `MarVirtualWeb/src/app/features/access-admin/models/access-admin-chat.models.ts` conforme al contrato y sus restricciones; versiones/tipos/IDs inválidos quedan no seleccionables sin interpretar texto.
+- [ ] T012 [US1] Development renderiza una sola lista con fragmentos/acciones explícitos en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.html` y `.ts`, conservando contenido/estilos, lista completa y fallback `assistantText` para legacy; seleccionar no toca borrador ni servicios.
+- [ ] T013 [US3] Development gestiona exactamente seis posiciones en la instancia de `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts` y conecta entradas/eventos de `components/entity-relationships/entity-relationships.component.ts/.html`; selección explícita por tipo/ID, reemplazo local y repetición idempotente, sin API en presentación.
+- [ ] T014 [US3] Development prueba CT-006-01..07 y negativos de metadata en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts` y `MarVirtualWeb/src/test-harness/spec006/`; seis entidades, homónimos entre ámbitos/tipos y distintas respuestas, borrador/lista intactos.
+
+## B-006-004 — US2: inserción
+
+- [ ] T015 [US2] Development prepara variantes de cursor, rango, límite y ausencia de red/submit en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts` y fixture/driver `MarVirtualWeb/src/test-harness/spec006/`; casos CT-006-08..14.
+- [ ] T016 [US2] Development conserva última posición válida y realiza inserción literal no destructiva en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts/.html`, restituye foco/cursor y usa final si no existe; mantiene prefijo/sufijo/rango, no añade separadores y rechaza completa la inserción que exceda 2.000 caracteres.
+- [ ] T017 [US2] Development asegura acciones no-submit y aislamiento de eventos de ratón/teclado en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.html` y `components/entity-relationships/entity-relationships.component.html`; verifica que `sendMessage`/request en `.ts` no lean ni envíen cajas/IDs y conserva el envío explícito existente.
+
+## B-006-005 — US4: temporalidad de selección
+
+- [ ] T018 [US4] Development limpia exclusivamente selección/cursor local al destruir/salir/recargar/logout la instancia de `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts`; no borra historial ni cambia servicios/login/contexto del chat.
+- [ ] T019 [US4] Development invalida efectos tardíos de apertura anterior y prueba salida real, regreso, recarga y restauración de navegación en `MarVirtualWeb/src/test-harness/spec006/` y `access-admin-page.spec.ts`; ninguna respuesta recupera botones.
+- [ ] T020 [US4] Development cubre CT-006-18/19/20/25 en `MarVirtualWeb/src/test-harness/spec006/` y `access-admin-page.spec.ts`: historial nuevo/legacy, cambio de conversación, error/vacío, no autollenado y ausencia de persistencia/request de selección. Autenticación/almacenamiento existentes siguen fuera del cambio.
+
+## B-006-006 — US5: fidelidad y accesibilidad
+
+- [ ] T021 [US5] Development integra únicamente el Badge exacto resuelto por T002 en `MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.html/.scss`, con semántica de botón; preserva encabezados/iconos/conectores/cajas y no inventa componente, color, padding o tipografía.
+- [ ] T022 [US5] Development verifica foco/nombres/activación de resultados y cajas sin submit, conservando color efectivo del texto y componentes fuente, en `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.html` y `components/entity-relationships/entity-relationships.component.html`; CT-006-24.
+- [ ] T023 [US5] Development compara/persiste recortes vacío/ocupado/homónimos/foco a 1440×900 y 390×844, mismo navegador/estado, y computed de texto/placeholder/fuentes/peso/tamaño/variantes/Badge en `handoffs/006-portapapeles-visual-chat/evidence/` y `DEV_REPORT.md`; CT-006-23. Diferencia no autorizada se corrige; evidencia incompleta sigue PARTIAL/BLOCKED.
+
+## B-006-007 — US6: verificación, candidato y QA
+
+- [ ] T024 [US6] Development completa build Angular/API, pruebas técnicas/contrato/regresiones afectadas y revisión de ausencia de selección en datos/requests/storage según `specs/006-portapapeles-visual-chat/tests/test-plan.md`; consolida resultados reales en `handoffs/006-portapapeles-visual-chat/DEV_REPORT.md`.
+- [ ] T025 [US6] Development, con referencia Mac ya comparada en T001 y pruebas T024 completas, valida staging Auth/Utilerias/Hineba.AlphaInventory, prepara paquete saneado SHA-256 e imagen candidata con el runbook permanente; registra fuente/candidato en `handoffs/006-portapapeles-visual-chat/DEV_REPORT.md`. Sólo destino/bloque API aprobado.
+- [ ] T026 [US6] Development, sólo si el PO aprobó despliegue DEV declarado en Plan/Tasks, envía el mismo paquete de T025 a `mantarraya-dev`, conserva imagen anterior y verifica versión/Swagger/reversión según runbook; registra en `handoffs/006-portapapeles-visual-chat/DEV_REPORT.md`. Sin SQL, .env.dev, Azure ni producción.
+- [ ] T027 [US6] Development ejecuta smoke del candidato Angular y API exactos y entrega build/manifiesto/hash/URL, fixture/reset, cuenta QA por canal autorizado, referencias y comando conforme `specs/006-portapapeles-visual-chat/quickstart.md` en `handoffs/006-portapapeles-visual-chat/CURRENT_TASK.md`; sin FAIL/BLOCKED crítico oculto ni dato personal en evidencia.
+- [ ] T028 [US6] Coordinator revisa la entrega, asigna sólo el preflight de Tester y registra HMS en `handoffs/006-portapapeles-visual-chat/CURRENT_TASK.md`, todavía sin READY_FOR_QA; no atribuye como propio ni como QA el smoke Development.
+- [ ] T029 [US6] Tester ejecuta por su cuenta el comando `-Mode Preflight`, abre Angular real en perfil limpio, comprueba hash/rol sintético/reset/referencias y recorrido inicial sin Google/sesión PO; deja acuse CT-006-26 y evidencia en `handoffs/006-portapapeles-visual-chat/CURRENT_TASK.md`. Sólo entonces Coordinator puede declarar READY_FOR_QA y registrar IN_QA con condiciones satisfechas.
+- [ ] T030 [US6] Tester ejecuta independientemente CT-006-01..25 de `specs/006-portapapeles-visual-chat/tests/test-plan.md`, suite funcional/visual y casos API aislados según capa, sin convertir evidencia Development en propia; registra comando, versión, casos, defectos y evidencia en `handoffs/006-portapapeles-visual-chat/TEST_REPORT.md`.
+- [ ] T031 [US6] Tester verifica CT-006-27 de integración Angular→API DEV con candidato exacto, identidad QA propia y datos sintéticos preparados por proveedor autorizado; registra resultado/límites en `handoffs/006-portapapeles-visual-chat/TEST_REPORT.md`. La suite aislada no depende de Google; la integración no usa navegador/cuenta del PO ni acredita permisos por mocks.
+- [ ] T032 Coordinator concilia cobertura, dictámenes, defectos, preflight y métricas por bloque en `handoffs/006-portapapeles-visual-chat/CURRENT_TASK.md` y `QA_COVERAGE.md`; propone siguiente paso o READY_TO_CLOSE sólo con evidencia suficiente. No ordena CLOSED ni hace commit/push.
+
+## Alcance técnico y puertas
+
+32 tareas, todas pendientes. Preparación T001–T005; fundamentos T006–T010;
+US1 T011–T012, US3 T013–T014, US2 T015–T017, US4 T018–T020,
+US5 T021–T023, US6 T024–T031 y conciliación T032.
+
+T001 realiza Traer/comparación antes de T007/T008; T025 empaqueta después de
+T024. La referencia inicial y el paquete final quedan separados para evitar
+una dependencia circular.
+
+No marcar READY_FOR_DEV por tener Tasks. Requiere aprobación PO y preparación
+de cada consumidor/caso según WORKFLOW. No marcar READY_FOR_QA sin T029; no IN_QA
+sin acuse. Fallo/ausencia en casos obligatorios sigue FAIL/BLOCKED/PARTIAL. Un
+arranque correcto no es PASS de la suite completa. No cerrar sin orden PO.
+
+## Estrategia de entrega y paralelismo posible
+
+MVP funcional propuesto: US1+US3, seis tipos con selección/reemplazo y lista
+intacta, sin alterar envío. Luego US2, US4, US5 y validación transversal US6.
+Esto no reduce el alcance obligatorio del paquete ni autoriza cierre parcial.
+
+Tras B-001, pruebas API T006 y fixtures UI de T014/T015 pueden prepararse por
+separado con contrato acordado; después de B-003, B-004/B-005 tienen objetivos
+independientes pero comparten la página y deben integrarse secuencialmente para
+evitar conflictos. No se requiere delegación ni ejecución paralela de SQL.

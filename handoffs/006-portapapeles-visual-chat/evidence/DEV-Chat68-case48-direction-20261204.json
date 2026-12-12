@@ -1,0 +1,19 @@
+{
+  "StartedUtc": "2026-12-05T01:58:29.7254231+00:00",
+  "CandidateSha256": "7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E",
+  "Target": "Angular proxy -> Mantarraya DEV API",
+  "Case": "48 follow-up USER + explicit application",
+  "LoginStatus": 200,
+  "HttpStatus": 200,
+  "Intent": "ROLE_USER",
+  "AgentCalls": "0",
+  "PresentationKind": "results",
+  "GroupCount": 1,
+  "ItemCount": 1.0,
+  "ExpectedRoleVisible": true,
+  "ExpectedApplicationVisible": true,
+  "AnswerSha256": "90FDEE095305AEDDBEA91217BCDE6A065E80E0C68390E77054ABCCEC916C8F97",
+  "LogoutStatus": 200,
+  "Result": "PASS_API_FOCAL",
+  "FinishedUtc": "2026-12-05T01:58:30.3374366+00:00"
+}

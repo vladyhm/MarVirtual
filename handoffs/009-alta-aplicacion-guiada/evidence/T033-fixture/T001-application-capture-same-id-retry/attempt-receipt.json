@@ -1,0 +1,23 @@
+{
+  "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+  "clientViewNonce": "37284e9d-5086-4e15-aa53-280d99326f98",
+  "syntheticName": "T033 Application visual 565cb121",
+  "openRequest": {
+    "status": "SENT",
+    "flowKind": "APPLICATION_REGISTRATION",
+    "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+    "clientGeneratedRequestId": "8cff08e6-10e2-40cb-bf5b-f377858707a7"
+  },
+  "openResponse": {
+    "status": 503,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "state": null,
+    "conversationId": null,
+    "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+    "replayed": null,
+    "errorCode": "LIFECYCLE_UNAVAILABLE"
+  },
+  "cancellation": null,
+  "errorStage": "OPEN_REJECTED",
+  "updatedAt": "2026-12-10T01:00:44.170Z"
+}

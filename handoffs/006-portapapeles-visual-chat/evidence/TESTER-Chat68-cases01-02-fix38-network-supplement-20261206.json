@@ -1,0 +1,65 @@
+{
+  "test": "TEST-006-124",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "purpose": "Suplemento de telemetría por solicitud para Chat68 01/02; sin cuerpos ni credenciales.",
+  "candidate": {
+    "fix": "fix38",
+    "packageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+    "manifestSha256": "sha256:be9a3a8a72340ee8f45e1b0a3ff704b15e772f8bcf45db3fe84a43072fe37c0b",
+    "pin": 5,
+    "identitySource": "CURRENT_TASK and existing Tester preflight; browser request passed through Angular local proxy"
+  },
+  "cases": [
+    {
+      "id": "01",
+      "promptVariant": "Busca al usuario <alias sintético>",
+      "measuredRequest": {
+        "method": "POST",
+        "path": "/api/RAG-MarVirtual/chat",
+        "httpStatus": 200,
+        "xFaroAgentCalls": 0,
+        "chatEndpointRequestCount": 1,
+        "fetchXhrRequestCount": 2,
+        "otherObservedRequest": "/api/RAG-MarVirtual/conversations/list",
+        "responseDateUtc": "2026-12-07T02:31:25Z"
+      },
+      "expectedResultVisible": true,
+      "priorSameCandidateEvidence": "TEST-006-123: expected set 6/6, USER/APPLICATION refs, email-only selection, no additional message/send",
+      "verdict": "PASS_FOCAL"
+    },
+    {
+      "id": "02",
+      "promptVariant": "Busca el usuario <alias sintético>",
+      "measuredRequest": {
+        "method": "POST",
+        "path": "/api/RAG-MarVirtual/chat",
+        "httpStatus": 200,
+        "xFaroAgentCalls": 0,
+        "chatEndpointRequestCount": 1,
+        "fetchXhrRequestCount": 2,
+        "otherObservedRequest": "/api/RAG-MarVirtual/conversations/list",
+        "responseDateUtc": "2026-12-07T02:34:10Z"
+      },
+      "expectedResultVisible": true,
+      "priorSameCandidateEvidence": "TEST-006-123: second variant, expected set 6/6, USER/APPLICATION refs, email-only selection, no additional message/send",
+      "verdict": "PASS_FOCAL"
+    }
+  ],
+  "capture": {
+    "networkLogClearedBeforeMeasuredSubmission": true,
+    "fetchXhrOnly": true,
+    "rawTrafficPersisted": false,
+    "responseBodyPersisted": false,
+    "authorizationOrCookieHeadersPersisted": false,
+    "piiPersisted": false,
+    "sqlOrFixtureChanges": false
+  },
+  "notes": [
+    "For each measured submission, the clean Fetch/XHR capture contained one POST to chat (HTTP 200) and one conversations/list refresh.",
+    "Before the clean case02 capture, one earlier submission occurred while Network was not capturing. No telemetry or verdict is attributed to it; the case02 metrics here describe only the later clean capture.",
+    "PASS focal combines this telemetry with the same-fix38 functional and selection/no-send evidence in TEST-006-123. This supplement did not remeasure the selection click.",
+    "The endpoint was observed at localhost through the Angular proxy; fix38 identity is supported by the existing Tester preflight and current DEV candidate record, not a SHA returned by the HTTP endpoint.",
+    "QA_PASSED=NO; READY_TO_CLOSE=NO."
+  ]
+}

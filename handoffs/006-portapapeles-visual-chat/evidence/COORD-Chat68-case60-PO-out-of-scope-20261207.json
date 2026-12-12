@@ -1,0 +1,19 @@
+{
+  "spec": "SPEC006",
+  "caseId": 60,
+  "event": "COORD-006-243",
+  "date": "2026-12-07",
+  "timezone": "America/Mexico_City",
+  "source": "PO_DECISION",
+  "decision": "FUERA DE ALCANCE POR DECISIÓN DEL PO — no ejecutado, no bloqueante para el cierre de esta fase",
+  "scenario": "Seguimiento «Dispositivos» sobre un registro seleccionado",
+  "executed": false,
+  "pass": false,
+  "retestScheduled": false,
+  "blockingForCurrentPhase": false,
+  "scope": "Fase actual solamente",
+  "futureRequirement": "SC-024/T051 no se elimina globalmente; requeriría nueva decisión de alcance para reintroducir este seguimiento en otra fase",
+  "qaPassed": "NO",
+  "readyToClose": "NO",
+  "specStatus": "OPEN"
+}

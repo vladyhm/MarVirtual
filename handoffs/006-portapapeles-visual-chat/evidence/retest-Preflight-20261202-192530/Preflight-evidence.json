@@ -1,0 +1,16 @@
+{
+  "feature": "SPEC006 Portapapeles visual del chat",
+  "runAt": "2026-12-03T01:25:32.577Z",
+  "mode": "Preflight",
+  "applicationUrl": "http://127.0.0.1:4306/administracion-accesos",
+  "result": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "externalGoogleFonts": "blocked",
+  "service": "synthetic Angular harness; no Mantarraya/Google/browser profile dependency",
+  "checks": [
+    "six empty boxes and headings",
+    "result list → application selection → box, with result retained",
+    "preflight list → selection → box → insertion without sending"
+  ],
+  "screenshotPaths": []
+}

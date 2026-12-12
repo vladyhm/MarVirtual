@@ -1,0 +1,131 @@
+{
+  "task": "T001-DEV",
+  "state": "PARTIAL_CLEANED_UP",
+  "issuedOpenRequests": 1,
+  "creationRequestId": "8fa6ba8a-a845-4c43-94c6-d62fed9b62c8",
+  "clientViewNonce": "2ff08b3e-f862-4cba-9cd7-4facb6df08ac",
+  "syntheticName": "T001 aplicación visual 8fa6ba8a",
+  "preflight": {
+    "http": 200,
+    "formVisible": true
+  },
+  "fixturePrecondition": {
+    "priorReceiptCount": 3,
+    "priorOpenStatuses": [
+      null,
+      503,
+      503
+    ],
+    "priorConversationIdsPresent": [
+      false,
+      false,
+      false
+    ],
+    "newCreationRequestIdUniqueAgainstReceipts": true,
+    "databaseReadPerformed": false
+  },
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "PROTECTED_ROUTE_NOT_REACHED",
+    "loginStatus": 200,
+    "historyStatus": null
+  },
+  "requestSummary": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200,
+      "field": null,
+      "flowKind": "APPLICATION_REGISTRATION",
+      "creationRequestIdMatchesReceipt": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/view",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/cancel",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    }
+  ],
+  "session": {
+    "result": "PARTIAL_CLEANED_UP",
+    "runnerCleanup": "FINALLY"
+  },
+  "initialSessionGate": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "PROTECTED_ROUTE_NOT_REACHED",
+    "loginStatus": 200,
+    "historyStatus": null,
+    "businessRequests": 0
+  },
+  "loginAfterRouteWait": {
+    "authorization": "PROTECTED_ROUTE_NOT_REACHED",
+    "historyStatus": 200,
+    "pageReady": true
+  },
+  "preconditions": {
+    "route": "/administracion-accesos",
+    "componentAvailable": true,
+    "noConversationSelected": true,
+    "guidedFlowInactive": true,
+    "questionBlank": true,
+    "pendingCreationRequestIdPrepared": true
+  },
+  "open": {
+    "httpStatus": 200,
+    "code": null,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "creationRequestIdMatchesReceipt": true,
+    "conversationIdPresent": true,
+    "state": "OPEN"
+  },
+  "errorStage": "OPEN_SUCCEEDED",
+  "error": "locator.waitFor: Timeout 20000ms exceeded.",
+  "cancel": {
+    "httpStatus": 200,
+    "state": "CANCELLED_AND_DELETED",
+    "via": "Angular ApplicationRegistrationApiService"
+  },
+  "cleanupAfterError": true
+}

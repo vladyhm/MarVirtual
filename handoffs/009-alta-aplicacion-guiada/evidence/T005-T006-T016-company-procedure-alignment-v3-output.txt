@@ -1,0 +1,1 @@
+SQLCMD exit=0; CREATE OR ALTER completed with no output.

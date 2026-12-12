@@ -1,0 +1,48 @@
+{
+  "spec": "SPEC006",
+  "caseId": "50",
+  "candidate": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "controllerSourceSha256": "257FFDAE037444456D6080452230A88E4E789E5911D5A51EC632C570A3BFA1AF",
+  "controllerMatchesPulledFix35Source": true,
+  "testerAdjudication": {
+    "path": "evidence/TESTER-Chat68-fix35-cases21-22-50-adjudication-20261206.json",
+    "sha256": "35607E8EE465254E7CEA7EDDA0EFDDB9E4DB6300799431AABBBFF3F2579021F8",
+    "httpStatus": 200,
+    "intent": "clarify",
+    "foundryCalls": 1,
+    "resultItemCount": 0,
+    "user04IdentityPreserved": false,
+    "userCardEmailOnly": false,
+    "clipboardBoxEmailOnly": false,
+    "insertionEmailOnly": false,
+    "selectionSentRequest": false,
+    "finalRequestBodyOrPatternMatchCaptured": false
+  },
+  "localRegression": {
+    "test": "SPEC006 case50 explicit USER email resolves enabled applications and retains user context",
+    "result": "PASS",
+    "command": "dotnet run --project D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj --no-restore -- --filter \"case50 explicit USER email\"",
+    "assertions": [
+      "explicit email resolves APPLICATION_USER/RIGHT_TO_LEFT",
+      "SubjectQuery preserves the explicit synthetic email",
+      "unrelated prior context does not add an application filter",
+      "deictic query still requires valid USER context"
+    ]
+  },
+  "diagnosis": {
+    "productParserDefectProven": false,
+    "finding": "The current fix35 controller source is byte-identical to the pulled fix35 source. Its explicit USER-applications resolver accepts the exact approved question frame with a supplied identifier, and the focused full-resolver regression passes. The Tester adjudication records user04IdentityPreserved=false, which is computed as finalDraft.includes(expectedSyntheticEmail); therefore the final submitted draft did not contain the expected USER04 email. The adjudication did not persist a safe boolean for whether some other identifier was inserted, whether the USER clipboard box insertion succeeded, or whether the sent request matched the deterministic pattern. This supports a request-composition/setup defect in the executed scenario, but cannot distinguish a missing chip from a different inserted alias. It does not justify an API patch yet.",
+    "scope": "No Angular/API DEV access or deployment during Tester case57 retest; no code, SQL, fixture, permission, or runtime changes made."
+  },
+  "nextEvidenceNeeded": [
+    "selected USER reference found",
+    "clipboard box ready",
+    "box insertion succeeded",
+    "selected card and inserted value are email-only",
+    "final draft contains expected synthetic USER identifier",
+    "final draft matches deterministic parser frame",
+    "conversation id present boolean"
+  ],
+  "privacy": "No raw prompt, email, answer, token, or personal data persisted."
+}

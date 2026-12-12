@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-08T10:43:03-06:00",
+  "timeZone": "America/Mexico_City",
+  "role": "Developer",
+  "iabAvailable": true,
+  "isolatedLoginTabOpened": true,
+  "loginAttempted": false,
+  "nativePasteAttempted": false,
+  "probeAttempted": false,
+  "clipboardValueRead": false,
+  "secretRead": false,
+  "httpRequestMade": false,
+  "productDataChanged": false,
+  "rootCauseDetermined": false,
+  "blocker": "computer-use policy forbids automating the ChatGPT/Codex window required by the documented native paste path",
+  "result": "BLOCKED_BEFORE_NATIVE_PASTE"
+}

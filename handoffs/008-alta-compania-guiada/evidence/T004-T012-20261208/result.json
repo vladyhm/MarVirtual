@@ -1,0 +1,53 @@
+{
+  "spec": "008",
+  "tasks": ["T004", "T012"],
+  "authorization": ["PO-008-006", "PO-008-005"],
+  "date": "2026-12-08 America/Mexico_City",
+  "fixturePreparation": {
+    "method": "Three clean QA contexts, normal Angular chat submit with null conversation selection; each request persisted only a synthetic user/assistant history turn pair through the normal chat path.",
+    "accountAlias": "A-CHAT",
+    "chatCalls": 3,
+    "foundryAgentCallsPerChat": [1, 1, 1],
+    "intentClassPerChat": ["out_of_scope", "out_of_scope", "out_of_scope"],
+    "conversationReferences": [
+      { "ref": "SPEC008-T004-F1", "conversationId": "3a7d433e-f36b-1410-89c5-007abd9c3a9b", "chatStatus": 200, "messageCount": 2, "baselineSha256": "A6C48B178E94022223739259210B6D8BA4668C23013D36E171BE5D8F86FFECF8", "contextClearStatus": 204, "logoutStatus": 200 },
+      { "ref": "SPEC008-T004-F2", "conversationId": "3e7d433e-f36b-1410-89c5-007abd9c3a9b", "chatStatus": 200, "messageCount": 2, "baselineSha256": "F8FE5910B039CEEF9C22D8E5E9E8DA0BE6CA09FB446432CD00C7CE78DF7AF9AA", "contextClearStatus": 204, "logoutStatus": 200 },
+      { "ref": "SPEC008-T004-F3", "conversationId": "457d433e-f36b-1410-89c5-007abd9c3a9b", "chatStatus": 200, "messageCount": 2, "baselineSha256": "F0FED2644E513D875BE9B813517FABFB9D1DF24578F239D9E60CDA65DC985E41", "contextClearStatus": 204, "logoutStatus": 200 }
+    ],
+    "contentStoredInEvidence": false,
+    "realConversationsOpenedOrModified": false,
+    "businessWrites": false
+  },
+  "smoke": {
+    "authorizationOfActiveCandidate": "PO-008-005 explicitly accepted smoke on the deployed DEV identity despite regenerated manifest-list/attestation.",
+    "candidate": {
+      "packageSha256": "81E8714D40CBEEC2E635D23C96724F87C115DAFEB97246F24E5546CCDF8570E8",
+      "tag": "mantarraya-dev:rel-81e8714d40cbeec2e635d23c96724f87c115dafeb97246f24e5546ccdf8570e8",
+      "manifestListDigest": "sha256:cfa22820306e887dfa7010bc06ee83dac25381436450d0275ed73be5387d4466",
+      "platformManifestDigest": "sha256:304cbfa60e8f8fa82d1f7b1c9386dc3c9cc01f1914e5db2ab1d862e020edb97d",
+      "configDigest": "sha256:99d649617138d780239b1926c3a681d73a6549d70cb4f30c8add76d17a205c56"
+    },
+    "target": { "angularUrl": "http://localhost:4200/login", "apiProxy": "/api -> http://127.0.0.1:15009" },
+    "qaContext": { "accountAlias": "A-CHAT", "browser": "Playwright Chromium", "browserVersion": "159.0.8154.6", "runtimeAssetCount": 20, "loginStatus": 200, "myScreensStatus": 200, "historyStatus": 200, "route": "/administracion-accesos" },
+    "selectedConversation": { "ref": "SPEC008-T004-F3", "conversationId": "457d433e-f36b-1410-89c5-007abd9c3a9b", "openStatus": 200, "historyBeforeFlowCount": 2, "matchesBaseline": true },
+    "attempts": [
+      { "attempt": 1, "plusClick": true, "immediateComposerCheck": false, "viewStatus": null, "captureStatus": null, "businessWrites": false, "meaning": "Immediate UI check was inconclusive; no /view or later call occurred." },
+      { "attempt": 2, "plusPreparedAfterBoundedWait": true, "viewStatus": 200, "nameCaptureStatus": 422, "nameCaptureErrorCode": "NOT_CAPTURED", "responseBodyStored": false, "codeCaptureStatus": null, "saveOrConfirmCalled": false, "rejectOrCancelCalled": false, "stage": "STOPPED_AFTER_NAME_CAPTURE_422" }
+    ],
+    "requestCountsForFlowAttempt2": { "chat": 0, "view": 1, "capture": 1, "confirm": 0, "reject": 0 },
+    "businessWriteCalled": false,
+    "codeCaptureAttempted": false,
+    "companyOrAssignmentCreatedByThisAttempt": false,
+    "historyComparisonAfterAttempt": [
+      { "ref": "SPEC008-T004-F1", "conversationId": "3a7d433e-f36b-1410-89c5-007abd9c3a9b", "openStatus": 200, "messageCount": 2, "preSha256": "A6C48B178E94022223739259210B6D8BA4668C23013D36E171BE5D8F86FFECF8", "postSha256": "A6C48B178E94022223739259210B6D8BA4668C23013D36E171BE5D8F86FFECF8", "matchesBaseline": true },
+      { "ref": "SPEC008-T004-F2", "conversationId": "3e7d433e-f36b-1410-89c5-007abd9c3a9b", "openStatus": 200, "messageCount": 2, "preSha256": "F8FE5910B039CEEF9C22D8E5E9E8DA0BE6CA09FB446432CD00C7CE78DF7AF9AA", "postSha256": "F8FE5910B039CEEF9C22D8E5E9E8DA0BE6CA09FB446432CD00C7CE78DF7AF9AA", "matchesBaseline": true },
+      { "ref": "SPEC008-T004-F3", "conversationId": "457d433e-f36b-1410-89c5-007abd9c3a9b", "openStatus": 200, "messageCount": 2, "preSha256": "F0FED2644E513D875BE9B813517FABFB9D1DF24578F239D9E60CDA65DC985E41", "postSha256": "F0FED2644E513D875BE9B813517FABFB9D1DF24578F239D9E60CDA65DC985E41", "matchesBaseline": true }
+    ],
+    "historyReadOnlyVerificationForbiddenWrites": { "chat": 0, "view": 0, "capture": 0, "confirm": 0, "reject": 0 },
+    "cleanup": { "contextClearStatus": 204, "logoutStatus": 200, "browserContextClosed": true },
+    "proposalCleanup": "Response body was not persisted; operation status after HTTP 422 is unknown; no reject/cancel was sent. A temporary operation may remain until server lifecycle expiry; terminal cleanup was not verified.",
+    "secretsOrConversationContentLogged": false,
+    "testerQa": false
+  },
+  "overall": "T004_FIXTURES_CREATED_AND_HISTORY_BASELINE_VERIFIED; T012_PARTIAL_BLOCKED_AT_NAME_CAPTURE_HTTP422"
+}

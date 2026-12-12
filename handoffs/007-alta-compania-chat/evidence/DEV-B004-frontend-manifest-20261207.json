@@ -1,0 +1,58 @@
+{
+  "producer": "Developer frontend",
+  "date": "2026-12-08T04:34:30.483Z",
+  "timezone": "America/Mexico_City",
+  "result": "PASS technical local; no QA browser or API",
+  "tests": {
+    "command": "npm test -- --watch=false",
+    "files": 4,
+    "passed": 53,
+    "failed": 0
+  },
+  "releaseBuild": {
+    "command": "npm run build -- --configuration production --output-path .angular/spec007-release-candidate",
+    "exitCode": 0,
+    "files": {
+      "chunk-QNCGTZRC.js": "9CF8F14D65E96BBF564A3772E449E0271593A26C89824B08AB1653930EC9FDCC",
+      "chunk-SBH35AD7.js": "A4F2C487F7B006C26C3D29548893F4F0B2440EE701E85D8B39ED64C43E9A9CEF",
+      "chunk-TL6WMBA5.js": "80C328161A91CEFECB7EBEDFBB354A35AE32A569E0541EA1070A35FBDBF45B2E",
+      "index.html": "CB28F1C217B2CF93A191FF37C21693AC5B41ADE9E94AAECAA01FA447DBAAF845",
+      "main-FJJKMWM7.js": "6A5C26C7DA96BB39A2D7FE330B6035B5232D5A350BD90F5E07A0C6F88C7B8139",
+      "styles-JFOGYILL.css": "017B35C15371892E0E182375A81E19DD4F8F86AE6446E655481F08158565B2AF"
+    }
+  },
+  "developmentBuild": {
+    "command": "npm run build -- --configuration development --output-path .angular/spec007-development-candidate",
+    "exitCode": 0
+  },
+  "productionExclusions": {
+    "SPEC007 UI sintética": true,
+    "SPEC007 historial sintético": true,
+    "__SPEC007_HARNESS__": true,
+    "__SPEC006_HARNESS__": true,
+    "SyntheticChat": true,
+    "SPEC007_SYNTHETIC_HARNESS_BOOTSTRAP_FAILED": true,
+    "signInDev": true,
+    "login-user": true,
+    "login-password": true,
+    "DevLoginSessionService": true
+  },
+  "scope": {
+    "selector": "(app-company-registration-summary,app-spec007-preclinic-reference)",
+    "originalRulesCount": 173,
+    "applicationSelectors": [],
+    "buttonVariantRecreated": false
+  },
+  "warnings": [
+    "Original module font import is nested under @scope and ignored; Inter still comes from existing global source and must be observed in browser",
+    "Initial bundle545.76kB exceeds500kB warning; budgets unchanged",
+    "Existing login6.12kB/accessadmin5.54kB style warnings"
+  ],
+  "limitations": [
+    "No browser opened",
+    "No server/API/SQL invoked",
+    "No shared DEV migration or deployment",
+    "Visual/focus/rendered-font acceptance pending",
+    "No immutable API candidate or integrated company registration PASS"
+  ]
+}

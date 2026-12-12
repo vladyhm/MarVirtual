@@ -1,0 +1,7 @@
+{
+  "Source": "Mantarraya.Auth.Api/Program.cs",
+  "Copy": ".scratch/spec007-query005-green-20261208/bin/Mantarraya.Auth.Api/Program.cs",
+  "SHA256": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+  "Equal": true,
+  "Purpose": "Recurso fuente para prueba existente; no cambia ni recompila Program.cs"
+}

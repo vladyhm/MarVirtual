@@ -1,0 +1,333 @@
+# Reporte Development — SPEC 007, B-007-001
+
+- **SPEC / bloque / Tasks / ejecución:** 007-alta-compania-chat / B-007-001 / T001,T003,T004 / DEV-007-001; actualización estática DEV-007-002 para T004 y DEV-007-003 para T003.
+- **Nivel:** L3.
+- **Autor/fecha/zona:** Developer, 2026-12-07, America/Mexico_City (UTC−06:00).
+- **Autorización:** PO-007-DEV-011 en AUTHORIZATIONS.md; HMS SDD-007-006 y asignación en el chat. Este reporte no modifica SPEC/Plan/Tasks ni reportes Tester.
+- **Alcance ejecutado:** preparación de fuentes, canal/cuentas y preflight SQL de lectura. Sin edición de API/Angular, migración, DML, ejecución SP, cuentas/permisos nuevos, servicios, deploy, commit o push.
+- **HMS de retorno:** Developer → Coordinator, DEV-007-001; evidencia recuperable abajo. T001 completada; T003 BLOCKED y T004 PARTIAL. No READY_FOR_QA ni dictamen funcional.
+
+## Resultado por tarea
+
+| Tarea | Resultado real | Evidencia |
+|---|---|---|
+| T001 — fuente/mapeo/baseline | COMPLETADA preparación | [DEV-source-manifest.md](evidence/DEV-source-manifest.md): Traer independiente, tar SHA, cotejo126 archivos, cuatro diferencias conservadas, mapeo tres componentes y baseline006 por SHA/casos |
+| T003 — cuentas/fixture | BLOCKED en autenticación/permiso | [DEV-fixture-manifest.md](evidence/DEV-fixture-manifest.md): ambos bloques QA localizados por encabezados exactos; pendiente intento Google/DEV propio de Tester; no login o fixture ejecutado por Developer |
+| T004 — SQL | PARTIAL | [DEV-sql-preflight.md](evidence/DEV-sql-preflight.md): preflight salida0, permisos mínimos1,21FK y colisiones0; revisión estática17:03:04 precisa lectores, fixture escritor y configuración encapsulable, sin acreditar aún todos los escritores/indexabilidad |
+
+## Archivos e historial
+
+Primer reporte007: no existía versión anterior al crearlo. Antes de normalizar el nombre público del responsable se conservaron `snapshots/DEV_REPORT-v001.md` y `snapshots/DEV-fixture-manifest-v001.md`; los resultados no cambiaron. Se crearon este reporte y los tres manifiestos de evidencia; además, una carpeta nueva de comparación bajo `../API_dev/comparaciones/spec007-20261207-165339/`, sin sobrescribir fuentes oficiales. Las evidencias previas de planificación permanecen intactas.
+
+Antes de DEV-007-002 se conservaron `snapshots/DEV_REPORT-v002.md` y `snapshots/DEV-sql-preflight-v001.md`. Esta actualización solo añade inventario estático de copia Mac/plataforma/Shared Hineba y documentación SET; no abrió otra conexión SQL ni cambió producto. No se editaron SDD ni fixtures anteriores.
+
+Antes de DEV-007-003 se conservaron `snapshots/DEV_REPORT-v003.md` y `snapshots/DEV-fixture-manifest-v002.md`. Se corrigió el límite del lector inicial de credenciales mediante los encabezados indicados por el PO; ambos bloques existen con los campos requeridos. No se expusieron valores ni se atribuye un cambio al archivo privado. No se ejecutó login ni se preparó/implementó fallback; falta el intento Google normal y el resultado propio de Tester.
+
+Git plataforma: `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`, árbol preexistente conservado. API Git: NO_DISPONIBLE. Tar Mac `142AD21BA37ECD853401E4E13C32B73AAE921E72374DF405BD40DC16FA1845EF`;126 archivos cotejados,122 iguales y4 diferencias Auth registradas. Auth/Utilerias/AlphaInventory tienen correspondencia de rutas verificada; no homologación de las cuatro diferencias.
+
+Paquete/imagen de SPEC007: **NO_DESPLEGADO**. Solo se trajo referencia; no se ejecutaron Empacar/Preparar/Enviar. Baseline006 reportado: fix62 y pendientes conservados en el manifiesto; no se re-inspeccionó la imagen ni se heredan sus PASS históricos. Telemetría funcional nueva: NO_DISPONIBLE; no hubo candidato ni ejecución de producto007.
+
+## Handoff de candidato y preflight
+
+- Candidato007 exacto: inexistente todavía; bloque proveedor pendiente de sus gates.
+- Canal de cuentas: fuente privada local disponible; bindings A-CHAT/A-SIN-CHAT localizados por encabezados exactos. Faltan autenticación Google normal y acreditación de permisos actuales, no ubicación de los bloques. No se exponen valores ni se usa sesión del PO.
+- Datos/reset: manifiesto de preparación escrito; Load/Verify/Reset y fallos reales son tareas posteriores, no ejecutadas.
+- Referencias visuales: tarea T002 separada; este reporte no afirma su cumplimiento.
+- Smoke de candidata: no realizado; no existe candidata007.
+- Bloqueos: autenticación Google normal/permiso efectivo de cuentas QA (T003) y compatibilidad SET/indexabilidad/consumidores (T004). Impiden sus consumidores, sin bloquear otras preparaciones independientes autorizadas.
+
+| Verificación | Resultado | Evidencia y productor |
+|---|---|---|
+| Build | NA | No se cambió código ni se preparó candidata en estas tareas |
+| Unit tests | NA | Preparación de lectura, sin cambio que verificar |
+| Integration tests | BLOCKED | Cuentas, proveedor y candidata pendientes; no atribuir preflight a prueba funcional |
+| SQL contract | PARTIAL | Metadata real actual; objetos007 inexistentes y SET/indexabilidad por demostrar |
+| Smoke test | BLOCKED | No existe candidata007 |
+| Regresión HINEBA/Faro | NA en esta ejecución | Baseline006 preservado por SHA/caso; regresión de futura candidata aún pendiente |
+| Imagen/paquete DEV007 | BLOCKED | NO_DESPLEGADO; Traer no equivale a Preparar/Enviar |
+| Fixture/rollback | BLOCKED | Manifiesto de guardas, sin cuentas/acceso de prueba acreditados ni fixture ejecutable |
+
+No se cerró ningún AC-007 funcional. El tiempo activo por rol no se midió: NO_MEDIBLE. No se detectaron ni corrigieron defectos de implementación007 porque todavía no se implementó en esta ejecución.
+
+DEV-007-002 identifica dos referencias de lectura GeneralCompanies en HinebaCatalogRepository, SqlClient6.1.3 y aperturas sin política SET explícita; RAG invoca SP lectores/historial. Shared Hineba no aporta un escritor SQL localizado. En plataforma hay un escritor de prueba directo en Chat68.SharedDev.sql, conservado sin ejecutar/modificar. El SP007 puede capturar ANSI_NULLS/QUOTED_IDENTIFIER ON al crearse y fijar el resto de opciones runtime antes del DML, con alcance local y prueba pendiente; esto no acredita consumidores externos ni elimina el límite DMV. T004 conserva PARTIAL; no cambia el estado de T001/T003 ni habilita migración.
+
+**Estado propuesto:** preparación B001 con bloqueos acotados; T001 completada, T003 BLOCKED, T004 PARTIAL. Mantener pendientes sus consumidores; Coordinator conserva control de transiciones y asignaciones. No se inicia Tester.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Registrar T001 y continuar preparación independiente | Coordinator | Evidencia completa de fuente/mapeo/baseline; sin homologar | Actualizar su seguimiento y despachar solo trabajo que no dependa del bloqueo |
+| Acreditar A-CHAT/A-SIN-CHAT mediante Google normal | Tester | Bloques privados localizados; resultado propio pendiente | Registrar intento en @Browser y autorización DEV sin exponer secretos; no habilitar fallback antes de acreditar bloqueo |
+| Completar gate SET/escritores/indexabilidad | Developer | PARTIAL, sin migración permitida con este resultado | Reunir evidencia de consumidores y pruebas representativas aisladas autorizadas |
+
+## T012 — marcos verdes y acción integrada de Compañías
+
+**Fecha/zona:** 2026-12-07 · America/Mexico_City. **Responsable:** Developer.
+**Resultado:** implementación técnica completada; no es aprobación visual ni QA.
+
+- El marco existente de Compañías se representa como un botón nativo type=button integrado al recuadro, clase entity-icon green, nombre accesible «Dar de alta una compañía» y emisión startCompanyRegistration. No se agregó un botón separado.
+- Los cinco marcos Compañías, Aplicaciones, Pantallas, Roles y Usuarios reutilizan el token/clase verde existente. Cada uno muestra ti ti-plus fs-12 lh-1 debajo del icono y dentro del marco; cuatro más son decorativos aria-hidden sin acción. Dispositivos mantiene su tono e icono originales y no tiene plus.
+- Se retiró la excepción de tamaño company-icon para que Compañías adopte el marco 32×32 de entity-icon. No se agregó CSS, no se tocaron badges/conectores ni el flujo de insertar referencias.
+- Archivos finales:
+  - MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.html — SHA-256 760806BBEF62CD1FB0970903FE4776AD545DF6ED50E40EF524C8C74EDCD7729E.
+  - MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts — SHA-256 CCDC5DDEEA463288BFF07FE59CE28CC41BC98F3214FE60129123D11F7D651180.
+  - MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.scss — SHA-256 85978ED5DB96A93258B3D092E9FD51B4F295E7BEB4CD1EA185BB4928BE99882D.
+- Build Angular ejecutado dos veces después de editar: PASS en 3.878 s y PASS final en 2.663 s. Advertencias observadas en ambas compilaciones: bundle inicial 509.50 kB supera presupuesto 500.00 kB en 9.50 kB; access-admin-page.scss 5.54 kB supera presupuesto de componente de 4.00 kB en 1.54 kB. No se evaluó si las advertencias precedían esta modificación.
+- No se ejecutaron pruebas de componente ni QA funcional. La acción aún requiere integración de T013; build no verifica envío/foco/teclado.
+- T002 mantiene PARTIAL/BLOCKED: no se pudieron obtener capturas 1440×900/390×844 ni estilos computados/foco/fuente Inter. La evidencia estática se encuentra en evidence/DEV-visual-baseline/T002-visual-baseline.md. No declarar conformidad visual. Tester debe usar @Browser para QA cuando esté disponible.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Integrar el evento startCompanyRegistration | Developer | Pendiente; T013 asignada a otro Developer | Conectar el output con preparación del comando sin envío ni pérdida de borrador |
+| Completar pruebas del disparador | Developer | Pendiente; T011 aún no ejecutada | Cubrir comando, borrador, teclado y cero HTTP/escrituras |
+| Cotejar visualmente los cinco marcos | Tester | Pendiente de candidata exacta y @Browser; T002 sin captura | Medir tamaños, estados, foco y fuente; no sustituir @Browser por CDP/CLI |
+
+
+## DEV-007-004 — T011/T013 comando desde Compañías
+
+**Fecha/zona:** 2026-12-07T17:13-06:00, America/Mexico_City. **Responsable:** Developer.
+**HMS:** READY_FOR_DEV acotado a T011/T013 dentro de B003; no implica readiness de SQL/API, visual ni QA.
+
+### Implementación técnica
+
+- access-admin-page.ts escucha el output startCompanyRegistration y prepara únicamente el texto exacto «Dar de alta una compañía»; no llama a sendMessage ni agrega solicitud HTTP.
+- Con campo vacío inserta el comando y devuelve foco al input. Si ya está el comando, no lo duplica. Con cualquier borrador distinto conserva el texto y muestra la advertencia funcional exacta; editar el campo limpia esa advertencia.
+- La página conserva la separación de insertSelection y el estado de referencias existentes. Cambió el encabezado del chat a «Consultas y alta de compañías · Sin cambios automáticos»; el detail de Compañías ahora dice «Alta desde el chat» (literal coordinado con el dueño de T012).
+- La prueba utiliza el botón integrado accesible que T012 añadió. Los otros iconos se mantienen sin botón ni acción en el componente; el disparador es type=button.
+
+### Verificación propia
+
+Comando ejecutado desde MarVirtualWeb el 2026-12-07T17:16:09-06:00: npm test -- --watch=false. PASS: 1 archivo de pruebas, 24/24 tests; Angular generó el bundle de pruebas y Vitest 4.1.12 completó en 3.19 s después de incorporar la microcopia Q-004. Incluye T011: texto exacto, foco, sin sendMessage/openConversation ni incremento de historial por activación, repetición sin duplicado, borrador intacto/aviso y limpieza al editar, selección preservada y un solo botón de acción entre entidades. T013 también coteja las dos microcopias exactas. No se añadieron dependencias.
+
+Componente compartido final entity-relationships.component.ts — SHA-256 795AE2D7AA913FF133A276DE8AA5EDEC5D5B515097EA05ED7584D8B28D6D7ADF. T012 conserva como historia su hash anterior; este es el valor final tras la microcopia Q-004 coordinada.
+
+Archivos editados y SHA-256:
+
+- MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts — F7B85B377BE28DA62D83263E5F865A904962ADE1A4C434A491289A249A8A50B2
+- MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.html — 5A421425E283E33295C95B2A999F9A03D703D0CF42308EFE3C465423CBA692B9
+- MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts — 371179E02A2CE146331F08225FC34953306762CB0E403AAB4B603340EF9DD072
+
+### Limitaciones
+
+- T011 queda PARTIAL respecto a activación real con Enter/Espacio: el entorno Vitest/JSDOM no genera la activación nativa del botón por teclado. El control sí se expone como botón nativo type=button con nombre accesible exacto y click probado. Tester verificará Enter/Espacio en @Browser.
+- Las llamadas del servicio se verificaron con dobles unitarios; no se inició candidata/API y no se midieron solicitudes de red reales.
+- No se cotejó geometría, color computado, foco visual ni Inter en navegador; T002/T014 permanecen PARTIAL/BLOCKED. No es prueba Tester ni PASS visual.
+- Sin cambios de SQL, API, datos, identidad, permisos, despliegue, commit o push. No se alteró el flujo normal de insertar referencias.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Revisar T011/T013 y conservar el bloqueo de teclado real | Coordinator | Unit suite PASS; interacción Enter/Espacio queda por Browser QA | Reconciliar evidencia en HMS; no marcar T011 completo hasta cubrir la condición pendiente |
+| Homologación del componente | Developer auxiliar | T012 completada; clase/output y literal Q-004 coordinados | Mantener el SHA final del componente y dejar comparación visual pendiente de T002/Tester |
+| Teclado, visual y recorrido WEB | Tester | @Browser y candidata no disponibles; QA no iniciado | Cuando haya candidata y @Browser, probar Enter/Espacio, borrador, foco visual y flujo en las dos resoluciones |
+| Integración API/guardado | Developer principal | Bloqueada por T003/T004 y dependencias B002/B004 | No iniciar auth/persistencia hasta liberar los gates del bloque correspondiente |
+
+
+## T012 — microcopia coordinada Q-004
+
+Coordinator indicó que la entidad Compañías muestre «Alta desde el chat», texto
+aprobado en Q-004. Se cambió únicamente el literal COMPANY.detail en
+MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts.
+SHA-256 final: 795AE2D7AA913FF133A276DE8AA5EDEC5D5B515097EA05ED7584D8B28D6D7ADF.
+Build posterior: PASS en 2.669 s; se repitieron las mismas advertencias de
+presupuesto indicadas arriba. No se tocaron los archivos del integrador T013.
+La verificación visual/foco T002 permanece PARTIAL/BLOCKED; esto no es QA.
+
+
+## DEV-007-005 — T005 scaffold aislado y diagnóstico de SQL1934
+
+- **Responsable:** Developer, segmento T005 de B-007-002 expresamente asignado por Coordinator, en paralelo a los bloqueos T003/T004.
+- **Fecha/zona:** 2026-12-07, America/Mexico_City (UTC−06:00). Sondas r1 17:13:41–17:13:43; r2 17:16:06–17:16:07. No es una medición del esfuerzo activo del rol.
+- **Historial:** antes de añadir esta sección se conservó `snapshots/DEV_REPORT-v008.md`, SHA `EAFE571F548247A61132EF33DA8838ED4872E46B49C9568E41B197A9748C320C`; las secciones T011/T012/T013 de los otros Developers permanecen intactas.
+- **Resultado T005:** **PARTIAL**, con scaffold/sondas de preparación ejecutados y siete escenarios finales BLOCKED por T006/T008/T023/fixture. No se cierra un AC funcional ni se declara PASS de SQL final.
+
+### Fuente y ejecución reales
+
+Se añadió únicamente `../API_dev/Mantarraya.Auth.Api.Tests/Spec007CompanyRegistrationTests.cs`, SHA `86465118DF075D3F4473D0BE06945A0D3502C167074700A6DF7713324F77F712`. Build del proyecto de pruebas y launcher auxiliar: PASS, cero errores. Fuente v001 del primer fallo conservada en `snapshots/Spec007CompanyRegistrationTests-v001.cs`.
+
+No se modificaron `Program.cs` (SHA `DD35002015CF4FECFC3745E2085C65F2C4875B497B0CA7A792276EAA6A0154B9`) ni el csproj de pruebas (SHA `36F0F2099906100387BC8ED1D7816645E4B3A1A401B28474F7EACB109DD98B87`). No se integró producto/API, identidad real o SQL DEV. El launcher `.scratch/spec007-t005-20261207-171329/` invoca solo la clase nueva por referencia al proyecto existente, sin paquetes nuevos ni ejecución del Program general. Comparación de las123 fuentes API/Utilerias/Shared protegidas de T001: cero cambios; se mantienen las cuatro diferencias Windows/Mac ya documentadas.
+
+Evidencia detallada y comandos: [DEV-T005-localdb-preparation.md](evidence/DEV-T005-localdb-preparation.md), SHA `7940DCAF9D505FB1B74A716193B29974390C98937B38076FEDC68F83B9928B22`.
+
+| Ejecución | Resultado real | Evidencia |
+|---|---|---|
+| r1 | 9 sondas PASS, **1 FAIL SQL1934**, 7 finales BLOCKED; salida1; limpieza propia PASS | [JSON r1](evidence/DEV-T005-localdb-20261207-171329.json), SHA `62375CF8A2CEC6207CE6F9EB838EC51A334055A6D7E752D96BB00A854B7DC226` |
+| r2 | 10 sondas de preparación PASS, 7 finales BLOCKED; estado PARTIAL/exit2; limpieza propia PASS | [JSON r2](evidence/DEV-T005-localdb-20261207-r2.json), SHA `AABDC9B8CE28BD5148A426873DC9F061652DF28D9033DFB91ED4CAFA6CCB983F` |
+
+Las sondas prueban el núcleo físico real de GeneralCompanies, expresiones/índices sonda canónicos, determinismo/precisión/indexabilidad/PERSISTED, colisiones Code/Name CI_AS contra inactivos, acentos, rollback de una escritura realmente ejecutada y guardas de limpieza. No son la migración T006 ni prueban estados/vistas/revisión, compañía+COMMITTED atómicos, autenticación, concurrencia del proveedor final o las21 FK reales. Sus escenarios se conservan como catálogo pendiente, sin una máquina de estados fake que fabrique PASS.
+
+### Incompatibilidad material conservada y corrección aislada
+
+El primer ensayo de suficiencia de SET internos **falló**. R2 precisó el error: RPC `security.T005_ProbeInsertCompany` → INSERT de `security.GeneralCompanies`, línea6, con módulo capturado ANSI_NULLS/QUOTED_IDENTIFIER ON y SET internos previos al DML. Un llamador con **NUMERIC_ROUNDABORT ON** produjo SQL1934 por esa opción; **ANSI_WARNINGS OFF** también produjo1934. La combinación incompatible reportó ANSI_WARNINGS/CONCAT_NULL_YIELDS_NULL/NUMERIC_ROUNDABORT. Se acreditaron cero filas en las acciones rechazadas; el JSON conserva opciones antes/dentro/después, número/objeto/línea sin valores sensibles.
+
+La corrección demostrada en la base propia consiste en **inicializar las siete opciones requeridas en la conexión antes del RPC**, además de conservar las opciones capturadas del SP. Ese control escribió correctamente. ARITHABORT OFF y QUOTED_IDENTIFIER OFF aislados sí fueron admitidos por el SP sonda y se restauraron en el llamador; no se extrapola a otras combinaciones. DML directo incompatible fue rechazado, y tras inicializar la conexión su reintento dejó exactamente una fila. No se corrigió el error cambiando un cliente externo o suponiendo que los SET internos siempre bastan.
+
+[DEV-sql-preflight.md](evidence/DEV-sql-preflight.md) incorpora esta precisión y mantiene **T004 PARTIAL**, con snapshot previo `snapshots/DEV-sql-preflight-v002.md`. La ruta final T006/T007 y otros escritores aún deben acreditar compatibilidad; no se libera T010.
+
+### Aislamiento y salida del tramo
+
+Solo se usó `(localdb)\MSSQLLocalDB`, versión `17.0.1155.3`, con bases GUID propias y marcador de RunId. Ambas se verificaron y eliminaron sin prefijos amplios ni ROLLBACK IMMEDIATE. Consulta independiente posterior sobre LocalDB master: IsLocalDB=1, cero bases restantes para los dos nombres exactos. El runner no lee SECRET/configuración de API ni conecta a DEV; el destino DEV usado como ejemplo negativo se rechazó en memoria antes de abrirlo.
+
+**Estado:** T005 PARTIAL; los FAIL previos se conservan, los escenarios finales siguen BLOCKED y no hay QA ni candidata007. Esta sección no cambia el estado de los trabajos UI de otros Developers ni acredita T003.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Registrar T005 PARTIAL y el fallo material de r1 | Coordinator | Scaffold y sondas reales disponibles; SQL final inexistente | Conservar fuente/JSON/historial y no aceptar casos finales por las sondas |
+| Verificar el escritor final antes de migrar | Developer | T004 PARTIAL; ruta inicializada solo demostrada en sonda LocalDB | Probar T006/T007 reales con inicialización antes del RPC y acreditar los otros escritores relevantes |
+| Integrar la entrada y escenarios completos | Developer | Program.cs preservado; T008 no ejecutada | Registrar el ejecutor solo al asignar T008 y ejecutar los siete escenarios pendientes con fixture final |
+
+## DEV-007-006 — T014 runner UI aislado preparado
+
+**Responsable:** Developer. **Fecha/zona:** 2026-12-07, America/Mexico_City (UTC−06:00); check final17:37:56−06:00. **Resultado:** T014 PARTIAL, sin ejecución de navegador. Se atendió el encargo limitado de Coordinator dentro de B-007-003. Antes de este append se conservó `snapshots/DEV_REPORT-v009.md`, SHA `A4951F6A904C3C48103D71448E37FF61A04D9D1E1B00D5ADF34F7ECB912F5F62`; las secciones ajenas permanecen intactas.
+
+Se añadió únicamente el runner `MarVirtualWeb/scripts/spec007-company-registration.mjs`, SHA `C8316E177C28E967D40E37B4BF6CC75FB9D9970F17ECFE869D38937820306EA8`. Prepara AC01/03/04 y AC05-UI en iframe1440×900 y390×844, con proveedores sintéticos del harness006 existente, contadores y observaciones computed/DOM. No se modificaron harness006, runner006 ni angular.json; sus hashes antes/después se conservan en la evidencia. No se repitió la suite006 ni se declara una regresión PASS por conservar fuentes.
+
+Sintaxis Node y build final del harness: PASS, este último en1.963s. La autocomprobación HTTP del servidor estático propio dio runner200/harness200/ruta de negocio bloqueada403 y CSP self-only; el helper se detuvo. `--prepare` generó manifiesto PARTIAL sin navegador. No hubo API, SQL, cuentas, SECRET, perfil personal, paquetes nuevos o cambios de producto.
+
+El runner no abre navegador y no certifica el canal @Browser. Las fuentes externas están bloqueadas: computed Inter no demuestra fuente renderizada. Se preparan controles nativos con `isTrusted` y observación de foco, sin aceptar teclado programático como Enter/Espacio real. No se ejecutó ningún caso en navegador ni se obtuvieron capturas: **T002 visual, T014 y los AC de UI no son PASS**, AC05-API no fue probado y no existe dictamen QA de Tester.
+
+Evidencia, comandos, hashes finales e historial: [T014-runner-preparation.md](evidence/DEV-ui/T014-runner-preparation.md). Los JSON finales están en `evidence/DEV-ui/T014-preparation-20261207-r4/` y `evidence/DEV-ui/T014-server-check-20261207-r4/`. Se conservan intentos anteriores y la fuente v001. El lector HTTP inicial interpretó mal la colección CSP; r2 corrigió la lectura y documenta el falso negativo, sin ocultar r1. La revisión automática rechazó eliminar dos builds generados («blocked by policy»); se conservaron, sin reintento, y los builds finales usan `.angular` ignorada.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Registrar T014 preparada | Coordinator | PARTIAL; sintaxis/build/HTTP acreditados | Mantener pendientes ejecución UI y aceptación visual |
+| Observar ambos tamaños y teclado real | Developer | @Browser aislado y baselineT002 pendientes | Ejecutar runner nuevo y publicar render/computed/foco/capturas sin cuentas |
+| Ejecutar QA T033 | Tester | Requiere candidata y gates aplicables | Emitir evidencia y dictamen propios, sin convertir preparación DEV en QA |
+
+## DEV-007-007 — T004 lectura de escritores e inicialización previa al RPC
+
+**Responsable:** Developer. **Fecha/zona:** 2026-12-07T17:47:23-06:00, America/Mexico_City. **Asignación:** continuación T004 según SDD-007-018. **Resultado:** PARTIAL. Se conservó `snapshots/DEV_REPORT-v010.md`, SHA `72560C055012969083600821145812E64D7BF5A3BC3D44ED0D4E92D9CB227D95`, y `snapshots/DEV-sql-preflight-v003.md` antes de sus append; secciones ajenas intactas.
+
+Solo búsquedas/lecturas de fuentes y evidencia previa, hashes y documentación oficial. Cero conexiones SQL, DDL/DML/SP, SECRET, cambios API/SQL o ejecución de sondas. No se repitió T014. Candidata007 **NO_DISPONIBLE**; T006 final no existe y T007 no se implementó.
+
+El inventario se amplió a scripts locales DataBase/RAG-MarVirtual:17 archivos/33 líneas referencian GeneralCompanies. Tres escritores históricos adicionales al fixture006 carecen de SET explícitos completos: `900_SPEC005_IntegrationHarness.sql:24` INSERT, `902_SPEC005_PresentationSeed.sql:17` INSERT y `902_SPEC005_PresentationReset.sql:25` DELETE. No se ejecutaron ni modificaron y no se presumen activos. RAG/Hineba conservan SHA de entrada; RAG no inicializa explícitamente SET y sus métodos abren conexiones distintas. No se acredita SQL dinámico o sistemas externos por este inventario textual.
+
+La [evidencia T004 ampliada](evidence/DEV-sql-preflight.md) concreta la ruta recomendada: `OpenAsync` → siete SET y verificación `SESSIONPROPERTY` → cerrar reader → RPC tipado en la misma conexión; repetir en cada apertura/reconexión, abortar antes del RPC ante fallo/NULL/discrepancia y preservar idempotencia en reintentos. Los flags capturados del SP y sus SET internos siguen siendo necesarios, sin sustituir esa inicialización. No se modificó el proveedor. La ruta se sustenta en T005 r2 `CALLER_INITIALIZED`, no en una ejecución nueva; el SQL1934 anterior permanece FAIL histórico. La indexabilidad/PERSISTED acreditada corresponde a columnas sonda LocalDB; T006/T007 finales y consumidores relevantes siguen pendientes.
+
+Inventario y hashes de insumos: [DEV-T004-set-route-20261207.json](evidence/DEV-T004-set-route-20261207.json), SHA `C36A1852758D9DBCE50DD6E5830F84DF155EA0CAD9F8DD4945CCC805685F78BD`. No hay paquete007 ni SHA de candidata de producto; el JSON identifica únicamente la base analítica. Los permisos DMV0 y flags observados del preflight anterior no se revalidaron ni ampliaron; se mantiene la alternativa de evidencia propia de cada responsable sin elevación. API Git continúa NO_DISPONIBLE/salida128, plataforma main/HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`, trabajo preexistente conservado.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Registrar precisión T004 | Coordinator | PARTIAL; alcance de análisis completado, migración no habilitada | Conservar ruta previa al RPC y escritores adicionales como condiciones de salida |
+| Verificar implementación final | Developer | T006/T007 y sus pruebas finales pendientes de liberación/asignación | Implementar y probar inicialización por conexión contra objetos finales en entorno autorizado |
+| Acreditar otros escritores | Coordinator | Invocadores de fixtures y externos no verificados | Recabar inventario/acuse y opciones de sus responsables, sin elevación ni correcciones ajenas |
+
+## DEV-007-008 — T040 preflight de acceso autenticado DEV-QA
+
+**Responsable:** Developer. **Fecha/zona:** 2026-12-07, America/Mexico_City. **Origen:** asignación T040 en este hilo bajo PO-007-DEV-013. **Resultado:** BLOCKED antes de implementar autenticación o abrir Tester. Se conservó `snapshots/DEV_REPORT-v011.md`, SHA `27C97A4755F9332B85DBEB7170BDC5C803D85CFE77E6CA7084B018078C110293`, antes de este append.
+
+Se ejecutó el preflight prescrito `C:\Users\vlady\Mantarraya-Dev-Acceso\Mantarraya-Dev.ps1 -Accion Traer`. El archivo nuevo `.scratch/mantarraya-devqa-preflight-20261207.tar.gz` tiene SHA-256 `B73A13CCEAEA0BC7CECF32380A681232119B803FB2079F53DA90C0E9F8F2C3B5`; extracción en directorio nuevo `.scratch/mantarraya-devqa-preflight/`, sin sobrescribir API_dev ni fuentes oficiales. El `Program.cs` activo descargado y el de `D:/Proyectos/API_dev/Mantarraya.Auth.Api` son idénticos por hash `$api`. API_dev no tiene repositorio Git verificable; estado `NO_DISPONIBLE`.
+
+La ruta de autenticación actual es `D:/Proyectos/API_dev/Mantarraya.Auth.Api/Program.cs`: JWT bearer global y `Jwt:Key` obligatoria. CHAT está en `Controllers/Rag/RagMarVirtualController.cs`, con `[Authorize(Policy = RagMarVirtualAccessPolicy.Name)` y comprobación `AssertFaroAdminAsync`; deniega no autorizado con SQL 51601/HTTP 403. `rg` no encontró endpoint/handler DevQA preexistente. Omitir esa política para emitir identidad de prueba sería un bypass, así que no agregué endpoint, código de auth, rol, permiso ni configuración.
+
+En el entorno Developer no están disponibles `Get-Secret`, `Get-SecretInfo` ni `Get-SecretVault`, y las herramientas actuales no exponen un lector alterno autorizado de SECRET. No leí ni copié credenciales. La ruta de runtime aislado, una clave JWT protegida para DEV-QA y fixture/base sintética compatible con el principal existente no están demostradas. No accedí a `MarVirtualDb_Dev`, SQL, red de producto ni navegador. No se ejecutaron builds o despliegues; no hay URL DEV-QA que pueda entregarse a Tester con seguridad.
+
+La evidencia saneada está en [DEV-T040-preflight-20261207.json](evidence/DEV-T040-preflight-20261207.json), SHA `3802E746932F7FA1C86CD96B82E0E81FB26E8D94D4031305D06E43DA89339A11`. **Acción requerida:** PO/custodio habilita lector autorizado de SECRET a Developer sin mostrar los valores y provisiona/autoriza runtime local privado más fixture sintético que asocie A-CHAT/A-SIN-CHAT a identidades ya evaluables por la política CHAT vigente. Con esos guardas, Developer continúa T040; T003 Google permanece por separado.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Proveer lector y mapa de principal QA sin revelar valores | PO / custodio SECRET | BLOCKED; no hay lector aprobado disponible para Developer | Habilitar acceso de lectura autorizado a las dos entradas sintéticas y acreditar cómo se resuelven a identidad/claims existentes, sin publicar secretos |
+| Autorizar runtime DEV-QA y fixture privado sintético | PO / responsable de DEV | BLOCKED; API requiere JWT y política CHAT; no hay URL/fixture aislados demostrados | Proveer configuración de entorno local privada y fixture sintético compatible; excluir `MarVirtualDb_Dev` |
+| Implementar y validar T040 | Developer | A la espera de los dos prerrequisitos anteriores | Crear handler/endpoint solo DevQA, default-off, allowlist exacta, autorización server-side normal y excluirlo del Release; validar sesiones y apagado final |
+| QA funcional de T040 | Tester | No iniciado; todavía no existe URL DEV-QA | Tras entrega saneada de Developer, probar por separado A-CHAT positivo y A-SIN-CHAT autenticado/denegado, sin escrituras |
+
+
+## DEV-007-009 — T040 inspección de build y autorización
+
+**Responsable:** Developer. **Fecha/zona:** 2026-12-07, America/Mexico_City. **Resultado:** análisis estático PARTIAL; T040 permanece BLOCKED. Se preservó `snapshots/DEV_REPORT-v012.md`, SHA `97A2E1FDE490B571E7D76845267898EC746653FA9A5AD65B4379A7727F674072`.
+
+`Mantarraya.Auth.Api.csproj` fija net8.0, no define grupos por `Configuration`, `DefineConstants` ni reglas de exclusión de publish. No se encontró Dockerfile/compose/manifest de pipeline de publicación en el árbol `D:/Proyectos/API_dev`. Por tanto, agregar un controlador normal lo incluiría tanto en Debug como Release. La implementación autorizada requiere una selección compilada explícitamente solo para `DevQA` y comprobar su ausencia en el ensamblado/publicación `Release`; un flag de ejecución o esconder la opción de UI no basta. No se añadió código ni build config.
+
+Recorrido verificado: `Program.cs` valida JWT issuer, audience, firma y lifetime; requiere `Jwt:Key`. `AuthController.GenerateJwtToken` emite `sub`, `unique_name`, `email`, `applicationId`, `applicationCode` y roles que recibe de la identidad autenticada actual. `RagMarVirtualController` declara `[Authorize(Policy = RagMarVirtualAccessPolicy.Name)]`; la policy exige identidad autenticada, no `GUEST`, exactamente un `applicationId` igual al ELFARO vigente, exactamente un `applicationCode=ELFARO` y rol `FARO_ADMIN`. El controlador deriva `sub`/`applicationId` y `RagMarVirtualRepository.AssertFaroAdminAsync` ejecuta `MARVIRTUAL.Chat_AssertFaroAdmin`. El SQL 51601 vuelve HTTP 403 en el camino de Chat. No se debe emitir sesión de prueba con claims inventados ni desactivar policy/SP.
+
+Existe un test estático `RagMarVirtualAuthorizationTests` que crea `ClaimsPrincipal` sintéticos para permitir y denegar variantes; puede probarse sin credenciales ni DB, pero no acredita autenticación JWT, correspondencia de A-CHAT/A-SIN-CHAT, HTTP real, SP, ni ausencia de escrituras. Por eso es útil como test unitario complementario, no desbloquea la prueba de identidades. La provisión de runtime DEV-QA y fixture privado con datos sintéticos pertenece al PO/custodio de DEV conforme a la autorización del bloque; Developer puede implementar después de disponer del acceso/fixture, pero no debe inventar cómo resuelven las entradas SECRET a sus principals existentes.
+
+[DEV-T040-build-auth-20261207.json](evidence/DEV-T040-build-auth-20261207.json), SHA `828A766736C4E050B06DB4CA0032C8C2E9F9AD01B588E809B29FF1C5691FD86C`, contiene SHA-256 de las ocho fuentes de API/test consultadas. El preflight previo sigue en [DEV-T040-preflight-20261207.json](evidence/DEV-T040-preflight-20261207.json). No hubo conexión a SQL, login, lectura de SECRET, build/publish, URL de DEV-QA, cambio de código, despliegue, commit o push.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Habilitar lector SECRET seguro y fixture/runtime sintético privado | PO / custodio SECRET y responsable DEV | BLOCKED; sin lector, sin mapeo probado a claims existentes y sin runtime/base aislados | Habilitar reader autorizado sin exponer valores; provisionar URL loopback/red privada y fixture sintético que aplique la policy CHAT normal; nunca usar MarVirtualDb_Dev |
+| Implementar guardas T040 | Developer | Espera los prerequisitos anteriores | Compilar endpoint solo para `DevQA`, dejarlo apagado por default, allowlist exacta y autenticar con claims/handler que respete policy/SP; demostrar ausencia en Release |
+| Verificación independiente de T040 | Tester | No iniciado; no hay endpoint/URL de QA | Con acceso saneado, probar A-CHAT permitida y A-SIN-CHAT autenticada pero denegada, cero cambios; verificar apagado final |
+| Validar login Google T003 | Tester / Coordinator según tabla vigente | Pendiente separado y no afectado | Mantener comprobación normal de Google separada de este mecanismo sintético |
+
+
+## DEV-007-010 — T040 harness sintético y límites del SP actual
+
+**Responsable:** Developer. **Fecha/zona:** 2026-12-07, America/Mexico_City. **Resultado:** prueba unitaria aislada PASS; ejecución local integral del SP BLOCKED. Se conservó `snapshots/DEV_REPORT-v013.md`, SHA `6D62EA8388E18017A9958FA6023E770061EEA5171DDE6C618F8CCCAE5F04CEC7`.
+
+Ejecuté exclusivamente: `dotnet run --no-restore --project D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj -- --filter "SPEC004 RAG-MarVirtual"`. Resultado: **2/2 PASS**, permite el principal sintético ELFARO/FARO_ADMIN y deniega principal no autenticado, otra app, sin FARO_ADMIN, GUEST o claims ambiguos. Esta suite ejercita `RagMarVirtualAccessPolicy.Allows` con `ClaimsPrincipal` en memoria; no emite token ni llama HTTP, DB o la identidad QA. Salida del comando 0; no ejecuté el resto del runner.
+
+La factibilidad para ejecutar el SP real en almacén completamente sintético no pasa el guard actual: `DataBase/RAG-MarVirtual/002_RAGMarVirtual_ChatProcedures.sql` aborta con error 51600 salvo `DB_NAME() = N'MarVirtualDb_Dev'`. Ese nombre y base están fuera de autorización. La prueba T005 (`Spec007CompanyRegistrationTests`) usa LocalDB y bases temporales GUID, pero prueba sondas genéricas; su comentario y límites excluyen el SP final y autorización de chat. Cambiar la guard o ejecutar una copia lógica renombrada ya no probaría el SP vigente; no lo hice. `LocalDB` existe, pero ninguna instancia/base se abrió en esta asignación.
+
+Respecto de SECRET, Coordinator confirmó que en `LAPTOP-IB8A5DHH` faltan los cmdlets `Get-Secret`, `Get-SecretInfo`, `Get-SecretVault`, los módulos `Microsoft.PowerShell.SecretManagement`/`SecretStore` y cualquier herramienta equivalente en `ALL_TOOLS`. No está documentado aquí el producto/canal que almacena las entradas SECRET, por eso no adivino el lector ni instalo uno. No se leyó ningún valor. **Requisito exacto:** `PO (Vladimir)` debe habilitar o identificar el lector autorizado en el entorno que contiene las entradas QA, y autorizar una estrategia de fixture local aislado que no toque `MarVirtualDb_Dev`; antes de leer un secreto, Developer solicitará a Coordinator el mecanismo/acuse indicado por PO.
+
+El endpoint DevQA aún no existe: bind privado, default-off y exclusión Release no son verificables hasta implementar endpoint. Escaneo de fuente no detecta handler DevQA actual. No inicié servicio, no conecté SQL, no usé MarVirtualDb_Dev, no cambié código ni policy. La evidencia y SHA de fuentes están en [DEV-T040-synthetic-harness-20261207.json](evidence/DEV-T040-synthetic-harness-20261207.json), SHA `FD2D6B8499D697A6C1ECEB3AB704D135216E8E4A513067E4FFDFAB0FEC972444`.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Identificar lector autorizado de SECRET y preparar identidad/fixture de prueba | PO (Vladimir) | BLOCKED; no se identifica el producto/lector, y el SP real rechaza una base local cuyo nombre no sea MarVirtualDb_Dev | Habilitar lector en el entorno que contiene las entradas aprobadas y autorizar un fixture aislado conforme a la política CHAT; no enviar valores por chat ni cambiar permisos |
+| Implementar entorno/endpoints DEV-QA | Developer | Espera mecanismo autorizado y fixture seguro; hoy no hay endpoint, bind o default-off que probar | Proponer build-time DevQA excluido de Release y runtime loopback/default-off solo después de recibir mecanismo/acuse de Coordinator |
+| Ejecutar QA de T040 | Tester | No hay endpoint/URL ni identidades autenticables verificadas | Tras desbloqueo, validar A-CHAT y A-SIN-CHAT con autorización normal, sin escrituras para la negativa, comprobar producción y apagado final |
+| Validar login Google T003 | Tester / Coordinator | Sigue separado de T040 y pendiente | Mantener el flujo Google normal independiente; no atribuir PASS por el harness sintético |
+
+
+## Aclaración de bloqueos y HMS vigente T040 — 2026-12-07
+
+Se explicita que T040 tiene **avance parcial de investigación**, pero **BLOCKED para implementación y verificación integral**. El resultado 2/2 es exclusivamente una unidad de `RagMarVirtualAccessPolicy` con claims sintéticos en memoria; no comprueba login/token, cuentas A-CHAT/A-SIN-CHAT, endpoint, API real, SP, ni autorización end-to-end. Se conservan los resultados y límites en DEV-007-009/010.
+
+El artefacto SQL vigente contiene una condición exacta `IF DB_NAME() <> N'MarVirtualDb_Dev' THROW 51600`. La orden de esta tarea prohíbe usar `MarVirtualDb_Dev`; por ello no existe una base cuyo nombre permitido permita ejecutar el SP inalterado. No se cambia el SP ni la policy. Se requiere decisión del PO sobre una forma aceptable de acreditar el SP sin esa base; si no existe vía compatible, registrar la verificación SQL como bloqueada y no presentarla como PASS.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Proveer lector de SECRET en laptop de desarrollo | PO (Vladimir) | BLOCKED; en `LAPTOP-IB8A5DHH` no están `Get-Secret`/`Get-SecretInfo`/`Get-SecretVault`, módulos SecretManagement/SecretStore, ni lector en `ALL_TOOLS`; el producto/canal de SECRET no está identificado en este chat | El PO/custodio indica el nombre exacto del producto/canal y habilita en `LAPTOP-IB8A5DHH` un lector aprobado con permiso **read-only limitado exclusivamente** a las dos entradas autorizadas A-CHAT y A-SIN-CHAT. No enviar valores al chat. Antes de leer, Developer pide a Coordinator el mecanismo y acuse autorizado. |
+| Determinar evidencia para el SP inalterado | PO (Vladimir) | BLOCKED; `DB_NAME()` exige `MarVirtualDb_Dev` (error 51600), prohibida en esta tarea | Decidir una estrategia de validación aceptable que mantenga el SP y la policy intactos y no use `MarVirtualDb_Dev`; si no la hay, aceptar el bloqueo explícito del criterio SQL sin convertir la prueba estática en PASS. |
+| Implementar el login DevQA y probar el recorrido | Developer | BLOCKED por reader y ruta de validación/fixture; no existe runtime ni URL | Tras las dos decisiones anteriores, proponer compilación DevQA excluida de Release, bind privado y apagado por defecto; conservar autorización normal y ejecutar verificaciones permitidas. |
+| Dictamen de QA funcional | Tester | NO_INICIADO; 2/2 unit tests no son QA ni auth end-to-end | Esperar endpoint DEV-QA y URL; validar cuentas y negativa sin filas, aparte del login Google T003. |
+
+
+## DEV-007-011 — Revalidación lector y estado separado de identidades QA
+
+**Fecha/zona:** 2026-12-07, America/Mexico_City. **Resultado:** T040 continúa PARTIAL/BLOCKED; no se usó una cuenta ni se inició sesión. Se conservó `snapshots/DEV_REPORT-v015.md`, SHA `EB4FC55BCC84220F0938C25190A546F8EB199F63B4403F02112220009DA4C6D0`.
+
+En el runtime Developer `LAPTOP-IB8A5DHH` confirmé de nuevo que `Get-Secret`, `Get-SecretInfo`, `Get-SecretVault` no están disponibles y que no están instalados `Microsoft.PowerShell.SecretManagement`/`Microsoft.PowerShell.SecretStore`. `ALL_TOOLS` no ofrece un lector autorizado. No está identificado en este chat el producto/canal que materializa SECRET; no instalaré módulos ni adivinaré su ubicación.
+
+| Alias / entrada exacta | Lector autorizado disponible | Autenticación | Acceso efectivo a CHAT |
+|---|---|---|---|
+| A-CHAT / `# Usuario ADMIN portal FARO (QA)` | No | No intentada | No comprobado |
+| A-SIN-CHAT / `# Usuario SIN ACCEOS portal FARO (QA)` | No | No intentada | No comprobado |
+
+**Acción manual exacta:** `PO (Vladimir)` o custodio identifica el producto/canal SECRET y habilita en `LAPTOP-IB8A5DHH` un lector aprobado limitado a **read-only de esas dos entradas solamente**. No se deben compartir valores por chat. Antes de consultar, Development solicitará al Coordinator el mecanismo/acuse autorizado. Se reutilizan esas dos entradas únicamente; no se crean cuentas ni se usan cuentas personales.
+
+El filtro unitario 2/2 anterior sigue siendo solo validación estática de `RagMarVirtualAccessPolicy` con `ClaimsPrincipal` sintéticos; no se presenta como autenticación, acceso real o QA del alta. `Chat_AssertFaroAdmin` conserva su guard de DB_NAME y no se ejecuta mientras la base permitida esté prohibida. No se modificó SQL/policy/código, no se accedió a DB, no se inició servicio, ni se generó URL DEV-QA.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Identificar producto SECRET y habilitar lector aprobado | PO (Vladimir) | BLOCKED en `LAPTOP-IB8A5DHH`; cmdlets/módulos ausentes; producto/canal no identificado | Habilitar el mecanismo oficial con read-only limitado a las entradas A-CHAT y A-SIN-CHAT; luego proporcionar a Coordinator el acuse/mecanismo, nunca los valores |
+| Resolver estrategia de prueba del SP intacto | PO (Vladimir) | BLOCKED; guard `DB_NAME()` requiere `MarVirtualDb_Dev`, expresamente prohibida | Decidir evidencia aceptable sin cambiar SP/policy y sin usar esa DB; si no hay ruta, dejar la comprobación del SP bloqueada |
+| Implementar/ejecutar T040 | Developer | PARTIAL investigación, BLOCKED implementación/integración | Esperar el lector y la decisión de fixture; mantener autenticación normal/autorización CHAT, default-off, bind local y exclusión Release |
+| Validar las dos identidades | Tester | No iniciado; autenticación no intentada para ambas; acceso CHAT no comprobado | Tras mecanismo autorizado y endpoint verificable, probar por separado y no crear filas para la identidad denegada |
+
+
+## DEV-007-012 — T040 parada por escrituras del pipeline de login
+
+**Responsable:** Developer. **Fecha/zona:** 2026-12-07, America/Mexico_City. **Origen:** aclaración PO-007-DEV-015/016 y asignación actual de Coordinator. **Resultado:** T040 PARTIAL/BLOCKED; investigación de efectos secundarios completa para la ruta visible y parada antes de credenciales. Se conservó `snapshots/DEV_REPORT-v016.md`, SHA `9326E39122B97DA4A6020341EF016EE40D1A7CFDE46C216832D982DA48628F1B`.
+
+Antes de leer `.secrets/Credenciales.env`, inspeccioné el pipeline. No leí el archivo aunque su ruta existe. El endpoint Google actual `AuthController.LoginWithGoogle` obtiene la sesión/roles vía `_repo.CompleteGoogleLoginAsync`, emite access token y refresh token, luego llama `_repo.SaveRefreshTokenAsync` y `_repo.LogLoginAsync`. Verifiqué los procedimientos actuales: `security.Auth_SaveRefreshToken` inserta en `security.RefreshTokens`; `security.Auth_LogLogin` actualiza `security.Users.LastLoginAt`. Estas son escrituras confirmadas, así que la ruta no cumple la condición PO de cero DDL/DML. `CompleteGoogleLoginAsync` llama `security.Auth_Google_CompleteLogin`; el script SQL de ese SP no está en el inventario `DataBase` disponible, por lo que no afirmo sus efectos. No intenté login, no llamé Google, API, Chat ni SQL; no validé `Chat_AssertFaroAdmin` durante esta asignación.
+
+| Alias / entrada autorizada | Lector aprobado disponible | Autenticación | Acceso CHAT |
+|---|---|---|---|
+| A-CHAT / `# Usuario ADMIN portal FARO (QA)` | No; no se consultó archivo | No intentada; detener antes de credenciales por escrituras de sesión/login | No comprobado |
+| A-SIN-CHAT / `# Usuario SIN ACCEOS portal FARO (QA)` | No; no se consultó y no se usó | No intentada (fuera de la autorización actual, reservada) | No comprobado |
+
+No implementé handler alterno. El pipeline actual efectúa INSERT de refresh token y UPDATE de LastLoginAt; evitar esos efectos y mantener la sesión/roles vigentes requeriría otro mecanismo aprobado, el cual no está definido. La instrucción actual manda detener ante cualquier escritura. Tampoco se tocó `Chat_AssertFaroAdmin`, la policy o el SP de registro de compañías. El resultado previo de 2/2 corresponde exclusivamente a unit tests en memoria de policy estática; no es autenticación ni autorización end-to-end. Sin sesión no hay bind local, estado default-off verificable, URL ni ausencia de endpoint DevQA en un artefacto Release que se haya construido.
+
+Hashes fuente (SHA-256): `AuthController.cs` `48887B5D87709217A6691508639F04712BB9D2AE7ACD8F3C67639FF700AB1E09`; `AuthRepository.cs` `95D146BDD301E4D734D2C4815A28E40D8A55B933FB61E493ED36113B85420C4B`; `security.Auth_SaveRefreshToken.StoredProcedure.sql` `2D7E0DDBAE5DA345B66EC85D5BE1181ADE326557E3AEB56B88E16C9817A6042B`; `security.Auth_LogLogin.StoredProcedure.sql` `E75D6BB7CB52ACE29E4FDC1DA395FEA40DDE40D6DB65D9ABEC07F15575B31978`.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Definir método autorizado de login DEV-QA sin tocar DEV | PO (Vladimir) / Coordinator | BLOCKED; pipeline real inserta RefreshTokens y actualiza LastLoginAt; orden actual prohíbe escrituras | Decidir si la sesión puede probarse con un runtime/fixture sintético completamente aislado y desechable sin conectar DEV, o si esta verificación se posterga. La autorización tendría que ser explícita sobre el destino y efectos; Developer no inferirá excepción |
+| Aclarar efectos de `Auth_Google_CompleteLogin` si se reabre el flujo | PO / custodio API | Body SQL no está presente en DataBase local; no se consultó SQL | Proveer fuente oficial verificable por canal autorizado, antes de cualquier ejecución; no cambiar el SP |
+| A-CHAT | Developer | Autenticación no intentada; acceso CHAT no comprobado; no se leyó su sección SECRET | No proceder mientras el login autorizado tenga escritura bajo la regla actual |
+| A-SIN-CHAT | PO / Coordinator | Fuera de la autorización actual y reservada para una fase posterior | Mantener sin uso hasta instrucción expresa posterior; no leer su sección |
+| Retomar implementación T040 | Developer | PARTIAL/BLOCKED por condición cero escrituras | Esperar decisión/documentación y no evadir el pipeline ni emitir claims alternos |
+| QA formal | Tester | No iniciado; sin endpoint o sesión de prueba | Esperar nuevo HMS, runtime aislado y evidencia técnica autorizada; mantener QA de alta separado |
+

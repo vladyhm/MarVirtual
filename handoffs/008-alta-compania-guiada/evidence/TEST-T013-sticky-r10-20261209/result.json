@@ -1,0 +1,98 @@
+{
+  "task": "T013 independent Angular mobile sticky anchor retest; capture Name then Cancel; no company save",
+  "observedAt": "2026-12-09T19:33:59.448Z",
+  "environment": "Faro Angular http://localhost:4200 with Mantarraya DEV proxy; candidate image exact identity unverified",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [
+    {
+      "operation": "open-registration-via-plus",
+      "chatStatus": 200,
+      "viewStatus": 200
+    },
+    {
+      "operation": "capture-name-once",
+      "status": 200
+    },
+    {
+      "operation": "cancel-name-step",
+      "status": 200
+    }
+  ],
+  "measurements": {
+    "before": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "windowScrollY": 0,
+      "documentScrollHeight": 1392,
+      "maxWindowScrollY": 548,
+      "entityTop": 225,
+      "entityBottom": 401,
+      "entityVisible": true,
+      "anchorClass": false,
+      "computedPosition": "static",
+      "computedTop": "auto",
+      "computedZIndex": "auto"
+    },
+    "active": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "windowScrollY": 260,
+      "documentScrollHeight": 1382,
+      "maxWindowScrollY": 538,
+      "entityTop": 0,
+      "entityBottom": 176,
+      "entityVisible": true,
+      "anchorClass": true,
+      "computedPosition": "sticky",
+      "computedTop": "0px",
+      "computedZIndex": "2"
+    },
+    "activeScrollPlan": {
+      "requestedY": 260,
+      "maxWindowScrollY": 538
+    },
+    "afterCancel": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "windowScrollY": 260,
+      "documentScrollHeight": 1392,
+      "maxWindowScrollY": 548,
+      "entityTop": -35,
+      "entityBottom": 141,
+      "entityVisible": true,
+      "anchorClass": false,
+      "computedPosition": "static",
+      "computedTop": "auto",
+      "computedZIndex": "auto"
+    },
+    "afterCancelScrollPlan": {
+      "requestedY": 260,
+      "maxWindowScrollY": 548
+    }
+  },
+  "assertions": {
+    "noConfirmRequest": true,
+    "oneNameCapture": true,
+    "oneReject": true,
+    "stickyActiveAtMobileViewport": true,
+    "anchorReleasedAfterCancel": true,
+    "releaseObservedOutsideRegistration": true,
+    "noCompanySave": true
+  },
+  "cleanup": "runLocalQaCase closes only this QA browser context in finally",
+  "verdict": "PASS_FOCAL_ANGULAR_MOBILE"
+}

@@ -1,0 +1,12 @@
+{
+  "observedAtUtc": "2026-12-12T03:01:25.593Z",
+  "preflight": "PASS_IN_SAME_ATTEMPT",
+  "postcheck": "POSTCHECK_EXACT|1|0|0|0|0",
+  "cancelledResultNull": true,
+  "noScreen": true,
+  "noRoleScreens": true,
+  "noConversation": true,
+  "noMessages": true,
+  "pass": true,
+  "sha256": "32d02065dec2441c386a0ba6a30d9de2009acc534cf468facf1cf9afcc1dd2a4"
+}

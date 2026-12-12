@@ -1,0 +1,12 @@
+{
+  "spec":"SPEC006","task":"TEST-006-120","date":"2026-12-06","timezone":"America/Mexico_City",
+  "candidate":"fix36","candidatePackageSha256":"AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE","candidateManifestSha256":"ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "preflight":"PASS; isolated Edge profile, Angular login 200, Swagger 200, anonymous proxy 401, QA login/logout 200; no SQL or data mutation",
+  "cases":[
+    {"caseId":"08","verdict":"PASS_FOCAL","evidence":"TESTER-Chat68-case08-fix36-email-clarification-20261206.json","checks":{"clarifyMissingUser":true,"asksForEmail":true,"questionPending":true,"noUserRows":true,"noScreenRows":true,"noResultItems":true,"foundryCalls":0,"http":200}},
+    {"caseId":"58","verdict":"FAIL_FOCAL","evidence":"TESTER-Chat68-cases08-58-fix36-conditional-20261206.json","precondition":{"syntheticUserRefPresentAndTyped":true,"opaqueIdPreserved":true,"cardAndInsertionEmailOnly":true,"emailPreservedInDraft":true,"appFilterPreserved":true,"selectionNoSend":true,"setupFoundryCalls":0},"followup":{"querySentOnlyAfterPrecondition":true,"http":200,"observedIntent":"APPLICATION_ROLE","expectedIntent":"ROLE_USER","explicitUserAndApplicationFilters":"present in composer before send","foundryCalls":0,"oneExpectedAdminRole":true},"note":"The required identity precondition passed. The follow-up was then sent; routing returned APPLICATION_ROLE instead of ROLE_USER, so user-specific roles were not resolved under the expected operation."},
+    {"caseId":"04","verdict":"BLOCKED","reason":"The required case03 conversation/selected synthetic identity is not preserved in this isolated browser session. No case04 follow-up was sent.","resumeRequirement":"Restore/preserve the approved case03 synthetic conversation and selected USER context in the same Angular chat, then send only the approved follow-up 'Delgado.'"}
+  ],
+  "sourceEvidenceSha256":{"TESTER-Chat68-cases08-58-fix36-conditional-20261206.json":"E7E6031E56CAC878D2D1C6680ACB12E065A7B9E2790056D7CA02146C4B23B02D","TESTER-Chat68-case08-fix36-email-clarification-20261206.json":"154C13919D40FDD76C549237D4A23D2082646B7F05856363BCB72D062ACA2EC5"},
+  "privacy":"Persisted only flags, counts, hashes, and opaque-ID format booleans; no raw identifiers, PII, questions, answers, tokens or credentials.","qaGlobal":"NO","readyToClose":"NO"
+}

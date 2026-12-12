@@ -1,0 +1,151 @@
+# Reporte Tester — preflight de control del runner SPEC005
+
+- **Ejecución:** PREFLIGHT-TESTER-RUNNER005-20261207-01. Actividad técnica independiente solicitada por el PO en un chat nuevo de Codex Desktop; no es T003 ni una ejecución QA funcional de SPEC007.
+- **Contexto:** SPEC007, nivel L3; HMS consultado SDD-007-024 en `handoffs/007-alta-compania-chat/CURRENT_TASK.md`. Su estado permanece IN_DEVELOPMENT; candidata007 NO_DISPONIBLE y QA funcional NO_INICIADO, 0/24.
+- **Productor:** Tester, ejecución propia desde Windows y revisión propia de las tres imágenes. No se reutilizó la ejecución del subagente que recibió `browsers: []` ni evidencia DEV como prueba propia.
+- **Autorización/acuse:** instrucción recibida en este chat para inspeccionar el runner005, ejecutarlo una vez con `-VisualOnly` si es sintético y aislado, comprobar sus resultados y registrar el handoff. Se acepta exclusivamente ese alcance. No se emite `LISTO_PARA_IN_QA` para SPEC007.
+- **Inicio/fin del proceso:** 2026-12-07T19:55:50.5862590-06:00 → 2026-12-07T19:55:59.0640934-06:00; America/Mexico_City. La verificación posterior tiene fecha propia en `verification.json`.
+- **Git:** raíz del proyecto verificada; rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d` antes y después; 384 entradas de estado preexistentes al iniciar. Sin commit, push, inicialización ni limpieza del trabajo ajeno.
+- **Selector:** `.specify/feature.json` apunta a `specs/007-alta-compania-chat`; variables `SPECIFY_*` ausentes. El runner005 resuelve su raíz por `PSScriptRoot`, sin usar el selector ni herramientas de Spec-Kit.
+- **Documentación revisada:** guías raíz/compartida y Tester, skill local `faro-tester`, Constitution 1.7.0, `handoffs/WORKFLOW.md`, `handoffs/SDD_BLOCKS.md`, encabezados/estado de SPEC007, matriz de pruebas, CURRENT_TASK y DEV_REPORT. DEV-007-007 y la preparación anterior no constituyen candidata007 ni pruebas propias de esta ejecución.
+- **Versión API/imagen DEV probada:** no aplica; no se probó API ni despliegue. Telemetría de QA funcional007: NO_DISPONIBLE; existe telemetría de este proceso local.
+
+## Inspección del archivo y precondiciones
+
+Runner observado: `specs/005-explorador-accesos/tests/Run-Spec005AngularBrowserTests.ps1`, 16 252 bytes. SHA-256 inicial y final idéntico:
+
+`84C9A9E3C2DF6376A2C9F78DCD65EF0AD2E3B8569FFDAF0274482B3EBB0835B7`
+
+Ejecutor disponible y utilizado: `pwsh.exe`, PowerShell 7.7.0, Windows NT 10.0.26300.0. Dependencias observadas: Node v24.19.0, npm 11.17.0, Python 3.13.15, Chrome instalado 158.0.8127.108, `MarVirtualWeb/node_modules` y ejecutor Angular presentes. `package.json` define `build: ng build`, sin scripts prebuild/postbuild.
+
+La inspección de `MarVirtualWeb/angular.json` confirma la configuración `spec005-harness`, que reemplaza `src/main.ts` por `src/test-harness/spec005/main.ts` y escribe en `MarVirtualWeb/dist/spec005-harness/`. El harness sustituye `AuthSessionService` y `AccessAdminChatService` por clases sintéticas; el guard y la carga de conversaciones de la página usan esos servicios. No usa cuentas QA, credenciales ni sesión real. `-VisualOnly` omite T005-32/T005-33 y no envía consultas de chat.
+
+`Serve-Spec005Harness.py` sirve archivos estáticos del build en `127.0.0.1`, con puerto efímero, sin proxy, API, acceso SQL ni autenticación. El runner inicia Chrome headless oculto con un nuevo `--user-data-dir` temporal, extensiones y red de fondo deshabilitadas. Se inspeccionaron esas fuentes, el guard, rutas y entrada de la página antes de ejecutar. No se usó @Browser, Chrome personal, cuentas ni SECRET.
+
+**Límite de aislamiento:** el índice común conserva el script Google Identity; el runner impide resolver `accounts.google.com`. Los recursos públicos de CSS/fuentes Google siguen presentes. Es aislamiento de sesión y servicios de negocio, no una prueba de desconexión total de red. El log del servidor local muestra cero solicitudes `/api` y cero POST/PUT/PATCH/DELETE; no se capturó toda la red del navegador.
+
+## Ejecución del proceso
+
+Directorio de evidencia nuevo y exclusivo:
+
+`handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/`
+
+Comando realmente ejecutado desde la raíz del proyecto:
+
+```powershell
+pwsh -NoProfile -File specs/005-explorador-accesos/tests/Run-Spec005AngularBrowserTests.ps1 -VisualOnly -Role Tester -EvidenceDirectory handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550
+```
+
+**Resultado:** una ejecución, código de salida **0**; build `npm run build -- --configuration spec005-harness` completado. Angular se abrió en `http://127.0.0.1:4114/administracion-accesos`. La compilación usa las fuentes locales actuales; no identifica una candidata inmutable ni demuestra aceptación de SPEC007. No se reejecutó la suite ni se probó otro navegador.
+
+## Reporte, navegador y capturas
+
+`report.json` es JSON válido, con `spec: 005`, `role: Tester`, `visualOnly: true` y versión observada por DevTools **Chrome/158.0.8127.108**. Sus tres SHA de assets (`index.html`, `main.js`, `styles.css`) coinciden con los archivos del build al verificarlos. Los SHA de las tres capturas también coinciden; Tester abrió las tres imágenes y comprobó que son PNG legibles con Angular y el mapa renderizados.
+
+| Salida original del runner | Dimensiones verificadas | Resultado técnico observado | Límite |
+|---|---|---|---|
+| `T028-desktop` — `CAPTURED` | 1440 × 900 | Captura válida, SHA coincidente | No se cotejó contra referencia aprobada |
+| `T028-narrow` — `CAPTURED` | 390 × 844 | Captura válida, SHA coincidente | Emulación estrecha `mobile=false`; no dispositivo móvil |
+| `T028-narrow-end` — `PASS` | 390 × 844 | Última entidad visible; seis entidades en orden, scrollLeft 849 | PASS original limitado a esa aserción del runner005 |
+
+Las capturas y valores computed constituyen evidencia de capacidad de captura. No se verificaron fidelidad visual, estados completos, teclado nativo, altas, permisos ni criterios AC-007. El reporte observa Inter en las clases consultadas y `instrumentSansLoaded/wixMadeforLoaded: false`; no se infiere defecto o aceptación sin el cotejo correspondiente.
+
+## Limpieza y errores observados
+
+El `finally` del runner cerró el navegador principal y el servidor; la comprobación posterior encontró **cero procesos asociados** y **cero listeners en el puerto 4114**. Sin embargo, el runner dejó `profile-cleanup-pending.txt`: no pudo eliminar `Default/Cache/No_Vary_Search/journal.baj` por uso de otro proceso. Se preserva el mensaje original, aunque después ya no se detectaran procesos asociados.
+
+El perfil residual corresponde exclusivamente a `TEMP/spec005-chrome-92ff9a076198493b9270b6723920d8a3`. Antes de intentar su eliminación adicional se verificaron la ruta absoluta resuelta dentro de TEMP, coincidencia exacta del destino, 235 elementos, cero reparse points y cero procesos asociados. No se inspeccionó ni modificó otro perfil.
+
+La revisión automática rechazó antes de crear proceso dos comandos de limpieza: primero la operación con validación de ruta y después la operación acotada a la ruta literal de ese único perfil. Error exacto común: **`rejected: blocked by policy`**. El segundo comando fue `Remove-Item -LiteralPath` sobre ese perfil con `-Recurse -Force -ErrorAction Stop`. No se obtuvo un motivo más específico. No se intentó otro mecanismo de borrado. **El perfil sigue presente; limpieza BLOCKED.** La declaración genérica de eliminación en `report.json` no acredita limpieza real; prevalece esta comprobación posterior.
+
+El log del servidor también contiene `ConnectionAbortedError: [WinError 10053] Se ha anulado una conexión establecida por el software en su equipo host`. Se conserva la incidencia sin atribuir causa: el runner terminó con código 0 y produjo las tres capturas. `failure.json` no existe.
+
+## Dictamen y evidencia
+
+**Preflight consolidado: BLOCKED exclusivamente por cierre de limpieza residual.** Inspección, ejecución, versión, integridad de reporte/assets e imágenes fueron comprobadas. No se declara PASS global con ese pendiente. **QA funcional SPEC007: NO_INICIADO, 0/24; T003 no ejecutada y su bloqueo previo no cambia.**
+
+| Comprobación de este preflight | Estado | Productor/evidencia propia |
+|---|---|---|
+| Archivo accesible, huella, ejecutor y aislamiento sintético inspeccionado | PASS técnico | Tester; `inspection-manifest.json` y fuentes indicadas |
+| Ejecución única VisualOnly y código de proceso | PASS técnico | Tester; `execution-control.json`, `runner.console.log` |
+| Reporte, versión y tres capturas verificadas | PASS técnico | Tester; `report.json`, `verification.json`, tres PNG |
+| Cierre de procesos y servidor | PASS técnico | Tester; `verification.json` |
+| Eliminación del perfil temporal | BLOCKED | Tester; `profile-cleanup-pending.txt`, rechazo de herramienta y `verification.json` |
+| Criterios funcionales de SPEC007 | No ejecutados; no se promueven | No aplican a este preflight |
+
+Todos los archivos están bajo [la carpeta de esta ejecución](evidence/TESTER-spec005-runner-preflight-20261207-195550/). Se conservan las salidas originales del runner, incluidos sus campos y rutas nativos, sin reescribirlas; las comprobaciones adicionales usan referencias relativas. El manifiesto registra SHA-256 de fuentes inspeccionadas y el índice final registra los archivos de evidencia. No existía TEST_REPORT previo al crear este archivo; no se requiere snapshot previo. No se editaron SDD, CURRENT_TASK, DEV_REPORT ni código fuente.
+
+## Handoff de Tester a Coordinator
+
+Resultado recuperable en este reporte y en `evidence/TESTER-spec005-runner-preflight-20261207-195550/HANDOFF_TESTER.md`. El chat origen se identifica por la delegación recibida: `01a25249-295f-7cc3-8473-e3e90aa78c77`. Registrar evidencia no implica despacho automático ni cambio de puertas.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Recibir el resultado limitado del preflight | Coordinator | Listo; runner ejecutable y capturas propias, cierre BLOCKED por limpieza | No |
+| Revisar la eliminación exclusiva del perfil temporal residual | PO (Vladimir) | Bloqueado por política de la herramienta; ruta identificada en `profile-cleanup-pending.txt`, sin procesos asociados | Sí: canalizar o realizar la eliminación de esa única carpeta y devolver confirmación saneada |
+| Asignar la revisión del manejo de limpieza del runner | Coordinator | Pendiente; salida 0 y texto de perfil eliminado pueden coexistir con archivo de limpieza pendiente | No; una corrección de código corresponde a Developer y requiere asignación fuera de este preflight |
+
+## Retest de acceso A-CHAT en @Browser — 2026-12-07
+
+**Dictamen: BLOCKED antes de autenticación.** La pestaña aislada de @Browser estuvo disponible (IAB, tab 1) en `http://localhost:4200/login`; su estado accesible mostró la pantalla `DEV`, los campos de usuario/contraseña y el botón de login. La candidata no estaba autenticada. No se comprobó permiso efectivo al chat.
+
+Se intentó usar solo la entrada A-CHAT de `.secrets\Credenciales.env`, cotejada en memoria con la identidad solicitada por el PO. No se incluyeron valores de usuario o contraseña en este reporte, argumentos de comandos ni salida de herramientas. La lectura del portapapeles virtual no contenía el valor preparado desde Windows; el pegado reportó exactamente `Browser Use virtual clipboard has no data to paste`. Después se probó un puente local de una sola lectura, restringido a loopback, al origen local de Faro y a A-CHAT; antes de solicitar o devolver credenciales, el evaluador de la pestaña terminó con `TypeError: fetch is not a function`. El listener se detuvo y el puerto quedó inaccesible. No se transmitieron credenciales al formulario, no se envió el login y no se consultó ni escribió en la API.
+
+| Comprobación/casos | Resultado | Evidencia y límite |
+|---|---|---|
+| Disponibilidad de @Browser y pantalla candidata DEV | PASS limitado | Tab IAB 1 respondió y mostró `/login`, etiqueta DEV y formulario. No acredita una candidata 007 inmutable. |
+| A-CHAT: autenticación | BLOCKED | Falló el mecanismo de entrega segura de SECRET al formulario, antes de autenticar. No es un fallo de Google ni una denegación de permisos. |
+| A-CHAT: acceso efectivo al chat | No ejecutado | Requiere completar autenticación. |
+| Alta de compañía y casos funcionales AC-007-01..24 | NO EJECUTADOS en este retest | Sin sesión autenticada; no se envió consulta ni se creó compañía. Se conserva el total QA 0/24. |
+| A-SIN-CHAT | No ejecutado | Fuera de esta comprobación solicitada; no se cambió su estado previo. |
+
+No se atribuye PASS a evidencia de Development. Tampoco se afirma que la autorización al chat haya fallado: todavía no fue alcanzada. El bloqueo está en el puente de SECRET hacia el IAB aislado; el runtime disponible separa su portapapeles virtual del portapapeles de Windows y restringe `fetch` en el evaluador de página.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Habilitar entrega segura de credenciales a la pestaña IAB | PO (Vladimir) | Bloqueado; el entorno de Tester no ofrece un canal de SECRET→formulario sin exponer los valores | Habilitar una integración autorizada de SECRET con @Browser/CUA que permita rellenar el formulario sin mostrar ni devolver los valores al agente. Alternativa puntual si no existe: completar manualmente el login A-CHAT directamente en esa pestaña y avisar cuando el chat esté abierto. |
+| Verificar A-CHAT y ejecutar los casos funcionales que tengan candidata y gates listos | Tester | Pendiente de la acción anterior; no se conserva estado de sesión ni se afirma QA | Verificar autenticación y acceso efectivo al chat por separado; después ejecutar y registrar cada caso disponible, sin usar la sesión personal del PO. |
+
+
+## TEST-007-IAB-001 — acceso autónomo A-CHAT con formulario normal, mismo chat
+
+**Fecha:** 2026-12-07, America/Mexico_City. **Rol ejecutor:** Tester en el runtime raíz de Tribu 07; Developer preparó exclusivamente el helper y su smoke sintético. **Autorización:** PO-007-DEV-019 / SDD-007-051. **Candidata observada:** servidor Angular Development en `http://localhost:4200`, Git `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`, con trabajo local previo. Sin SHA inmutable del paquete API/imagen: no es aceptación de candidata integral SPEC007.
+
+Tester revisó el helper `evidence/Stage-AChat-Clipboard.ps1`, SHA-256 `7FC0DBCD2FECC311B492A4A2F0AEFD5DD2A3D253099FF549439C375E99DE4DB1`, sus guardas de sección/campos/aplicación y los formatos de exclusión de historial/nube. El binario/navegador alterno no se usó. Se controló únicamente IAB browser 2/tab 1 de este chat y su ventana nativa de Codex. La pantalla inicial `/login` mostraba formulario DEV vacío y botón deshabilitado.
+
+**Comandos realmente usados**, desde la raíz del proyecto; ninguno recibe valores de credenciales:
+
+```powershell
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Probe
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Clear
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Username
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Clear
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Password
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Clear
+```
+
+**Preflight y foco:** el foco por locator DOM no trasladó inicialmente el foco nativo de Windows: el primer pegado del marcador sintético quedó en el compositor de Codex. Se eliminó sin enviarlo y se comprobó después con click nativo en el campo IAB. El marcador apareció en el formulario; se vació antes de leer A-CHAT. Esta diferencia es crítica para reproducir: confirmar la ventana y el foco nativo antes del staging real. No se capturaron imágenes con los campos reales cargados. No se emitieron valores de credenciales, cuerpos o tokens.
+
+**Acceso propio de Tester:** helper Username y Password, pegado nativo y Clear después de cada campo. Las comprobaciones solo devolvieron booleanos: usuario/pw presentes, campo password enmascarado y submit habilitado. Se envió el formulario normal. La app redirigió a `/administracion-accesos`, mostró ambos encabezados y cargó tres conversaciones existentes desde el servidor. No intervino Vladimir. La lectura de `AccessAdminChatService` y `loadConversations` confirma que ese historial procede de `/api/RAG-MarVirtual/conversations/list`; la fuente oficial del controlador aplica autorización de CHAT al endpoint. No se leyó ni reporta un status HTTP exacto.
+
+**Consulta real:** se envió `dime las pantallas de TURNNO`; pasó por «Consultando accesos…» y acabó en alerta `El asistente no está disponible en este momento.` No se declara regresión de consultas aprobada ni respuesta útil. Los logs accesibles de navegador devolvieron lista vacía. La causa/backend requiere diagnóstico Developer; no se atribuye a Google ni al canal SECRET.
+
+| Caso / comprobación propia | Dictamen | Evidencia / límite |
+|---|---|---|
+| Preflight entrega segura SECRET→formulario IAB | PASS | Probe visible, foco nativo corregido, campos reales poblados por booleanos y Clear tras cada campo |
+| T040-U03: login normal A-CHAT | PASS | Envío normal del formulario y redirección autenticada, sin intervención del PO |
+| T040-U04: acceso CHAT | PASS limitado | Lista de conversaciones real cargada bajo autorización del servidor; no se registró status HTTP ni se probó alta |
+| AC-007-03: «+», Enter, Espacio | PARTIAL | Tres activaciones preparan comando exacto, foco de textbox y ningún mensaje de alta añadido; falta capa contadores/red y cotejo visual exigidos por matriz |
+| AC-007-04: borrador / mismo comando | PARTIAL | Borrador sintético preservado, aviso visible, comando idéntico sin duplicación y ninguno enviado; sin verificador SQL ni fixture completo |
+| AC-007-21: consultas/regresión | FAIL en la consulta ejercitada | Error de disponibilidad del asistente; no se ejecutó todo el caso ni se observó status HTTP |
+| Alta, confirmaciones, guardado y A-SIN-CHAT | BLOCKED / no ejecutados | Sin candidata/gates funcionales del alta; no se crearon compañías |
+| Cierre normal de sesión | PASS | Menú `Log Out` devuelve `/login` con botón login deshabilitado |
+| Segunda repetición del login | BLOCKED | El usuario detuvo Computer Use después de cerrar sesión y antes del segundo ingreso. No se emitieron más acciones UI |
+
+**Evidencia saneada:** `evidence/TEST-IAB-AChat-20261207.json`. Primer acceso autónomo demostrado; no se afirma una segunda repetición ni cierre global SPEC007. El campo de chat se vació antes de logout. El portapapeles había quedado vacío tras Password/Clear. Las fuentes y reportes ajenos no fueron modificados por Tester.
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| Diagnosticar error de disponibilidad de consulta | Developer | Consulta autenticada falló; login autónomo sí funciona | Revisar mapeo del error y evidencia de backend autorizada, sin cambiar permisos ni exponer secretos |
+| Repetir login y continuar QA desde este IAB | Tester | Primer acceso PASS; segundo ingreso detenido por control del navegador | Retomar cuando se devuelva el control; usar los mismos comandos y foco nativo verificado |
+| Conciliar acceso resuelto y gates funcionales restantes | Coordinator | No hay dictamen global de los 24 AC | Registrar alcance del PASS de acceso, PARTIAL UI y FAIL de consulta; conservar bloqueos de alta por caso |

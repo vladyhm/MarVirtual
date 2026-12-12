@@ -1,0 +1,88 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T01:39:35.8531244-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Files": [
+    {
+      "Path": "final-baseline.json",
+      "Sha256": "C704231E3CE67A977618E5C7C198BFB1152F6606C106E14423AF76C3B326FD75",
+      "PublishContent": true
+    },
+    {
+      "Path": "manifest-before-normal-reset.snapshot.json",
+      "Sha256": "79A5BD812A070D5B7C7CF25ACC005024E07E6418F2A4C51B0B681BBEB8F8876E",
+      "PublishContent": false
+    },
+    {
+      "Path": "manifest-run-complete.snapshot.json",
+      "Sha256": "79A5BD812A070D5B7C7CF25ACC005024E07E6418F2A4C51B0B681BBEB8F8876E",
+      "PublishContent": false
+    },
+    {
+      "Path": "manifest.json",
+      "Sha256": "88448753C0A3F0945D71BA5D99F0D3D6972E06E6960860643C2682EDEB7570D8",
+      "PublishContent": false
+    },
+    {
+      "Path": "postcheck.json",
+      "Sha256": "1D5E63AE7E69D02BF953E87CCA795C13FAAA52CAA7793E07883255399D7FF476",
+      "PublishContent": true
+    },
+    {
+      "Path": "preflight-receipt.json",
+      "Sha256": "0A4A34124BFCD7D38790A9832E33E81ECA15EFCD8DAF49680B937AABA8B75F76",
+      "PublishContent": true
+    },
+    {
+      "Path": "preflight.console.log",
+      "Sha256": "18F727274EED88701844A0C2E77EE05785B5316EF2E2129C6DB23621F067C051",
+      "PublishContent": true
+    },
+    {
+      "Path": "preflight.execution.json",
+      "Sha256": "CD0430F3DAB1AFD6B13912C5AAC44A6D7D33B33941E2B196132AABA35CC79268",
+      "PublishContent": true
+    },
+    {
+      "Path": "reset.console.log",
+      "Sha256": "0994EFD6E05351FF02E88C530F482B3D5E71B321C4F2ABCC93AB88943048BC0E",
+      "PublishContent": true
+    },
+    {
+      "Path": "reset.execution.json",
+      "Sha256": "10E743122BD5D7D1A2FCEF7E9E204D097DAFF495FD3F4DB468A6C42754B561E1",
+      "PublishContent": true
+    },
+    {
+      "Path": "run.console.log",
+      "Sha256": "93FAAE0468529E6953B3E8F15224B383A54531F7B73D4B16AD67D46BC657BBC5",
+      "PublishContent": true
+    },
+    {
+      "Path": "run.execution.json",
+      "Sha256": "5BBA575CEC5F6B14396367DCCB66243C2A2DED7DAC429E90D694A5643F929A96",
+      "PublishContent": true
+    },
+    {
+      "Path": "sanitized-round-results.json",
+      "Sha256": "445EA9D46E95B382F681ECCA45804395F642AF8A7331C1901FD6EB6C40BAA024",
+      "PublishContent": true
+    },
+    {
+      "Path": "TEST-AC17-provider-review-v001.md",
+      "Sha256": "93DABDA0005FB4DA546BABDE10A0A11A1D1CE70008DDC56468609A729A54D8F0",
+      "PublishContent": true
+    },
+    {
+      "Path": "verify.console.log",
+      "Sha256": "FF7DB3717B0E52C504299E37AAA74A482FC23C42BB95DCC3E21D44103DAB8ACB",
+      "PublishContent": true
+    },
+    {
+      "Path": "verify.execution.json",
+      "Sha256": "4A3CC316D6A9CD69E8F8B598E83425701DFFF7798EC0D7F48F93F97E630B30B3",
+      "PublishContent": true
+    }
+  ],
+  "PrivateOperationalManifestWarning": "Los manifests contienen IDs privados de recuperación; indexar ruta/hash, no volcar contenido"
+}

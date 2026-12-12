@@ -1,0 +1,30 @@
+{
+  "recordType": "tester_expected_contract_adjudication",
+  "caseId": "52",
+  "recordedAt": "2026-12-04T20:11:43-06:00",
+  "timezone": "America/Mexico_City",
+  "candidateContext": "Historial de ejecución fix12; no se retestea ni se modifica su dictamen",
+  "testExecuted": false,
+  "dictamen": "BLOCKED",
+  "expected": {
+    "behavior": "local_explanation_for_unsupported_device_to_user_lookup",
+    "message": "Faro no tiene un identificador aprobado para localizar al usuario a partir del registro de un dispositivo. Puedo mostrarte los registros de un usuario específico.",
+    "spCalls": 0,
+    "foundryCalls": 0,
+    "inverseLookupImplementationApproved": false
+  },
+  "blocker": {
+    "scope": "interactive_setup_only",
+    "reason": "Case 51 has not produced a safe synthetic DEVICE reference selectable in Angular.",
+    "nextStep": "Development resolves case 51 so the approved synthetic DEVICE reference is selectable; Tester then executes case 52 by selecting/inserting that reference and checks the local explanation, SP=0, Foundry=0.",
+    "prohibitedWork": ["implement DEVICE-to-USER inverse relation", "create DEVICE fixture/data", "run SQL or DML"]
+  },
+  "sources": [
+    "specs/006-portapapeles-visual-chat/clarify.md#Q023-05",
+    "specs/006-portapapeles-visual-chat/q023-relation-matrix.md#Q023-24",
+    "specs/006-portapapeles-visual-chat/q023/T071-rule-inventory.md",
+    "handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-device-followups-fix12-retest2-20261205.json"
+  ],
+  "personalDataPersisted": false,
+  "secretsPersisted": false
+}

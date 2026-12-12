@@ -85,56 +85,451 @@
     </nav>
   </aside>
 
-  <section class="workspace" aria-labelledby="page-title">
-    <h1 id="page-title">Asistente para acceso a los sistemas</h1>
-
-    <section class="quick-cards" aria-label="Referencias de administración">
-      <article class="quick-card">
-        <div>
-          <h2>Alta de usuarios</h2>
-        </div>
-        <span class="quick-icon users-icon" aria-hidden="true"
-          ><i class="ti ti-users-group"></i
-        ></span>
-      </article>
-      <article class="quick-card">
-        <div>
-          <h2>Alta de aplicación</h2>
-        </div>
-        <span class="quick-icon app-icon" aria-hidden="true"><i class="ti ti-apps"></i></span>
-      </article>
-    </section>
-
-    <section class="assistant-card" aria-label="Asistente MarVirtualAI">
-      <header class="assistant-header">
-        <span class="assistant-avatar" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span>
-        <div class="assistant-heading"><h2>Asistente MarVirtualAI</h2></div>
-        <span class="readonly-label"
-          ><i class="ti ti-circle" aria-hidden="true"></i> Solo lectura · Sin cambios
-          automáticos</span
-        >
-      </header>
-
-      <div class="conversation" aria-hidden="true">
-        <div class="message assistant-message">
-          <span class="message-avatar"><i class="ti ti-chart-bubble"></i></span
-          ><span class="message-lines"><i></i><i></i><i></i></span>
-        </div>
-        <div class="message operator-message">
-          <span class="message-lines"><i></i><i></i></span>
-        </div>
-        <div class="message assistant-message">
-          <span class="message-avatar"><i class="ti ti-chart-bubble"></i></span
-          ><span class="message-lines"><i></i><i></i><i></i><i></i></span>
-        </div>
-        <div class="message operator-message">
-          <span class="message-lines"><i></i></span>
-        </div>
+  <section class="workspace content pb-0" [class.guided-registration-active]="guidedRegistrationActive()" aria-labelledby="page-title">
+    <div class="d-flex align-items-sm-center flex-sm-row flex-column gap-2 mb-3 pb-3 border-bottom">
+      <div class="flex-grow-1">
+        <h1 id="page-title" class="fw-bold mb-0 fs-20">Asistente para acceso a los sistemas</h1>
       </div>
+    </div>
 
-      <div class="composer" aria-hidden="true">
-        <span></span
-        ><button type="button" disabled tabindex="-1"><i class="ti ti-send"></i></button>
+    <app-entity-relationships
+      class="d-block mb-3"
+      [class.registration-entity-anchor]="guidedRegistrationActive()"
+      [selections]="clipboard()"
+      (insertSelection)="insertSelection($event)"
+      (startCompanyRegistration)="prepareCompanyRegistration()"
+      (startApplicationRegistration)="prepareApplicationRegistration()"
+      (startScreenRegistration)="prepareScreenRegistration()"
+    ></app-entity-relationships>
+
+    <section class="row" aria-label="Asistente MarVirtualAI">
+      <aside class="col-12 col-sm-4 col-xl-3 d-flex" [attr.aria-label]="registrationActive() ? 'Captura de compañía' : applicationRegistrationActive() ? 'Captura de aplicación' : screenRegistrationActive() ? 'Captura de pantalla' : 'Conversaciones recientes'">
+        <div class="card shadow-sm flex-fill w-100 ai-history-card" [class.company-registration-visual-surface]="guidedRegistrationActive()">
+          @if (registrationActive()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando compañías</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="registration.busy() || registrationOpening()" (click)="cancelLocalCompanyRegistration()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento de captura de compañía" aria-live="polite">
+                <div class="d-flex align-items-center">
+                  <div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="registrationStepComplete('name')">
+                    <p class="text-dark fw-semibold mb-1">Nombre</p>
+                    <p class="mb-0">{{ registrationName() ?? 'Pendiente' }}</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="registrationStepComplete('code')">
+                    <p class="text-dark fw-semibold mb-1">Código</p>
+                    <p class="mb-0">{{ registrationCode() ?? 'Pendiente' }}</p>
+                  </div>
+                </div>
+              </section>
+              @if (registrationInputError()) {
+                <div class="alert alert-danger mb-3" role="alert">{{ displayText(registrationInputError()!) }}</div>
+              }
+              @if (registrationStep() === 'review' && registrationName() && registrationCode()) {
+                <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen de compañía">
+                  <h3 class="fs-14 mb-2">Revisa los datos de la compañía</h3>
+                  <p class="mb-1"><strong>Nombre:</strong> {{ registrationName() }} <button type="button" class="btn btn-link p-0" (click)="editRegistrationValue('name')">Editar</button></p>
+                  <p class="mb-2"><strong>Código:</strong> {{ registrationCode() }} <button type="button" class="btn btn-link p-0" (click)="editRegistrationValue('code')">Editar</button></p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-success" [disabled]="registration.busy() || !registration.canConfirm()" (click)="confirmCompanyRegistration()">Guardar</button>
+                  </div>
+                </section>
+              }
+              @if (registration.notice() && registration.notice() !== registrationPrompt()) {
+                <p class="text-muted" role="status">{{ displayText(registration.notice()!) }}</p>
+              }
+              @if (registration.captureUncertain()) {
+                <button type="button" class="btn btn-outline-primary mb-3" [disabled]="registration.busy()" (click)="retryCompanyRegistrationCapture()">Reintentar el mismo dato</button>
+              }
+            </div>
+          } @else if (applicationRegistrationActive()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando aplicación</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="applicationRegistration.busy() || registrationOpening()" (click)="cancelApplicationRegistration()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento de captura de aplicación" aria-live="polite">
+                <div class="d-flex align-items-center">
+                  <div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="applicationRegistrationStepComplete('name')">
+                    <p class="text-dark fw-semibold mb-1">Nombre</p>
+                    <p class="mb-0">{{ applicationRegistrationName() ?? 'Pendiente' }}</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="applicationRegistrationStepComplete('code')">
+                    <p class="text-dark fw-semibold mb-1">Código</p>
+                    <p class="mb-0">{{ applicationRegistrationCode() ?? 'Pendiente' }}</p>
+                  </div>
+                </div>
+              </section>
+              @if (applicationRegistrationInputError()) {
+                <div class="alert alert-danger mb-3" role="alert">{{ displayText(applicationRegistrationInputError()!) }}</div>
+              }
+              @if (applicationRegistration.snapshot(); as applicationState) {
+                @if (applicationState.state === 'READY') {
+                  <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen de aplicación">
+                    <h3 class="fs-14 mb-2">Revisa los datos de la aplicación</h3>
+                    <p class="mb-1"><strong>Nombre:</strong> {{ applicationRegistrationName() }} <button type="button" class="btn btn-link p-0" (click)="editApplicationRegistrationValue('name')">Editar</button></p>
+                    <p class="mb-2"><strong>Código:</strong> {{ applicationRegistrationCode() }} <button type="button" class="btn btn-link p-0" (click)="editApplicationRegistrationValue('code')">Editar</button></p>
+                    <button type="button" class="btn btn-outline-success" [disabled]="applicationRegistration.busy() || !applicationRegistration.canConfirm()" (click)="confirmApplicationRegistration()">Guardar</button>
+                  </section>
+                }
+              }
+              @if (applicationRegistration.notice()) {
+                <p class="text-muted" role="status">{{ displayText(applicationRegistration.notice()!) }}</p>
+              }
+              @if (applicationRegistration.captureUncertain()) {
+                <button type="button" class="btn btn-outline-primary mb-3" [disabled]="applicationRegistration.busy()" (click)="retryApplicationRegistrationCapture()">Reintentar el mismo dato</button>
+              }
+              @if (applicationRegistration.uncertain()) {
+                <button type="button" class="btn btn-outline-primary mb-3" [disabled]="applicationRegistration.busy()" (click)="recoverApplicationRegistrationStatus()">Verificar estado del guardado</button>
+              }
+            </div>
+          } @else if (screenRegistrationActive()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando pantallas</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="screenRegistration.busy() || registrationOpening()" (click)="cancelScreenRegistration()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento de captura de pantalla" aria-live="polite">
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="screenRegistrationStepComplete('application')"><p class="text-dark fw-semibold mb-1">Aplicación</p><p class="mb-0">{{ screenApplicationLabel(selectedScreenApplication()) }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="screenRegistrationStepComplete('code')"><p class="text-dark fw-semibold mb-1">Código</p><p class="mb-0">{{ screenRegistration.snapshot()?.code ?? 'Pendiente' }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="screenRegistrationStepComplete('route')"><p class="text-dark fw-semibold mb-1">Ruta</p><p class="mb-0">{{ screenRegistration.snapshot()?.route ?? 'Pendiente' }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="screenRegistrationStepComplete('title')"><p class="text-dark fw-semibold mb-1">Título (opcional)</p><p class="mb-0">{{ screenRegistration.snapshot()?.title || 'Omitido' }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="screenRegistrationStepComplete('sortOrder')"><p class="text-dark fw-semibold mb-1">Orden (opcional)</p><p class="mb-0">{{ screenRegistration.snapshot()?.sortOrder ?? 'Omitido' }}</p></div></div>
+              </section>
+              @if (screenApplications().length) {
+                <section class="mb-3" aria-label="Aplicaciones encontradas">
+                  <h3 class="fs-14">Selecciona la aplicación</h3>
+                  @for (application of screenApplications(); track application.applicationId) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="screenRegistration.busy()" (click)="selectScreenApplication(application)">{{ application.name }} <span class="text-muted">({{ application.code }})</span></button>
+                  }
+                </section>
+              }
+              @if (screenCurrentStep() === 'TITLE_OPTIONAL' && !screenEditingField()) {
+                <button type="button" class="btn btn-outline-secondary mb-3" [disabled]="screenRegistration.busy()" (click)="skipScreenOptional('TITLE')">Omitir título</button>
+              }
+              @if (screenCurrentStep() === 'SORT_ORDER_OPTIONAL' && !screenEditingField()) {
+                <button type="button" class="btn btn-outline-secondary mb-3" [disabled]="screenRegistration.busy()" (click)="skipScreenOptional('SORT_ORDER')">Omitir orden</button>
+              }
+              @if (screenRegistrationInputError()) { <div class="alert alert-danger mb-3" role="alert">{{ displayText(screenRegistrationInputError()!) }}</div> }
+              @if (screenRegistration.snapshot(); as screenState) {
+                @if (screenState.currentStep === 'REVIEW' && !screenEditingField()) {
+                  <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen de pantalla">
+                    <h3 class="fs-14 mb-2">Revisa los datos de la pantalla</h3>
+                    <p class="mb-1"><strong>Aplicación:</strong> {{ screenApplicationLabel(selectedScreenApplication()) }} <button type="button" class="btn btn-link p-0" (click)="editScreenField('APPLICATION')">Editar</button></p>
+                    <p class="mb-1"><strong>Código:</strong> {{ screenState.code }} <button type="button" class="btn btn-link p-0" (click)="editScreenField('CODE')">Editar</button></p>
+                    <p class="mb-1"><strong>Ruta:</strong> {{ screenState.route }} <button type="button" class="btn btn-link p-0" (click)="editScreenField('ROUTE')">Editar</button></p>
+                    <p class="mb-1"><strong>Título:</strong> {{ screenState.title || 'Omitido' }} <button type="button" class="btn btn-link p-0" (click)="editScreenField('TITLE')">Editar</button></p>
+                    <p class="mb-2"><strong>Orden:</strong> {{ screenState.sortOrder ?? 'Omitido' }} <button type="button" class="btn btn-link p-0" (click)="editScreenField('SORT_ORDER')">Editar</button></p>
+                    <button type="button" class="btn btn-outline-success" [disabled]="screenRegistration.busy() || !screenRegistration.canConfirm()" (click)="confirmScreenRegistration()">Guardar</button>
+                  </section>
+                }
+              }
+              @if (screenRegistration.notice()) { <p class="text-muted" role="status">{{ displayText(screenRegistration.notice()!) }}</p> }
+              @if (screenRegistration.captureUncertain()) { <button type="button" class="btn btn-outline-primary mb-3" [disabled]="screenRegistration.busy()" (click)="recoverScreenCapture()">Consultar el estado de la captura</button> }
+              @if (screenRegistration.uncertain()) { <button type="button" class="btn btn-outline-primary mb-3" [disabled]="screenRegistration.busy()" (click)="recoverScreenRegistrationStatus()">Verificar estado del guardado</button> }
+            </div>
+          } @else {
+          <div class="card-header">
+            <div class="input-icon-start position-relative">
+              <span class="input-icon-addon"><i class="ti ti-search" aria-hidden="true"></i></span>
+              <input
+                class="form-control"
+                type="search"
+                placeholder="Search"
+                aria-label="Buscar conversación"
+                [ngModel]="conversationSearch()"
+                (ngModelChange)="conversationSearch.set($event)"
+              />
+            </div>
+          </div>
+          <div class="card-body p-0 ai-conversation" role="list">
+            @if (loadingHistory()) {
+              <p class="d-block p-3 mb-0" role="status">Cargando conversaciones…</p>
+            } @else if (filteredConversations().length === 0) {
+              <p class="d-block p-3 mb-0 text-muted">
+                {{ conversations().length === 0 ? 'Aún no hay conversaciones.' : 'No hay coincidencias.' }}
+              </p>
+            } @else {
+              @for (conversation of filteredConversations(); track conversation.conversationId) {
+                <a
+                  href="#"
+                  class="d-block p-3 border-bottom text-decoration-none"
+                  role="listitem"
+                  (click)="openConversation(conversation, $event)"
+                >
+                  <h3 class="fs-14 mb-1 text-muted text-truncate">{{ displayText(conversation.title) }}</h3>
+                  <span class="fs-12 text-muted">{{ conversation.updatedAt | date: 'short' }}</span>
+                </a>
+              }
+            }
+          </div>
+          }
+        </div>
+      </aside>
+
+      <div class="col-12 col-sm-8 col-xl-9 d-flex">
+        <div class="card shadow-sm flex-fill w-100 ai-main-card">
+          <div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap company-registration-visual-surface">
+            <div class="d-flex align-items-center">
+              <span class="avatar avatar-md bg-primary-subtle text-primary rounded-circle me-2" aria-hidden="true">
+                <i class="ti ti-chart-bubble"></i>
+              </span>
+              <div><h2 class="fs-14 mb-0">Asistente MarVirtualAI</h2></div>
+            </div>
+            <div class="alert py-2 px-3 mb-0"
+              [class.alert-info]="!registrationAlertSuccess()"
+              [class.alert-success]="registrationAlertSuccess()"
+              role="alert">
+              {{ registrationActive()
+                ? 'Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen'
+                : applicationRegistrationActive()
+                  ? 'Alta de aplicación en curso · La aplicación no se registra hasta que confirmes el resumen'
+                  : screenRegistrationActive()
+                    ? 'Alta de pantalla en curso · La pantalla no se registra hasta que confirmes el resumen'
+                    : screenRegistrationSaved() ? 'Pantalla registrada por el servidor.' : 'Consultas y alta de compañías · Sin cambios automáticos' }}
+            </div>
+          </div>
+          <div #chatScroll class="card-body ai-chat overflow-auto company-registration-visual-surface" aria-live="polite" aria-relevant="additions text">
+            @if (loadingConversation()) {
+              <p class="text-muted" role="status">Cargando conversación…</p>
+            } @else if (messages().length === 0 && !guidedRegistrationActive()) {
+              <p class="text-muted">Escribe una consulta sobre usuarios, roles o pantallas de acceso.</p>
+            }
+
+            @if (!guidedRegistrationActive()) {
+            @for (message of messages(); track $index) {
+              @if (isAssistantMessage(message)) {
+                <div class="d-flex mb-4">
+                  <span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true">
+                    <i class="ti ti-chart-bubble"></i>
+                  </span>
+                  <div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message">
+                    @if (selectableDisplayContent(message); as content) {
+                      <p class="mb-0">
+                        @for (fragment of content.heading; track $index) {
+                          @if (fragment.entity; as reference) {
+                            <button type="button" class="btn btn-link p-0 align-baseline ai-selectable-reference"
+                              [attr.aria-label]="'Seleccionar ' + reference.displayLabel + ' en ' + entityTitle(reference.entityType)"
+                              [attr.data-selectable-entity]="reference.entityType"
+                              [attr.data-entity-id]="reference.entityId"
+                              (click)="activateEntity(reference, $event)"
+                              (keydown.enter)="activateEntity(reference, $event)"
+                              (keydown.space)="activateEntity(reference, $event)"
+                            >{{ fragment.text }}</button>
+                          } @else {
+                            <span>{{ fragment.text }}</span>
+                          }
+                        }
+                        @for (item of content.items ?? []; track $index) {
+                          <br /><span aria-hidden="true">• </span>
+                          @for (fragment of item; track $index) {
+                            @if (fragment.entity; as reference) {
+                              <button type="button" class="btn btn-link p-0 align-baseline ai-selectable-reference"
+                                [attr.aria-label]="'Seleccionar ' + reference.displayLabel + ' en ' + entityTitle(reference.entityType)"
+                                [attr.data-selectable-entity]="reference.entityType"
+                                [attr.data-entity-id]="reference.entityId"
+                                (click)="activateEntity(reference, $event)"
+                                (keydown.enter)="activateEntity(reference, $event)"
+                                (keydown.space)="activateEntity(reference, $event)"
+                              >{{ fragment.text }}</button>
+                            } @else {
+                              <span>{{ fragment.text }}</span>
+                            }
+                          }
+                        }
+                        @for (group of content.groups ?? []; track $index) {
+                          <br />
+                          @for (fragment of group.heading; track $index) {
+                            @if (fragment.entity; as reference) {
+                              <button type="button" class="btn btn-link p-0 align-baseline ai-selectable-reference"
+                                [attr.aria-label]="'Seleccionar ' + reference.displayLabel + ' en ' + entityTitle(reference.entityType)"
+                                [attr.data-selectable-entity]="reference.entityType"
+                                [attr.data-entity-id]="reference.entityId"
+                                (click)="activateEntity(reference, $event)"
+                                (keydown.enter)="activateEntity(reference, $event)"
+                                (keydown.space)="activateEntity(reference, $event)"
+                              >{{ fragment.text }}</button>
+                            } @else {
+                              <span>{{ fragment.text }}</span>
+                            }
+                          }
+                          @if (group.commonAttributes; as attributes) {
+                            <br />
+                            @for (fragment of attributes; track $index) {
+                              @if (fragment.entity; as reference) {
+                                <button type="button" class="btn btn-link p-0 align-baseline ai-selectable-reference"
+                                  [attr.aria-label]="'Seleccionar ' + reference.displayLabel + ' en ' + entityTitle(reference.entityType)"
+                                  [attr.data-selectable-entity]="reference.entityType"
+                                  [attr.data-entity-id]="reference.entityId"
+                                  (click)="activateEntity(reference, $event)"
+                                  (keydown.enter)="activateEntity(reference, $event)"
+                                  (keydown.space)="activateEntity(reference, $event)"
+                                >{{ fragment.text }}</button>
+                              } @else {
+                                <span>{{ fragment.text }}</span>
+                              }
+                            }
+                          }
+                          @for (item of group.items; track $index) {
+                            <br /><span aria-hidden="true">• </span>
+                            @for (fragment of item; track $index) {
+                              @if (fragment.entity; as reference) {
+                                <button type="button" class="btn btn-link p-0 align-baseline ai-selectable-reference"
+                                  [attr.aria-label]="'Seleccionar ' + reference.displayLabel + ' en ' + entityTitle(reference.entityType)"
+                                  [attr.data-selectable-entity]="reference.entityType"
+                                  [attr.data-entity-id]="reference.entityId"
+                                  (click)="activateEntity(reference, $event)"
+                                (keydown.enter)="activateEntity(reference, $event)"
+                                (keydown.space)="activateEntity(reference, $event)"
+                                >{{ fragment.text }}</button>
+                              } @else {
+                                <span>{{ fragment.text }}</span>
+                              }
+                            }
+                          }
+                        }
+                        @if (content.suggestion) {
+                          <br />{{ content.suggestion }}
+                        }
+                      </p>
+                    } @else {
+                      <p class="mb-0">{{ assistantText(message) }}</p>
+                    }
+                  </div>
+                </div>
+              } @else {
+                <div class="d-flex justify-content-end mb-4">
+                  <div class="bg-primary text-white rounded-3 p-3 ai-msg">
+                    <p class="mb-0">{{ displayText(message.content) }}</p>
+                  </div>
+                </div>
+              }
+            }
+            }
+
+            @if (registrationActive()) {
+              @for (turn of registrationChatTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4">
+                    <span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true">
+                      <i class="ti ti-chart-bubble"></i>
+                    </span>
+                    <div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message">
+                      <p class="mb-0">{{ displayText(turn.content) }}</p>
+                    </div>
+                  </div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4">
+                    <div class="bg-primary text-white rounded-3 p-3 ai-msg">
+                      <p class="mb-0">{{ displayText(turn.content) }}</p>
+                    </div>
+                  </div>
+                }
+              }
+            }
+
+            @if (applicationRegistrationActive()) {
+              @for (turn of applicationRegistrationChatTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4">
+                    <span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span>
+                    <div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message"><p class="mb-0">{{ displayText(turn.content) }}</p></div>
+                  </div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4"><div class="bg-primary text-white rounded-3 p-3 ai-msg"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                }
+              }
+            }
+
+            @if (screenRegistrationActive()) {
+              @for (turn of screenRegistrationChatTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4"><span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span><div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4"><div class="bg-primary text-white rounded-3 p-3 ai-msg"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                }
+              }
+            }
+
+            @if (!guidedRegistrationActive()) {
+            @if (registration.snapshot(); as registrationState) {
+              @if (registrationState.state === 'CAPTURING' || registrationState.state === 'READY') {
+                <app-company-registration-summary
+                  [summary]="registrationState"
+                  [busy]="registration.busy() || sendingMessage()"
+                  [canConfirm]="registration.canConfirm() || registration.uncertain()"
+                  [canCancel]="registration.canReject() && !registration.uncertain()"
+                  [expired]="registration.expired()"
+                  (accept)="confirmCompanyRegistration($event)"
+                  (cancel)="cancelLocalCompanyRegistration()"
+                ></app-company-registration-summary>
+              }
+            }
+            @if (registration.notice()) {
+              <p class="text-muted" role="status">{{ displayText(registration.notice()!) }}</p>
+            }
+            }
+            @if (sendingMessage()) {
+              <p class="text-muted" role="status">Consultando accesos…</p>
+            }
+          </div>
+          <div class="card-footer">
+            <form class="input-group" (submit)="sendMessage($event)">
+              <button
+                class="btn btn-outline-white bg-white"
+                type="button"
+                disabled
+                aria-label="Adjuntar archivo no disponible"
+              >
+                <i class="ti ti-paperclip" aria-hidden="true"></i>
+              </button>
+              <input
+                class="form-control"
+                type="text"
+                maxlength="2000"
+                [placeholder]="guidedRegistrationActive() ? activeRegistrationPrompt() : mobileViewport() ? 'Escribe tu consulta…' : 'Escribe tu consulta sobre accesos…'"
+                [attr.aria-label]="guidedRegistrationActive() ? activeRegistrationPrompt() : 'Consulta para el asistente'"
+                [ngModel]="question()"
+                (ngModelChange)="updateQuestion($event)"
+                [readonly]="registrationActive() ? registration.captureUncertain() : applicationRegistrationActive() ? applicationRegistration.captureUncertain() : screenRegistrationActive() && screenRegistration.captureUncertain()"
+                #questionInput
+                (click)="rememberCaret($event)"
+                (keyup)="rememberCaret($event)"
+                (select)="rememberCaret($event)"
+                (blur)="rememberCaret($event)"
+                name="question"
+                autocomplete="off"
+              />
+              <button
+                class="btn btn-outline-white bg-white"
+                type="button"
+                disabled
+                aria-label="Entrada por micrófono no disponible"
+              >
+                <i class="ti ti-microphone" aria-hidden="true"></i>
+              </button>
+              <button
+                class="btn btn-primary"
+                type="submit"
+                [disabled]="sendingMessage() || registrationOpening() || registration.busy() || applicationRegistration.busy() || screenRegistration.busy() || screenSelectorLoading() || !question().trim() || (registrationActive() && registrationStep() === 'review') || (applicationRegistrationActive() && applicationRegistration.activeStep() === 'review') || (screenRegistrationActive() && screenCurrentStep() === 'REVIEW' && !screenEditingField())"
+                [attr.aria-label]="registrationActive() ? (registration.captureUncertain() ? 'Reintentar captura de compañía' : 'Capturar dato de compañía') : applicationRegistrationActive() ? (applicationRegistration.captureUncertain() ? 'Reintentar captura de aplicación' : 'Capturar dato de aplicación') : screenRegistrationActive() ? screenCurrentStep() === 'APPLICATION' ? 'Buscar aplicación' : 'Capturar dato de pantalla' : 'Enviar consulta'"
+              >
+                <i class="ti ti-send" aria-hidden="true"></i>
+              </button>
+            </form>
+            @if (companyRegistrationNotice()) {
+              <p class="text-muted mb-0 mt-2" role="status">{{ displayText(companyRegistrationNotice()!) }}</p>
+            }
+            @if (errorMessage()) {
+              <div class="alert alert-danger mb-0 mt-2" role="alert">{{ displayText(errorMessage()!) }}</div>
+            }
+          </div>
+        </div>
       </div>
     </section>
   </section>

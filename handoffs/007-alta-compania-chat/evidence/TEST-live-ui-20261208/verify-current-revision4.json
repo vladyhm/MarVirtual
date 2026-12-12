@@ -1,0 +1,76 @@
+{
+  "Mode": "Verify",
+  "Identity": "A-CHAT",
+  "Result": "PASS",
+  "ManifestPath": "handoffs/007-alta-compania-chat/evidence/TEST-live-ui-20261208/fixture-manifest.json",
+  "State": "LOADED",
+  "ExpectedNewCompanyCount": 0,
+  "FlowOwnershipChecked": true,
+  "RawDataSource": {
+    "RunId": "3963e288-3a36-4d54-af3a-fc176879ec39",
+    "Candidate": {
+      "Code": "S007_3963e2883a364d54af3afc176879ec39_NEW",
+      "Name": "SPEC007 3963e2883a364d54af3afc176879ec39 New company"
+    },
+    "Seeded": [
+      {
+        "Key": "CONTROL",
+        "Code": "S007_3963e2883a364d54af3afc176879ec39_CTRL",
+        "Name": "SPEC007 3963e2883a364d54af3afc176879ec39 CONTROL",
+        "IsActive": true
+      },
+      {
+        "Key": "DUP_CODE_ACTIVE",
+        "Code": "S007_3963e2883a364d54af3afc176879ec39_CA",
+        "Name": "SPEC007 3963e2883a364d54af3afc176879ec39 DUP_CODE_ACTIVE",
+        "IsActive": true
+      },
+      {
+        "Key": "DUP_CODE_INACTIVE",
+        "Code": "S007_3963e2883a364d54af3afc176879ec39_CI",
+        "Name": "SPEC007 3963e2883a364d54af3afc176879ec39 DUP_CODE_INACTIVE",
+        "IsActive": false
+      },
+      {
+        "Key": "DUP_NAME_ACTIVE",
+        "Code": "S007_3963e2883a364d54af3afc176879ec39_NA",
+        "Name": "SPEC007 3963e2883a364d54af3afc176879ec39 DUP_NAME_ACTIVE",
+        "IsActive": true
+      },
+      {
+        "Key": "DUP_NAME_INACTIVE",
+        "Code": "S007_3963e2883a364d54af3afc176879ec39_NI",
+        "Name": "SPEC007 3963e2883a364d54af3afc176879ec39 DUP_NAME_INACTIVE",
+        "IsActive": false
+      },
+      {
+        "Key": "LIMIT_49_99",
+        "Code": "S007_3963e2883a364d54af3afc176879ec39_49aaaaaaaaa",
+        "Name": "SPEC007 3963e2883a364d54af3afc176879ec39 99aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "IsActive": true
+      },
+      {
+        "Key": "LIMIT_50_100",
+        "Code": "S007_3963e2883a364d54af3afc176879ec39_50bbbbbbbbbb",
+        "Name": "SPEC007 3963e2883a364d54af3afc176879ec39 100bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "IsActive": true
+      }
+    ],
+    "Boundaries": {
+      "Code51": "S007_3963e2883a364d54af3afc176879ec39_51ccccccccccc",
+      "Name101": "SPEC007 3963e2883a364d54af3afc176879ec39 101ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "CodeLowerCase": "s007_3963e2883a364d54af3afc176879ec39_ca",
+      "NameUpperCase": "SPEC007 3963E2883A364D54AF3AFC176879EC39 DUP_NAME_ACTIVE",
+      "CodeWithSpaces": " S007_3963e2883a364d54af3afc176879ec39_CA ",
+      "NameWithSpaces": " SPEC007 3963e2883a364d54af3afc176879ec39 DUP_NAME_ACTIVE ",
+      "CodeUnaccented": "S007_3963e2883a364d54af3afc176879ec39_Mapa",
+      "CodeAccented": "S007_3963e2883a364d54af3afc176879ec39_Mápa",
+      "NameUnaccented": "SPEC007 3963e2883a364d54af3afc176879ec39 Mapa",
+      "NameAccented": "SPEC007 3963e2883a364d54af3afc176879ec39 Mápa",
+      "CodeSurrogatePair50": "S007_3963e2883a364d54af3afc176879ec39_Ssssssssss🚀",
+      "NameSurrogatePair100": "SPEC007 3963e2883a364d54af3afc176879ec39 Sssssssssssssssssssssssssssssssssssssssssssssssssssssssss🚀",
+      "Blank": "   "
+    }
+  },
+  "CredentialValuesEmitted": false
+}

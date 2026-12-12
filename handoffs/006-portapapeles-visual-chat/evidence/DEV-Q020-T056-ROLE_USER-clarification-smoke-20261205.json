@@ -1,0 +1,30 @@
+{
+  "capturedUtc": "2026-12-05T19:16:40.2109739+00:00",
+  "packageSha256": "C1686BA48AC7ADA1EA541D6C3D5778422D0D9F2A0657D8A5A788AE1CFF1FEEAC",
+  "direct": {
+    "httpStatus": 200,
+    "intent": "COMPANY_APPLICATION",
+    "agentCalls": "0",
+    "resultGroups": 1,
+    "resultItems": 2,
+    "pass": true
+  },
+  "clarification": {
+    "httpStatus": 200,
+    "intent": "ROLE_USER",
+    "presentation": "message",
+    "agentCalls": "1",
+    "agentAction": "reintentar",
+    "retry": "ACCEPTED",
+    "userRequested": false,
+    "applicationRequested": false,
+    "naturalNoMatchVisible": false,
+    "genericNoMatchVisible": false,
+    "resultGroups": 0,
+    "resultItems": 0,
+    "pass": false
+  },
+  "loginStatus": 200,
+  "logoutStatus": 200,
+  "result": "FAIL"
+}

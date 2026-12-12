@@ -1,0 +1,322 @@
+{
+  "spec": "SPEC006",
+  "testId": "TEST-006-099",
+  "candidateVersion": "fix34",
+  "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+  "sourceEvidence": "evidence/TESTER-Chat68-fix34-33cases-20261206.json",
+  "sourceEvidenceSha256": "71F7FDAFBD00A312D7BB4B898D174192485FF95FDAD1F27E49CF08A4591D36CD",
+  "preflight": "evidence/TESTER-Chat68-fix34-33cases-preflight-20261206.json",
+  "preflightSha256": "A83C0FC5FB74EAE08223C80C8809E38BD83467BA110C50A4E61F3BF65CACD2F5",
+  "runnerSha256": "D4587B462637A2AA133DD3C9E4948A437FFC23D4F0D3F5950F0F004C83381755",
+  "requestedCaseCount": 33,
+  "caseCount": 33,
+  "passCount": 33,
+  "failCount": 0,
+  "partialCount": 0,
+  "blockedCount": 0,
+  "cases": [
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "01"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "02"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "08"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "11"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "12"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "13"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "14"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "15"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "USER_PHONE",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "25"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "USER_EMAIL",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "26"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "34"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "35"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "36"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "37"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "38"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner relation expected set, filters, selections/no-send, setup calls and Foundry checks passed; aggregate contentStatus was PARTIAL because exactMatch was not set for this branch.",
+      "caseId": "40"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner relation expected set, filters, selections/no-send, setup calls and Foundry checks passed; aggregate contentStatus was PARTIAL because exactMatch was not set for this branch.",
+      "caseId": "41"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "APPLICATION_SCREEN",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "42"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "APPLICATION_SCREEN",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "43"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "SCREEN_ROLE",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "44"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "SCREEN_ROLE",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "45"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "SCREEN_ROLE",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "46"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "SCREEN_ROLE",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "47"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner relation expected set, filters, selections/no-send, setup calls and Foundry checks passed; aggregate contentStatus was PARTIAL because exactMatch was not set for this branch.",
+      "caseId": "48"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "49"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "53"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "54"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Q-011: two distinct selectable USER references; card/insertion email-only; opaque IDs preserved; replacement and no-send. Accessible-label shape excluded from acceptance.",
+      "caseId": "55"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "USER_VISIBLE_SCREENS",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "56"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner relation expected set, filters, selections/no-send, setup calls and Foundry checks passed; aggregate contentStatus was PARTIAL because exactMatch was not set for this branch.",
+      "caseId": "59"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner relation expected set, filters, selections/no-send, setup calls and Foundry checks passed; aggregate contentStatus was PARTIAL because exactMatch was not set for this branch.",
+      "caseId": "61"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "63"
+    },
+    {
+      "expectedFunctionalChecksPassed": true,
+      "status": "PASS",
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "basis": "Runner exact expected set/selection and Foundry checks passed.",
+      "caseId": "64"
+    }
+  ],
+  "excludedCase39": "Historically BLOCKED; not run despite numeric range",
+  "excludedCase09And10": "Already PASS focal fix34 TEST-006-097; not repeated",
+  "rawPersonalDataPersisted": false,
+  "sqlDmlFixtureMutation": false,
+  "globalQaPassed": false,
+  "specClosed": false
+}

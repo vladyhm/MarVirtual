@@ -1,0 +1,17 @@
+{
+  "dateLocal": "2026-12-06 America/Mexico_City",
+  "task": "SPEC006 caso50 fix30 deployment preflight",
+  "package": "SPEC006-case50-fix30-20261205.tar.gz",
+  "packageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "expectedSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "currentCandidate": "fix29",
+  "currentCandidateSha256": "64EBC61874CAE53812886443CDE352176C87E31D4DD65EB3B505D5CB5F253FC7",
+  "tcp15009": true,
+  "swaggerHttp": 200,
+  "tcp4200": true,
+  "runbookAvailable": false,
+  "sshBatchMode": "Permission denied (publickey,password,keyboard-interactive)",
+  "deployment": "NOT_SENT",
+  "smoke": "NOT_RUN",
+  "blocker": "Approved Mantarraya-Dev runbook is not present in this Windows workspace; SSH noninteractive identity cannot access Mac. Do not substitute direct Docker commands."
+}

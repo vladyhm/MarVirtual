@@ -1,0 +1,64 @@
+{
+  "task": "T019 / AC-010-05 — Route/Title y resumen; sin Confirm",
+  "observedAt": "2026-12-11T19:41:43.156Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "stage": "CANCEL",
+  "outcome": "PASS_FOCAL",
+  "openStatus": 200,
+  "selector": {
+    "noResults": null,
+    "ambiguous": null,
+    "unique": {
+      "resultCount": 2,
+      "exactMatchCount": 1
+    },
+    "noAutoSelect": null,
+    "labels": []
+  },
+  "invalid": {
+    "route201": {
+      "correctionMessage": true,
+      "captureCalls": 0,
+      "codeRetained": true
+    },
+    "title121": {
+      "correctionMessage": true,
+      "captureCalls": 0,
+      "codeRetained": true,
+      "routeRetained": true
+    }
+  },
+  "accepted": {
+    "code80": true,
+    "route200": true,
+    "title120": true,
+    "sortOrderOmitted": true,
+    "reviewSummary": true
+  },
+  "generalChatRequestsDuringCapture": 0,
+  "captureStatusCodes": [
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "testLengths": {
+    "code80": 80,
+    "route201": 201,
+    "route200": 200,
+    "title121": 121,
+    "title120": 120
+  },
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED",
+  "operationIdMatch": true,
+  "postcheck": "PASS_FOCAL",
+  "noConfirm": true,
+  "errorCode": null
+}

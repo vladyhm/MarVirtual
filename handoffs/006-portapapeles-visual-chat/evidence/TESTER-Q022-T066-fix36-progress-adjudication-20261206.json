@@ -1,0 +1,231 @@
+{
+  "id": "TEST-006-T066-progress-fix36",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "packageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "manifest": "sha256:ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+    "independentlyRehashed": true,
+    "angularHttp": 200,
+    "swaggerHttp": 200,
+    "anonymousProxyHttp": 401,
+    "qaLoginLogout": "200/200",
+    "isolatedEdge": true
+  },
+  "scope": {
+    "observations": 329,
+    "initialMatrix77": 77,
+    "globalDevice": 17,
+    "globalUserFollowup": 1,
+    "directedRelations": 221,
+    "focusedCases": 13,
+    "foundryRecognizedRoutes": 0,
+    "sqlDmlFixtureChanges": "none",
+    "piiStored": false
+  },
+  "globalCompany": {
+    "prompts": 17,
+    "observedType": "COMPANY",
+    "count": 5,
+    "markerVisible": true,
+    "foundry": 0,
+    "harnessExpectedIntent": "COMPANY_APPLICATION",
+    "testerVerdict": "PARTIAL",
+    "reason": "No exactMatch/member-set boolean in raw; harness intent mismatch is not accepted as product FAIL."
+  },
+  "globalAppScreenRole": {
+    "promptsEach": 17,
+    "harnessOutcome": "PASS marker/count/type and variant equivalence",
+    "testerVerdict": "PARTIAL",
+    "reason": "No exact-set comparison preserved."
+  },
+  "globalDevice": {
+    "prompts": 17,
+    "harnessOutcome": "PASS marker/count/type and variant equivalence",
+    "testerVerdict": "PARTIAL",
+    "reason": "No exact-set comparison preserved."
+  },
+  "globalUser": {
+    "prompts": 10,
+    "countEach": 60,
+    "observedType": "USER",
+    "foundry": 0,
+    "syntheticMarkerVisible": false,
+    "testerVerdict": "BLOCKED",
+    "reason": "Output not demonstrably confined to synthetic fixture; do not run 11-17 until safe baseline is aligned."
+  },
+  "relationshipRawPass": {
+    "operations": [
+      "COMPANY_APPLICATION/LTR",
+      "COMPANY_APPLICATION/RTL",
+      "APPLICATION_SCREEN/LTR",
+      "APPLICATION_SCREEN/RTL",
+      "SCREEN_ROLE/LTR",
+      "SCREEN_ROLE/RTL",
+      "ROLE_USER/RTL",
+      "APPLICATION_USER/RTL",
+      "USER_DEVICE/LTR"
+    ],
+    "promptsEach": 17,
+    "harnessOutcome": "PASS",
+    "testerVerdict": "PARTIAL",
+    "reason": "Raw preserves intent/type/count/marker/filter/Foundry and variant equivalence but not exact approved member set for every form."
+  },
+  "roleUserLtr": {
+    "prompts": 17,
+    "intent": "ROLE_USER",
+    "foundry": 0,
+    "countMatches": true,
+    "markerVisible": false,
+    "testerVerdict": "PARTIAL",
+    "reason": "Old marker is username-like; Q-011 requires email-only; exact association absent from raw."
+  },
+  "applicationUserLtr": {
+    "prompts": 17,
+    "intent": "APPLICATION_USER",
+    "foundry": 0,
+    "count": 2,
+    "markerVisible": false,
+    "testerVerdict": "PARTIAL",
+    "reason": "Old marker is username-like; Q-011 requires email-only; exact association absent from raw."
+  },
+  "userDeviceRtl": {
+    "prompts": 17,
+    "intent": "clarify",
+    "foundry": 0,
+    "count": 0,
+    "testerVerdict": "BLOCKED",
+    "reason": "Q023 limits USER_DEVICE to LTR whereas predecessor Q022 expected both directions; expected route/copy needs reconciliation."
+  },
+  "userVisibleScreensLtr": {
+    "prompts": 17,
+    "intent": "clarify",
+    "foundry": 0,
+    "count": 0,
+    "testerVerdict": "PARTIAL",
+    "reason": "Requires explicit user and application; raw lacks safe filter-preservation flags to tell expected clarification from missing-filter behavior."
+  },
+  "focused": {
+    "cases": 13,
+    "rawPass": 13,
+    "foundry": 0,
+    "ids": [
+      "EXACT-NO-MATCH",
+      "UNSUPPORTED-RELATION",
+      "FOLLOWUP-ROLE-USER-SEED",
+      "FOLLOWUP-BARE-ROLES",
+      "EXPLICIT-FILTER-BASELINE-APP-A",
+      "EXPLICIT-FILTER-CONTEXT-APP-B",
+      "EXPLICIT-FILTER-OVERRIDES-APP-B",
+      "GLOBAL-APPLICATION-BASELINE",
+      "BADGE-SEED-LIST",
+      "GLOBAL-AFTER-BADGE"
+    ],
+    "priorFocusedIds": [
+      "FILTER-ROLE-USER-APP",
+      "HOMONYM-USER-CLARIFICATION",
+      "MISSING-ANCHOR"
+    ]
+  },
+  "notExecuted": {
+    "globalUserForms": [
+      "GLOBAL-USER-11",
+      "GLOBAL-USER-12",
+      "GLOBAL-USER-13",
+      "GLOBAL-USER-14",
+      "GLOBAL-USER-15",
+      "GLOBAL-USER-16",
+      "GLOBAL-USER-17"
+    ],
+    "reason": "Global USER query returned count 60 without the synthetic marker; not safe to claim synthetic-only expected or continue.",
+    "otherCases": "None omitted from the 13 directed operation × 17 form matrix; exact set adjudication remains incomplete."
+  },
+  "sources": [
+    {
+      "file": "evidence/TESTER-Q022-fix36-full-20261206.json",
+      "sha256": "0FF00164484ACDF96EAAEF3F1823D9153B6B861BC913E245473AF3F450735EA5"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-user10-20261206.json",
+      "sha256": "CC87D59A294B470DA5575BC655061071C5732F8D240D25A8BA3D355A81D62164"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-global-device-20261206.json",
+      "sha256": "85DEA86F7DA982E34AE6CBAE2714D95227E97E4B92EED37A0D43AD0D6E4A602E"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-company-application-ltr-20261206.json",
+      "sha256": "994D4816052938E1BBC3BD51B8C2F32AC4F1B2BA752D8942FBE0E73EEBC80EB9"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-company-application-rtl-20261206.json",
+      "sha256": "07F7436EB5A054363165AE0500EDFD9BA8568D17FA34A78172926897C9521821"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-application-screen-ltr-20261206.json",
+      "sha256": "1D6DFE909E0BF4CBCE73EFEA8120F15D664EB35616DD7FF0001B8279C5359B6A"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-application-screen-rtl-20261206.json",
+      "sha256": "4CD7B5D71A69307066E4DB86C5A6143D1FB18333742CE5B3483C425E3B133E70"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-screen-role-ltr-20261206.json",
+      "sha256": "160DA40B21DBD01D924A596C1E447285A40FA78BA8528399FCDA1499E0EEF7AA"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-screen-role-rtl-20261206.json",
+      "sha256": "A365ADFD2CC8AC3DCC000CE07C667480EF96134C95DEFE00472977B81229F2C6"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-role-user-ltr-20261206.json",
+      "sha256": "89BDA74E11DEB59F4207AC8C1BF52EBBC7D80FCCC7EF1A976B7BD17F95C8DB43"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-role-user-rtl-20261206.json",
+      "sha256": "712AB7B84FB6F9EED8EA18136A84665346DB4C4742C54EB49FA7ECE0100C2198"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-application-user-ltr-20261206.json",
+      "sha256": "7882C3AFBFCB2220CB7F589072DE5A90E9DDAF4A01EDBADB5C1474B4EA3AF983"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-application-user-rtl-20261206.json",
+      "sha256": "153FED4C8CF00B778E556DA7D96B023D0C4AE69C14D22361F722C87CB4043F28"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-user-device-ltr-20261206.json",
+      "sha256": "F266B577354412E4FAA33EC21ADC5CEF5E28A3B4870FBF8F7C0CE21F11380A96"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-user-device-rtl-20261206.json",
+      "sha256": "5AF6B77A74EAEF54984223FE7AE99225047E1EDD2FE8DEBFB4F9E6F2C7EDFDE3"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-rel-user-visible-screens-ltr-20261206.json",
+      "sha256": "F7320DC6CE28C04FBAF3243EE2F879C667295FD5AEF0DB341A7A784A083D5339"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-focused-20261206.json",
+      "sha256": "694D06BF4417B54470B77D7CFA2C8AB5556C0951FC6494251AE93AC03ED8E7C1"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-focused-continuation-20261206.json",
+      "sha256": "C082FD2EB3419A781068F228663112A61C639EEFAC0315755E36EB9B0139D6F9"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-runner-verified-cleanup-20261206.mjs",
+      "sha256": "A8029F7449B5F272812405E527408A3424512DB88678B391982B02D53E26C5C9"
+    },
+    {
+      "file": "evidence/TESTER-Q022-fix36-focused-continuation-20261206.mjs",
+      "sha256": "E3613350B301177114F4C843CD0F9EA863940AC9722D04FCB72E2E54E418A2E3"
+    }
+  ],
+  "limits": [
+    "329 observations are not a complete T066 PASS.",
+    "No raw prompts, result rows, emails, identifiers or tokens were persisted.",
+    "EBUSY cleanup was handled without deleting an in-use profile.",
+    "PASS at harness level is not upgraded to exact-set PASS absent captured comparator."
+  ]
+}

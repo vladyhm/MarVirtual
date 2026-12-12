@@ -1,0 +1,12 @@
+{
+  "RecordedAt": "2026-12-08T01:09:43.6969520-06:00",
+  "TimeZone": "America/Mexico_City",
+  "SourceSha256": "B0A323D4ED1D87BAE89DAFB88AFE26A9CBF66A06D685E701904C8BA4C3767C5F",
+  "SelfTest": "PASS",
+  "SelfTestToolChunk": "0ab756",
+  "ParseErrors": 0,
+  "PreparationOnly": true,
+  "SecretRead": false,
+  "SqlOpened": false,
+  "ApiCalled": false
+}

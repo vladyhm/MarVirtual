@@ -1,0 +1,52 @@
+{
+  "stage": "before-cancel-code",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [
+    {
+      "operation": "plus-command",
+      "chatStatus": 200,
+      "viewStatus": 200,
+      "exactCommandPosts": 1
+    },
+    {
+      "operation": "capture-name",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "initialChatEmpty": true,
+    "nameStep": {
+      "timeline": [
+        true,
+        false
+      ],
+      "successAlert": true,
+      "dangerAlert": false,
+      "chatScroll": {
+        "scrollTop": 0,
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "atBottom": true
+      },
+      "entitiesVisible": true
+    },
+    "mobile": {
+      "viewportWidth": 390,
+      "pageScrollWidth": 390,
+      "chatScroll": {
+        "scrollTop": 0,
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "atBottom": true
+      },
+      "timelineCenters": [
+        194,
+        72
+      ]
+    }
+  }
+}

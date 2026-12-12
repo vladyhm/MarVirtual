@@ -1,0 +1,295 @@
+{
+  "Spec": "007",
+  "Producer": "Developer",
+  "Mode": "SECURITY_FOCAL_JWT_LOCALDB",
+  "RecordedAt": "2026-12-07T23:33:25.9483834-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_f4d1e0ef3bd548f0884e7f24d08f2065",
+  "DatabaseDropped": true,
+  "MigrationSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "ApiAssemblySha256": "247B188E046283284839692CF2114B3DE0D042E9D77EE1F0164560C8E7537E2A",
+  "Cases": [
+    {
+      "Id": "S001-AC14-REVOKE-CHAT-AFTER-READY-SAME-JWT",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S002-AC14-EXPIRED-INVALID-AND-INCOMPLETE-SESSION",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S003-AC20-BEGIN-PAYLOAD-APPLICATIONS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S004-AC20-CONFIRM-PAYLOAD-APPLICATIONS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S003-AC20-BEGIN-PAYLOAD-USERS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S004-AC20-CONFIRM-PAYLOAD-USERS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S003-AC20-BEGIN-PAYLOAD-ROLES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S004-AC20-CONFIRM-PAYLOAD-ROLES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S003-AC20-BEGIN-PAYLOAD-PERMISSIONS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S004-AC20-CONFIRM-PAYLOAD-PERMISSIONS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S005-AC20-INSTRUCTION-CONTEXT-CANNOT-CONFIRM",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S006-AC24-SP-NOT-AVAILABLE-FAILS-CLOSED",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S007-AC24-DESTINATION-NOT-AVAILABLE-FAILS-CLOSED",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "S008-AC24-VALID-JWT-WITHOUT-SQL-CHAT-PERMISSION",
+      "Status": "PASS",
+      "Error": null
+    }
+  ],
+  "Observations": {
+    "Http": [
+      {
+        "Id": "S001-ready",
+        "Status": 200,
+        "Expected": 200,
+        "Code": "C_b5ebf76b2fa84931bb5708d832f3b47e",
+        "ExpectedCode": null
+      },
+      {
+        "Id": "S001-revoked",
+        "Status": 403,
+        "Expected": 403,
+        "Code": "CHAT_ACCESS_DENIED",
+        "ExpectedCode": "CHAT_ACCESS_DENIED"
+      },
+      {
+        "Id": "S002-expired",
+        "Status": 401,
+        "Expected": 401,
+        "Code": null,
+        "ExpectedCode": null
+      },
+      {
+        "Id": "S002-signature",
+        "Status": 401,
+        "Expected": 401,
+        "Code": null,
+        "ExpectedCode": null
+      },
+      {
+        "Id": "S002-incomplete",
+        "Status": 401,
+        "Expected": 401,
+        "Code": "INVALID_SESSION",
+        "ExpectedCode": "INVALID_SESSION"
+      },
+      {
+        "Id": "S003-applications",
+        "Status": 400,
+        "Expected": 400,
+        "Code": "INVALID_REQUEST",
+        "ExpectedCode": "INVALID_REQUEST"
+      },
+      {
+        "Id": "S004-applications",
+        "Status": 400,
+        "Expected": 400,
+        "Code": "INVALID_REQUEST",
+        "ExpectedCode": "INVALID_REQUEST"
+      },
+      {
+        "Id": "S003-users",
+        "Status": 400,
+        "Expected": 400,
+        "Code": "INVALID_REQUEST",
+        "ExpectedCode": "INVALID_REQUEST"
+      },
+      {
+        "Id": "S004-users",
+        "Status": 400,
+        "Expected": 400,
+        "Code": "INVALID_REQUEST",
+        "ExpectedCode": "INVALID_REQUEST"
+      },
+      {
+        "Id": "S003-roles",
+        "Status": 400,
+        "Expected": 400,
+        "Code": "INVALID_REQUEST",
+        "ExpectedCode": "INVALID_REQUEST"
+      },
+      {
+        "Id": "S004-roles",
+        "Status": 400,
+        "Expected": 400,
+        "Code": "INVALID_REQUEST",
+        "ExpectedCode": "INVALID_REQUEST"
+      },
+      {
+        "Id": "S003-permissions",
+        "Status": 400,
+        "Expected": 400,
+        "Code": "INVALID_REQUEST",
+        "ExpectedCode": "INVALID_REQUEST"
+      },
+      {
+        "Id": "S004-permissions",
+        "Status": 400,
+        "Expected": 400,
+        "Code": "INVALID_REQUEST",
+        "ExpectedCode": "INVALID_REQUEST"
+      },
+      {
+        "Id": "S005-instruction",
+        "Status": 200,
+        "Expected": 200,
+        "Code": null,
+        "ExpectedCode": null
+      },
+      {
+        "Id": "S006",
+        "Status": 503,
+        "Expected": 503,
+        "Code": "PERSISTENCE_UNAVAILABLE",
+        "ExpectedCode": "PERSISTENCE_UNAVAILABLE"
+      },
+      {
+        "Id": "S007",
+        "Status": 503,
+        "Expected": 503,
+        "Code": "PERSISTENCE_UNAVAILABLE",
+        "ExpectedCode": "PERSISTENCE_UNAVAILABLE"
+      },
+      {
+        "Id": "S008",
+        "Status": 403,
+        "Expected": 403,
+        "Code": "CHAT_ACCESS_DENIED",
+        "ExpectedCode": "CHAT_ACCESS_DENIED"
+      }
+    ],
+    "S001": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S002": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S003-applications": {
+      "OperationCountUnchanged": true,
+      "Companies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true
+    },
+    "S004-applications": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S003-users": {
+      "OperationCountUnchanged": true,
+      "Companies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true
+    },
+    "S004-users": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S003-roles": {
+      "OperationCountUnchanged": true,
+      "Companies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true
+    },
+    "S004-roles": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S003-permissions": {
+      "OperationCountUnchanged": true,
+      "Companies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true
+    },
+    "S004-permissions": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S005": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S006": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S007": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "S008": {
+      "MatchingCompanies": 0,
+      "CompanyApplications": 0,
+      "UsersApplicationsRolesAndPermissionsUnchanged": true,
+      "OperationState": "READY"
+    },
+    "TokensOrKeysEmitted": false,
+    "CompanyApplicationsFinal": 0,
+    "CompaniesFinal": 0,
+    "UsersApplicationsRolesAndPermissionsUnchanged": true
+  },
+  "Limitation": "Real HTTP/controller/repository/SQL in own LocalDB; JWT signed with ephemeral in-memory test key, real JwtBearer validation and product authorization policy. No login/Google/SECRET/shared DEV/browser/production validation."
+}

@@ -1,0 +1,32 @@
+{
+  "task": "T013 r16 visual: one synthetic + command, open/view, Name capture, Cancel; no Code/Save",
+  "observedAt": "2026-12-09T21:31:12.785Z",
+  "environment": "Angular localhost:4200 + Mantarraya DEV proxy; observed in DEV, OCI image identity not attributed",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [
+    {
+      "operation": "open",
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 404,
+      "correlationId": null
+    }
+  ],
+  "measurements": {},
+  "focus": [],
+  "scroll": {},
+  "effects": {
+    "companyOpen": 0,
+    "companyView": 0,
+    "companyNameCapture": 0,
+    "cancel": 0,
+    "codeCapture": 0,
+    "confirm": 0
+  },
+  "stoppedAt": null,
+  "cleanup": "runLocalQaCase closes only this QA browser context in finally"
+}

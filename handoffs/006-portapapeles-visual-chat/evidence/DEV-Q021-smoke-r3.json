@@ -1,0 +1,40 @@
+{
+  "CandidateSha256": "443DD82849F458EFFED0A5D69530042B208943BAC15422022A12D8FEB443DEC0",
+  "Layer": "Angular proxy → Mantarraya DEV → SQL DEV",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Cases": [
+    {
+      "Case": "companies-global",
+      "Result": "PASS",
+      "AnswerSha256": "20CAC543CA886545A33D984EAC54E9DCFD8141ECFF6CD7667D0C71D590879D4D",
+      "Intent": "COMPANY_APPLICATION",
+      "Status": 200,
+      "ExpectedAgentCalls": "0",
+      "ExpectedMarkerVisible": true,
+      "AgentCalls": "0"
+    },
+    {
+      "Case": "applications-global",
+      "Result": "PASS",
+      "AnswerSha256": "C249C22B394C97CB07C2FCA255D297B2E2730AF10DDC75CAA8CC3ACB7E8F4F04",
+      "Intent": "COMPANY_APPLICATION",
+      "Status": 200,
+      "ExpectedAgentCalls": "0",
+      "ExpectedMarkerVisible": true,
+      "AgentCalls": "0"
+    },
+    {
+      "Case": "applications-by-company",
+      "Result": "PASS",
+      "AnswerSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F",
+      "Intent": "COMPANY_APPLICATION",
+      "Status": 200,
+      "ExpectedAgentCalls": "0",
+      "ExpectedMarkerVisible": true,
+      "AgentCalls": "0"
+    }
+  ],
+  "Result": "PASS_SMOKE_ONLY",
+  "FinishedUtc": "2026-12-04T02:05:28.0277990+00:00"
+}

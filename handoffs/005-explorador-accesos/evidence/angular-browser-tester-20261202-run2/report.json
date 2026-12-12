@@ -1,0 +1,151 @@
+{
+  "spec": "005",
+  "runAt": "2026-12-02 16:32:37 -06:00",
+  "role": "Tester",
+  "browser": "Chrome/158.0.8127.38",
+  "url": "http://127.0.0.1:56561/administracion-accesos",
+  "profile": "temporal, aislado, eliminado al terminar",
+  "buildCommand": "npm run build -- --configuration spec005-harness",
+  "runnerCommand": "pwsh -NoProfile -File specs/005-explorador-accesos/tests/Run-Spec005AngularBrowserTests.ps1",
+  "assetsSha256": {
+    "main.js": "B1C4B112C67BD48526AAD016C8EC4E89B4A865FCCA75572DED1C92710A866EC4",
+    "index.html": "F9040A98B5F5F76DA0286930F9210F47F82F37E3B149842479E82BE5AEF142B8",
+    "styles.css": "C5F62BFA26EE6117CE4A4E58CAF80254A1635491B8A7F5F37AF722C5C93667CB"
+  },
+  "cases": [
+    {
+      "case": "T005-33",
+      "question": "Dame la descripción del ROL User en EL FARO",
+      "result": "PASS",
+      "expectedFragments": [
+        "Descripción del rol User en ELFARO",
+        "ELFARO",
+        "User — Descripción sintética del rol público."
+      ],
+      "missingFragments": [],
+      "unexpectedFragments": [],
+      "observed": "Descripción del rol User en ELFARO\nELFARO\n• User — Descripción sintética del rol público.",
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-run2\\T005-33.png",
+      "screenshotSha256": "3DBF2AAE1F13B14F8B6AA2B48A16D1E2D60828E0CA014B690816076A776400F2"
+    },
+    {
+      "case": "T005-32",
+      "question": "Dame la descripción del ROL User",
+      "result": "PASS",
+      "expectedFragments": [
+        "Descripción del rol User",
+        "SPEC005PQA_APP_A",
+        "User — Descripción sintética del rol público."
+      ],
+      "missingFragments": [],
+      "unexpectedFragments": [],
+      "observed": "Descripción del rol User\nSPEC005PQA_APP_A\n• User — Descripción sintética del rol público.",
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-run2\\T005-32.png",
+      "screenshotSha256": "8CF90667750D362DD723C71EAFC3D6B04DD38F7BB9EFE676BEBCFD11B82E5898"
+    },
+    {
+      "case": "T028-desktop",
+      "result": "CAPTURED",
+      "observed": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "clientWidth": 1425,
+          "scrollWidth": 1425
+        },
+        "diagram": {
+          "clientWidth": 1251,
+          "scrollWidth": 1251
+        },
+        "title": {
+          "selector": ".section-title",
+          "color": "rgb(75, 85, 99)",
+          "fontFamily": "\"Instrument Sans\", Inter, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "relation": {
+          "selector": ".relation-chip",
+          "color": "rgb(30, 64, 175)",
+          "fontFamily": "\"Instrument Sans\", Inter, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "entityTitle": {
+          "selector": ".entity-copy h3",
+          "color": "rgb(26, 27, 34)",
+          "fontFamily": "\"Wix Madefor Display\", Inter, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "600",
+          "lineHeight": "22px"
+        },
+        "entityDetail": {
+          "selector": ".entity-copy p",
+          "color": "rgb(75, 85, 99)",
+          "fontFamily": "\"Instrument Sans\", Inter, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "instrumentSansLoaded": false,
+        "wixMadeforLoaded": false
+      },
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-run2\\T028-desktop.png",
+      "screenshotSha256": "6D56A6BDDC6EF45FE42EC1E1BAA1509A840AF17EFBE3A3EBC6368389482C5AAC"
+    },
+    {
+      "case": "T028-narrow",
+      "result": "CAPTURED",
+      "observed": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 375,
+          "scrollWidth": 375
+        },
+        "diagram": {
+          "clientWidth": 317,
+          "scrollWidth": 920
+        },
+        "title": {
+          "selector": ".section-title",
+          "color": "rgb(75, 85, 99)",
+          "fontFamily": "\"Instrument Sans\", Inter, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "relation": {
+          "selector": ".relation-chip",
+          "color": "rgb(30, 64, 175)",
+          "fontFamily": "\"Instrument Sans\", Inter, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "entityTitle": {
+          "selector": ".entity-copy h3",
+          "color": "rgb(26, 27, 34)",
+          "fontFamily": "\"Wix Madefor Display\", Inter, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "600",
+          "lineHeight": "22px"
+        },
+        "entityDetail": {
+          "selector": ".entity-copy p",
+          "color": "rgb(75, 85, 99)",
+          "fontFamily": "\"Instrument Sans\", Inter, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "instrumentSansLoaded": false,
+        "wixMadeforLoaded": false
+      },
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-run2\\T028-narrow.png",
+      "screenshotSha256": "C6F9BD64064ADE9744F6EEDFF30C4F0734EF35B84E0450C139AD0164193B2BB9"
+    }
+  ]
+}

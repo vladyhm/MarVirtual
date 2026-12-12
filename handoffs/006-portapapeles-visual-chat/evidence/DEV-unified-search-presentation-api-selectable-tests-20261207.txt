@@ -1,0 +1,12 @@
+PASS SPEC006 homonym clarification provides email-only selectable user references
+PASS SPEC006 catalog returns selectable application references
+PASS SPEC006 global user catalog keeps selectable references email-only
+PASS SPEC006 role-user grouping header and role rows remain independently selectable
+PASS SPEC006 screen-role inverse results keep both role header and screen item selectable
+PASS SPEC006 catalog serializes and reopens selectable metadata
+PASS SPEC006 Q021 general catalogs project all six typed selectable entities
+PASS SPEC006 Q023 groups enabled users by application with selectable typed references
+PASS SPEC006 Chat68 failed queries preserve context, app filters and selectable homonyms
+PASS SPEC006 Q023 relation rows emit typed ephemeral selectable references from structured fields
+
+10 test(s) passed.

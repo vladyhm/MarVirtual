@@ -1,0 +1,63 @@
+{
+  "test": "TEST-006-132",
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "candidate": {
+    "fix": "fix42",
+    "packageSha256": "5D5D16C6F65D7FE666CD24409E082EB478A521E3997A4DBAD6DE75CDDDFF4E35",
+    "imageTag": "mantarraya-dev:rel-5d5d16c6f65d7fe666cd24409e082eb478a521e3997a4dbad6de75cdddff4e35",
+    "manifestSha256": "5ae7c72a5ff7049622d0065fc9e2afd05fe444e6c518eeb49fd629295255fbc9",
+    "controllerSha256": "E9C14DA2C846908C3182204AA80E2AB5FEC074952D5D292A3A2B41BC330BFE1A",
+    "activePullTarSha256": "711B537E07D1F77A79FDDD17B63F3E09769B6D56CDDB7D9C658581D5E15FBF6F",
+    "candidateSourceFiles": 127,
+    "activeSourceFiles": 127,
+    "matchingSourceFiles": 127,
+    "sourceDifferences": 0
+  },
+  "preflight": {
+    "angularDevAvailable": true,
+    "newConversation": true,
+    "runbookSwaggerAvailable": true,
+    "packageHashVerified": true,
+    "activeSourceMatchesCandidate": true,
+    "networkRecordingBeforeSubmission": true,
+    "networkFilter": "chat endpoint only",
+    "priorRequestsCleared": true
+  },
+  "preparation": {
+    "exactApprovedPreparationSentCount": 1,
+    "expectedSyntheticUserVisible": true,
+    "unexpectedAdditionalUserOptionVisible": true,
+    "userOptionsCount": 2,
+    "ambiguous": true,
+    "revannchaFilterVisible": false,
+    "httpStatus": 200,
+    "xFaroAgentCalls": 0,
+    "chatPostCount": 1,
+    "totalFetchXhrCount": 2,
+    "retries": 0
+  },
+  "followUp": {
+    "expectedUserSelected": false,
+    "delgadoRequestCount": 0,
+    "result": "BLOCKED_PRECONDITION"
+  },
+  "verdict": "FAIL_PREPARATION_BLOCKED_FOLLOW_UP",
+  "limitations": [
+    "La preparación devolvió opción USER adicional ajena al conjunto sintético esperado; el contexto REVANNCHA no fue visible/confirmable.",
+    "No se seleccionó ninguna opción ni se envió Delgado.",
+    "El cuerpo, datos de la opción adicional, nombres/correos, IDs, tokens y credenciales no se conservaron."
+  ],
+  "scope": {
+    "case03Reopened": false,
+    "sqlOrDmlUsed": false,
+    "fixturesChanged": false,
+    "productChanged": false,
+    "foundryOrPinChanged": false,
+    "productionTouched": false,
+    "otherCasesRun": false
+  },
+  "qaGlobal": "NO",
+  "readyToClose": "NO",
+  "date": "2026-12-06 America/Mexico_City"
+}

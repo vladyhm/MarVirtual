@@ -1,0 +1,102 @@
+{
+  "startedAt": "2026-12-04T19:58:18.401Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix04→MarVirtualDb_Dev",
+  "candidatePackageSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 68,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; Verify read-only before/after",
+  "candidatePackageSha256Observed": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+  "fixtureVerifyBefore": {
+    "exitCode": 0,
+    "pass": true,
+    "summary": null
+  },
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "18",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "intent": "APPLICATION_USER",
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "expectedCount": 15,
+      "actualCount": 15,
+      "matchedExpectedCount": 0,
+      "exactMatch": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL"
+    },
+    {
+      "caseId": "20",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "intent": "ROLE_DESCRIPTION",
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "expectedCount": 3,
+      "actualCount": 3,
+      "matchedExpectedCount": 3,
+      "exactMatch": true,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS"
+    },
+    {
+      "caseId": "21",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "intent": "ROLE_DESCRIPTION",
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "expectedCount": 4,
+      "actualCount": 4,
+      "matchedExpectedCount": 4,
+      "exactMatch": true,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS"
+    },
+    {
+      "caseId": "22",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "intent": "ROLE_DESCRIPTION",
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "expectedCount": 4,
+      "actualCount": 4,
+      "matchedExpectedCount": 4,
+      "exactMatch": true,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS"
+    },
+    {
+      "caseId": "65",
+      "candidateSha256": "90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA",
+      "intent": "APPLICATION_USER",
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "expectedCount": 15,
+      "actualCount": 15,
+      "matchedExpectedCount": 0,
+      "exactMatch": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL"
+    }
+  ],
+  "completedCases": 5,
+  "casesWithHttp200": 5,
+  "transportErrors": [],
+  "fixtureVerifyAfter": {
+    "exitCode": 0,
+    "pass": true,
+    "summary": null
+  },
+  "result": "RUN_PARTIAL_OR_FAILED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-04T19:58:47.309Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

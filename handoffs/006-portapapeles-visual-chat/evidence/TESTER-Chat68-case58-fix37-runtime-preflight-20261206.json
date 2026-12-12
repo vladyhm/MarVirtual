@@ -1,0 +1,26 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-case58-fix37-runtime-preflight",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidatePackageSha256": "39D7420A5E18581E61B6D8DD7E734A7C944F8E59F04E1D2722FBC2BBB60C6B88",
+  "candidateManifest": "sha256:b970a1881ad1e5f19d4c188520e0e2c5904499e42f570b9ae331a9d31bc5a04e",
+  "runbookEstadoSwagger": 200,
+  "runbookTraer": "PASS_READ_ONLY",
+  "activeSourceArchiveSha256": "8BDCAFD88DA47E2A86AC6DDD4B89DAE7338273D1AFF5271EBE92108D34C84A14",
+  "candidateArchiveSha256": "39D7420A5E18581E61B6D8DD7E734A7C944F8E59F04E1D2722FBC2BBB60C6B88",
+  "activeRuntimeSourceFiles": 127,
+  "candidateSourceFiles": 127,
+  "matchingSourceFiles": 127,
+  "differentSourceFiles": 0,
+  "candidateSourceMatchesActive": true,
+  "candidateTag": "mantarraya-dev:rel-39d7420a5e18581e61b6d8dd7e734a7c944f8e59f04e1d2722fbc2bbb60c6b88",
+  "piiOrSecretsPersisted": false,
+  "sourceEvidenceSha256": {
+    "TESTER-Chat68-case58-fix37-angular-run-20261206.json": "8ABEDD7924A2CAD269DD9917989D53822BBEE50546F16D85BDDB4C9D44693233",
+    "TESTER-Chat68-case58-fix37-angular-20261206.mjs": "57B50FEEFAD6D9DA9A5648486FA1B09555F4184436D69D58868BF23D481BE019",
+    "TESTER-Chat68-case58-fix37-angular-initial-preflight-block-20261206.json": "52647777E040A3A0706E11B25606D07B92A79323AB0F9BFE17B093BAB63DD650",
+    "DEV-Chat68-case58-fix37-api-smoke-20261206.json": "B2871302032483C69C102E93B8349F32004DCAECBFDF6B4E16810D6B535C78CB",
+    "DEV-Chat68-case58-fix37-development-20261206.json": "2E4DA926939EF075931CA87FB0B470CC7C0E32B2CD59DC5DB5D39C99F0E7EF94"
+  }
+}

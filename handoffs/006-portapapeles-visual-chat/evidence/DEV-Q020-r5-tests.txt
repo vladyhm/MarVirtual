@@ -1,0 +1,20 @@
+PASS SPEC006 Q020 identity diagnostic exposes only allowlisted code in authorized context
+PASS SPEC006 Q020 typed client DI resolves and invokes with registered application credential
+PASS SPEC006 Q020 malformed outer response shapes fail closed
+PASS SPEC006 Q020 invocation counter requires authorized chat context marker
+PASS SPEC006 Q020 identity unavailable makes zero provider calls
+PASS SPEC005 Q020 Responses Entra pins agent v4 without model key
+PASS SPEC006 Q020 clarification preserves agent text
+PASS SPEC006 Q020 out of scope preserves agent text
+PASS SPEC006 Q020 rejects unknown action
+PASS SPEC006 Q020 rejects empty retry
+PASS SPEC006 Q020 rejects missing message
+PASS SPEC006 Q020 rejects markup message
+PASS SPEC006 Q020 rejects oversized message
+PASS SPEC006 Q020 rejects direct-model old schema
+PASS SPEC006 Q020 rejects duplicate contract property
+PASS SPEC005 Q020 rate limit controlled with one call
+PASS SPEC006 Q020 forbidden controlled with one call
+PASS SPEC006 Q020 server failure controlled with one call
+
+18 test(s) passed.

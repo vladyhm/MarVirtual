@@ -1,0 +1,315 @@
+{
+  "Spec": "SPEC006",
+  "Block": "Q023",
+  "Task": "T072",
+  "CandidateSha256": "9176F6556871AF57658562AB742283EDF017ED57088CBA7A4C6FA61ADF1E3448",
+  "Layer": "Mantarraya DEV API → MarVirtualDb_Dev; fixture sintético verificado read-only",
+  "StartedUtc": "2026-12-04T14:43:19.7627136+00:00",
+  "LoginStatus": 200,
+  "SwaggerStatus": 200,
+  "Cases": [
+    {
+      "caseId": "Q023-01",
+      "httpStatus": 200,
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": false,
+      "expectedExplanationVisible": null,
+      "answerSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-02",
+      "httpStatus": 200,
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "868F8CEAAEC94406F3B9D8B2D6E9A7A7462B9D15C1F792515D33CAB3CDB7D921",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-03",
+      "httpStatus": 200,
+      "intent": "APPLICATION_SCREEN",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "6117AEE3938E274561102C078252E15161A641488275CAB8EE6677999717531D",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-04",
+      "httpStatus": 200,
+      "intent": "APPLICATION_SCREEN",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "318004052897CA7D80A8826AE151211522B0CC3C70F03C71B2BFB24D8C2A83EB",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-05",
+      "httpStatus": 200,
+      "intent": "APPLICATION_ROLE",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "08A42066FE1F1D273357EBE32F50D813D4C115AFD7AB57D4AC68B3A7DE4362AD",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-06",
+      "httpStatus": 200,
+      "intent": "out_of_scope",
+      "foundryCalls": "1",
+      "expectedMarkerVisible": false,
+      "expectedExplanationVisible": null,
+      "answerSha256": "AB47972123FC7B38EEAB954B4CF0C2BBB9EBEBAD3A9A1E9F44F20E6FE138AD42",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-07",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": false,
+      "expectedExplanationVisible": null,
+      "answerSha256": "09E20A49F3FD8D883BBD5A91E04E34712FC17C7E5E784D9C2356BE310ECFCE4F",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-08",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "1",
+      "expectedMarkerVisible": false,
+      "expectedExplanationVisible": null,
+      "answerSha256": "79F600B734309C7E1D8E02F7DDA0EAF4494148FC2792E6D34AEF0AB8D14E2AEA",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-09",
+      "httpStatus": 200,
+      "intent": "SCREEN_ROLE",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "B8F6362415D547CACCC1A20ACF40852EF5B09A5E4D4BC21EDC381F758C9DD410",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-10",
+      "httpStatus": 200,
+      "intent": "SCREEN_ROLE",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "8A54B19AD00798670443B9AD033D016538F2D3CF6A19D1A503A1100E755B78E9",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-11",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": false,
+      "expectedExplanationVisible": null,
+      "answerSha256": "C980CC53728D49CF477D49DA5F0ADE3B1D8131C71AAA4CBB73119F9A7EE5FD01",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-12",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "E2D070D5F0604FBC6C4C596194D2722B3F8D29692AD6ACAD9EEEB247A7B287F4",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-13",
+      "httpStatus": 200,
+      "intent": "USER_DEVICE",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "4F543623B9560672BAEF8F02DD6440A4317F5E0876EF394EC68667B7FD114105",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-14",
+      "httpStatus": 200,
+      "intent": "COMPANY_SCREEN",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "2BFB0537493298737A5216100FEDBCBC6EF9DD3016C98B5264C3A1A013F471AA",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-15",
+      "httpStatus": 200,
+      "intent": "COMPANY_SCREEN",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "12482177A1E7634BDF5F065C054042F71621B3AADD4E035ECC55AFC6E2FB2D03",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-16",
+      "httpStatus": 200,
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": false,
+      "expectedExplanationVisible": null,
+      "answerSha256": "3C994072DDAC0385D87DC703D4FD0F9CB2A23EEDDA38F705BE3CF1BBA5075EA3",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-17",
+      "httpStatus": 200,
+      "intent": "COMPANY_ROLE",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "1666E7DE6BB393FF44209CBB2357390177FC9AF2330E1BCC52F876DC36F523F3",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-18",
+      "httpStatus": 200,
+      "intent": "USER_VISIBLE_SCREENS",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisible": null,
+      "answerSha256": "88C041C09C08E0F85236F1653E9AE922AD1C9CCA6D2DB5C18702E74D36348B5C",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-19",
+      "httpStatus": 200,
+      "intent": "USER_VISIBLE_SCREENS",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": false,
+      "expectedExplanationVisible": null,
+      "answerSha256": "49A5D8975C5F50E97F0AC87B26CF22CD2334977A8174DA7F31721BC35BB71739",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-20",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "7DF75172349C355243FFC716CF93056DD02FEF9A4E6F7708F08ECF9E962AA224",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-21",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "7DF75172349C355243FFC716CF93056DD02FEF9A4E6F7708F08ECF9E962AA224",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-22",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "E013A6D9E2CF3DFDEA11E39FF71340E5E2AC318F954C249F86B10E7051EDECE4",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-23",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "E013A6D9E2CF3DFDEA11E39FF71340E5E2AC318F954C249F86B10E7051EDECE4",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-24",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "EA0F4C732E636E763B8D173A9FA7F34B37E236C5EF2779BB9308221210561706",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-25",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "1",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": false,
+      "answerSha256": "2F4FF209D33D5345F4C437B1EE47BA237E5A844DC627DA21E74A6EC02B9C740A",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-26",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "4B675483F48C4701F01CBB45B6C488124CCF8DD91300F1CD76169C8EC6DD280B",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-27",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "1",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": false,
+      "answerSha256": "AFFECDCF720D8A62795116C10DEA0AD57C7A935EA982FCD4365D24B2922AB0BC",
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-28",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "B60ACAF81CD33442E6FEA3D56290156D8C0B7F055F427747880653B49CA9676B",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-29",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "55BE83510A3175D9626345CEDB37490BFB483E780C56C3E276FDA1E54DD7F29F",
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-30",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "expectedMarkerVisible": null,
+      "expectedExplanationVisible": true,
+      "answerSha256": "55BE83510A3175D9626345CEDB37490BFB483E780C56C3E276FDA1E54DD7F29F",
+      "result": "PASS"
+    }
+  ],
+  "LogoutStatus": 200,
+  "Result": "FAIL_T072_API_MATRIX",
+  "FinishedUtc": "2026-12-04T14:43:38.7116278+00:00"
+}

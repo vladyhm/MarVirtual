@@ -1,0 +1,113 @@
+{
+  "case": "T025 / AC-010-09 — mismo Code en otra Aplicación activa",
+  "observedAt": "2026-12-12T01:25:05.174Z",
+  "fixture": {
+    "duplicateCodeLength": 38,
+    "duplicateCodeSha256": "1906bb89d775d15a2fa77c738b8e743cb4abae0cf6698e2354ac0601899c575d",
+    "route": "/__qa/spec010/t025-cross/7dd7e3d51ac346ca87b91f55601f5966",
+    "title": "Pantalla QA T025 cross 7dd7e3d5",
+    "sortOrder": 74
+  },
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "sourceApplication": "HINEBA",
+    "sourceApplicationId": "1F617ABD-…-000D3AFBE155",
+    "targetApplication": "HINEBAAPP",
+    "targetApplicationId": "ECE928A9-…-000D3AF7A76F",
+    "sourceScreenId": 1064,
+    "sourceScreenCodeCount": 1,
+    "sourceRoleScreenCount": 0,
+    "targetActiveCount": 1,
+    "targetApplicationIdDiffers": true,
+    "targetDuplicateCodeCount": 0,
+    "targetRouteCount": 0,
+    "targetOperationCodeCount": 0,
+    "targetOperationRouteCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "REVIEW_REACHED",
+    "CONFIRM_COMMITTED_ONCE",
+    "COMMITTED_EXACT_BASELINE_PASS",
+    "OWN_FIXTURE_CLEANUP_PASS",
+    "CLEANUP_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "confirm-once",
+      "status": 200
+    }
+  ],
+  "commit": {
+    "httpStatus": 200,
+    "status": "COMMITTED",
+    "resultScreenIdPresent": true
+  },
+  "cleanup": "CLEANUP|1|1",
+  "postcheck": "ABSENT|0|0|0|0|0|1|1|0|0|0",
+  "outcome": "BLOCKED_BEFORE_OPEN",
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "ids": {
+    "creationRequestId": "9ecd532d-…-c20a64350383",
+    "operationId": "1bedf6d0-…-9bf7194b3a4a",
+    "conversationId": "a6e49913-…-2a90f97d5166",
+    "viewId": "0d910f18-…-1f03e77b7089"
+  },
+  "selectedApplication": {
+    "name": "HINEBAAPP",
+    "code": "HINEBAAPP",
+    "id": "ece928a9-…-000d3af7a76f",
+    "differsFromRetainedHineba": true
+  },
+  "commitPostcheck": {
+    "operationCommittedExact": "1",
+    "newScreenExact": "1",
+    "retainedHinebaScreenExact": "1",
+    "retainedHinebaCodeCount": "1",
+    "targetCodeScreenCount": "1",
+    "targetRouteScreenCount": "1",
+    "newRoleScreenCount": "0",
+    "retainedRoleScreenCount": "0"
+  },
+  "commitPostcheckPass": true,
+  "postcheckPass": true,
+  "failure": "cleanupPass is not defined"
+}

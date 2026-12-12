@@ -1,0 +1,74 @@
+{
+  "producer": "Developer frontend",
+  "recordedAt": "2026-12-08T00:47:52-06:00",
+  "timezone": "America/Mexico_City",
+  "change": "Conservar aviso seguro del error de guardado tras reconciliar READY; ninguna otra lógica, contrato o estilo modificado",
+  "source": {
+    "afterFlowSha": "D90D5FD24E7932ABD0A1C4EF61FA3A60ABE03D11F98A1F51D5235CDC8A12DC46",
+    "testSha": "5D63F1FA66F780A33BF5FBFE701EA22ADFAECC3425583F0F59FB779F4FCCFE88",
+    "beforeFlowSha": "5CE8C196ACF58779A44E6B5AD6841713CA69EDBD6978BBCC32CA56D437E0CCFA"
+  },
+  "focusedTests": {
+    "command": "npm test -- --watch=false --include=src/app/features/access-admin/services/company-registration-flow.spec.ts",
+    "full56Repeated": false,
+    "exitCode": 0,
+    "existingCaseExtended": "COMMITTED recuperado elimina aviso de error",
+    "newCases": [
+      "503 PERSISTENCE_UNAVAILABLE y Status READY conservan motivo seguro, capacidades y aceptación exacta para reintento",
+      "Fallo de red y Status READY conservan aviso de resultado no confirmado",
+      "READY vencido conserva aviso de expiración"
+    ],
+    "passed": 21,
+    "files": 1
+  },
+  "production": {
+    "command": "npm run build -- --configuration production --output-path .angular/spec007-release-r9",
+    "exitCode": 0,
+    "exclusions": {
+      "__SPEC007_HARNESS__": true,
+      "SPEC007 UI sintética": true,
+      "SyntheticChat": true,
+      "spec007-counters": true,
+      "spec007-font-status": true,
+      "FONT_LOAD_FAILED": true,
+      "DevLoginSessionService": true,
+      "login-user": true,
+      "login-password": true,
+      "signInDev": true,
+      "spec007-original-disabled": true,
+      "spec007-release-confirmation": true
+    },
+    "directory": "MarVirtualWeb/.angular/spec007-release-r9/browser",
+    "files": {
+      "chunk-DYN7VPYW.js": "E14B9AF6691ACF4889F61333D18C08611FB4090E6E6BEA09ACA04B60E39B031F",
+      "chunk-QNCGTZRC.js": "9CF8F14D65E96BBF564A3772E449E0271593A26C89824B08AB1653930EC9FDCC",
+      "chunk-TL6WMBA5.js": "80C328161A91CEFECB7EBEDFBB354A35AE32A569E0541EA1070A35FBDBF45B2E",
+      "index.html": "EAD92EDF24FCC0EDC6EFE747A19A5F4A8C3247099930E1E1D3BF3604CBF706C4",
+      "main-JGIQYR66.js": "2EA46C925580928C9831DFE0FCC9B7582259629394B5F7633D14359AC8CF9F22",
+      "styles-CO3CFPTE.css": "CDE52F9155EA6FDFAEF54A7717B155718C9699EF10F3EFDB8E30F9D71F99DD42"
+    },
+    "safePersistenceNoticeAsciiPrefixPresent": true,
+    "googleLoginRoutePresent": true,
+    "minifierUnicodeObservation": "La cadena segura está en chunk-DYN7VPYW.js; esbuild escapa los acentos con \\\\xE1/\\\\xF3. El primer probe literal Unicode dio false por esa codificación; snapshot preservado, no implica ausencia del fix."
+  },
+  "harness": {
+    "processId": 2136,
+    "stylesSha": "D83A5F1C5EC1E0E8017FCAEBE39E75D5B435A613634C6A8DF7B93AB257D6AF58",
+    "port": 4221,
+    "execSession": 23038,
+    "manifestSha": "B44CCB726A069BA8A358E233714721B8BD91DA6C15736F8CC6B78EEDEADA196A",
+    "manifest": "handoffs/007-alta-compania-chat/evidence/DEV-ui/T014-flow-20261208-r9/build-manifest.json",
+    "csp": [
+      "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    ],
+    "priorR8PreservedPort": 4220
+  },
+  "browserExecutedByDeveloper": false,
+  "devApiSqlOrCredentialsUsed": false,
+  "qaRetest": "PENDING_TESTER",
+  "warnings": [
+    "Import original Inter anidado en scope ignorado; sin cambio CSS",
+    "Initial545.79kB supera warning500kB; budgets intactos",
+    "Warnings existentes login6.12kB/admin5.54kB"
+  ]
+}

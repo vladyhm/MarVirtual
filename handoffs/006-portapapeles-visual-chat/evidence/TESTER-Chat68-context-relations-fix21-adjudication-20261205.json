@@ -1,0 +1,72 @@
+{
+  "testId": "TEST-006-063-Chat68-context-relations-fix21",
+  "startedAt": "2026-12-05T18:40:42.227Z",
+  "finishedAt": "2026-12-05T18:40:52.034Z",
+  "candidateApiPackageSha256": "2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115",
+  "candidateVersion": "fix21/pin5",
+  "candidateOciManifest": "sha256:64d7ab7192aee358d29a81cbeb2f0f7f908b0377b627a5fe1951c7353f96fca0",
+  "candidateSource": "Coordinator/Development current rollback and deployment handoff plus fix21 smoke; response does not expose active image digest.",
+  "preflight": {
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "chatRoutePresent": true,
+    "qaLoginHttp": true,
+    "qaLogoutHttp": true,
+    "isolatedProfileCleaned": true
+  },
+  "cases": [
+    {
+      "caseId": "43",
+      "result": "PASS",
+      "httpStatus": 200,
+      "intent": "APPLICATION_SCREEN",
+      "presentationKind": "results",
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "exactMatch": true,
+      "expectedOutputExact": true,
+      "expectedDraftExact": true,
+      "allSelectionsNoRequest": true,
+      "setupQueriesFoundryZero": true,
+      "scenarioChatRequestCount": 2
+    },
+    {
+      "caseId": "44",
+      "result": "PASS",
+      "httpStatus": 200,
+      "intent": "SCREEN_ROLE",
+      "presentationKind": "results",
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "exactMatch": true,
+      "expectedOutputExact": true,
+      "expectedDraftExact": true,
+      "allSelectionsNoRequest": true,
+      "setupQueriesFoundryZero": true,
+      "scenarioChatRequestCount": 2
+    },
+    {
+      "caseId": "46",
+      "result": "PASS",
+      "httpStatus": 200,
+      "intent": "SCREEN_ROLE",
+      "presentationKind": "results",
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "exactMatch": true,
+      "expectedOutputExact": true,
+      "expectedDraftExact": true,
+      "allSelectionsNoRequest": true,
+      "setupQueriesFoundryZero": true,
+      "scenarioChatRequestCount": 3
+    }
+  ],
+  "finalChatRequestsAcrossCases": 7.0,
+  "allExpectedContentMatches": true,
+  "sqlFixtureLoadResetVerifyDml": false,
+  "rawMessagesOrRealPiiPersisted": false,
+  "rawEvidenceSha256": "E945AE791DB159704ECC069F4DA6BB8D9AD0F2E836475D18324764866D8C5D36",
+  "runnerSha256": "2E82BBAF4E52B8C7393381C86C0C60CDD7A3BA4D072E2D6D5B7942F25D0F6364",
+  "result": "PASS_CHAT68_CONTEXT_RELATIONS_FOCAL",
+  "scope": "Chat68 cases 43,44,46 only, fix21/pin5; no T056/fix22, no case51/52, no T073 and no global QA/cierre."
+}

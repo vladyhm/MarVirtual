@@ -1,0 +1,9 @@
+{
+  "observedAtUtc": "2026-12-12T03:12:59.543Z",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "migration": "ScreenRegistration_Status projection only",
+  "rollbackPrepared": "rollback-screenregistration-status.sql",
+  "sqlcmdExit": 0,
+  "stdoutEmpty": true,
+  "stderrEmpty": true
+}

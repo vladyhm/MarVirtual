@@ -1,0 +1,122 @@
+{
+  "task": "T022 / AC-010-06 — observación focal de restauración visual tras Cancel desde REVIEW",
+  "observedAt": "2026-12-12T00:00:07.053Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "stage": "VISUAL_RESTORE",
+  "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": "PASS activeApplication=1 screen=0 roleScreen=0 operation=0",
+  "applicationMatch": "1F617ABD-…-000D3AFBE155",
+  "historyBefore": {
+    "conversationId": "f32f433e-…-007abd9c3a9b",
+    "messageCount": 2,
+    "markerCount": 1,
+    "transcriptSha256": "778ADC7DD00DC62897B752FD7FDF2BA26334395F283B236650EC8D03B829B5D4"
+  },
+  "openStatus": 200,
+  "selectionStatus": 200,
+  "captureStatuses": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "reviewVisible": true,
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED",
+  "cancelResponseProjection": {
+    "httpStatus": 200,
+    "status": "CANCELLED",
+    "currentStep": null,
+    "revision": 6,
+    "canConfirm": false,
+    "keys": {
+      "version": {
+        "present": true,
+        "type": "number"
+      },
+      "conversationId": {
+        "present": true,
+        "type": "string"
+      },
+      "viewId": {
+        "present": true,
+        "type": "string"
+      },
+      "operationId": {
+        "present": true,
+        "type": "string"
+      },
+      "revision": {
+        "present": true,
+        "type": "number"
+      },
+      "status": {
+        "present": true,
+        "type": "string"
+      },
+      "currentStep": {
+        "present": true,
+        "type": "NULL"
+      },
+      "targetApplicationId": {
+        "present": true,
+        "type": "NULL"
+      },
+      "code": {
+        "present": true,
+        "type": "NULL"
+      },
+      "route": {
+        "present": true,
+        "type": "NULL"
+      },
+      "title": {
+        "present": true,
+        "type": "NULL"
+      },
+      "sortOrder": {
+        "present": true,
+        "type": "NULL"
+      },
+      "resultScreenId": {
+        "present": true,
+        "type": "NULL"
+      },
+      "canConfirm": {
+        "present": true,
+        "type": "boolean"
+      },
+      "message": {
+        "present": true,
+        "type": "string"
+      }
+    }
+  },
+  "operationIdMatch": true,
+  "returnedToChat": false,
+  "composerVisible": true,
+  "composerEnabled": true,
+  "panelClosed": false,
+  "transcriptRestored": false,
+  "priorMarkerVisibleAfter": 0,
+  "postcheck": "NOT_RUN",
+  "outcome": "PARTIAL",
+  "errorCode": "POSTCHECK_FAILED",
+  "searchStatus": 200,
+  "afterTranscriptSha256": "D28090FCEE96583314CE4B00733B4F92D4BF7A9611152C1A497973B76508204C",
+  "fixture": {
+    "codeLength": 44,
+    "routeLength": 58,
+    "titleLength": 32
+  },
+  "operationCorrelators": {
+    "operationId": "29933cf0-…-1ae853c891e0",
+    "creationRequestId": "eaa05183-…-c5f49ca5f8ee",
+    "conversationId": "f65b4f11-…-418848143152",
+    "viewId": "a4f5ceea-…-b9c2b14096b4"
+  }
+}

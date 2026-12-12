@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-06T18:44:34.187Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "apiProxyTarget": "http://127.0.0.1:15009",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 fix36 semantic retest cases 21/22/50",
+  "candidateVersion": "fix36",
+  "candidatePackageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateTag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814C17A32D332",
+  "candidatePackagePath": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case14-fix36-20261206.tar.gz",
+  "candidateManifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "candidateSource": "Developer DEV_REPORT and runtime record; local package SHA rechecked by Tester",
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, temporary isolated profile",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "55"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset or Verify; expected values from approved synthetic test description, not fixture",
+  "candidatePackageSha256Observed": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "queryHmac": "9DAD80BBC4A8A0C6704C97A0E4D10E51C660A7EF9B45E4A6CEA3CC2189B127B0",
+      "interactionRequired": false,
+      "transportResult": "BLOCKED",
+      "contentStatus": "BLOCKED",
+      "failureCode": "Browser_evaluation_failed__ReferenceError_:_ReferenceError:_beforeSelections_is_not_defined_____at__anonymous_:1:36"
+    }
+  ],
+  "completedCases": 1,
+  "logoutStatuses": [
+    200
+  ],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX36_CHAT68_FOCAL_RECORDED",
+  "finishedAt": "2026-12-06T18:44:51.649Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

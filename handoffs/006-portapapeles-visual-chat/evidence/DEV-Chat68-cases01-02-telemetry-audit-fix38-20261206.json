@@ -1,0 +1,43 @@
+{
+  "dateLocal": "2026-12-06 17:21:45 -06:00",
+  "scope": "Read-only audit of existing case01/case02 evidence and authorized Mantarraya DEV access wrapper",
+  "candidate": {
+    "label": "fix38",
+    "packageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+    "manifest": "sha256:be9a3a8a72340ee8f45e1b0a3ff704b15e772f8bcf45db3fe84a43072fe37c0b"
+  },
+  "testerEvidence": {
+    "path": "evidence/TESTER-Chat68-cases01-02-fix38-angular-20261206.json",
+    "sha256": "5AD0EBCB7CA14EF4C18DE60045C0E51A124A417DC0F3BCA24ABC7DE5D8E67839",
+    "cases": [
+      {
+        "httpStatusObserved": null,
+        "correlationIdPresent": false,
+        "utcRequestTimePresent": false,
+        "id": "01",
+        "foundryCallCountObserved": null
+      },
+      {
+        "httpStatusObserved": null,
+        "correlationIdPresent": false,
+        "utcRequestTimePresent": false,
+        "id": "02",
+        "foundryCallCountObserved": null
+      }
+    ]
+  },
+  "accessWrapper": {
+    "path": "C:/Users/vlady/Mantarraya-Dev-Acceso/mantarraya-dev-ssh.sh",
+    "allowedOperations": [
+      "status",
+      "pull",
+      "stage",
+      "deploy"
+    ],
+    "dockerLogsOperationAvailable": false
+  },
+  "conclusion": "Existing artifacts and the restricted wrapper provide no per-request HTTP status, X-Faro-Agent-Calls, request count, timestamp, request ID, or correlation ID for these two Tester requests. The two cases cannot be retrospectively measured or reliably associated with DEV logs. No query was repeated, no product/runtime/Foundry/pin change was made.",
+  "nextAction": "Tester/Coordinator must arrange one explicitly authorized focal capture per existing test requirement, collecting response status and X-Faro-Agent-Calls/request count in the browser network panel for each query; do not repeat until Coordinator records that retest authorization and capture procedure.",
+  "piiPersisted": false,
+  "rawResponsePersisted": false
+}

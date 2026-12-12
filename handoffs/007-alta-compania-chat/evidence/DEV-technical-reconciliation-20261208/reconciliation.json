@@ -1,0 +1,52 @@
+{
+  "recordedAt": "2026-12-08T01:43:54-06:00",
+  "timezone": "America/Mexico_City",
+  "producer": "Developer frontend — conciliación documental",
+  "scope": "T018/T026/T031; referencia T022 pendienteAC14",
+  "reportSnapshotSha": "EF046578DCC4EB4E1A1DE5A2021EC8B95125713DB0F8D2A942C06356D7DA5E67",
+  "sourceHashes": {
+    "handoffs/007-alta-compania-chat/evidence/TEST-live-ui-20261208/TEST-capture-validation-cancel.md": "96E21194BE7FCFE80850D1AC2279C2F090483F54774754740769854E5EF525AA",
+    "handoffs/007-alta-compania-chat/evidence/TEST-live-ui-20261208/TEST-acceptance-recovery.md": "DF3C0CA8ED31C8A297C0352A5AE61E63C5B347545976439819BDD3EDB71F2DC0",
+    "handoffs/007-alta-compania-chat/evidence/TEST-live-recovery-20261208/TEST-postcommit-response-loss.md": "2BF154C731CAAD77F3E0CC3A1622D8946928BC886942833A2DCC6B2CBF619AB4",
+    "handoffs/007-alta-compania-chat/evidence/TEST-AC17-dev-20261208.md": "230C982282A59A09E4AF3B7749D195B2D685134FFACB207DB948D6857328F870",
+    "handoffs/007-alta-compania-chat/evidence/TEST-owned-api-20261208.md": "F1575D44AD68C5A0F2A0B4D3C190D647A2CEDC265D95E257E248998E134F3AA0",
+    "handoffs/007-alta-compania-chat/evidence/TEST-provider-20261207.md": "E5328900EE749C6D25B33B0AAE7E77269C03806649C8702BF2F71468549652E5",
+    "handoffs/007-alta-compania-chat/evidence/TEST-negative-api-20261207.md": "BDE60BB2ABCC5592295E4A39A389EF35A60560102E2476AF7AF23E5F193C84CE",
+    "handoffs/007-alta-compania-chat/evidence/TEST-ui/TEST-IAB-r8-20261207.json": "15F81EB2AFDCED240E6F2449E032CF9153A054F62F1A106E61F038536263CC0D",
+    "handoffs/007-alta-compania-chat/evidence/TEST-release-exclusion-r9-20261208.json": "19CE402D74F07DBD135F488693581E9D9423111E00154D35FE24966457997838",
+    "handoffs/007-alta-compania-chat/evidence/DEV-T025-integration-20261208/manifest-r4.json": "F1150714F2BD66AA3753A6EA5B6D78B4C92E79DEEFB182E86C44F048BA93D55C",
+    "handoffs/007-alta-compania-chat/evidence/DEV-ui/T014-flow-20261208-r9/release-manifest.json": "B980A51922B5B126C7CF97427B0AA543735297317ADF0BE51A2DF2612876206C"
+  },
+  "technicalAssessment": {
+    "T031": "ENTREGA_TECNICA_ALCANZADA: smokeAngularAPI-SP-DEV, visual/cuentas/fixture/fallos/manifiestos",
+    "T026": "ALCANZADO técnicamente por método IAB/PS aprobado HMS064+068; Coordinator concilia referencia históricaMJS",
+    "T022": "PARTIAL por AC14 real trasREADY, sin nuevo gate",
+    "T018": "PARTIAL solo por AC06 WEB negativo; implementación/captura/validación/controlAchat integrados acreditados"
+  },
+  "executionAttribution": {
+    "Developer": "Implementación/build/unitarios/smokeAPI previos y esta lectura documental",
+    "TesterRoot": "IAB/EUI/LIVE001/002/004 y verificadores propios",
+    "TesterProvider": "EISO/APIstale/foreign/payload/replay y carreraCodeNameDEV+reset"
+  },
+  "noNewExecution": {
+    "sql": true,
+    "loginOrSecret": true,
+    "tests": true,
+    "builds": true,
+    "browser": true,
+    "api": true
+  },
+  "decisionArtifactsChanged": false,
+  "testerReportsChanged": false,
+  "R4SourcesMatched": 7,
+  "R4ManifestSha": "F1150714F2BD66AA3753A6EA5B6D78B4C92E79DEEFB182E86C44F048BA93D55C",
+  "latestApiPackageFromHandoff": "B0FE986A9F31A88E0F5581C1121486CCB8D2D3C480903EF76004B3721CFD9B8C",
+  "sqlSha": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "runtimeImageDigest": "NO_VERIFICABLE en reportes usados; no inferido de exportmanifestlist",
+  "globalQa": "NO_DECLARADO",
+  "git": {
+    "head": "469a8b19274cc729180b4f3e11f6936b812d645d",
+    "branch": "main",
+    "commitOrPush": false
+  }
+}

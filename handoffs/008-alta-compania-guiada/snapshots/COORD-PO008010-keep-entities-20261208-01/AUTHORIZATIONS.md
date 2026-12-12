@@ -1,0 +1,70 @@
+# Autorizaciones — SPEC 008
+
+Registro append-only. Las instrucciones de este archivo no sustituyen la aprobación completa de SPEC/Plan/Tasks ni los gates de Constitution/WORKFLOW.
+
+## PO-008-001 — iniciar preparación del desarrollo
+
+- **Registro:** 2026-12-08 · America/Mexico_City. Instrucción del PO en este chat: «adelante con el SPEC, inicia con el desarrollo».
+- **Alcance que se ejecuta ahora:** iniciar T002 (inventario de solo lectura del flujo/contrato de alta vigente para encontrar una ruta de captura que nunca invoque búsqueda/Foundry) y T003 (baseline visual de componentes originales PreClinic y Faro). Responsable de ambas: Developer.
+- **Límites:** esta instrucción no resuelve Q-001. No se autorizan todavía persistencia de borradores, fixtures/datos, cambios de código, API, SQL, permisos, búsqueda, guardado SPEC007, despliegues, producción, commit ni push. Mantener datos y sesiones intactos.
+- **Siguiente gate:** PO responde Q-001 y Coordinator concilia los hallazgos del Analyze; luego verifica/actualiza el paquete aprobado antes de despachar implementación funcional.
+
+## PO-008-002 — resolver Q-001 y continuar desarrollo
+
+- **Registro:** 2026-12-08 · America/Mexico_City. El PO respondió a Q-001: «Permitir propuesta técnica; cero altas/vínculos hasta Guardar (Recomendado)» y luego «si adelante, continua».
+- **Decisión:** se permite persistir el estado técnico temporal de la propuesta según el ciclo ya aprobado de SPEC007. Antes de Guardar no se insertan filas de compañía ni vínculos en `GeneralCompanies` / `CompanyApplications`; cancelar descarta la propuesta sin alterar esos catálogos.
+- **Autorización:** aprobar SPEC/Plan/Tasks de SPEC008 e iniciar implementación en DEV dentro de sus límites. El guardado, autorización, búsquedas y permisos vigentes no se cambian. No autoriza `Enviar` de la API compartida, producción, commit/push, ni cambios de permisos/roles/esquema/operación de guardado.
+- **Requisito API:** completar T015 antes de modificar código API. T016 es condicional a que T002 demuestre que no existe acción aislada de captura; si aplica, solo fuente/staging/pruebas/paquete candidato, sin desplegar la API activa bajo esta autorización.
+- **Historial:** PO-008-001 autorizó inicialmente solo T002/T003 antes de la respuesta; esta entrada la amplía y sustituye el gate de Q-001 sin borrar el registro anterior.
+
+## PO-008-003 — acción aditiva de captura sin historial en DEV
+
+- **Registro:** 2026-12-08 · America/Mexico_City. Respuesta explícita del PO a la solicitud sobre incompatibilidad del `BEGIN` actual: «Autorizar acción aditiva en el SP, solo DEV».
+- **Autorización:** añadir en DEV una acción aditiva al SP de registro que permita crear/actualizar la propuesta técnica de SPEC008 sin insertar turnos en el historial, para preservar los tres chats.
+- **Límites:** no alterar `/confirm`, transacción/guardado final, permiso CHAT, roles/policy, contrato de alta SPEC007, búsquedas, compañías ni vínculos. Sin despliegue a DEV activo, producción, cambios de esquema, commit/push o `Enviar` bajo esta autorización. Usar las tablas operativas existentes; cualquier necesidad de esquema o cambio adicional de guardado requiere nueva decisión.
+- **Evidencia requerida:** Developer entrega diff de fuente/SP, pruebas unitarias/contract offline, y evidencia de que el camino de captura crea/reutiliza estado operativo sin `Chat_SaveConversationTurn`, con guardas de permiso, nonce/revisión e idempotencia. QA de integración queda para Tester tras T012.
+- **Historial:** esta excepción amplía T016 únicamente para la acción aditiva DEV; no borra ni cambia PO-008-001/002.
+
+## PO-008-004 — usar DEV existente para smoke SPEC008
+
+- **Registro:** 2026-12-08 · America/Mexico_City. Respuesta del PO a la solicitud concreta de desplegar la candidata y aplicar `BEGIN_CAPTURE` en DEV para smoke y QA: «Autorizado destino de smoke, utiliza el DEV que ya tenemos».
+- **Autorización:** aplicar el SP `MARVIRTUAL.Chat_CompanyRegistration` aditivo `BEGIN_CAPTURE` en la base DEV existente y desplegar la candidata SPEC008 preparada, solo para T012 smoke y permitir QA T013.
+- **Candidata aprobada:** paquete SHA-256 `81E8714D40CBEEC2E635D23C96724F87C115DAFEB97246F24E5546CCDF8570E8`; tag `mantarraya-dev:rel-81e8714d40cbeec2e635d23c96724f87c115dafeb97246f24e5546ccdf8570e8`; manifest-list `sha256:0307f34fc228791395f4424fe847d18197125e14708d9c12acd1712510147f5d`; plataforma `sha256:304cbfa60e8f8fa82d1f7b1c9386dc3c9cc01f1914e5db2ab1d862e020edb97d`; config `sha256:99d649617138d780239b1926c3a681d73a6549d70cb4f30c8add76d17a205c56`.
+- **Límites:** únicamente el DEV existente de Faro/HINEBA; no producción, no cambio de permisos/policy, no `/confirm`/guardado final, no búsquedas, no esquema ni tablas, no commit/push. Conservar el procedimiento y artefacto exactos; verificar tag/digest activo y reversión según runbook. Cualquier paquete/destino distinto requiere otra autorización.
+- **Historial:** esta entrada autoriza el envío de la candidata indicada y la aplicación del SP solo en DEV para completar T012/T013; amplía PO-008-003 y no altera los límites de producción.
+
+## PO-008-005 — aceptar identidad OCI observada para smoke T012
+
+- **Registro:** 2026-12-08 · America/Mexico_City. Respuesta expresa del PO a la pregunta sobre continuar el smoke en DEV pese a la diferencia del manifest-list y la attestation: «si adelante con el smoke en DEV».
+- **Decisión/autorización:** para completar únicamente el smoke funcional T012 en el servicio DEV ya desplegado, el PO acepta la identidad OCI realmente observada por Developer aunque el manifest-list activo `sha256:cfa22820306e887dfa7010bc06ee83dac25381436450d0275ed73be5387d4466` difiera del aprobado `sha256:0307f34fc228791395f4424fe847d18197125e14708d9c12acd1712510147f5d` y la attestation observada `sha256:4f87ae006fe2dba2150849b9918e9013c1be6111dcddd2c1c3ed4dd955f043f6` difiera de la de Preparar `01f75a…`. Paquete SHA, plataforma y config coinciden con PO-008-004.
+- **Alcance y límites:** autoriza continuar el smoke T012 en DEV con el servicio que quedó desplegado; no autoriza otro `Enviar`, construir/reemplazar artefactos, aplicar SP otra vez, producción, cambios de permisos, guardado final `/confirm`, búsquedas o QA Tester. Registrar el dictamen y los límites sin convertir la discrepancia de identidad en equivalencia de digests.
+- **Historial:** complementa PO-008-004 para esta diferencia concreta de manifest-list/attestation, sin borrar ni ampliar otros límites.
+
+## PO-008-006 — preparar conversaciones sintéticas para T004
+
+- **Registro:** 2026-12-08 · America/Mexico_City. Instrucción expresa del PO: «para T004 autorizo que Developer prepare tres conversaciones sintéticas en Faro DEV, con mensajes ficticios y usando la cuenta QA existente. No abran ni modifiquen chats reales. Cuando estén listas, pasen sus referencias a Tester para que haga la comparación. No necesito prepararlas yo».
+- **Autorización:** crear/preparar exactamente tres conversaciones sintéticas en Faro DEV con la cuenta QA existente y mensajes completamente ficticios; entregar sus referencias a Tester para la comparación de T004.
+- **Límites:** no abrir, leer, alterar ni reutilizar conversaciones reales; no crear ni guardar compañías o vínculos; no usar `/confirm`; no cambiar permisos, búsquedas, esquema, API o despliegue. Usar el flujo soportado de Faro y no SQL directo. Registrar referencias sintéticas y evidencia mínima sin guardar el contenido de mensajes en logs/reportes.
+- **Historial:** esta autorización cubre únicamente la preparación del fixture T004 y permite el efecto de historial necesario para crear conversaciones sintéticas nuevas; no altera los criterios del flujo de alta ni los límites de PO-008-004/005.
+
+## PO-008-007 — ubicar el flujo guiado en la columna izquierda
+
+- **Registro:** 2026-12-08 · America/Mexico_City. Corrección explícita del PO sobre las capturas de la UI: «El alta del ussaurio y seguimiento moverlo del lado izquierdo y ocultar el historial. Utilizar el TIMELINE que tiene nuestra plantilla para el seguimiento de los pasos» y aclaración «sí, lo del chat que se quede en el CHAT».
+- **Decisión:** durante el alta, ocultar la lista/historial en la columna izquierda y sustituirla por el panel de alta de compañía y seguimiento: encabezado, Cancelar, alerta, Timeline, valores, resumen y Guardar. El área del chat conserva mensajes y composer; las respuestas enviadas por el composer siguen enrutándose únicamente al paso activo.
+- **Diseño obligatorio:** reutilizar estructura/clases del Timeline y equivalentes Angular ya registrados en `design-references.md`; mantener los botones/alertas originales. Sin recrear componentes ni cambiar estilos, flujo API, validaciones o guardado.
+- **Alcance:** solo ajuste visual/layout de SPEC 008 compañía; el historial original debe restaurarse sin cambios al salir. Sin edición de otros dominios, permisos, búsqueda, API, datos ni guardado.
+- **Historial:** amplía el requisito visual de SPEC 008 y añade T017/AC-008-16; no reabre SPEC007 ni cambia criterios de compañía.
+
+## PO-008-008 — mantener preguntas y respuestas en el chat
+
+- **Registro:** 2026-12-08 · America/Mexico_City. Aclaración expresa del PO sobre la captura: «la pregunta no la podemos colocar en el chat para que no se pierda la experiencia de que seguimos en el chat» y «al contestar que se coloque en el chat y que en el panel izquierdo solo se vaya registrando el avance».
+- **Decisión:** las preguntas de Faro y respuestas de la persona se muestran como mensajes normales en el área de conversación mientras el alta está activa. El panel izquierdo solo presenta el progreso/estado de Nombre y Código, los valores aceptados y el resumen/controles del proceso; no duplica las preguntas ni las respuestas.
+- **Límites:** cada respuesta se consume exclusivamente en el paso activo y no se manda a búsqueda/catálogo/Foundry. Se conserva el alcance visual y funcional de PO-008-007; no cambiar contratos, validaciones, guardado, búsqueda ni API.
+- **Historial:** precisa PO-008-007 y ajusta T017/AC-008-16; no cambia el alcance de SPEC 008.
+
+## PO-008-009 — preservar línea y estados del círculo del Timeline
+
+- **Registro:** 2026-12-08 · America/Mexico_City. Corrección expresa del PO a la evidencia visual: «No veo el TIME line de nuestra plantilla. El círculo es blanco pero cuando se llena se pone de color verde».
+- **Decisión:** el Timeline debe mostrar la línea vertical original de la plantilla. El círculo pendiente/vacío conserva el relleno blanco original; solo cuando el dato queda aceptado el círculo cambia a verde Success. Se preservan el tamaño, borde, posición, pseudoelemento y estructura del original.
+- **Límites:** reutilizar el markup, clases y reglas originales documentadas; no dibujar la línea/círculo desde cero ni cambiar geometría o estilo ajeno al estado aprobado.
+- **Historial:** precisa T017/AC-008-14/16 y las decisiones PO-008-007/008; no altera flujo, API o guardado.

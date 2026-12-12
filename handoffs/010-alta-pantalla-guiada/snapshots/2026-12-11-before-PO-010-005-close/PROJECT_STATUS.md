@@ -1,0 +1,21 @@
+# Índice de SPEC y handoffs de MarVirtualFaro
+
+Este índice sólo sirve para navegar. Para saber qué SPEC selecciona Spec-Kit,
+consultar [feature.json](../.specify/feature.json). Para consultar el estado
+actual, el candidato y los bloqueos, abrir el `CURRENT_TASK.md` de esa SPEC.
+Para resultados por caso, usar la matriz enlazada allí; no deducir avance de
+este índice ni del selector.
+
+| SPEC | Paquete | Handoff vigente | Cierre documentado |
+|---|---|---|---|
+| 002 · Login y accesos | [SPEC](../specs/002-faro-login-accesos/spec.md) | [Handoff](002-faro-login-accesos/CURRENT_TASK.md) | [Excepción PO](002-faro-login-accesos/CLOSURE.md) |
+| 003 · Login con Google | [SPEC](../specs/003-login-google-faro/spec.md) | [Handoff](003-login-google-faro/CURRENT_TASK.md) | [Excepción PO](003-login-google-faro/CLOSURE.md) |
+| 004 · Chat de usuarios HINEBA | [SPEC](../specs/004-chat-usuarios-hineba/spec.md) | [Handoff](004-chat-usuarios-hineba/CURRENT_TASK.md) | [Excepción PO](004-chat-usuarios-hineba/CLOSURE.md) |
+| 005 · Explorador de accesos | [SPEC](../specs/005-explorador-accesos/spec.md) | [Handoff](005-explorador-accesos/CURRENT_TASK.md) | [Excepción PO-005-CLOSE-001](005-explorador-accesos/AUTHORIZATIONS.md) |
+| 006 · Portapapeles visual | [SPEC](../specs/006-portapapeles-visual-chat/spec.md) | [Handoff](006-portapapeles-visual-chat/CURRENT_TASK.md) | Reabierto por PO para reconciliar evidencia y QA; no cerrar hasta recomendación. |
+| 007 · Alta de compañía desde Faro | [SPEC](../specs/007-alta-compania-chat/spec.md) | [Handoff](007-alta-compania-chat/CURRENT_TASK.md) | Sin cierre; consultar el handoff |
+| 008 · Alta de compañía guiada | [SPEC](../specs/008-alta-compania-guiada/spec.md) | [Handoff](008-alta-compania-guiada/CURRENT_TASK.md) | CLOSED_BY_PO_EXCEPTION · PO-008-034 (2026-12-09); T013/T024 PARTIAL, sin QA_PASSED; [acta](008-alta-compania-guiada/CLOSURE.md) |
+| 009 · Alta guiada de Aplicaciones | [SPEC](../specs/009-alta-aplicacion-guiada/spec.md) | [Handoff](009-alta-aplicacion-guiada/CURRENT_TASK.md) | CLOSED por excepción PO-009-017 (2026-12-10); T021 PARTIAL; T034 BLOCKED/AC-009-29 NOT_RUN; smoke T028 GATED y T029 no iniciado; [acta](009-alta-aplicacion-guiada/CLOSURE.md) |
+
+Una excepción de cierre no equivale a `QA_PASSED`. Se conservan los dictámenes
+y la evidencia histórica en sus archivos de origen.

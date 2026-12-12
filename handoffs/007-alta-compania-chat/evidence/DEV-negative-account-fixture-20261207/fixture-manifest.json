@@ -1,0 +1,12 @@
+{
+    "alias":  "A-SIN-CHAT",
+    "approval":  "PO-007-DEV-021",
+    "runId":  "ab971223-43b6-45b1-ad44-6e241e685db9",
+    "seedJoinedAtUtc":  "2026-12-08T05:08:35.1360835Z",
+    "identityProof":  "2B3E08A321F18A30736068BBFBBBED66DEA41FD7B060F4F2BB2D5775F2A11F25",
+    "beforeMemberships":  0,
+    "expectedAfterMemberships":  1,
+    "expectedRoleLinks":  0,
+    "querySha256":  "8B0E0A745798B068288A84692812FCD9DA75118CA14A6387FAE6C8FBB9BC3F55",
+    "purpose":  "Temporary DEV QA fixture; reset only after Coordinator confirms QA complete; no clear identity values"
+}

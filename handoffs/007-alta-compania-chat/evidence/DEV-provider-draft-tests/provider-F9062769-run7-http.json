@@ -1,0 +1,286 @@
+{
+  "Spec": "007",
+  "Tasks": [
+    "T005",
+    "T008",
+    "T023"
+  ],
+  "Producer": "Developer",
+  "Mode": "REAL_SQL_LOCALDB",
+  "RecordedAt": "2026-12-07T22:35:33.1426781-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_43221f0565f54fe7804ae32b4b9aad5c",
+  "DatabaseDropped": true,
+  "MigrationSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "MigrationExecuted": true,
+  "FailedBatch": null,
+  "SetupError": null,
+  "Cases": [
+    {
+      "Id": "P001-MIGRATION-COMPILES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P002-MIGRATION-IDEMPOTENT",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P003-AUTHORITY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P004-BEGIN-REPLAY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P005-PARTIAL-AND-UTF16",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P006-DUPLICATE-CODE-AND-NAME-INACTIVE",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P007-REVISION-CANCEL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P008-VIEW-REPLACEMENT-AND-OLD-NONCE",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P009-COMMIT-REPLAY-NO-ASSIGNMENTS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P010-EXPIRATION-AND-REVOKED-AUTH",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P011-PRECOMMIT-FAILURE-ROLLBACK",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P012-CONCURRENT-SAME-OPERATION",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P013-HISTORY-PRUNE-COMMIT-RETRIEVAL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P014-POSTCOMMIT-RESPONSE-SUPPRESSED",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P015-CONCURRENT-DISTINCT-OPERATIONS-UNIQUE-FIELDS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P016-FIXTURE-FINAL-SCHEMA-COMPATIBILITY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P017-REAL-KEYS-SP-AND-PRE-RPC-SET",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P018-DUPLICATE-CODE-PREFLIGHT-NO-PARTIAL-DDL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P019-DUPLICATE-NAME-PREFLIGHT-NO-PARTIAL-DDL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P020-COMPUTED-DRIFT-REFUSED-NO-PARTIAL-DDL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P021-VERSION-DRIFT-REFUSED-ATOMICALLY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P022-HTTP-CONTRACT-REAL-POLICY-AND-REPOSITORY",
+      "Status": "FAIL",
+      "Error": "HTTP_H009_EXPECTED_409_ACTUAL_503;HTTP_H009_ERROR_CODE_MISMATCH;HTTP_H011_EXPECTED_409_ACTUAL_200;HTTP_H011_ERROR_CODE_MISMATCH;HTTP_NAME_COLLISION_LOST_VALID_CODE"
+    }
+  ],
+  "Observations": {
+    "FinalComputedKeys": [
+      {
+        "Name": "FaroCodeKey",
+        "IsPersisted": true,
+        "IsDeterministic": 1,
+        "IsPrecise": 1,
+        "IsIndexable": 1
+      },
+      {
+        "Name": "FaroNameKey",
+        "IsPersisted": true,
+        "IsDeterministic": 1,
+        "IsPrecise": 1,
+        "IsIndexable": 1
+      }
+    ],
+    "FinalSpCapturedOptions": {
+      "AnsiNulls": 1,
+      "QuotedIdentifier": 1
+    },
+    "CallerBeforeInitialization": {
+      "ANSI_NULLS": 1,
+      "QUOTED_IDENTIFIER": 1,
+      "ANSI_PADDING": 1,
+      "ANSI_WARNINGS": 0,
+      "ARITHABORT": 0,
+      "CONCAT_NULL_YIELDS_NULL": 1,
+      "NUMERIC_ROUNDABORT": 1
+    },
+    "SameConnectionBeforeRpc": {
+      "ANSI_NULLS": 1,
+      "QUOTED_IDENTIFIER": 1,
+      "ANSI_PADDING": 1,
+      "ANSI_WARNINGS": 1,
+      "ARITHABORT": 1,
+      "CONCAT_NULL_YIELDS_NULL": 1,
+      "NUMERIC_ROUNDABORT": 0
+    },
+    "SameConnectionAfterRpc": {
+      "ANSI_NULLS": 1,
+      "QUOTED_IDENTIFIER": 1,
+      "ANSI_PADDING": 1,
+      "ANSI_WARNINGS": 1,
+      "ARITHABORT": 1,
+      "CONCAT_NULL_YIELDS_NULL": 1,
+      "NUMERIC_ROUNDABORT": 0
+    },
+    "DuplicateCode": {
+      "Database": "FaroSpec007_a9f115368c3a4579a8a535503aa568ca",
+      "ObservedSqlError": 51710,
+      "DatabaseDropped": true
+    },
+    "DuplicateName": {
+      "Database": "FaroSpec007_351299a359b442e88019a3dc50e20b04",
+      "ObservedSqlError": 51711,
+      "DatabaseDropped": true
+    },
+    "ComputedDrift": {
+      "Database": "FaroSpec007_15db222756314ccab9d8805250c56598",
+      "ObservedSqlError": 51712,
+      "DatabaseDropped": true
+    },
+    "VersionDrift": {
+      "Database": "FaroSpec007_2e82b4833e6a45a0abd4ed0c64052e8e",
+      "ObservedSqlError": 51712,
+      "DatabaseDropped": true
+    },
+    "HttpContract": [
+      {
+        "Id": "H001",
+        "Status": 401,
+        "Code": null,
+        "Expected": 401
+      },
+      {
+        "Id": "H002",
+        "Status": 403,
+        "Code": null,
+        "Expected": 403
+      },
+      {
+        "Id": "H003",
+        "Status": 403,
+        "Code": "CHAT_ACCESS_DENIED",
+        "Expected": 403
+      },
+      {
+        "Id": "H004",
+        "Status": 400,
+        "Code": "INVALID_REQUEST",
+        "Expected": 400
+      },
+      {
+        "Id": "H005",
+        "Status": 409,
+        "Code": "SUMMARY_STALE",
+        "Expected": 409
+      },
+      {
+        "Id": "H006",
+        "Status": 409,
+        "Code": "VIEW_EXPIRED",
+        "Expected": 409
+      },
+      {
+        "Id": "H006S",
+        "Status": 200,
+        "Code": "C_f1eb3fe4008241448f40547884978201",
+        "Expected": 200
+      },
+      {
+        "Id": "H006R",
+        "Status": 409,
+        "Code": "VIEW_EXPIRED",
+        "Expected": 409
+      },
+      {
+        "Id": "H007",
+        "Status": 200,
+        "Code": "C_0e3438a6b7944f9494c391b0d365db1f",
+        "Expected": 200
+      },
+      {
+        "Id": "H008",
+        "Status": 200,
+        "Code": "C_0e3438a6b7944f9494c391b0d365db1f",
+        "Expected": 200
+      },
+      {
+        "Id": "H009",
+        "Status": 503,
+        "Code": "PERSISTENCE_UNAVAILABLE",
+        "Expected": 409
+      },
+      {
+        "Id": "H010",
+        "Status": 409,
+        "Code": "CODE_EXISTS",
+        "Expected": 409
+      },
+      {
+        "Id": "H011",
+        "Status": 200,
+        "Code": "C_1e9143b3f5f44ee085e9418ab42fb748",
+        "Expected": 409
+      },
+      {
+        "Id": "H012",
+        "Status": 200,
+        "Code": "C_f98b9aa53435439196fcd432b26357f3",
+        "Expected": 200
+      }
+    ]
+  },
+  "Limitation": "SQL and typed HTTP provider real in isolated loopback testhost; synthetic authentication is confined to test assembly and normal policy plus real SQL assertion are exercised. Not Google, QA identities, browser or shared DEV migration."
+}

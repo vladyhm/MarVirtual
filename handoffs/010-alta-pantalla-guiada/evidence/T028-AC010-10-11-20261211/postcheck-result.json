@@ -1,0 +1,21 @@
+{
+  "stage": "COMPLETE",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "postcheck": {
+    "candidateCount": 1,
+    "ids": [
+      "30753701-…-E7CB9A5B2D2D",
+      "B3176FF9-…-3A98ADB63CFF",
+      "4978F6A9-…-E983FD1BD978",
+      "9DAAEB4C-…-4776976106F1"
+    ],
+    "status": "CANCELLED",
+    "currentStep": "APPLICATION",
+    "revision": 1,
+    "resultScreenId": null,
+    "relatedScreenCount": "0",
+    "conversationCount": "0",
+    "messageCount": "0",
+    "outcome": "PASS_EXACT_TOMBSTONE_AND_ZERO_RELATED_ROWS"
+  }
+}

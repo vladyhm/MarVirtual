@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-03T17:08:36.169Z",
+  "baseUrl": "http://localhost:4200",
+  "isolatedEdgeProfile": true,
+  "chatQuerySent": false,
+  "browser": "Edg/158.0.4370.45",
+  "loginStatus": 200,
+  "sessionFieldsPresent": true,
+  "route": "/administracion-accesos",
+  "chatInputVisible": true,
+  "initialMessageCount": 0,
+  "selectionButtonCount": 0,
+  "refreshResponseObservedByPage": true,
+  "myScreensAuthorized": true,
+  "authResponses": [
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login/google/challenge",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/my-screens",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ],
+  "logoutStatus": 200,
+  "finishedAt": "2026-12-03T17:08:37.184Z",
+  "result": "PASS_AUTH_STARTUP_ONLY",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

@@ -1,0 +1,53 @@
+{
+  "id": "DEV-Q020-T056-fix21-Q011",
+  "fechaUtc": "2026-12-05T17:26:45Z",
+  "estado": "CANDIDATA_PREPARADA_SIN_ENVIO",
+  "objetivo": "ROLE_USER/RIGHT_TO_LEFT: referencia estructurada USER en encabezado con DisplayLabel e InsertionText correo-only; preservar texto visible, Type y EntityId; no crear referencia si correo inválido/ausente.",
+  "causa": "La proyección existente creaba la referencia de grupo desde el encabezado legible, usando nombre/username en DisplayLabel e InsertionText. El mapa de correo estaba aplicado a items USER, no al encabezado USER en dirección inversa.",
+  "cambios": [
+    "Controller: para ROLE_USER LEFT_TO_RIGHT usa RightCode; para ROLE_USER RIGHT_TO_LEFT resuelve el código del usuario por LeftCode mediante la relación USER_EMAIL existente.",
+    "Proyección: conserva el encabezado y el cuerpo visibles; modifica solo DisplayLabel e InsertionText de la referencia USER a un correo validado. Sin correo válido no emite referencia USER seleccionable.",
+    "Regresión sintética: verifica ROLE_USER RIGHT_TO_LEFT, Type USER, EntityId no vacío, referencia/inserción solo correo, igualdad del texto visible frente a proyección sin mapa y ausencia de referencia/fallback seleccionable cuando falta correo."
+  ],
+  "limites": "Sin cambios de filtros/intents, SQL/SP, datos/fixtures, permisos, UI, Foundry, modelos, selector compartido, infraestructura o producción.",
+  "preflight": {
+    "traer": "PASS; Mantarraya-Mac-20261205-111429.tar.gz SHA-256 0D7AB2256CB32FC51ED0450EA0184E08EE99C3EAAC3B6EAD2179717A5804C58A; 124/124 archivos de API coinciden con el source fix20 descargado.",
+    "sql": "Se reutiliza evidencia autorizada T067: MarVirtualDb_Dev / marvirtual_dev read-only PASS (2026-12-04); no se realizó acceso SQL en esta tarea.",
+    "dev_estado": "Mantarraya-Dev.ps1 Estado: Swagger responde; destino detectado 192.168.3.182.",
+    "preparar": "PASS; API runtime no cambió. Paquete SHA verificado igual antes y después."
+  },
+  "validacion": {
+    "q011_focal_candidate": "3/3 PASS (ROLE_USER LTR existente, RTL nueva, APPLICATION_USER); log staging/T056-fix21-candidate-q011-tests.log; SHA-256 10421F5C97E06E8FA249139EB3CF4676090CDACBCE1D719EC54062EB4A1AA0AD.",
+    "regresion_baseline": "La prueba RTL falla sobre fix20 sin el cambio (1 fallo esperado); log staging/T056-fix20-baseline-q011-regression.log; SHA-256 4ECCE7458D71B8ADB2395B12ED9C4EE3C0F85112C30E7F4DC50083067CF0AEAD.",
+    "spec006_candidato": "67 PASS / 2 FAIL; ambas mismas fallas reproducidas sobre fix20 baseline, no relacionadas con Q-011: Chat68 targeted fix13 intent y Q023 selected role chip + app. Log staging/T056-fix21-candidate-spec006-tests.log; SHA-256 36838E7995098AF36A3CB26E5FDC46DC728831F7D45CA8BE46B0BE630B0A6E91.",
+    "release_build": "PASS; 0 errores, 58 advertencias preexistentes; log staging/T056-fix21-candidate-build-release.log; SHA-256 76886542458DFC7BEDF4FAE96E2269B03CC058E9849AACAF589A897B36E6A948."
+  },
+  "candidata": {
+    "paquete": "staging/SPEC006-T056-fix21-20261205.tar.gz",
+    "sha256": "2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115",
+    "entradas": 146,
+    "rutas_sensibles": 0,
+    "tag_preparado": "mantarraya-dev:rel-2ab13ed45f1995c43a5d4e77b57f2813cebdf40d575729477e68de5371263115",
+    "manifest_oci": "sha256:632e50c1bc9691664ee0aa861a3d69bdfde8ad8b54cb677ae4ceb4514fbcf464",
+    "config_imagen": "sha256:32f2de23f65b95866fe8ba334c7cbf689ea2e1ece067c56f55cdde0123a0b4bd",
+    "envio": false
+  },
+  "smoke_api": {
+    "estado": "NO_EJECUTADO",
+    "motivo": "La consulta real T056 requiere ejecutar la API candidata con acceso normal al agente v5 y catálogo DEV. El único canal disponible verificado para ese runtime es Enviar; la instrucción vigente condiciona Enviar a acreditar antes el smoke. No se desplegó ni se intentó una ruta/container alterno."
+  },
+  "runtime": "Permanece fix20, pin v5. No hubo Enviar, reinicio, rollback ni consulta de API con la candidata.",
+  "rollback_manual": "Si la candidata llegara a enviarse y falla, reenviar paquete fix20 conocido D:\\Proyectos\\API_dev\\staging\\SPEC006-T056-fix20-20261205.tar.gz (SHA-256 7F820D6C8FEE39DAB55E15484F60DCC0AAB8B45CEBCF91747DF6B899C5DC3A3D) y confirmar Estado/Swagger.",
+  "qa": "Tester no iniciado; T056 conserva PARTIAL/FAIL pendiente del smoke y QA Angular.",
+  "resultado": "BLOQUEADO_ANTES_DE_ENVIO: se requiere resolver la secuencia del gate (si el smoke T056 se permite inmediatamente después de Enviar con rollback manual listo, o habilitar una vía de smoke aislada ya autorizada).",
+  "fuentesModificadas": [
+    {
+      "sha256": "EA1F4402D4C5909A8B94F250E2FD4D80DDBF6B344FEB2DC48D3B99F8162B93E9",
+      "archivo": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs"
+    },
+    {
+      "sha256": "3DA4851E96416280F2206F502C6425393B807D1FB8843485FFAA6BE623112D0C",
+      "archivo": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualSelectablePresentation.cs"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "feature": "SPEC006 Portapapeles visual del chat",
+  "runAt": "2026-12-02T23:57:37.994Z",
+  "result": "PASS",
+  "browser": "Microsoft Edge headless (isolated profile)",
+  "externalGoogleFonts": "blocked",
+  "service": "synthetic Angular harness; no Mantarraya/Google/browser profile dependency",
+  "checks": [
+    "six empty boxes and headings",
+    "result list → application selection → box, with result retained",
+    "same-type replacement",
+    "all six entity boxes",
+    "homonym distinction",
+    "draft insertion at caret without sending",
+    "user box and insertion keep email while response keeps original label",
+    "clear on chat exit and reentry",
+    "clear on reload",
+    "logout returns to login and next chat starts with empty boxes"
+  ]
+}

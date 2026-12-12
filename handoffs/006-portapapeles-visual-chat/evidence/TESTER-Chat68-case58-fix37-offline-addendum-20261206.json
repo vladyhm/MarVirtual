@@ -1,0 +1,56 @@
+{
+  "spec": "SPEC006",
+  "caseId": "58",
+  "candidate": "fix37",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "verdict": "PASS_FOCAL_OFFLINE_ADJUDICATION",
+  "candidateSha256": "39D7420A5E18581E61B6D8DD7E734A7C944F8E59F04E1D2722FBC2BBB60C6B88",
+  "activeRuntimeSourceMatches": true,
+  "activeSourceFileCount": 127,
+  "rawEvidence": {
+    "path": "evidence/TESTER-Chat68-case58-fix37-angular-run-20261206.json",
+    "sha256": "8ABEDD7924A2CAD269DD9917989D53822BBEE50546F16D85BDDB4C9D44693233"
+  },
+  "runnerEvidence": {
+    "path": "evidence/TESTER-Chat68-case58-fix37-angular-20261206.mjs",
+    "sha256": "57B50FEEFAD6D9DA9A5648486FA1B09555F4184436D69D58868BF23D481BE019"
+  },
+  "flagsInRaw": {
+    "preconditionUserSelected": true,
+    "userTypeAndOpaqueId": true,
+    "userIdPreserved": true,
+    "userCardAndInsertionEmailOnly": true,
+    "userSelectionNoSend": true,
+    "userFilterPresentInDraft": true,
+    "appAFilterPresentInDraft": true,
+    "appSelectionNoSend": true,
+    "setupFoundryZero": true,
+    "followupHttp": 200,
+    "followupIntent": "ROLE_USER",
+    "expectedSingleAdminRole": true,
+    "appAInFollowup": true,
+    "appBAbsentInFollowup": true,
+    "followupFoundry": "0",
+    "finalChatRequests": 3,
+    "preFinalSetupRequests": 2,
+    "oneFollowupRequest": true,
+    "booleanEmailPresentInAnswerOrReferences": true
+  },
+  "erroneousAggregatorFields": {
+    "user04FilterPreserved": false,
+    "draftContainsSyntheticUser": false,
+    "selectedUserAndAppWithoutSend": false,
+    "correction": "These false booleans read fields that the case58 special branch does not populate; equivalent precondition facts are present in case58Precondition and interactive.selections.Application."
+  },
+  "interpretation": "The USER email was selected by typed reference; ID and email-only card/insertion were verified, selection added no request, and the email plus App A were present in the draft sent for one final request. The resulting response is ROLE_USER, contains exactly the expected Admin role, is scoped to App A (App B absent), and Foundry=0. The false generic booleans are harness aggregation mismatches, not a functional discrepancy. The separate email-presence flag is retained only as a boolean and does not expose or independently identify the value.",
+  "privacy": {
+    "rawEmailSaved": false,
+    "identifiersSaved": false,
+    "answerSaved": false,
+    "secretsTokensSaved": false,
+    "newQuerySent": false
+  },
+  "qaGlobal": "NO",
+  "readyToClose": "NO"
+}

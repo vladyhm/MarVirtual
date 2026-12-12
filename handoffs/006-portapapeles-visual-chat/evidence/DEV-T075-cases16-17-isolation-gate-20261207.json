@@ -1,0 +1,66 @@
+{
+  "spec": "SPEC006",
+  "task": "T075",
+  "cases": [
+    "Chat68-16",
+    "Chat68-17"
+  ],
+  "date": "2026-12-07 America/Mexico_City",
+  "authorization": "PO-006-CHAT68-016-017-002",
+  "verification": "READ_ONLY_PREWRITE_GATE",
+  "destination": {
+    "state": "ONLINE",
+    "activeUserSessions": 0,
+    "engine": "(localdb)\\MSSQLLocalDB",
+    "database": "FaroSpec005_880cb5429f3c4c6c9ef94b9fe14e8d8c",
+    "isolationType": "per-test localdb database",
+    "noWritePerformed": true
+  },
+  "applications": {
+    "ELFAROExists": true,
+    "createdDuringThisTask": false,
+    "syntheticApplicationCodes": false,
+    "alternativePreexisting": false
+  },
+  "runtime": {
+    "noRequestsSent": true,
+    "observedListeners": [
+      {
+        "port": 4200,
+        "role": "Angular shared current instance; isolated target not proven"
+      },
+      {
+        "port": 15009,
+        "role": "API shared DEV; prohibited for this task"
+      }
+    ],
+    "dedicatedHttpApiBoundToThisDatabase": "NOT_AVAILABLE"
+  },
+  "expectedBeforeQA": {
+    "alternativeRoleDescription": "Distinct synthetic description, only after PO confirms existing app",
+    "ELFARODescription": "Rol para uso del público de la aplicación",
+    "case17": "Return only ELFARO User description for both aliases",
+    "case16": "Clarify/differentiate by app and description",
+    "role": "User"
+  },
+  "gate": "BLOCKED_BEFORE_WRITE",
+  "missing": [
+    "A second application already existing in an isolated DEV DB containing ELFARO; current isolated DB contains only ELFARO and no SPEC-prefixed alternative.",
+    "Temporary HTTP Mantarraya API instance explicitly configured to this isolated DB, plus an Angular test target explicitly pointed only to that API and cleanup procedure."
+  ],
+  "actionRequiredFromPO": "Provide/identify a dedicated isolated DEV DB that already contains ELFARO and one alternative application, and the authorized connection/runtime channel with temporary API+Angular URLs and cleanup procedure; do not create an app, alter permissions, or point to shared DEV.",
+  "changes": {
+    "permissionsChanged": false,
+    "productionTouched": false,
+    "apiOrAngularStartedForTask": false,
+    "applicationsCreated": 0,
+    "rolesCreated": 0,
+    "sharedDevTouched": false
+  },
+  "verdict": "Cannot safely proceed to authorized role writes or QA until the pre-write isolation/application gate is satisfied.",
+  "sourceEvidence": {
+    "path": "evidence/DEV-Chat68-cases16-17-isolation-readonly-20261207.json",
+    "sha256": "0DD9F3FA3AB119BA10FEF40A6BE2543E10EE63CE7D05786BC5BF14598E245B07"
+  },
+  "authorizationDocumentSha256": "6E27EA97A0337C507BDEBD5034E9E0A4C15DABE669663F39423C9B1E09FC96AE"
+}

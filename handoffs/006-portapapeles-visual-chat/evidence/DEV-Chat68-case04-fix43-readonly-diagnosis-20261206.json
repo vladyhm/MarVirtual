@@ -1,0 +1,32 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "activity": "read-only diagnosis",
+  "date": "2026-12-06 America/Mexico_City",
+  "candidate": {
+    "fix": "fix43",
+    "packageSha256": "B65CB3000F9486C6779F6C0C3FA17C3E4AFE8589D6EF82F6C93D44ACC8D9A481",
+    "testerEvidence": "TESTER-Chat68-case04-fix43-20261206.json",
+    "testerEvidenceSha256": "01D1B535AE232B66C94ABFE22933CC738B4E861B31FFF802DC3A66DC287D8917"
+  },
+  "readOnlyFindings": {
+    "testerPreparationHttp": 200,
+    "foundryCalls": 0,
+    "userReferenceCount": 2,
+    "revannchaFilterVisible": false,
+    "responseBodyAvailable": false,
+    "requestParametersAvailable": false,
+    "userSelected": false,
+    "followUpSent": false,
+    "fix43FocusedRegression": "PASS 1/1 for intent fields and filtering synthetic rows across two applications",
+    "functionalApiSmoke": "NOT_RUN"
+  },
+  "contract": {
+    "approvedRelation": "APPLICATION_USER",
+    "leftToRight": "application to users; ApplicationQuery",
+    "rightToLeft": "user to applications; SubjectQuery",
+    "case04CompoundSearchContract": "unclear whether subject plus explicit application is authorized and which direction/parameters are required"
+  },
+  "conclusion": "No additional root cause confirmed; available retest omits body/parameters and did not select/send follow-up. SDD contract clarification required before a code change. No new query, build, deployment, or product change.",
+  "case03": "historical PASS preserved"
+}

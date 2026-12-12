@@ -1,0 +1,161 @@
+{
+  "case": "T014/AC-010-01",
+  "fixture": {
+    "code": "QA010_A9F5F45B38CC47E5A1EAA2ED1A9C6679",
+    "route": "/__qa/spec010/t014/a9f5f45b38cc47e5a1eaa2ed1a9c6679",
+    "title": "Pantalla Ñandú T014 A9F5F45B",
+    "sortOrder": 73
+  },
+  "application": {
+    "code": "HINEBA",
+    "name": "HINEBA",
+    "id": "1f617abd-…-000d3afbe155"
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "BASELINE_PASS",
+    "OPEN_STARTED",
+    "OPEN_PENDING_APPLICATION",
+    "APPLICATION_SELECTED",
+    "CAPTURED_ALL_FIELDS",
+    "PRECONFIRM_GATE_PASS",
+    "CONFIRM_STARTED_ONCE",
+    "CONFIRM_COMMITTED",
+    "PERSISTED_SCREEN_AND_COMMITTED_OPERATION_VERIFIED"
+  ],
+  "stepStates": [
+    {
+      "currentStep": "CODE",
+      "applicationSelected": true
+    },
+    {
+      "currentStep": "ROUTE",
+      "applicationSelected": true,
+      "codeCaptured": true,
+      "routeCaptured": false,
+      "titleCaptured": false,
+      "sortOrderCaptured": false
+    },
+    {
+      "currentStep": "TITLE_OPTIONAL",
+      "applicationSelected": true,
+      "codeCaptured": true,
+      "routeCaptured": true,
+      "titleCaptured": false,
+      "sortOrderCaptured": false
+    },
+    {
+      "currentStep": "SORT_ORDER_OPTIONAL",
+      "applicationSelected": true,
+      "codeCaptured": true,
+      "routeCaptured": true,
+      "titleCaptured": true,
+      "sortOrderCaptured": false
+    },
+    {
+      "currentStep": "REVIEW",
+      "applicationSelected": true,
+      "codeCaptured": true,
+      "routeCaptured": true,
+      "titleCaptured": true,
+      "sortOrderCaptured": true
+    }
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "confirm",
+      "status": 200
+    }
+  ],
+  "screenshots": [
+    "before-open-desktop-1440x900.png",
+    "review-desktop-1440x900.png",
+    "review-mobile-390x844.png"
+  ],
+  "retainedByPo": true,
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "applicationActiveCount": 1,
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "screenCollisionCount": 0,
+    "roleScreenCount": 0,
+    "operationCollisionCount": 0
+  },
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "ids": {
+    "creationRequestId": "355f7450-…-da37061bc233",
+    "operationId": "d72fd6cb-…-4a44e0ca7c36",
+    "conversationId": "37a1ca4f-…-c0eb7113f508",
+    "viewId": "fba619d4-…-61ec7e619ebf"
+  },
+  "openRequest": {
+    "method": "POST",
+    "path": "/api/RAG-MarVirtual/screen-registration/v1/open",
+    "creationRequestId": "355f7450-…-da37061bc233"
+  },
+  "openResponse": {
+    "httpStatus": 200,
+    "operationId": "d72fd6cb-…-4a44e0ca7c36",
+    "conversationId": "37a1ca4f-…-c0eb7113f508",
+    "viewId": "fba619d4-…-61ec7e619ebf",
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "revision": 1
+  },
+  "openState": {
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "revision": 1
+  },
+  "review": {
+    "application": "HINEBA (HINEBA)",
+    "code": "QA010_A9F5F45B38CC47E5A1EAA2ED1A9C6679",
+    "route": "/__qa/spec010/t014/a9f5f45b38cc47e5a1eaa2ed1a9c6679",
+    "title": "Pantalla Ñandú T014 A9F5F45B",
+    "sortOrder": 73,
+    "visible": true
+  },
+  "mobileReviewVisible": true,
+  "preconfirmGate": "GATE|1|1|0|0",
+  "confirm": {
+    "status": "COMMITTED",
+    "resultScreenId": 1064
+  },
+  "postcheck": "POSTCHECK|1|1|1|0",
+  "postcheckPass": true,
+  "outcome": "PASS_FOCAL_AC01001"
+}

@@ -1,0 +1,61 @@
+{
+  "spec": "008",
+  "preparedAt": "2026-12-08 America/Mexico_City",
+  "authorization": [
+    "PO-008-002 source/staging/package candidate",
+    "PO-008-003 additive capture path/SP source, DEV only"
+  ],
+  "destination": "Mantarraya DEV Mac mini; candidate image only, active service unchanged",
+  "apiPackage": {
+    "path": "D:\\Proyectos\\API_dev\\packages\\SPEC-008-candidate-20261208-r2.tar.gz",
+    "sha256": "81E8714D40CBEEC2E635D23C96724F87C115DAFEB97246F24E5546CCDF8570E8",
+    "releaseTag": "mantarraya-dev:rel-81e8714d40cbeec2e635d23c96724f87c115dafeb97246f24e5546ccdf8570e8",
+    "manifestDigest": "sha256:0307f34fc228791395f4424fe847d18197125e14708d9c12acd1712510147f5d",
+    "platformManifestDigest": "sha256:304cbfa60e8f8fa82d1f7b1c9386dc3c9cc01f1914e5db2ab1d862e020edb97d",
+    "configDigest": "sha256:99d649617138d780239b1926c3a681d73a6549d70cb4f30c8add76d17a205c56",
+    "attestationDigest": "sha256:01f75a9fd759acf8604044d54f813bac6aa4169d06a42520b040d77e7d4b6ad4",
+    "preparedOutput": "Imagen preparada, API sin cambios: 81e8714d40cbeec2e635d23c96724f87c115dafeb97246f24e5546ccdf8570e8"
+  },
+  "apiSourceManifest": {
+    "path": "api-source-manifest.json",
+    "sha256": "98F276E0A1137E72A06E11B360D062FB74F45378978018F306CA97E257D69B7C",
+    "fileCount": 129
+  },
+  "angularBuildManifest": {
+    "path": "angular-build-manifest.json",
+    "sha256": "3C4AD1806BCCC5DA03A8D793FB24FA68A539915162FDD29024F0DB2F4EA8BEBC",
+    "fileCount": 6
+  },
+  "spSource": {
+    "path": "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC007\\001_CompanyRegistration.sql",
+    "sha256": "5676F9F653A6A988E9AFA4D059724357610F5061D0DE62DBA9B091AFFD5BE8E3",
+    "appliedToDev": false
+  },
+  "qaStatus": "NOT_RUN",
+  "activeServiceChanged": false,
+  "limitations": [
+    "No se desplegó ni cambió el servicio activo.",
+    "No se aplicó el SP a SQL DEV ni se ejecutó smoke; T012 queda parcial.",
+    "Angular build se conserva separado del paquete Docker API.",
+    "La API_dev fuente no tiene repositorio Git verificable; identidad por SHA-256."
+  ],
+  "apiBuild": {
+    "command": "dotnet build D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Mantarraya.Auth.Api.csproj --no-restore -v:q",
+    "result": "PASS, 0 errors, 6 warnings; candidate Docker publish also succeeded; known ImageSharp vulnerability and nullable warnings"
+  },
+  "angularBuild": {
+    "command": "npm run build",
+    "result": "PASS",
+    "files": 6,
+    "warnings": [
+      "Google Fonts @import scope warnings",
+      "initial bundle 553.30 kB exceeds 500 kB budget by 53.30 kB",
+      "login SCSS 6.12 kB exceeds 4 kB budget",
+      "access-admin SCSS 5.73 kB exceeds 4 kB budget"
+    ]
+  },
+  "preparationReceipt": {
+    "path": "prepare-receipt.txt",
+    "sha256": "031180A80103C2B8AE3049A700DD2BF16DF0E37C0427EE6B398BC631FB621685"
+  }
+}

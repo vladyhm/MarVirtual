@@ -1,0 +1,109 @@
+{
+  "case": "T025 / AC-010-09 — Code duplicado en la misma Aplicación",
+  "observedAt": "2026-12-12T01:19:46.558Z",
+  "fixture": {
+    "duplicateCodeLength": 38,
+    "duplicateCodeSha256": "1906bb89d775d15a2fa77c738b8e743cb4abae0cf6698e2354ac0601899c575d",
+    "route": "/__qa/spec010/t025/3bcea9ee2cd345588862d3a08bf8630d",
+    "title": "Pantalla QA T025 3bcea9ee",
+    "sortOrder": 74
+  },
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "applicationActiveCount": 1,
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "retainedScreenId": 1064,
+    "duplicateCodeScreenCount": 1,
+    "retainedScreenRoleScreenCount": 0,
+    "newRouteScreenCount": 0,
+    "newRouteOperationCount": 0
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "REVIEW_REACHED",
+    "DUPLICATE_409_PROPOSAL_PRESERVED",
+    "TEMPORARY_OPERATION_CANCELLED",
+    "EXACT_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "confirm-once",
+      "status": 409
+    },
+    {
+      "action": "cancel-after-conflict",
+      "status": 200
+    }
+  ],
+  "cancel": {
+    "httpStatus": 200,
+    "status": "CANCELLED",
+    "operationIdMatch": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": {
+    "operationCancelledExact": "1",
+    "retainedOriginalScreenExact": "1",
+    "duplicateCodeScreenCount": "1",
+    "newRouteScreenCount": "0",
+    "retainedScreenRoleScreenCount": "0",
+    "conversationCount": "0",
+    "messageCount": "0"
+  },
+  "outcome": "PASS_FOCAL",
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "ids": {
+    "creationRequestId": "c7ba4310-…-9ce80f887e39",
+    "operationId": "0e5c1bbb-…-1c8fafeef9a1",
+    "conversationId": "b713f953-…-d821e6b9de7c",
+    "viewId": "837977e2-…-939e772b38ef"
+  },
+  "confirm": {
+    "httpStatus": 409,
+    "errorCode": "CODE_ALREADY_EXISTS",
+    "field": "code",
+    "snapshotPresent": true,
+    "snapshotFieldsMatch": true,
+    "snapshotStatus": "PENDING",
+    "correctionMessageVisible": true,
+    "reviewSummaryPreserved": true
+  },
+  "postcheckPass": true
+}

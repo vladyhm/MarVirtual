@@ -1,0 +1,8 @@
+{
+  "Case": "Load sin identificadores propios",
+  "ExitCode": 1,
+  "GuardMatched": true,
+  "ManifestCreated": false,
+  "SecretRead": false,
+  "SqlOpened": false
+}

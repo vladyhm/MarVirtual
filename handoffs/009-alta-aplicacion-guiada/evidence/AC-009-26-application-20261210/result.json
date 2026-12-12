@@ -1,0 +1,30 @@
+{
+  "task": "AC-009-26-APPLICATION",
+  "state": "PASS_FOCAL",
+  "preflight": "PASS",
+  "runner": "T016-application-expiry-owned-20261209.sql",
+  "sqlcmdExitCode": 0,
+  "marker": "T016_RESULT=PASS|BEFORE=OPEN|AT_DEADLINE=EXPIRED|CAPTURE_BLOCK=PASS|SAVE_BLOCK=PASS|DRAFT_PRESERVED=PASS|HISTORY_PRESERVED=PASS|CANCEL=DELETED|RESET=PASS",
+  "sqlMessages": [],
+  "testTimes": {
+    "expiresAtMinusOneSecond": "OPEN",
+    "expiresAtCapture": "EXPIRED",
+    "expiresAtPlusOneSecondSave": "EXPIRED"
+  },
+  "conversationAndHistory": "PRESERVED_WHILE_EXPIRED",
+  "applicationCatalogInsert": false,
+  "cleanup": {
+    "cancel": "CANCELLED_AND_DELETED",
+    "conversationMessagesViewOperation": "ABSENT",
+    "lifecycleTombstone": "CANCELLED_RETAINED",
+    "cancellationTombstone": "CANCELLED_AND_DELETED_RETAINED"
+  },
+  "company": "NOT_RUN; existing Company runner also exercises AC-009-27 preselected history",
+  "limitations": [
+    "Application CONFIRM was tested at ExpiresAtUtc+1s, not at the exact boundary; CAPTURE was tested at the exact boundary.",
+    "Company side not executed in this dispatch."
+  ],
+  "secretRecorded": false,
+  "fixtureIdsRecorded": false,
+  "businessApiRequests": 0
+}

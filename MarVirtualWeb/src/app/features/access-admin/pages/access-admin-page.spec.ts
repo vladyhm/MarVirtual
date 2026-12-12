@@ -1,0 +1,1661 @@
+import '@angular/compiler';
+import { HttpErrorResponse } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthSessionService } from '../../../core/auth/auth-session.service';
+import { RagChatMessage, RagChatPresentation } from '../models/access-admin-chat.models';
+import { AccessAdminChatService } from '../services/access-admin-chat.service';
+import { ApplicationRegistrationApiService } from '../services/application-registration-api.service';
+import { ScreenRegistrationApiService } from '../services/screen-registration-api.service';
+import { AccessAdminPage } from './access-admin-page';
+
+describe('SPEC005 Angular chat', () => {
+  const registrationConversationId = '00000000-0000-4000-8000-000000000001';
+  const registrationViewId = '00000000-0000-4000-8000-000000000002';
+  const registrationOperationId = '00000000-0000-4000-8000-000000000003';
+  const chat = {
+    listConversations: vi.fn(), openConversation: vi.fn(), sendMessage: vi.fn(),
+    openCompanyRegistrationView: vi.fn(), captureCompanyRegistration: vi.fn(),
+    companyRegistrationStatus: vi.fn(), confirmCompanyRegistration: vi.fn(), rejectCompanyRegistration: vi.fn(),
+    cancelGuidedConversation: vi.fn(),
+  };
+  const guidedApi = {
+    openTemporaryConversation: vi.fn(), openView: vi.fn(), capture: vi.fn(), status: vi.fn(), confirm: vi.fn(), cancel: vi.fn(),
+  };
+  const screenRegistrationApi = {
+    open: vi.fn(), view: vi.fn(), searchApplications: vi.fn(), capture: vi.fn(), confirm: vi.fn(), status: vi.fn(), cancel: vi.fn(),
+  };
+  let capturedName = '';
+  let capturedCode = '';
+
+  beforeEach(() => {
+    vi.resetAllMocks();
+    chat.listConversations.mockResolvedValue([]);
+    chat.cancelGuidedConversation.mockResolvedValue({ state: 'CANCELLED_PRESERVED', replayed: false });
+    guidedApi.cancel.mockResolvedValue({ state: 'CANCELLED_PRESERVED', replayed: false });
+    guidedApi.openTemporaryConversation.mockImplementation(({ flowKind }) => Promise.resolve({
+      conversationId: registrationConversationId,
+      guidedFlowId: '00000000-0000-4000-8000-000000000007',
+      flowKind,
+      state: 'OPEN',
+      activeStep: 'NAME',
+      revision: 1,
+      command: { id: 101, text: flowKind === 'COMPANY_REGISTRATION' ? 'Dar de alta una compañía' : 'Dar de alta una aplicación' },
+      firstQuestion: { id: 102, text: flowKind === 'COMPANY_REGISTRATION' ? '¿Cómo se llama la compañía?' : '¿Cómo se llama la aplicación?' },
+      panel: {
+        viewId: '00000000-0000-4000-8000-000000000004', operationId: registrationOperationId,
+        revision: 1, state: 'CAPTURING', name: null, code: null, canConfirm: false, isCurrent: true,
+      },
+      replayed: false,
+    }));
+    guidedApi.openView.mockResolvedValue({
+      version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+      operationId: null, revision: null, state: null, name: null, code: null, errors: [], canConfirm: false,
+      isCurrent: true, replayed: false, message: '¿Cómo se llama la aplicación?',
+    });
+    capturedName = '';
+    capturedCode = '';
+    chat.openCompanyRegistrationView.mockImplementation((request) => Promise.resolve({
+      version: 1, conversationId: request.conversationId, viewId: registrationViewId,
+      operationId: null, revision: null, state: null, code: null, name: null, expiresAtUtc: null,
+      errors: [], canConfirm: false, canReject: false, replayed: false, isCurrent: true, message: '',
+    }));
+    chat.captureCompanyRegistration.mockImplementation((request) => {
+      if (request.field === 'name') capturedName = request.value;
+      else capturedCode = request.value;
+      const ready = !!capturedName && !!capturedCode;
+      return Promise.resolve({
+        version: 1, conversationId: request.conversationId, viewId: request.viewId,
+        operationId: request.operationId ?? registrationOperationId,
+        revision: request.revision === undefined ? 1 : request.revision + 1,
+        state: ready ? 'READY' : 'CAPTURING', code: capturedCode || null, name: capturedName || null,
+        expiresAtUtc: new Date(Date.now() + 900_000).toISOString(),
+        errors: ready ? [] : [{ field: 'code', code: 'FIELD_REQUIRED', message: 'El código es obligatorio.' }],
+        canConfirm: ready, canReject: true, replayed: false, isCurrent: true,
+        message: ready ? 'Revisa el resumen.' : '¿Cuál es el código?',
+      });
+    });
+    chat.companyRegistrationStatus.mockImplementation(() => Promise.resolve({
+      version: 1, conversationId: registrationConversationId, viewId: registrationViewId,
+      operationId: registrationOperationId, revision: 1, state: 'CAPTURING', code: capturedCode || null,
+      name: capturedName || null, expiresAtUtc: new Date(Date.now() + 900_000).toISOString(),
+      errors: [], canConfirm: false, canReject: true, replayed: false, isCurrent: true, message: 'Estado vigente.',
+    }));
+    chat.rejectCompanyRegistration.mockImplementation((request) => Promise.resolve({
+      version: 1, conversationId: request.conversationId, viewId: request.viewId,
+      operationId: request.operationId, revision: request.revision, state: 'CANCELLED',
+      code: capturedCode || null, name: capturedName || null, expiresAtUtc: null,
+      errors: [], canConfirm: false, canReject: false, replayed: false, isCurrent: true,
+      message: 'Se canceló el alta.',
+    }));
+    chat.openConversation.mockResolvedValue({
+      conversation: { conversationId: 'synthetic-chat', title: 'Historial sintético', updatedAt: '2026-12-02T12:00:00Z' },
+      messages: [],
+    });
+    TestBed.configureTestingModule({
+      imports: [AccessAdminPage],
+      providers: [
+        provideRouter([]),
+        { provide: AuthSessionService, useValue: {} },
+        { provide: AccessAdminChatService, useValue: chat },
+        { provide: ApplicationRegistrationApiService, useValue: guidedApi },
+        { provide: ScreenRegistrationApiService, useValue: screenRegistrationApi },
+      ],
+    });
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  async function send(presentation: RagChatPresentation, answer = 'Fallback de contrato') {
+    chat.sendMessage.mockResolvedValue({
+      conversationId: 'synthetic-chat',
+      answer,
+      intent: 'APPLICATION_USER',
+      presentation,
+    });
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('[name=question]');
+    input.value = 'Consulta sintética';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    input.form!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(chat.sendMessage).toHaveBeenCalledWith({
+      question: 'Consulta sintética',
+      conversationId: null,
+    });
+    return fixture.nativeElement.querySelector('.ai-assistant-message');
+  }
+
+  it('T005-27/28 muestra un encabezado de SPEC005PQA_APP_A y distingue dos homónimos', async () => {
+    const bubble = await send({
+      kind: 'results',
+      heading: 'Usuarios por aplicación',
+      groups: [{
+        heading: 'SPEC005PQA_APP_A',
+        commonAttributes: 'Estado de los resultados: Activa',
+        items: ['SPEC005PQA Homónimo (spec005pqa.vladimir.a)', 'SPEC005PQA Homónimo (spec005pqa.vladimir.b)'],
+      }],
+    });
+    expect(bubble.matches('.bg-light.rounded-3.p-3.ai-msg')).toBe(true);
+    expect(bubble.textContent.trim().split('\n')).toEqual([
+      'Usuarios por aplicación',
+      'SPEC005PQA_APP_A',
+      'Estado de los resultados: Activa',
+      '• SPEC005PQA Homónimo (spec005pqa.vladimir.a)',
+      '• SPEC005PQA Homónimo (spec005pqa.vladimir.b)',
+    ]);
+  });
+
+  it('T005-28 mantiene los estados variables junto a cada resultado', async () => {
+    const bubble = await send({
+      kind: 'results', heading: 'Pantallas por aplicación',
+      groups: [{ heading: 'Aplicación sintética (Activa)', items: ['Uno · Activa', 'Dos · Inactiva'] }],
+    });
+    expect(bubble.textContent.trim().split('\n')).toEqual([
+      'Pantallas por aplicación', 'Aplicación sintética (Activa)', '• Uno · Activa', '• Dos · Inactiva',
+    ]);
+  });
+
+  it('T005-29 muestra el mensaje vacío sin grupos', async () => {
+    const heading = 'No encontré registros activos que coincidan con esa consulta.';
+    const bubble = await send({ kind: 'empty', heading });
+    expect(bubble.textContent.trim()).toBe(heading);
+  });
+
+  it('SPEC006 conserva las aclaraciones y resultados vacíos como texto normal', async () => {
+    const clarification = '¿Qué aplicación quieres consultar?';
+    const clarificationBubble = await send({ kind: 'clarification', heading: clarification });
+    expect(clarificationBubble.textContent.trim()).toBe(clarification);
+    expect(clarificationBubble.querySelectorAll('button.ai-selectable-reference')).toHaveLength(0);
+
+    const empty = 'No encontré registros activos que coincidan con esa consulta.';
+    const emptyBubble = await send({ kind: 'empty', heading: empty });
+    expect(emptyBubble.textContent.trim()).toBe(empty);
+    expect(emptyBubble.querySelectorAll('button.ai-selectable-reference')).toHaveLength(0);
+  });
+
+  it('T005-30 reabre el formato estructurado guardado en el historial', async () => {
+    const conversation = {
+      conversationId: 'synthetic-history',
+      title: 'Usuarios por aplicación',
+      updatedAt: '2026-12-02T12:00:00Z',
+    };
+    chat.listConversations.mockResolvedValue([conversation]);
+    chat.openConversation.mockResolvedValue({
+      conversation,
+      messages: [{
+        role: 'assistant',
+        content: 'Fallback histórico',
+        intent: 'APPLICATION_USER',
+        createdAt: '2026-12-02T12:00:00Z',
+        presentation: {
+          kind: 'results',
+          heading: 'Usuarios por aplicación',
+          groups: [{ heading: 'SPEC005PQA_APP_A', items: ['SPEC005PQA Homónimo (spec005pqa.vladimir.a)'] }],
+        },
+      }],
+    });
+
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.ai-conversation a');
+    expect(link.textContent).toContain('Usuarios por aplicación');
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(chat.openConversation).toHaveBeenCalledWith('synthetic-history');
+    const bubble = fixture.nativeElement.querySelector('.ai-assistant-message');
+    expect(bubble.textContent.trim().split('\n')).toEqual([
+      'Usuarios por aplicación',
+      'SPEC005PQA_APP_A',
+      '• SPEC005PQA Homónimo (spec005pqa.vladimir.a)',
+    ]);
+    expect(bubble.textContent).not.toContain('Fallback histórico');
+  });
+
+  it('SPEC006 muestra una sola fila USER y conserva el correo solo en la referencia', async () => {
+    const email01 = 'qa.chat68.01@example.test';
+    const email04 = 'qa.chat68.vlady@example.test';
+    const user01 = 'SPEC006CHAT68QA_USER01 (Homónimo QA Uno)';
+    const user04 = 'SPEC006CHAT68QA_USER (Vlady QA Sintético)';
+    const presentation: RagChatPresentation = {
+      kind: 'results',
+      heading: 'Usuarios por aplicación',
+      groups: [{ heading: 'SPEC006CHAT68QA App A', items: [user01, user04] }],
+      selectionVersion: 1,
+      selectableContent: {
+        heading: [{ text: 'Usuarios por aplicación' }],
+        groups: [{
+          heading: [{ text: 'SPEC006CHAT68QA App A' }],
+          items: [
+            [{ text: user01, entity: { entityType: 'USER', entityId: '123e4567-e89b-12d3-a456-426614174001', displayLabel: email01, insertionText: email01 } }],
+            [{ text: user04, entity: { entityType: 'USER', entityId: '123e4567-e89b-12d3-a456-426614174004', displayLabel: email04, insertionText: email04 } }],
+          ],
+        }],
+      },
+    };
+    const answer = `Usuarios por aplicación\nSPEC006CHAT68QA App A\n• ${user01}\n• ${user04}`;
+    const bubble = await send(presentation, answer);
+
+    const visibleAnswer = bubble.querySelector('p')?.textContent ?? '';
+    expect(visibleAnswer.replace(/\s/g, '')).toBe(answer.replace(/\s/g, ''));
+    expect(visibleAnswer.match(/SPEC006CHAT68QA_USER01 \(Homónimo QA Uno\)/gu)).toHaveLength(1);
+    expect(visibleAnswer.match(/SPEC006CHAT68QA_USER \(Vlady QA Sintético\)/gu)).toHaveLength(1);
+    const userReferences = [...bubble.querySelectorAll('[data-selectable-entity="USER"]')];
+    expect(userReferences).toHaveLength(2);
+    expect(userReferences.map((element) => element.textContent?.trim())).toEqual([user01, user04]);
+    expect(userReferences.map((element) => element.getAttribute('aria-label'))).toEqual([
+      `Seleccionar ${email01} en Usuarios`,
+      `Seleccionar ${email04} en Usuarios`,
+    ]);
+    expect(visibleAnswer).not.toContain(email01);
+    expect(visibleAnswer).not.toContain(email04);
+
+    userReferences[0].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    expect(chat.sendMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it('SPEC006 accepts versioned structured references whose box label differs from visible result text', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const message: RagChatMessage = {
+      role: 'assistant' as const,
+      content: 'Lista legacy visible',
+      intent: 'COMPANY_APPLICATION',
+      createdAt: '2026-12-02T12:00:00Z',
+      presentation: {
+        kind: 'results' as const,
+        heading: 'Aplicaciones',
+        items: ['HINEBA'],
+        selectionVersion: 1,
+        selectableContent: {
+          heading: [{ text: 'Aplicaciones' }],
+          items: [[{
+            text: 'HINEBA',
+            entity: {
+              entityType: 'APPLICATION',
+              entityId: '123e4567-e89b-12d3-a456-426614174000',
+              displayLabel: 'HINEBA',
+              insertionText: 'HINEBA',
+            },
+          }]],
+        },
+      },
+    };
+
+    expect(page.selectableContent(message)?.items?.[0][0].entity?.entityType).toBe('APPLICATION');
+    expect(page.selectableContent({ ...message, presentation: { ...message.presentation!, selectionVersion: 2 } })).toBeNull();
+
+    const differentBoxLabel = structuredClone(message);
+    const structuredReference = differentBoxLabel.presentation?.selectableContent?.items?.[0]?.[0]?.entity;
+    if (!structuredReference) throw new Error('Expected a synthetic selectable reference.');
+    structuredReference.displayLabel = 'HINEBA-GENERAL';
+    structuredReference.insertionText = 'HINEBA-GENERAL';
+    const normalized = page.selectableContent(differentBoxLabel);
+    expect(normalized?.items?.[0][0]).toEqual({
+      text: 'HINEBA',
+      entity: {
+        entityType: 'APPLICATION',
+        entityId: '123e4567-e89b-12d3-a456-426614174000',
+        displayLabel: 'HINEBA-GENERAL',
+        insertionText: 'HINEBA-GENERAL',
+      },
+    });
+    const reference = normalized?.items?.[0][0].entity;
+    if (!reference) throw new Error('Expected the independent box label to remain selectable.');
+    page.selectEntity(reference);
+    page.question.set('¿Qué pantallas tiene ');
+    page.insertSelection(reference);
+    expect(page.clipboard().APPLICATION?.displayLabel).toBe('HINEBA-GENERAL');
+    expect(page.question()).toBe('¿Qué pantallas tiene HINEBA-GENERAL');
+    expect(page.assistantText(message)).toContain('HINEBA');
+
+    for (const invalid of [
+      { entityType: 'UNRECOGNIZED' },
+      { entityId: 'not-a-uuid' },
+      { displayLabel: '' },
+      { insertionText: '   ' },
+      { insertionText: 'x'.repeat(2001) },
+    ]) {
+      const candidate = structuredClone(message);
+      const entity = candidate.presentation?.selectableContent?.items?.[0]?.[0]?.entity;
+      if (!entity) throw new Error('Expected a synthetic selectable reference.');
+      Object.assign(entity, invalid);
+      expect(page.selectableContent(candidate)?.items?.[0][0]).toEqual({ text: 'HINEBA' });
+    }
+
+    const malformed = {
+      ...message,
+      presentation: { ...message.presentation!, selectableContent: { heading: 'invalid' } },
+    } as unknown as RagChatMessage;
+    expect(page.selectableContent(malformed)).toBeNull();
+  });
+
+  it('SPEC006 inserts at the saved caret without replacing surrounding text or sending', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('[name=question]');
+    const prefix = '¿Qué pantallas tiene ';
+    input.value = `${prefix}? después`;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    input.setSelectionRange(prefix.length, prefix.length + 1);
+    input.dispatchEvent(new Event('select', { bubbles: true }));
+    const reference = {
+      entityType: 'APPLICATION' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174000',
+      displayLabel: 'HINEBA',
+      insertionText: 'HINEBA',
+    };
+
+    page.insertSelection(reference);
+    fixture.detectChanges();
+
+    expect(page.question()).toBe(`${prefix}HINEBA? después`);
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 keeps duplicate labels distinct by structured identity across all six entities', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const entityTypes = ['COMPANY', 'APPLICATION', 'SCREEN', 'ROLE', 'USER', 'DEVICE'] as const;
+    const refs = entityTypes.flatMap((entityType, typeIndex) => [0, 1].map((recordIndex) => ({
+      entityType,
+      entityId: `123e4567-e89b-12d3-a456-4266141740${typeIndex}${recordIndex}`,
+      displayLabel: `selección ${entityType} ${recordIndex + 1}`,
+      insertionText: `filtro-${entityType.toLowerCase()}-${recordIndex + 1}`,
+    })));
+    page.messages.set([{
+      role: 'assistant', content: 'Respuesta antigua que no debe duplicarse', intent: 'APPLICATION_USER',
+      createdAt: '2026-12-07T12:00:00Z',
+      presentation: {
+        kind: 'results', heading: 'Resultados sintéticos', selectionVersion: 1,
+        selectableContent: {
+          heading: [{ text: 'Resultados sintéticos' }],
+          items: [...refs.map((entity) => [{ text: 'Mismo nombre', entity }]), [{ text: 'Detalle sin referencia' }]],
+        },
+      },
+    }]);
+    fixture.detectChanges();
+
+    const bubble: HTMLElement = fixture.nativeElement.querySelector('.ai-assistant-message');
+    expect(bubble.textContent).not.toContain('Respuesta antigua que no debe duplicarse');
+    expect(bubble.textContent).toContain('Detalle sin referencia');
+    expect(bubble.textContent?.match(/Mismo nombre/gu)).toHaveLength(12);
+    const buttons = Array.from(bubble.querySelectorAll('button.ai-selectable-reference')) as HTMLButtonElement[];
+    expect(buttons).toHaveLength(12);
+    for (const entityType of entityTypes) {
+      const typed = buttons.filter((button) => button.getAttribute('data-selectable-entity') === entityType);
+      expect(typed).toHaveLength(2);
+      expect(typed.map((button) => button.getAttribute('data-entity-id')))
+        .toEqual(refs.filter((reference) => reference.entityType === entityType).map((reference) => reference.entityId));
+    }
+
+    let followup = 'Consulta de seguimiento';
+    for (const entityType of entityTypes) {
+      const selected = refs.find((reference) => reference.entityType === entityType)!;
+      const button = buttons.find((candidate) => candidate.getAttribute('data-entity-id') === selected.entityId)!;
+      button.click();
+      expect(page.clipboard()[entityType]).toEqual(selected);
+      page.question.set(`${followup} `);
+      page.insertSelection(selected);
+      followup += ` ${selected.insertionText}`;
+      expect(page.question()).toBe(followup);
+    }
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 appends without a saved caret and replaces only the matching entity slot', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const makeReference = (entityType: 'APPLICATION' | 'ROLE', entityId: string, displayLabel: string) => ({
+      entityType,
+      entityId,
+      displayLabel,
+      insertionText: displayLabel,
+    });
+    const first = makeReference('APPLICATION', '123e4567-e89b-12d3-a456-426614174000', 'HINEBA');
+    const replacement = makeReference('APPLICATION', '123e4567-e89b-12d3-a456-426614174001', 'HINEBAAPP');
+    const role = makeReference('ROLE', '123e4567-e89b-12d3-a456-426614174002', 'Operador');
+    page.selectEntity(first);
+    page.selectEntity(role);
+    page.selectEntity(replacement);
+    page.question.set('Pantallas de ');
+    page.insertSelection(replacement);
+
+    expect(page.clipboard().APPLICATION).toEqual(replacement);
+    expect(page.clipboard().ROLE).toEqual(role);
+    expect(page.clipboard().COMPANY).toBeNull();
+    expect(page.question()).toBe('Pantallas de HINEBAAPP');
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 rejects a draft insertion that would exceed the 2,000 character limit', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const draft = 'x'.repeat(2000);
+    page.question.set(draft);
+    page.insertSelection({
+      entityType: 'APPLICATION',
+      entityId: '123e4567-e89b-12d3-a456-426614174000',
+      displayLabel: 'HINEBA',
+      insertionText: 'HINEBA',
+    });
+
+    expect(page.question()).toBe(draft);
+    expect(page.errorMessage()).toContain('2.000 caracteres');
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 keeps exactly one structured selection in each of the six entity slots', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const types = ['COMPANY', 'APPLICATION', 'SCREEN', 'ROLE', 'USER', 'DEVICE'] as const;
+    const makeReference = (entityType: typeof types[number], n: number) => ({
+      entityType,
+      entityId: `123e4567-e89b-12d3-a456-${String(n).padStart(12, '0')}`,
+      displayLabel: `${entityType}-${n}`,
+      insertionText: `${entityType}-${n}`,
+    });
+
+    types.forEach((type, index) => page.selectEntity(makeReference(type, index + 1)));
+    expect(types.map((type) => page.clipboard()[type]?.entityType)).toEqual([...types]);
+
+    const appReplacement = makeReference('APPLICATION', 99);
+    page.selectEntity(appReplacement);
+    expect(page.clipboard().APPLICATION).toEqual(appReplacement);
+    expect(page.clipboard().COMPANY?.displayLabel).toBe('COMPANY-1');
+    expect(page.clipboard().SCREEN?.displayLabel).toBe('SCREEN-3');
+    expect(page.clipboard().ROLE?.displayLabel).toBe('ROLE-4');
+    expect(page.clipboard().USER?.displayLabel).toBe('USER-5');
+    expect(page.clipboard().DEVICE?.displayLabel).toBe('DEVICE-6');
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 stores and inserts only the email for a structured USER label with a parenthetical name', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const originalReference = {
+      entityType: 'USER' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174009',
+      displayLabel: 'gonzalo.qa@example.test (Gonzalo)',
+      insertionText: 'gonzalo.qa@example.test (Gonzalo)',
+    };
+    const originalMessage: RagChatMessage = {
+      role: 'assistant', content: originalReference.displayLabel, intent: 'USER_EMAIL',
+      createdAt: '2026-12-02T12:00:00Z',
+      presentation: {
+        kind: 'results', heading: 'Usuarios', items: [originalReference.displayLabel],
+        selectionVersion: 1,
+        selectableContent: {
+          heading: [{ text: 'Usuarios' }],
+          items: [[{ text: originalReference.displayLabel, entity: originalReference }]],
+        },
+      },
+    };
+
+    page.selectEntity(originalReference);
+    const selected = page.clipboard().USER;
+    expect(selected).toEqual({
+      ...originalReference,
+      displayLabel: 'gonzalo.qa@example.test',
+      insertionText: 'gonzalo.qa@example.test',
+    });
+    expect(originalMessage.presentation?.selectableContent?.items?.[0][0].entity?.displayLabel)
+      .toBe('gonzalo.qa@example.test (Gonzalo)');
+
+    page.question.set('¿Qué usuario es ');
+    page.insertSelection(selected!);
+    expect(page.question()).toBe('¿Qué usuario es gonzalo.qa@example.test');
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 stores and inserts only the email when the USER label also includes an application scope', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const originalReference = {
+      entityType: 'USER' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174010',
+      displayLabel: 'user.qa@example.test (qauser) · REVANNCHA',
+      insertionText: 'user.qa@example.test (qauser) · REVANNCHA',
+    };
+
+    page.selectEntity(originalReference);
+
+    expect(page.clipboard().USER).toEqual({
+      ...originalReference,
+      displayLabel: 'user.qa@example.test',
+      insertionText: 'user.qa@example.test',
+    });
+    expect(originalReference.displayLabel).toBe('user.qa@example.test (qauser) · REVANNCHA');
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 renders each APPLICATION_USER row once and binds the full row to its email-only USER reference', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const email01 = 'qa.chat68.01@example.test';
+    const email04 = 'qa.chat68.04@example.test';
+    const user01 = {
+      entityType: 'USER' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174021',
+      displayLabel: email01,
+      insertionText: email01,
+    };
+    const user04 = {
+      entityType: 'USER' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174024',
+      displayLabel: email04,
+      insertionText: email04,
+    };
+    const message: RagChatMessage = {
+      role: 'assistant',
+      content: 'Usuarios disponibles\nSPEC006CHAT68QA App A\n• SPEC006CHAT68QA_USER01 (Nombre de prueba 01)\n• SPEC006CHAT68QA_VLADY (Nombre de prueba 04)',
+      intent: 'APPLICATION_USER',
+      createdAt: '2026-12-05T12:00:00Z',
+      presentation: {
+        kind: 'results',
+        heading: 'Usuarios por aplicación',
+        groups: [{
+          heading: 'SPEC006CHAT68QA App A',
+          items: ['SPEC006CHAT68QA_USER01 (Nombre de prueba 01)', 'SPEC006CHAT68QA_VLADY (Nombre de prueba 04)'],
+        }],
+        selectionVersion: 1,
+        selectableContent: {
+          heading: [{ text: 'Usuarios por aplicación' }],
+          groups: [{
+            heading: [{ text: 'SPEC006CHAT68QA App A' }],
+            items: [
+              [{ text: 'SPEC006CHAT68QA_USER01 (Nombre de prueba 01)', entity: user01 }],
+              [{ text: 'SPEC006CHAT68QA_VLADY (Nombre de prueba 04)', entity: user04 }],
+            ],
+          }],
+        },
+      },
+    };
+
+    page.messages.set([message]);
+    fixture.detectChanges();
+
+    const bubble = (fixture.nativeElement as HTMLElement).querySelector('.ai-assistant-message') as HTMLElement;
+    const visibleText = bubble.textContent ?? '';
+    expect(visibleText.match(/SPEC006CHAT68QA_USER01 \(Nombre de prueba 01\)/gu)).toHaveLength(1);
+    expect(visibleText.match(/SPEC006CHAT68QA_VLADY \(Nombre de prueba 04\)/gu)).toHaveLength(1);
+    expect(visibleText).not.toContain(email01);
+    expect(visibleText).not.toContain(email04);
+    const userButtons = [...(fixture.nativeElement as HTMLElement).querySelectorAll('[data-selectable-entity="USER"]')];
+    expect(userButtons.map((button) => button.textContent?.trim())).toEqual([
+      'SPEC006CHAT68QA_USER01 (Nombre de prueba 01)',
+      'SPEC006CHAT68QA_VLADY (Nombre de prueba 04)',
+    ]);
+    expect(userButtons.map((button) => button.getAttribute('data-entity-id'))).toEqual([user01.entityId, user04.entityId]);
+    expect(userButtons.every((button) => button.tagName === 'BUTTON')).toBe(true);
+    expect(userButtons.every((button) => button.getAttribute('aria-label')?.includes('Seleccionar'))).toBe(true);
+
+    (userButtons[0] as HTMLElement).click();
+    expect(page.clipboard().USER).toEqual(user01);
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 selects the USER heading by email and keeps USER isolated from ROLE selection', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const previousUser = {
+      entityType: 'USER' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174011',
+      displayLabel: 'previous.user@example.test',
+      insertionText: 'previous.user@example.test',
+    };
+    const user = {
+      entityType: 'USER' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174013',
+      displayLabel: 'user.qa@example.test (qauser) · REVANNCHA',
+      insertionText: 'user.qa@example.test (qauser) · REVANNCHA',
+    };
+    const role = {
+      entityType: 'ROLE' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174012',
+      displayLabel: 'ADMIN-REVANNCHA',
+      insertionText: 'ADMIN-REVANNCHA',
+    };
+    page.selectEntity(previousUser);
+    page.messages.set([{
+      role: 'assistant',
+      content: 'Roles por usuario\nuser.qa@example.test (qauser) · REVANNCHA\n• ADMIN · Descripción: Administrador',
+      intent: 'ROLE_USER',
+      createdAt: '2026-12-02T12:00:00Z',
+      presentation: {
+        kind: 'results',
+        heading: 'Roles por usuario',
+        groups: [{ heading: user.displayLabel, items: ['ADMIN · Descripción: Administrador'] }],
+        selectionVersion: 1,
+        selectableContent: {
+          heading: [{ text: 'Roles por usuario' }],
+          groups: [{
+            heading: [{ text: user.displayLabel, entity: user }],
+            items: [[{ text: 'ADMIN · Descripción: Administrador', entity: role }]],
+          }],
+        },
+      },
+    }]);
+    fixture.detectChanges();
+
+    const bubble: HTMLElement = fixture.nativeElement.querySelector('.ai-assistant-message');
+    const userHeader: HTMLElement | null = bubble.querySelector('[data-selectable-entity="USER"]');
+    expect(bubble.querySelector('p')?.textContent).toContain(user.displayLabel);
+    expect(userHeader?.textContent?.trim()).toBe(user.displayLabel);
+    userHeader?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(page.clipboard().USER).toEqual({ ...user, displayLabel: 'user.qa@example.test', insertionText: 'user.qa@example.test' });
+
+    const roleButton: HTMLElement | null = bubble.querySelector('[data-selectable-entity="ROLE"]');
+    expect(roleButton?.textContent?.trim()).toBe('ADMIN · Descripción: Administrador');
+    roleButton?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(page.clipboard().ROLE).toEqual(role);
+    expect(page.clipboard().USER).toEqual({ ...user, displayLabel: 'user.qa@example.test', insertionText: 'user.qa@example.test' });
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 inserts at cursor start and falls back to the end when the saved draft is stale', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('[name=question]');
+    const entity = {
+      entityType: 'APPLICATION' as const,
+      entityId: '123e4567-e89b-12d3-a456-426614174000',
+      displayLabel: 'HINEBA',
+      insertionText: 'HINEBA',
+    };
+
+    input.value = 'texto existente';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.setSelectionRange(0, 0);
+    input.dispatchEvent(new Event('select', { bubbles: true }));
+    page.insertSelection(entity);
+    expect(page.question()).toBe('HINEBAtexto existente');
+
+    page.question.set('borrador nuevo');
+    page.insertSelection(entity);
+    expect(page.question()).toBe('borrador nuevoHINEBA');
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('SPEC006 activates selectable results from keyboard without submitting the form', async () => {
+    chat.sendMessage.mockResolvedValue({
+      conversationId: 'synthetic-chat', answer: 'Fallback', intent: 'APPLICATION_USER',
+      presentation: {
+      kind: 'results', heading: 'Aplicaciones', items: ['HINEBA'],
+      selectionVersion: 1,
+      selectableContent: { heading: [{ text: 'Aplicaciones' }], items: [[{
+        text: 'HINEBA', entity: {
+          entityType: 'APPLICATION',
+          entityId: '123e4567-e89b-12d3-a456-426614174000',
+          displayLabel: 'HINEBA', insertionText: 'HINEBA',
+        },
+      }]] },
+      },
+    });
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('[name=question]');
+    input.value = 'Dame aplicaciones';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.form!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const result: HTMLElement = fixture.nativeElement.querySelector('[data-selectable-entity="APPLICATION"]');
+    const keyboardEvent = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    result.dispatchEvent(keyboardEvent);
+
+    expect(keyboardEvent.defaultPrevented).toBe(true);
+    expect(page.clipboard().APPLICATION?.displayLabel).toBe('HINEBA');
+    expect(chat.sendMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it('SPEC006 selection changes neither chat requests nor browser storage', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const storageWrite = vi.spyOn(Storage.prototype, 'setItem');
+    page.selectEntity({
+      entityType: 'USER',
+      entityId: '123e4567-e89b-12d3-a456-426614174000',
+      displayLabel: 'Cuenta QA · cuenta-01',
+      insertionText: 'cuenta-01',
+    });
+
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+    expect(storageWrite).not.toHaveBeenCalled();
+    storageWrite.mockRestore();
+  });
+
+  it('SPEC006 ignores a conversation response that completes after the chat is destroyed', async () => {
+    let resolveOpen!: (value: Awaited<ReturnType<typeof chat.openConversation>>) => void;
+    chat.openConversation.mockImplementation(() => new Promise((resolve) => { resolveOpen = resolve; }));
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const conversation = {
+      conversationId: 'late-history', title: 'Historial', updatedAt: '2026-12-02T12:00:00Z',
+    };
+    const pendingOpen = page.openConversation(conversation, new Event('click', { cancelable: true }));
+    page.selectEntity({
+      entityType: 'APPLICATION',
+      entityId: '123e4567-e89b-12d3-a456-426614174000',
+      displayLabel: 'HINEBA', insertionText: 'HINEBA',
+    });
+
+    fixture.destroy();
+    resolveOpen({ conversation, messages: [{
+      role: 'assistant', content: 'late response', intent: 'APPLICATION_USER',
+      createdAt: '2026-12-02T12:00:00Z',
+    }] });
+    await pendingOpen;
+
+    expect(page.clipboard().APPLICATION).toBeNull();
+    expect(page.messages()).toEqual([]);
+    expect(chat.sendMessage).not.toHaveBeenCalled();
+  });
+
+  describe('SPEC007 company registration command', () => {
+    function queueAnimationFrames(): () => void {
+      const callbacks: FrameRequestCallback[] = [];
+      vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+        callbacks.push(callback);
+        return callbacks.length;
+      });
+      return () => {
+        for (const callback of callbacks.splice(0)) callback(0);
+      };
+    }
+
+    async function createReadyFixture() {
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      return fixture;
+    }
+
+    it('SPEC008 T020 sends the exact company command once and opens the Name step directly', async () => {
+      const flushAnimationFrames = queueAnimationFrames();
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const baselineHistoryCalls = chat.listConversations.mock.calls.length;
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector(
+        'button[aria-label="Dar de alta una compañía"]',
+      );
+      const input: HTMLInputElement = fixture.nativeElement.querySelector('[name=question]');
+
+      expect(trigger.type).toBe('button');
+      trigger.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      flushAnimationFrames();
+
+      expect(page.question()).toBe('');
+      expect(page.registrationActive()).toBe(true);
+      expect(page.registrationStep()).toBe('name');
+      expect(input.placeholder).toBe('¿Cómo se llama la compañía?');
+      expect(page.registrationChatTurns().filter((turn) => turn.role === 'user' && turn.content === 'Dar de alta una compañía'))
+        .toHaveLength(1);
+      expect(page.companyRegistrationNotice()).toBeNull();
+      expect(chat.listConversations).toHaveBeenCalledTimes(baselineHistoryCalls);
+      expect(chat.openConversation).not.toHaveBeenCalled();
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(chat.openCompanyRegistrationView).toHaveBeenCalledOnce();
+      fixture.destroy();
+    });
+
+    it('SPEC008 T020 preserves any composer draft and does not send or open capture', async () => {
+      const flushAnimationFrames = queueAnimationFrames();
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      const draft = '  consulta sintética pendiente  ';
+      page.updateQuestion(draft);
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector(
+        'button[aria-label="Dar de alta una compañía"]',
+      );
+
+      trigger.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      flushAnimationFrames();
+
+      expect(page.question()).toBe(draft);
+      expect(page.registrationActive()).toBe(false);
+      expect(page.companyRegistrationNotice()).toBe('Tienes un borrador. Envíalo manualmente o vacía el campo para iniciar el alta de compañía.');
+      expect(chat.openCompanyRegistrationView).not.toHaveBeenCalled();
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('SPEC008 T022 sends one typed company command through chat when no conversation is selected', async () => {
+      const flushAnimationFrames = queueAnimationFrames();
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector(
+        'button[aria-label="Dar de alta una compañía"]',
+      );
+      const conversationId = '00000000-0000-4000-8000-000000000021';
+      const beginViewId = '00000000-0000-4000-8000-000000000022';
+      chat.sendMessage.mockResolvedValueOnce({
+        conversationId,
+        intent: 'company_registration',
+        answer: '¿Cómo se llama la compañía?',
+        users: [], candidates: [], clarificationRequired: false,
+        presentation: {
+          kind: 'company_registration', heading: 'Alta de compañía',
+          companyRegistration: {
+            version: 1, conversationId, viewId: beginViewId, operationId: null, revision: null, state: null,
+            code: null, name: null, expiresAtUtc: null, errors: [], canConfirm: false, canReject: false,
+            replayed: false, isCurrent: true, message: '¿Cómo se llama la compañía?',
+          },
+        },
+      });
+      chat.openCompanyRegistrationView.mockImplementationOnce((request) => Promise.resolve({
+        version: 1, conversationId, viewId: beginViewId, operationId: null, revision: null, state: null,
+        code: null, name: null, expiresAtUtc: null, errors: [], canConfirm: false, canReject: false,
+        replayed: false, isCurrent: true, message: '¿Cómo se llama la compañía?',
+      }));
+      const triggerPromise = (async () => {
+        trigger.click();
+        trigger.click();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        flushAnimationFrames();
+      })();
+      await triggerPromise;
+
+      expect(chat.sendMessage).toHaveBeenCalledTimes(1);
+      const chatRequest = chat.sendMessage.mock.calls[0][0];
+      expect(chatRequest.question).toBe('Dar de alta una compañía');
+      expect(chatRequest.conversationId).toBeNull();
+      expect(chatRequest.companyRegistration).toEqual({
+        version: 1,
+        clientViewNonce: expect.stringMatching(/^[0-9a-f-]{36}$/i),
+        clientRequestId: expect.stringMatching(/^[0-9a-f-]{36}$/i),
+      });
+      expect(guidedApi.openTemporaryConversation).not.toHaveBeenCalled();
+      expect(chat.openCompanyRegistrationView).toHaveBeenCalledOnce();
+      expect(chat.openCompanyRegistrationView).toHaveBeenCalledWith({
+        conversationId,
+        clientViewNonce: chatRequest.companyRegistration.clientViewNonce,
+      });
+      expect(chat.sendMessage.mock.invocationCallOrder[0])
+        .toBeLessThan(chat.openCompanyRegistrationView.mock.invocationCallOrder[0]);
+      expect(page.selectedConversationId()).toBe(conversationId);
+      expect(page.registrationActive()).toBe(true);
+      expect(page.registrationStep()).toBe('name');
+      expect(page.registrationChatTurns()).toEqual([
+        { role: 'user', content: 'Dar de alta una compañía' },
+        { role: 'assistant', content: '¿Cómo se llama la compañía?' },
+      ]);
+      fixture.detectChanges();
+      const chatPanel: HTMLElement = fixture.nativeElement.querySelector('.ai-main-card .ai-chat');
+      const commandBubbles = Array.from(chatPanel.querySelectorAll('.ai-msg'))
+        .filter((bubble) => bubble.textContent?.trim() === 'Dar de alta una compañía');
+      expect(commandBubbles).toHaveLength(1);
+      expect(chatPanel.textContent).toContain('¿Cómo se llama la compañía?');
+      expect(chat.openConversation).not.toHaveBeenCalled();
+      expect(page.errorMessage()).toBeNull();
+
+      page.updateQuestion('Logística del Norte');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      page.updateQuestion('NORTE');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      expect(chat.captureCompanyRegistration.mock.calls.map(([request]) => request.field)).toEqual(['name', 'code']);
+      expect(chat.sendMessage).toHaveBeenCalledTimes(1);
+      expect(page.registrationStep()).toBe('review');
+      fixture.destroy();
+    });
+
+    it('SPEC009 T022 muestra las preguntas/respuestas solo como turnos de chat y captura sin buscar el catálogo', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      guidedApi.capture.mockImplementation(async (request) => request.field === 'name'
+        ? {
+          version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+          operationId: registrationOperationId, revision: 1, state: 'CAPTURING', name: request.value, code: null,
+          errors: [], canConfirm: false, isCurrent: true, replayed: false, message: '¿Cuál es el código?',
+        }
+        : {
+          version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+          operationId: registrationOperationId, revision: 2, state: 'READY', name: 'Aplicación Norte', code: request.value,
+          errors: [], canConfirm: true, isCurrent: true, replayed: false, message: 'Revisa el resumen.',
+        });
+
+      (fixture.nativeElement.querySelector('button[aria-label="Dar de alta una aplicación"]') as HTMLButtonElement).click();
+      await fixture.whenStable(); fixture.detectChanges();
+      expect(page.applicationRegistrationActive()).toBe(true);
+      expect(guidedApi.openTemporaryConversation).toHaveBeenCalledWith({
+        flowKind: 'APPLICATION_REGISTRATION', creationRequestId: expect.any(String),
+      });
+      expect(guidedApi.openView).not.toHaveBeenCalled();
+      const chatPanel: HTMLElement = fixture.nativeElement.querySelector('.ai-main-card .ai-chat');
+      const sidePanel: HTMLElement = fixture.nativeElement.querySelector('.ai-history-card');
+      const timeline: HTMLElement = fixture.nativeElement.querySelector('[aria-label="Seguimiento de captura de aplicación"]');
+      const turnsAfterOpen = Array.from(chatPanel.querySelectorAll('.ai-msg')).map((bubble) => bubble.textContent?.trim());
+      expect(turnsAfterOpen).toEqual(['Dar de alta una aplicación', '¿Cómo se llama la aplicación?']);
+      expect(chatPanel.querySelectorAll('.ai-msg')).toHaveLength(2);
+      expect(sidePanel.textContent).toContain('Capturando aplicación');
+      expect(sidePanel.textContent).toContain('Cancelar');
+      expect(sidePanel.textContent).toContain('Nombre');
+      expect(sidePanel.textContent).toContain('Código');
+      expect(sidePanel.querySelectorAll('.ai-msg')).toHaveLength(0);
+      expect(sidePanel.textContent).not.toContain('Dar de alta una aplicación');
+      expect(sidePanel.textContent).not.toContain('¿Cómo se llama la aplicación?');
+      const conversationListCalls = chat.listConversations.mock.calls.length;
+
+      page.updateQuestion('Aplicación Norte');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+      const codeQuestion = '¿Cuál es el código de la aplicación?';
+      expect(Array.from(chatPanel.querySelectorAll('.ai-msg')).map((bubble) => bubble.textContent?.trim()))
+        .toContain(codeQuestion);
+      expect(sidePanel.textContent).toContain('Aplicación Norte');
+      expect(sidePanel.textContent).toContain('Pendiente');
+      expect(sidePanel.textContent).not.toContain(codeQuestion);
+
+      page.updateQuestion('NORTE');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+      expect(guidedApi.capture.mock.calls.map(([request]) => request.field)).toEqual(['name', 'code']);
+      const chatTurns = Array.from(chatPanel.querySelectorAll('.ai-msg')).map((bubble) => bubble.textContent?.trim());
+      expect(chatTurns).toContain('Aplicación Norte');
+      expect(chatTurns).toContain('NORTE');
+      expect(chatTurns.filter((turn) => turn === codeQuestion)).toHaveLength(1);
+      expect(chatTurns.some((turn) => turn?.includes('¿Confirmas el alta?'))).toBe(true);
+      expect(timeline.textContent).toContain('Aplicación Norte');
+      expect(timeline.textContent).toContain('NORTE');
+      expect(sidePanel.textContent).toContain('Guardar');
+      expect(sidePanel.textContent).toContain('Cancelar');
+      expect(sidePanel.textContent).not.toContain('¿Cómo se llama la aplicación?');
+      expect(sidePanel.textContent).not.toContain(codeQuestion);
+      expect(sidePanel.textContent).not.toContain('¿Confirmas el alta?');
+      expect(sidePanel.querySelectorAll('.ai-msg')).toHaveLength(0);
+      expect(page.applicationRegistration.canConfirm()).toBe(true);
+
+      // Durante Capture solo se envían las dos respuestas tipadas; no se invoca el chat normal,
+      // una consulta de estado/confirmación ni una recarga de conversaciones/catálogo.
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(chat.listConversations).toHaveBeenCalledTimes(conversationListCalls);
+      expect(chat.openConversation).not.toHaveBeenCalled();
+      expect(guidedApi.capture).toHaveBeenCalledTimes(2);
+      expect(guidedApi.status).not.toHaveBeenCalled();
+      expect(guidedApi.confirm).not.toHaveBeenCalled();
+
+      guidedApi.cancel.mockResolvedValueOnce({ state: 'CANCELLED_AND_DELETED', replayed: false });
+      await page.cancelApplicationRegistration();
+      expect(page.applicationRegistrationActive()).toBe(false);
+      expect(page.selectedConversationId()).toBeNull();
+      expect(guidedApi.cancel).toHaveBeenCalledOnce();
+      fixture.destroy();
+    });
+
+    it('T025 Cancel ganador resuelve STATUS CANCELLED, cierra el panel y restaura selección e historial', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      const prior = { conversationId: 'prior-history', title: 'Historial previo', updatedAt: '2026-12-09T10:00:00Z' };
+      page.conversations.set([prior]);
+      chat.listConversations.mockResolvedValue([prior]);
+      guidedApi.capture.mockImplementation(async (request) => request.field === 'name'
+        ? {
+          version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+          operationId: registrationOperationId, revision: 1, state: 'CAPTURING', name: request.value, code: null,
+          errors: [], canConfirm: false, isCurrent: true, replayed: false, message: '¿Cuál es el código?',
+        }
+        : {
+          version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+          operationId: registrationOperationId, revision: 2, state: 'READY', name: 'Aplicación Norte', code: request.value,
+          errors: [], canConfirm: true, isCurrent: true, replayed: false, message: 'Revisa el resumen.',
+        });
+      guidedApi.confirm.mockRejectedValueOnce(new HttpErrorResponse({ status: 503, error: { code: 'OPERATION_UNKNOWN' } }));
+      const fixtureSnapshot = {
+        version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+        operationId: registrationOperationId, revision: null, state: 'CANCELLED', name: null, code: null,
+        errors: [], canConfirm: false, isCurrent: false, replayed: false, message: 'Se canceló el alta de aplicación.',
+      };
+
+      await page.startApplicationRegistration();
+      await page.captureApplicationRegistrationValue('Aplicación Norte');
+      await page.captureApplicationRegistrationValue('NORTE');
+      await page.confirmApplicationRegistration();
+      expect(page.applicationRegistration.uncertain()).toBe(true);
+      guidedApi.status.mockResolvedValueOnce(fixtureSnapshot);
+
+      await page.recoverApplicationRegistrationStatus();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(page.applicationRegistrationActive()).toBe(false);
+      expect(page.selectedConversationId()).toBeNull();
+      expect(page.conversations()).toEqual([prior]);
+      expect(guidedApi.confirm).toHaveBeenCalledOnce();
+      expect(guidedApi.cancel).not.toHaveBeenCalled();
+      expect(page.applicationRegistration.snapshot()).toBeNull();
+      fixture.destroy();
+    });
+
+    it('T025 Confirm ganador conserva el chat cuando Cancel recibe ALREADY_COMMITTED', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      guidedApi.capture.mockImplementation(async (request) => request.field === 'name'
+        ? {
+          version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+          operationId: registrationOperationId, revision: 1, state: 'CAPTURING', name: request.value, code: null,
+          errors: [], canConfirm: false, isCurrent: true, replayed: false, message: '¿Cuál es el código?',
+        }
+        : {
+          version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+          operationId: registrationOperationId, revision: 2, state: 'READY', name: 'Aplicación Norte', code: request.value,
+          errors: [], canConfirm: true, isCurrent: true, replayed: false, message: 'Revisa el resumen.',
+        });
+      guidedApi.cancel.mockRejectedValueOnce(new HttpErrorResponse({
+        status: 409, error: { code: 'ALREADY_COMMITTED', message: 'El registro ya fue confirmado.' },
+      }));
+      guidedApi.status.mockResolvedValueOnce({
+        version: 1, conversationId: registrationConversationId, viewId: '00000000-0000-4000-8000-000000000004',
+        operationId: registrationOperationId, revision: 2, state: 'COMMITTED', name: 'Aplicación Norte', code: 'NORTE',
+        resultApplicationId: '00000000-0000-4000-8000-000000000005', errors: [], canConfirm: false,
+        isCurrent: false, replayed: true, message: 'Aplicación registrada.',
+      });
+
+      await page.startApplicationRegistration();
+      await page.captureApplicationRegistrationValue('Aplicación Norte');
+      await page.captureApplicationRegistrationValue('NORTE');
+      const committedConversation = page.applicationRegistration.snapshot()?.conversationId;
+      await page.cancelApplicationRegistration();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(guidedApi.cancel).toHaveBeenCalledOnce();
+      expect(guidedApi.status).toHaveBeenCalledOnce();
+      expect(chat.openConversation).toHaveBeenCalledWith(committedConversation);
+      expect(page.applicationRegistrationActive()).toBe(false);
+      expect(page.selectedConversationId()).toBe(registrationConversationId);
+      expect(page.messages()).toEqual([]);
+      expect(page.applicationRegistration.snapshot()).toBeNull();
+      fixture.destroy();
+    });
+
+    it('renders the field-validation error with the same original Danger alert class', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.registrationActive.set(true);
+      page.registrationInputError.set('El nombre es obligatorio.');
+      fixture.detectChanges();
+
+      const host: HTMLElement = fixture.nativeElement;
+      const danger = host.querySelector('.ai-history-card .alert.alert-danger[role="alert"]');
+      expect(danger?.textContent).toContain('El nombre es obligatorio.');
+      expect(host.querySelectorAll('.ai-history-card p.text-danger[role="alert"]')).toHaveLength(0);
+      fixture.destroy();
+    });
+
+    it('SPEC008 T020 opens the flow from the button without leaving the command in the composer', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector(
+        'button[aria-label="Dar de alta una compañía"]',
+      );
+      const input: HTMLInputElement = fixture.nativeElement.querySelector('[name=question]');
+
+      trigger.click();
+      await fixture.whenStable();
+      expect(page.registrationActive()).toBe(true);
+      expect(page.registrationStep()).toBe('name');
+      expect(page.question()).toBe('');
+      expect(input.value).toBe('');
+      fixture.detectChanges();
+      expect(page.registrationChatTurns().filter((turn) => turn.role === 'user' && turn.content === 'Dar de alta una compañía'))
+        .toHaveLength(1);
+      expect(chat.openCompanyRegistrationView).toHaveBeenCalledOnce();
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('T011 repeats the prepared command without duplicating it or changing selections', async () => {
+      const flushAnimationFrames = queueAnimationFrames();
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const reference = {
+        entityType: 'APPLICATION' as const,
+        entityId: '123e4567-e89b-12d3-a456-426614174000',
+        displayLabel: 'HINEBA',
+        insertionText: 'HINEBA',
+      };
+      page.selectEntity(reference);
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector(
+        'button[aria-label="Dar de alta una compañía"]',
+      );
+      trigger.click();
+      trigger.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      flushAnimationFrames();
+
+      expect(page.question()).toBe('');
+      expect(page.registrationActive()).toBe(true);
+      expect(page.clipboard().APPLICATION).toEqual(reference);
+      expect(page.registrationChatTurns().filter((turn) => turn.role === 'user' && turn.content === 'Dar de alta una compañía'))
+        .toHaveLength(1);
+      expect(chat.openCompanyRegistrationView).toHaveBeenCalledOnce();
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(chat.openConversation).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('T011 prepares the command while conversation loading is active without sending', async () => {
+      const flushAnimationFrames = queueAnimationFrames();
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector(
+        'button[aria-label="Dar de alta una compañía"]',
+      );
+
+      page.loadingConversation.set(true);
+      fixture.detectChanges();
+      trigger.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      flushAnimationFrames();
+
+      expect(page.question()).toBe('');
+      expect(page.registrationActive()).toBe(false);
+      expect(page.registrationChatTurns()).toEqual([]);
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(chat.openConversation).not.toHaveBeenCalled();
+      expect(chat.openCompanyRegistrationView).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('T011 preserves a distinct draft and asks the person to clear it before preparing', async () => {
+      const flushAnimationFrames = queueAnimationFrames();
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector(
+        'button[aria-label="Dar de alta una compañía"]',
+      );
+      const input: HTMLInputElement = fixture.nativeElement.querySelector('[name=question]');
+      page.updateQuestion('consulta ya redactada');
+      fixture.detectChanges();
+
+      trigger.click();
+      fixture.detectChanges();
+      flushAnimationFrames();
+      expect(page.question()).toBe('consulta ya redactada');
+      expect(page.companyRegistrationNotice()).toBe(
+        'Tienes un borrador. Envíalo manualmente o vacía el campo para iniciar el alta de compañía.',
+      );
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(chat.openCompanyRegistrationView).not.toHaveBeenCalled();
+
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      fixture.detectChanges();
+      expect(page.companyRegistrationNotice()).toBeNull();
+      trigger.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      flushAnimationFrames();
+      expect(page.question()).toBe('');
+      expect(page.registrationActive()).toBe(true);
+      expect(page.registrationStep()).toBe('name');
+      expect(page.registrationChatTurns().filter((turn) => turn.role === 'user' && turn.content === 'Dar de alta una compañía'))
+        .toHaveLength(1);
+      fixture.destroy();
+    });
+
+    it('SPEC009/SPEC010 exposes native company, application, and screen triggers; other entity icons remain inactive', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      const cards: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.entity-card'));
+      const entityButtons: HTMLButtonElement[] = Array.from(
+        fixture.nativeElement.querySelectorAll('.entity-card button'),
+      );
+      const decorativeIcons: HTMLElement[] = cards.slice(3).map((card) => card.querySelector('.entity-icon')!);
+      const companyDetail = cards[0].querySelector('p')?.textContent?.trim();
+      const chatNotice: HTMLElement | null = fixture.nativeElement.querySelector('.ai-main-card .card-header .alert.alert-info');
+
+      expect(entityButtons).toHaveLength(3);
+      expect(entityButtons.map(button => button.getAttribute('aria-label'))).toEqual([
+        'Dar de alta una compañía', 'Dar de alta una aplicación', 'Dar de alta una pantalla',
+      ]);
+      expect(entityButtons.every(button => button.type === 'button')).toBe(true);
+      expect(companyDetail).toBe('Alta desde el chat');
+      expect(chatNotice?.textContent?.trim()).toBe('Consultas y alta de compañías · Sin cambios automáticos');
+      expect(chatNotice?.getAttribute('role')).toBe('alert');
+      expect(chatNotice?.classList.contains('border')).toBe(false);
+      expect(chatNotice?.classList.contains('border-info')).toBe(false);
+      expect(fixture.nativeElement.querySelectorAll('.ai-main-card .alert')).toHaveLength(1);
+      for (const icon of decorativeIcons) icon.click();
+
+      expect(page.question()).toBe('');
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(chat.openConversation).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('SPEC008 T005 abre solo la superficie local tras Enviar el comando, sin consulta ni cambio de historial', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      page.messages.set([{ role: 'user', content: 'Consulta sintética conservada', intent: null, createdAt: '2026-12-08T12:00:00Z' }]);
+      page.updateQuestion('Dar de alta una compañía');
+      const historyBefore = [...page.messages()];
+      const listCallsBefore = chat.listConversations.mock.calls.length;
+
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+
+      expect(page.registrationActive()).toBe(true);
+      expect(page.registrationStep()).toBe('name');
+      expect(page.question()).toBe('');
+      expect(page.messages()).toEqual(historyBefore);
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(chat.openCompanyRegistrationView).toHaveBeenCalledOnce();
+      expect(chat.listConversations).toHaveBeenCalledTimes(listCallsBefore);
+      const capturePanel: HTMLElement | null = fixture.nativeElement.querySelector('aside[aria-label="Captura de compañía"]');
+      const chatPanel: HTMLElement | null = fixture.nativeElement.querySelector('.ai-main-card');
+      const chatAlert: HTMLElement | null = chatPanel?.querySelector('.card-header .alert.alert-success') ?? null;
+      expect(capturePanel).not.toBeNull();
+      expect(capturePanel?.querySelector('.ai-history-card.company-registration-visual-surface')).not.toBeNull();
+      expect(capturePanel?.querySelector('h2')?.textContent?.trim()).toBe('Capturando compañías');
+      expect(chatAlert?.textContent?.trim()).toBe('Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen');
+      expect(chatAlert?.getAttribute('role')).toBe('alert');
+      expect(chatAlert?.classList.contains('border')).toBe(false);
+      expect(chatAlert?.classList.contains('border-success')).toBe(false);
+      expect(chatPanel?.querySelectorAll('.alert')).toHaveLength(1);
+      expect(capturePanel?.querySelector('.alert')).toBeNull();
+      const timeline: HTMLElement | null = capturePanel?.querySelector('[aria-label="Seguimiento de captura de compañía"].company-registration-visual-surface') ?? null;
+      expect(timeline?.querySelectorAll('.border-circle')).toHaveLength(2);
+      expect(Array.from(timeline?.querySelectorAll('.border-circle') ?? []).every((step) => step.classList.contains('company-step-complete'))).toBe(false);
+      expect(capturePanel?.querySelector('.ai-conversation')).toBeNull();
+      expect(fixture.nativeElement.querySelector('app-entity-relationships')).not.toBeNull();
+      expect(chatPanel?.querySelector('.ai-chat')).not.toBeNull();
+      expect(chatPanel?.querySelector('.card-footer [name="question"]')).not.toBeNull();
+      expect(chatPanel?.querySelector('.card-header h2')?.textContent?.trim()).toBe('Asistente MarVirtualAI');
+      expect(chatPanel?.textContent).not.toContain('Consulta sintética conservada');
+      expect(chatPanel?.textContent).toContain('Dar de alta una compañía');
+      expect(chatPanel?.textContent).toContain('¿Cómo se llama la compañía?');
+      expect(capturePanel?.textContent).not.toContain('¿Cómo se llama la compañía?');
+      expect(page.messages()).toEqual(historyBefore);
+      const selectedBeforeCancel = page.selectedConversationId();
+      chat.openConversation.mockResolvedValueOnce({ conversation: { conversationId: selectedBeforeCancel }, messages: historyBefore });
+      await page.cancelLocalCompanyRegistration();
+      fixture.detectChanges();
+      expect(page.selectedConversationId()).toBe(selectedBeforeCancel);
+      expect(page.messages()).toEqual(historyBefore);
+      expect(fixture.nativeElement.querySelector('aside[aria-label="Conversaciones recientes"] .ai-conversation')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('app-entity-relationships')).not.toBeNull();
+      const restoredInfo = chatPanel?.querySelector('.card-header .alert.alert-info');
+      expect(restoredInfo?.textContent?.trim())
+        .toBe('Consultas y alta de compañías · Sin cambios automáticos');
+      expect(restoredInfo?.getAttribute('role')).toBe('alert');
+      expect(restoredInfo?.classList.contains('border')).toBe(false);
+      expect(chatPanel?.querySelectorAll('.alert')).toHaveLength(1);
+      fixture.destroy();
+    });
+
+    it('SPEC008 T017 conserva pregunta y respuesta de captura como turnos efímeros en el chat', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const originalMessages = [{ role: 'user' as const, content: 'Historial sintético previo', intent: null, createdAt: '2026-12-08T12:00:00Z' }];
+      page.messages.set(originalMessages);
+      chat.openConversation.mockResolvedValueOnce({ conversation: { conversationId: registrationConversationId }, messages: originalMessages });
+      page.updateQuestion('Dar de alta una compañía');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+
+      page.updateQuestion('Logística del Norte');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+
+      const capturePanel: HTMLElement | null = fixture.nativeElement.querySelector('aside[aria-label="Captura de compañía"]');
+      const chatPanel: HTMLElement | null = fixture.nativeElement.querySelector('.ai-main-card .ai-chat');
+      expect(chatPanel?.textContent).toContain('Dar de alta una compañía');
+      expect(chatPanel?.textContent).toContain('¿Cómo se llama la compañía?');
+      expect(chatPanel?.textContent).toContain('Logística del Norte');
+      expect(chatPanel?.textContent).toContain('¿Cuál es el código?');
+      expect(capturePanel?.textContent).toContain('Logística del Norte');
+      expect(capturePanel?.textContent).not.toContain('¿Cuál es el código?');
+      expect(capturePanel?.querySelectorAll('.company-guided-capture .border-circle.company-step-complete')).toHaveLength(1);
+      expect(capturePanel?.querySelectorAll('.company-guided-capture .border-circle:not(.company-step-complete)')).toHaveLength(1);
+      expect(page.messages()).toEqual(originalMessages);
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+
+      await page.cancelLocalCompanyRegistration();
+      fixture.detectChanges();
+      expect(page.registrationChatTurns()).toEqual([]);
+      expect(page.messages()).toEqual(originalMessages);
+      expect(page.selectedConversationId()).toBe(registrationConversationId);
+      expect(fixture.nativeElement.querySelector('aside[aria-label="Conversaciones recientes"] .ai-conversation')).not.toBeNull();
+      fixture.destroy();
+    });
+
+    it('SPEC008 no deja el aviso genérico del campo pendiente después de aceptar el nombre', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      await page.startCompanyRegistration();
+      chat.captureCompanyRegistration.mockResolvedValueOnce({
+        version: 1, conversationId: registrationConversationId, viewId: registrationViewId,
+        operationId: registrationOperationId, revision: 1, state: 'CAPTURING',
+        code: null, name: 'MALIBU', expiresAtUtc: new Date(Date.now() + 900_000).toISOString(),
+        errors: [{ field: 'code', code: 'FIELD_REQUIRED', message: 'Falta un dato obligatorio; complétalo.' }],
+        canConfirm: false, canReject: true, replayed: false, isCurrent: true,
+        message: 'Falta un dato obligatorio; complétalo.',
+      });
+
+      await page.captureCompanyRegistrationValue('MALIBU');
+      fixture.detectChanges();
+
+      const capturePanel: HTMLElement = fixture.nativeElement.querySelector('aside[aria-label="Captura de compañía"]');
+      const chatPanel: HTMLElement = fixture.nativeElement.querySelector('.ai-main-card .ai-chat');
+      expect(page.registrationStep()).toBe('code');
+      expect(page.registrationName()).toBe('MALIBU');
+      expect(page.registrationInputError()).toBeNull();
+      expect(capturePanel.querySelector('.alert.alert-danger')).toBeNull();
+      expect(capturePanel.textContent).not.toContain('Falta un dato obligatorio; complétalo.');
+      expect(chatPanel.textContent).toContain('¿Cuál es el código?');
+      expect(chatPanel.textContent).toContain('MALIBU');
+      fixture.destroy();
+    });
+
+    it('SPEC008 T019 desplaza el viewport interno al agregar la pregunta y la respuesta', async () => {
+      const flushAnimationFrames = queueAnimationFrames();
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const questionInput: HTMLInputElement = fixture.nativeElement.querySelector('[name=question]');
+      const focusSpy = vi.spyOn(questionInput, 'focus');
+      await page.startCompanyRegistration();
+      fixture.detectChanges();
+
+      const chatViewport: HTMLElement = fixture.nativeElement.querySelector('.ai-main-card .ai-chat');
+      Object.defineProperty(chatViewport, 'clientHeight', { configurable: true, value: 480 });
+      Object.defineProperty(chatViewport, 'scrollHeight', { configurable: true, value: 820 });
+      flushAnimationFrames();
+      expect(chatViewport.scrollTop).toBe(820);
+      expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
+
+      page.updateQuestion('Nombre sintético T019');
+      await page.captureCompanyRegistrationValue(page.question());
+      fixture.detectChanges();
+      Object.defineProperty(chatViewport, 'scrollHeight', { configurable: true, value: 1160 });
+      flushAnimationFrames();
+
+      expect(chatViewport.clientHeight).toBe(480);
+      expect(chatViewport.scrollHeight).toBeGreaterThan(chatViewport.clientHeight);
+      expect(chatViewport.scrollTop).toBe(chatViewport.scrollHeight);
+      expect(chatViewport.textContent).toContain('Nombre sintético T019');
+      expect(chatViewport.textContent).toContain('¿Cuál es el código?');
+      expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
+      expect(page.messages()).toEqual([]);
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('SPEC008 mantiene las entidades ancladas en móvil mientras se captura y las libera al salir', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const entities: HTMLElement = fixture.nativeElement.querySelector('app-entity-relationships');
+
+      expect(entities.classList.contains('registration-entity-anchor')).toBe(false);
+      await page.startCompanyRegistration();
+      fixture.detectChanges();
+      expect(page.registrationActive()).toBe(true);
+      expect(entities.classList.contains('registration-entity-anchor')).toBe(true);
+
+      await page.cancelLocalCompanyRegistration();
+      fixture.detectChanges();
+      expect(page.registrationActive()).toBe(false);
+      expect(entities.classList.contains('registration-entity-anchor')).toBe(false);
+      fixture.destroy();
+    });
+
+    it('SPEC008 mantiene el borrador en memoria y valida límites UTF-16 antes de cualquier petición', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      page.updateQuestion('Dar de alta una compañía');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+
+      page.updateQuestion('N'.repeat(101));
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      expect(page.registrationStep()).toBe('name');
+      expect(page.registrationName()).toBeNull();
+      expect(page.registrationInputError()).toContain('100 unidades UTF-16');
+
+      page.updateQuestion('Logística del Norte');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      expect(page.registrationName()).toBe('Logística del Norte');
+      expect(page.registrationStep()).toBe('code');
+      page.updateQuestion('NORTE');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      expect(page.registrationCode()).toBe('NORTE');
+      expect(page.registrationStep()).toBe('review');
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(chat.openConversation).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('SPEC008 captura campos por API tipada y solo confirma al guardar el resumen vigente', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      const historyBefore = [...page.messages()];
+      chat.openConversation.mockResolvedValueOnce({ conversation: { conversationId: registrationConversationId }, messages: historyBefore });
+      await page.startCompanyRegistration();
+      page.updateQuestion('Logística del Norte');
+      await page.captureCompanyRegistrationValue(page.question());
+      page.updateQuestion('NORTE');
+      await page.captureCompanyRegistrationValue(page.question());
+      expect(page.registrationStep()).toBe('review');
+      fixture.detectChanges();
+      const summary: HTMLElement | null = fixture.nativeElement.querySelector('section[aria-label="Resumen de compañía"]');
+      expect(summary?.textContent).toContain('Logística del Norte');
+      expect(summary?.textContent).toContain('NORTE');
+      expect(Array.from(summary?.querySelectorAll('button') ?? []).map((button) => button.textContent?.trim()))
+        .toContain('Guardar');
+      expect(page.messages()).toEqual(historyBefore);
+      expect(chat.captureCompanyRegistration).toHaveBeenCalledTimes(2);
+      expect(chat.captureCompanyRegistration.mock.calls.map(([request]) => request.field)).toEqual(['name', 'code']);
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+
+      chat.confirmCompanyRegistration.mockResolvedValue({
+        version: 1, conversationId: registrationConversationId, viewId: registrationViewId,
+        operationId: registrationOperationId, revision: 3, state: 'COMMITTED', code: 'NORTE',
+        name: 'Logística del Norte', expiresAtUtc: null, errors: [], canConfirm: false,
+        canReject: false, replayed: false, isCurrent: true,
+        message: 'Compañía Logística del Norte (NORTE) registrada. No se asignaron aplicaciones ni accesos.',
+      });
+      await page.confirmCompanyRegistration();
+
+      expect(chat.confirmCompanyRegistration).toHaveBeenCalledOnce();
+      expect(chat.confirmCompanyRegistration).toHaveBeenCalledWith({
+        conversationId: registrationConversationId, viewId: registrationViewId,
+        operationId: registrationOperationId, revision: 2,
+      });
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(page.registrationActive()).toBe(false);
+      expect(page.messages().filter((message) => message.content.includes('Compañía Logística del Norte'))).toHaveLength(1);
+      fixture.detectChanges();
+      const restoredInfo = fixture.nativeElement.querySelector('.ai-main-card .card-header .alert.alert-info');
+      expect(restoredInfo?.textContent?.trim())
+        .toBe('Consultas y alta de compañías · Sin cambios automáticos');
+      expect(restoredInfo?.getAttribute('role')).toBe('alert');
+      expect(restoredInfo?.classList.contains('border')).toBe(false);
+      expect(fixture.nativeElement.querySelectorAll('.ai-main-card .alert')).toHaveLength(1);
+      fixture.destroy();
+    });
+
+    it('AC-008-09/14 conserva el borrador pero deja blanco el paso rechazado por duplicidad al guardar', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      await page.startCompanyRegistration();
+      await page.captureCompanyRegistrationValue('Logística sintética');
+      await page.captureCompanyRegistrationValue('QA-DUPLICADO');
+      fixture.detectChanges();
+
+      const before = fixture.nativeElement.querySelector('[aria-label="Seguimiento de captura de compañía"]') as HTMLElement;
+      expect(Array.from(before.querySelectorAll('.border-circle')).map((circle) => circle.classList.contains('company-step-complete')))
+        .toEqual([true, true]);
+      const current = page.registration.snapshot()!;
+      chat.confirmCompanyRegistration.mockRejectedValueOnce(new HttpErrorResponse({
+        status: 409,
+        error: {
+          message: 'El código ya existe.',
+          snapshot: {
+            ...current,
+            revision: (current.revision ?? 0) + 1,
+            state: 'CAPTURING',
+            errors: [{ field: 'code', code: 'CODE_EXISTS', message: 'El código ya existe.' }],
+            canConfirm: false,
+            canReject: true,
+            message: 'El código ya existe.',
+          },
+        },
+      }));
+
+      await page.confirmCompanyRegistration();
+      fixture.detectChanges();
+
+      const timeline = fixture.nativeElement.querySelector('[aria-label="Seguimiento de captura de compañía"]') as HTMLElement;
+      const circles = Array.from(timeline.querySelectorAll('.border-circle'));
+      expect(circles.map((circle) => circle.classList.contains('company-step-complete'))).toEqual([true, false]);
+      expect(page.registrationActive()).toBe(true);
+      expect(page.registrationName()).toBe('Logística sintética');
+      expect(page.registrationCode()).toBe('QA-DUPLICADO');
+      expect(page.registration.snapshot()?.errors).toEqual([
+        { field: 'code', code: 'CODE_EXISTS', message: 'El código ya existe.' },
+      ]);
+      expect(chat.confirmCompanyRegistration).toHaveBeenCalledOnce();
+      fixture.destroy();
+    });
+
+    it('T024 Cancelar usa el coordinador, restaura el borrador y conserva el historial', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.selectedConversationId.set(registrationConversationId);
+      page.updateQuestion('borrador previo');
+      await page.startCompanyRegistration();
+      await page.captureCompanyRegistrationValue('MALIBU');
+      const historyBefore = [...page.messages()];
+      chat.openConversation.mockResolvedValueOnce({ conversation: { conversationId: registrationConversationId }, messages: historyBefore });
+
+      await page.cancelLocalCompanyRegistration();
+
+      expect(page.registrationActive()).toBe(false);
+      expect(page.registrationName()).toBeNull();
+      expect(page.question()).toBe('borrador previo');
+      expect(page.messages()).toEqual(historyBefore);
+      expect(chat.captureCompanyRegistration).toHaveBeenCalledOnce();
+      expect(chat.cancelGuidedConversation).toHaveBeenCalledOnce();
+      expect(chat.cancelGuidedConversation.mock.calls[0][0]).toBe(registrationConversationId);
+      expect(chat.rejectCompanyRegistration).not.toHaveBeenCalled();
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+  });
+
+  describe('SPEC010 screen registration cancellation', () => {
+    it('cierra el panel al cancelar y restaura la conversación seleccionada y sus mensajes', async () => {
+      const previousConversation = {
+        conversationId: 'previous-conversation', title: 'Consulta anterior', updatedAt: '2026-12-11T12:00:00Z',
+      };
+      const previousMessages: RagChatMessage[] = [
+        { role: 'user', content: 'consulta anterior', intent: null, createdAt: '2026-12-11T12:00:00Z' },
+        { role: 'assistant', content: 'respuesta anterior', intent: null, createdAt: '2026-12-11T12:00:01Z' },
+      ];
+      const pending = {
+        version: 1 as const, conversationId: registrationConversationId,
+        viewId: '00000000-0000-4000-8000-000000000004', operationId: registrationOperationId,
+        revision: 1, status: 'PENDING' as const, currentStep: 'APPLICATION' as const,
+        targetApplicationId: null, code: null, route: null, title: null, sortOrder: null,
+        resultScreenId: null, canConfirm: false, message: '¿En qué aplicación?',
+      };
+      const cancelled = {
+        ...pending, revision: null, status: 'CANCELLED' as const, currentStep: null, message: 'Captura cancelada.',
+      };
+      screenRegistrationApi.open.mockResolvedValue(pending);
+      screenRegistrationApi.cancel.mockResolvedValue(cancelled);
+      chat.listConversations.mockResolvedValue([previousConversation]);
+
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.componentInstance;
+      page.conversations.set([previousConversation]);
+      page.selectedConversationId.set(previousConversation.conversationId);
+      page.messages.set(previousMessages);
+      page.updateQuestion('borrador previo');
+
+      await page.startScreenRegistration();
+      expect(page.screenRegistrationActive()).toBe(true);
+      expect(page.selectedConversationId()).toBe(registrationConversationId);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('Capturando pantallas');
+
+      await page.cancelScreenRegistration();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(screenRegistrationApi.cancel).toHaveBeenCalledOnce();
+      expect(screenRegistrationApi.cancel).toHaveBeenCalledWith(pending);
+      expect(page.screenRegistrationActive()).toBe(false);
+      expect(page.selectedConversationId()).toBe(previousConversation.conversationId);
+      expect(page.conversations()).toEqual([previousConversation]);
+      expect(page.messages()).toEqual(previousMessages);
+      expect(page.question()).toBe('borrador previo');
+      expect(fixture.nativeElement.textContent).not.toContain('Capturando pantallas');
+      expect(fixture.nativeElement.textContent).toContain('respuesta anterior');
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+  });
+});

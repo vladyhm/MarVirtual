@@ -1,0 +1,31 @@
+{
+  "stage": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\010-alta-pantalla-guiada\\evidence\\T031-staging-map-20261210\\staging",
+  "runbookRoots": [
+    {
+      "Root": "MarVirtualPlatform/API/Mantarraya.Auth.Api",
+      "Exists": true,
+      "Files": 126
+    },
+    {
+      "Root": "MarVirtualPlatform/API/Utilerias",
+      "Exists": true,
+      "Files": 6
+    },
+    {
+      "Root": "Hineba/Shared/Hineba.AlphaInventory",
+      "Exists": true,
+      "Files": 2
+    }
+  ],
+  "fileCount": 134,
+  "referenceMatched": 133,
+  "referenceDiffs": 1,
+  "onlyInCurrentSource": 0,
+  "excludedPolicy": "runbook excludes + publication profiles/dependencies and local secrets/config/cert extensions",
+  "diffs": {
+    "Root": "MarVirtualPlatform/API/Mantarraya.Auth.Api",
+    "Relative": "Controllers\\Rag\\RagMarVirtualCompanyRegistration.cs",
+    "SourceHash": "84725E19FDFD43D6610EB3E8A4E46E9850584CE8E26DBA09AC157C63F0EB04D9",
+    "ReferenceHash": "CC95482470C0FA8F295036DBC7BBD1892FD3417CA8EE9A951A58DC4689A843D8"
+  }
+}

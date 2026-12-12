@@ -1,0 +1,5 @@
+Fixture|Conversations|LifecycleRows|Messages|Views|Operations
+-------|-------------|-------------|--------|-----|----------
+company_expired_cancel|0|2|0|0|0
+company_open_cancel|0|1|0|0|0
+preselected_reset|0|0|0|0|0

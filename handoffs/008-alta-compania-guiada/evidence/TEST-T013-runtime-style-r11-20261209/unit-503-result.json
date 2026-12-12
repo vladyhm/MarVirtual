@@ -1,0 +1,18 @@
+{
+  "task": "SPEC008 AC-008-10 existing unit test for simulated persistence HTTP 503",
+  "observedAt": "2026-12-09",
+  "command": "npx ng test --watch=false --include='src/app/features/access-admin/services/company-registration-flow.spec.ts' --filter='T024 fallo de persistencia seguido de READY conserva el motivo y permite reintentar la misma operación'",
+  "runner": "Angular unit-test builder / Vitest",
+  "result": "PASS_UNIT_SERVICE_ONLY",
+  "testsPassed": 1,
+  "testsSkipped": 29,
+  "testsFailed": 0,
+  "mockedStatus": 503,
+  "serviceStateAfterFailure": "READY",
+  "sanitizedNoticePresent": true,
+  "internalDetailIncludedInNotice": false,
+  "retriesSameOperation": true,
+  "angularPageRendered": false,
+  "realDevRequest": false,
+  "companyOrLinkWrite": false
+}

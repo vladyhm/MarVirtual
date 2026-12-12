@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "spec007-natural-expiry-ready",
+  "manifestPath": "handoffs/007-alta-compania-chat/evidence/TEST-natural-expiry-20261208/fixture-manifest.json",
+  "manifestSha256": "915DC0D5EEB310794FB18EEE000A386E71720232E63E4FC38A1243AB6959A884",
+  "conversationId": "a57c433e-f36b-1410-89c5-007abd9c3a9b",
+  "viewId": "8e8dd529-0687-4862-ac34-da37d1ba5397",
+  "operationId": "9f260515-f006-4aee-931c-cd087fbc8703",
+  "revision": 2,
+  "uiReadyCode": "S007_10574dc8100148fa9c0a8a154b140e3c_NEW",
+  "uiReadyName": "SPEC007 10574dc8100148fa9c0a8a154b140e3c New company"
+}

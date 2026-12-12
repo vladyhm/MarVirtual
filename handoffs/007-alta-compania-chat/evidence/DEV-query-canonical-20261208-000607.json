@@ -1,0 +1,21 @@
+{
+  "RecordedAt": "2026-12-08T00:06:06.9203088-06:00",
+  "Candidate": "mantarraya-dev:rel-751b9776193909cb4b8f447ee368dbb9c295187c0c4b4ef63f8a26bc9fed0294",
+  "Route": "/RAG-MarVirtual/chat",
+  "QueryKind": "canonical_application_screens",
+  "ApplicationCodeMatched": true,
+  "LoginStatus": 200,
+  "QueryStatus": 200,
+  "Intent": "APPLICATION_SCREEN",
+  "PresentationKind": null,
+  "ErrorCode": null,
+  "FaroAgentCalls": 0,
+  "FaroAgentAction": null,
+  "FaroCatalogRetry": null,
+  "LogoutStatus": 200,
+  "QueryAttemptCount": 1,
+  "FailureStage": null,
+  "FailureType": null,
+  "RequestedFilter": "TURNNO",
+  "FilterBasis": "Submitted query and deterministic parser source; API response does not expose filter separately"
+}

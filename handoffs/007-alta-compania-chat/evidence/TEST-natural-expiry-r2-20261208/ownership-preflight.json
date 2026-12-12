@@ -1,0 +1,29 @@
+{
+    "Mode":  "AssertConversation",
+    "Identity":  "A-CHAT",
+    "Result":  "PASS",
+    "TargetMatched":  true,
+    "ReaderPrincipalMatched":  true,
+    "ChatAuthorized":  true,
+    "ActorResolved":  true,
+    "ApplicationResolved":  true,
+    "ConversationOwnershipChecked":  true,
+    "ConversationOwned":  true,
+    "ProcedureMetadataAvailable":  true,
+    "ProcedureApprovedSourceAvailable":  true,
+    "ProcedureMatchesApprovedSource":  true,
+    "ProcedureAuthorizationGuardAccredited":  true,
+    "ProcedureOwnershipFiltersAccredited":  true,
+    "SessionOptions":  {
+                           "ANSI_PADDING":  1,
+                           "CONCAT_NULL_YIELDS_NULL":  1,
+                           "QUOTED_IDENTIFIER":  1,
+                           "NUMERIC_ROUNDABORT":  0,
+                           "ANSI_WARNINGS":  1,
+                           "ANSI_NULLS":  1,
+                           "ARITHABORT":  1
+                       },
+    "ReadOnly":  true,
+    "CredentialValuesEmitted":  false,
+    "RealContentEmitted":  false
+}

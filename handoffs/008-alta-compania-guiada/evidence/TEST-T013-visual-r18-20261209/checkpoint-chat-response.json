@@ -1,0 +1,38 @@
+{
+  "task": "T013 visual r18: one typed /chat, one /view, Name /capture once, one company-registration reject via Cancelar; no Code/Save",
+  "observedAt": "2026-12-09T21:57:06.601Z",
+  "environment": "Angular localhost:4200 + Mantarraya DEV proxy; observed in DEV, OCI image identity not attributed",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [
+    {
+      "operation": "chat",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/chat",
+      "status": 200
+    }
+  ],
+  "measurements": {},
+  "focus": [],
+  "scroll": {},
+  "chatRequestFlags": {
+    "exactCommand": true,
+    "conversationIdNull": true,
+    "registrationMetadataPresent": true,
+    "versionOne": true,
+    "noncePresent": true,
+    "requestIdPresent": true
+  },
+  "counts": {
+    "chat": 0,
+    "view": 0,
+    "capture": 0,
+    "cancel": 0,
+    "confirm": 0
+  },
+  "stoppedAt": null,
+  "cleanup": "runLocalQaCase closes only this QA browser context in finally"
+}

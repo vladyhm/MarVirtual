@@ -1,0 +1,4 @@
+Msg 4104, Level 16, State 1, Server MSSQLSERVER, Line 5
+The multi-part identifier "o.modify_date" could not be bound.
+Msg 4104, Level 16, State 1, Server MSSQLSERVER, Line 5
+The multi-part identifier "o.modify_date" could not be bound.

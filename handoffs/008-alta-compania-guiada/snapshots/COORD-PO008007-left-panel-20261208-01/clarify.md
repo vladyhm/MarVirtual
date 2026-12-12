@@ -1,0 +1,25 @@
+# Clarify — SPEC 008
+
+**Fecha/zona:** 2026-12-08 · America/Mexico_City.  
+**Nivel propuesto:** L3.  
+**Estado:** completado; Q-001 respondida por el PO el 2026-12-08.  
+**Autoridad:** Product Owner en este chat.
+
+## Decisión aceptada
+
+### Q-001 — Qué significa «no se guardará nada» antes de Guardar
+
+**Contexto:** el texto pedido para la alerta dice «No se guardará nada hasta que pulses Guardar». En SPEC007, la compañía solo se inserta al confirmar, pero la operación de alta puede conservar una propuesta/vista técnica pendiente antes de confirmar.
+
+**Pregunta:** ¿el requisito prohíbe cualquier escritura de cualquier tabla antes de Guardar, incluida la operación técnica pendiente existente, o solo prohíbe escribir la compañía y sus vínculos de negocio antes de Guardar?
+
+| Opción | Respuesta | Implicación |
+|---|---|---|
+| A (aceptada) | Cero escrituras de catálogo/negocio antes de Guardar; se permite el estado operativo ya aprobado por SPEC007 | Reutiliza confirmación y operación existente y mantiene la frase de la alerta en su sentido de alta de compañía. |
+| B | Cero escrituras en cualquier tabla antes de Guardar | Captura debe permanecer en memoria hasta Guardar; revisar el contrato de SPEC007 sin alterar su operación final y modificar texto/UX si el flujo no puede crear una propuesta server-side. |
+| Personalizada | Indicar otro límite | Coordinator ajustará el requisito y los casos de evidencia antes de solicitar aprobación. |
+
+**Respuesta del PO:** «Permitir propuesta técnica; cero altas/vínculos hasta Guardar (Recomendado)».  
+**Efecto:** se puede persistir el estado técnico temporal de la propuesta conforme al ciclo aprobado por SPEC007. Antes de Guardar no se inserta compañía en `GeneralCompanies` ni se crean vínculos en `CompanyApplications`; cancelar descarta la propuesta y deja esos catálogos sin cambios. La microcopia del aviso se conserva como confirmación de que no se registrará una compañía hasta Guardar.
+
+El PO indicó después «si adelante,continua» tras pedir esta aclaración. Se registra el paquete para desarrollo dentro del alcance aprobado; producción, despliegue del API compartido, permisos, cambios a búsquedas y guardado existente quedan fuera.

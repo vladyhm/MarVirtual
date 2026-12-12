@@ -1,0 +1,63 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T01:39:35.2245693-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Records": [
+    {
+      "Round": "Code",
+      "Side": "A",
+      "FinalOperationState": "CANCELLED",
+      "HttpStatus": 409,
+      "ErrorCode": "CODE_EXISTS",
+      "HasCompanyResult": false
+    },
+    {
+      "Round": "Code",
+      "Side": "B",
+      "FinalOperationState": "COMMITTED",
+      "HttpStatus": 200,
+      "ErrorCode": null,
+      "HasCompanyResult": true
+    },
+    {
+      "Round": "Name",
+      "Side": "A",
+      "FinalOperationState": "COMMITTED",
+      "HttpStatus": 200,
+      "ErrorCode": null,
+      "HasCompanyResult": true
+    },
+    {
+      "Round": "Name",
+      "Side": "B",
+      "FinalOperationState": "CANCELLED",
+      "HttpStatus": 409,
+      "ErrorCode": "NAME_EXISTS",
+      "HasCompanyResult": false
+    }
+  ],
+  "Rounds": [
+    {
+      "Round": "Code",
+      "Clients": 2,
+      "SameBarrier": true,
+      "Committed": 1,
+      "Rejected": 1,
+      "Error": "CODE_EXISTS",
+      "MatchingCompanies": 1,
+      "OtherFieldPreserved": true
+    },
+    {
+      "Round": "Name",
+      "Clients": 2,
+      "SameBarrier": true,
+      "Committed": 1,
+      "Rejected": 1,
+      "Error": "NAME_EXISTS",
+      "MatchingCompanies": 1,
+      "OtherFieldPreserved": true
+    }
+  ],
+  "PrivateIdentifiersEmitted": false,
+  "SourceSnapshot": "manifest-run-complete.snapshot.json"
+}

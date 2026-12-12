@@ -1,0 +1,5 @@
+PASS SPEC006 Q022 common relation grammar maps 17 request forms across all 13 directed operations
+PASS SPEC006 Q022 common list grammar maps 17 request forms across all six global catalogs
+PASS SPEC006 Q022 relation grammar preserves exact anchors, app filters, and rejects unsupported pairs
+
+3 test(s) passed.

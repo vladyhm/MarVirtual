@@ -1,0 +1,23 @@
+{
+  "testId": "TEST-006-case56-fix29-same-run-adjudication",
+  "candidatePackageSha256": "64EBC61874CAE53812886443CDE352176C87E31D4DD65EB3B505D5CB5F253FC7",
+  "sourceTesterRunSha256": "71D54DE51EC913F9608348DB6EA7C7E75689A0FD0A6F662F56C0021F43E86241",
+  "developmentExpectedSha256": "056691699B6D888AD61917AA729472E6435DF1CF403B2F5ED19C7AB23FBB8794",
+  "expectedScreenCount": 1,
+  "observedScreenCount": 1,
+  "screenEntityTypeExact": true,
+  "visibleLabelMatchesExpected": true,
+  "expectedCodeLabelMappingConfirmedByDevelopment": true,
+  "catalogCodeFieldSeparatelyPersisted": false,
+  "intentExact": true,
+  "applicationFilterPreserved": true,
+  "syntheticUserSelected": true,
+  "responseVisible": true,
+  "httpStatus": 200,
+  "foundryCount": 0,
+  "uniqueExpectedSetExact": true,
+  "priorMatcherFalseSupersededByLabelComparison": true,
+  "result": "PASS_FOCAL_VISIBLE_SET",
+  "rerunPerformed": false,
+  "rawDataPersisted": false
+}

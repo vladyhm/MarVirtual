@@ -1,0 +1,31 @@
+{
+  "task": "T013 focal read-only UI plus cancellation of existing synthetic T012 draft; no company save",
+  "observedAt": "2026-12-09T20:08:18.532Z",
+  "environment": "Faro Angular localhost:4200; candidate image exact identity unverified",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "targetConversationMatchedInList": false,
+  "targetConversationSelectedByUi": false,
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [
+    {
+      "operation": "read-existing-conversation-list",
+      "status": 200
+    },
+    {
+      "operation": "select-existing-target",
+      "status": "NOT_FOUND_IN_HISTORY"
+    }
+  ],
+  "measurements": {},
+  "focusSequence": [],
+  "prohibitedRequestsObserved": 2,
+  "verdict": "BLOCKED",
+  "cleanup": "runLocalQaCase closes only this QA browser context in finally"
+}

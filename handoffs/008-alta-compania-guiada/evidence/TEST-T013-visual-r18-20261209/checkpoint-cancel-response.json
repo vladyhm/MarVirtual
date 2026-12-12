@@ -1,0 +1,538 @@
+{
+  "task": "T013 visual r18: one typed /chat, one /view, Name /capture once, one company-registration reject via Cancelar; no Code/Save",
+  "observedAt": "2026-12-09T21:57:06.601Z",
+  "environment": "Angular localhost:4200 + Mantarraya DEV proxy; observed in DEV, OCI image identity not attributed",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [
+    {
+      "operation": "chat",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/chat",
+      "status": 200
+    },
+    {
+      "operation": "view",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/view",
+      "status": 200
+    },
+    {
+      "operation": "capture",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/capture",
+      "status": 200,
+      "durationMs": null,
+      "field": "name"
+    },
+    {
+      "operation": "cancel",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/reject",
+      "status": 200
+    }
+  ],
+  "measurements": {
+    "desktopPending": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 955,
+        "scrollY": 0
+      },
+      "timeline": {
+        "rect": {
+          "x": 207.7,
+          "y": 420,
+          "width": 88.1,
+          "height": 188
+        },
+        "circles": [
+          {
+            "index": 0,
+            "complete": false,
+            "center": {
+              "x": 250.3,
+              "y": 467
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          },
+          {
+            "index": 1,
+            "complete": false,
+            "center": {
+              "x": 250.3,
+              "y": 561
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          }
+        ]
+      },
+      "alert": {
+        "classes": "alert py-2 px-3 mb-0 alert-success",
+        "role": "alert",
+        "color": "rgb(33, 148, 82)",
+        "background": "rgb(223, 243, 231)",
+        "border": "rgb(169, 223, 191)"
+      },
+      "buttons": {
+        "cancel": {
+          "present": true,
+          "disabled": false,
+          "classes": "btn btn-outline-primary",
+          "color": "rgb(46, 55, 164)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "save": {
+          "present": false
+        }
+      },
+      "entityStrip": {
+        "visible": true,
+        "position": "static",
+        "top": "auto",
+        "rect": {
+          "top": 138,
+          "bottom": 324,
+          "height": 186
+        }
+      },
+      "chat": {
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "scrollTop": 0,
+        "maxScrollTop": 0,
+        "rect": {
+          "top": 411,
+          "bottom": 891
+        }
+      }
+    },
+    "mobilePending": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 1419,
+        "scrollY": 55
+      },
+      "timeline": {
+        "rect": {
+          "x": 151,
+          "y": 442,
+          "width": 88.1,
+          "height": 188
+        },
+        "circles": [
+          {
+            "index": 0,
+            "complete": false,
+            "center": {
+              "x": 193.5,
+              "y": 489
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          },
+          {
+            "index": 1,
+            "complete": false,
+            "center": {
+              "x": 193.5,
+              "y": 583
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          }
+        ]
+      },
+      "alert": {
+        "classes": "alert py-2 px-3 mb-0 alert-success",
+        "role": "alert",
+        "color": "rgb(33, 148, 82)",
+        "background": "rgb(223, 243, 231)",
+        "border": "rgb(169, 223, 191)"
+      },
+      "buttons": {
+        "cancel": {
+          "present": true,
+          "disabled": false,
+          "classes": "btn btn-outline-primary",
+          "color": "rgb(46, 55, 164)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "save": {
+          "present": false
+        }
+      },
+      "entityStrip": {
+        "visible": true,
+        "position": "sticky",
+        "top": "0px",
+        "rect": {
+          "top": 170,
+          "bottom": 346,
+          "height": 176
+        }
+      },
+      "chat": {
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "scrollTop": 0,
+        "maxScrollTop": 0,
+        "rect": {
+          "top": 820,
+          "bottom": 1300
+        }
+      }
+    },
+    "mobileNameAccepted": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 1382,
+        "scrollY": 538
+      },
+      "timeline": {
+        "rect": {
+          "x": 95.5,
+          "y": -41,
+          "width": 199.1,
+          "height": 188
+        },
+        "circles": [
+          {
+            "index": 0,
+            "complete": true,
+            "center": {
+              "x": 193.5,
+              "y": 6
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(39, 174, 96)",
+              "border": "rgb(39, 174, 96)",
+              "radius": "50px"
+            }
+          },
+          {
+            "index": 1,
+            "complete": false,
+            "center": {
+              "x": 138,
+              "y": 100
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          }
+        ]
+      },
+      "alert": {
+        "classes": "alert py-2 px-3 mb-0 alert-success",
+        "role": "alert",
+        "color": "rgb(33, 148, 82)",
+        "background": "rgb(223, 243, 231)",
+        "border": "rgb(169, 223, 191)"
+      },
+      "buttons": {
+        "cancel": {
+          "present": true,
+          "disabled": false,
+          "classes": "btn btn-outline-primary",
+          "color": "rgb(46, 55, 164)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "save": {
+          "present": false
+        }
+      },
+      "entityStrip": {
+        "visible": true,
+        "position": "sticky",
+        "top": "0px",
+        "rect": {
+          "top": 0,
+          "bottom": 176,
+          "height": 176
+        }
+      },
+      "chat": {
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "scrollTop": 0,
+        "maxScrollTop": 0,
+        "rect": {
+          "top": 300,
+          "bottom": 780
+        }
+      }
+    },
+    "desktopNameAccepted": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 955,
+        "scrollY": 55
+      },
+      "timeline": {
+        "rect": {
+          "x": 152.2,
+          "y": 365,
+          "width": 199.1,
+          "height": 188
+        },
+        "circles": [
+          {
+            "index": 0,
+            "complete": true,
+            "center": {
+              "x": 250.3,
+              "y": 412
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(39, 174, 96)",
+              "border": "rgb(39, 174, 96)",
+              "radius": "50px"
+            }
+          },
+          {
+            "index": 1,
+            "complete": false,
+            "center": {
+              "x": 194.7,
+              "y": 506
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          }
+        ]
+      },
+      "alert": {
+        "classes": "alert py-2 px-3 mb-0 alert-success",
+        "role": "alert",
+        "color": "rgb(33, 148, 82)",
+        "background": "rgb(223, 243, 231)",
+        "border": "rgb(169, 223, 191)"
+      },
+      "buttons": {
+        "cancel": {
+          "present": true,
+          "disabled": false,
+          "classes": "btn btn-outline-primary",
+          "color": "rgb(46, 55, 164)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "save": {
+          "present": false
+        }
+      },
+      "entityStrip": {
+        "visible": true,
+        "position": "static",
+        "top": "auto",
+        "rect": {
+          "top": 83,
+          "bottom": 269,
+          "height": 186
+        }
+      },
+      "chat": {
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "scrollTop": 0,
+        "maxScrollTop": 0,
+        "rect": {
+          "top": 356,
+          "bottom": 836
+        }
+      }
+    }
+  },
+  "focus": [
+    {
+      "tag": "body",
+      "role": null,
+      "ariaLabel": null,
+      "text": "Administración de accesosAdminis",
+      "disabled": false,
+      "focusVisible": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "ariaLabel": "Abrir menú de perfil",
+      "text": "",
+      "disabled": false,
+      "focusVisible": true
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "ariaLabel": null,
+      "text": "Accesos a sistemas",
+      "disabled": false,
+      "focusVisible": true
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "ariaLabel": "Dar de alta una compañía",
+      "text": "",
+      "disabled": false,
+      "focusVisible": true
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "ariaLabel": "Dar de alta una aplicación",
+      "text": "",
+      "disabled": false,
+      "focusVisible": true
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "ariaLabel": null,
+      "text": "Cancelar",
+      "disabled": false,
+      "focusVisible": true
+    },
+    {
+      "tag": "input",
+      "role": null,
+      "ariaLabel": "¿Cuál es el código?",
+      "text": "",
+      "disabled": false,
+      "focusVisible": true
+    },
+    {
+      "tag": "body",
+      "role": null,
+      "ariaLabel": null,
+      "text": "Administración de accesosAdminis",
+      "disabled": false,
+      "focusVisible": false
+    }
+  ],
+  "scroll": {
+    "beforeName": {
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "scrollTop": 0,
+      "maxScrollTop": 0,
+      "rect": {
+        "top": 820,
+        "bottom": 1300
+      }
+    },
+    "afterName": {
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "scrollTop": 0,
+      "maxScrollTop": 0,
+      "rect": {
+        "top": 300,
+        "bottom": 780
+      }
+    }
+  },
+  "chatRequestFlags": {
+    "exactCommand": true,
+    "conversationIdNull": true,
+    "registrationMetadataPresent": true,
+    "versionOne": true,
+    "noncePresent": true,
+    "requestIdPresent": true
+  },
+  "counts": {
+    "chat": 0,
+    "view": 0,
+    "capture": 0,
+    "cancel": 0,
+    "confirm": 0
+  },
+  "stoppedAt": null,
+  "cleanup": "runLocalQaCase closes only this QA browser context in finally",
+  "cancelOutcome": "response"
+}

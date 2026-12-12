@@ -1,0 +1,7 @@
+Fixture|CreationRequestId|LifecycleState|CancelResult|ConversationPresent|Messages|Views|Operations
+-------|-----------------|--------------|------------|-------------------|--------|-----|----------
+COMPANY|98D3E218-EF1C-46DA-9A15-5F7865B38325|CANCELLED|CANCELLED_AND_DELETED|0|0|0|0
+COMPANY|2CC2B508-930C-4C9B-80DF-ADF8157F8000|CANCELLED|CANCELLED_AND_DELETED|0|0|0|0
+Fixture|CancelResult|ConversationPresent|Messages|Views|Operations
+-------|------------|-------------------|--------|-----|----------
+PRESELECTED|CANCELLED_PRESERVED|0|0|0|0

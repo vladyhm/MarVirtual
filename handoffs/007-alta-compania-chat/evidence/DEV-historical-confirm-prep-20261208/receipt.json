@@ -1,0 +1,13 @@
+{
+  "RecordedAt": "2026-12-08T01:01:50.4962581-06:00",
+  "TimeZone": "America/Mexico_City",
+  "SourceSha256": "EC0E6ACA760B12F12D2F993B702AEE96ADB61E9A34F83717CF95BCDEB5F9E903",
+  "ExistingOwnedSourceSha256": "2E84BAF37DE3A0B085B47D4784F21DC5F3FB5FBDED32407FA067F4FB987A4A09",
+  "PriorSelfTest": "PASS",
+  "PriorSelfTestToolChunk": "d964da",
+  "ParseErrors": 0,
+  "SecretRead": false,
+  "SqlOpened": false,
+  "ApiCalled": false,
+  "PreparationOnly": true
+}

@@ -1,0 +1,33 @@
+{
+  "timestampUtc": "2026-12-05T13:05:12.2132436-06:00",
+  "testId": "TEST-006-073",
+  "candidateApiPackageSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "testerEvidenceSha256": "AE5F68BD1BD400CD38B9A52BEECC05F9AFFB27A3D53A45A3F30A5EC7B347F594",
+  "apiControllerSha256": "2472DE6711F16C2BAA1559381F3FBC55650EEDD6869F2342D5A0360F4AFE341F",
+  "classifierSha256": "DE63387DCDAA0EAAFBDB682A99F02F30FFEC76D78302305DA8FAAF139F12F325",
+  "qaObserved": {
+    "httpStatus": 200,
+    "agentAction": "aclarar",
+    "foundryCalls": 1,
+    "catalogRetry": "NOT_REQUESTED",
+    "resultGroups": 0,
+    "resultItems": 0,
+    "messageAsksApplicationFilter": true,
+    "messageRequestsMissingUserFilter": false,
+    "clarificationRequired": false,
+    "oneChatRequest": true,
+    "rawPersisted": false
+  },
+  "apiSource": {
+    "passesLiteralCurrentQuestionToClassifier": true,
+    "classifierUsesQuestionAsUserMessage": true,
+    "staticContextMentionsRoleUserRelation": true,
+    "staticContextStatesAskOnlyForMissingDatum": true,
+    "staticContextExplicitlyDefinesMissingUserWhenAppPresent": false,
+    "controllerForwardsAgentClarificationMessage": true,
+    "classifierPinsVersion5": true
+  },
+  "conclusion": "API did not drop the explicit current question or rewrite the clarification; the returned clarify message asks for the already-present application. The developer context has a generic ask-only-missing-data rule but no explicit ROLE_USER required-user clarification rule. This is an agent guidance/interpretation mismatch; available QA did not observe the exact v5 version header, and the stored v5 instruction snapshot was not examined.",
+  "minimalRecommendation": "If Coordinator approves within T056 scope, clarify neutral instruction: ROLE_USER requires a user identifier; when application is explicit and user identifier is missing, ask only for the user identifier, never for the application; do not infer filters from prior conversation.",
+  "changesMade": false
+}

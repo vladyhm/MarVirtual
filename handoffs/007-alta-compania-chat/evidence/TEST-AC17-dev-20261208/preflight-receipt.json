@@ -1,0 +1,34 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T01:35:03.0971990-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Status": "PRE_IN_QA_AC17_DEV",
+  "Authorization": "GO explícito Coordinator, ventana exclusiva para Preflight/Run/Verify/Reset NORMAL",
+  "SourceHashes": {
+    "Core": "BE9F42B08C2D83D7F607F1D9069979662E62D491514FFB2B969B30FB6EC77DCF",
+    "Wrapper": "1EC4D3E60A0FE9A3EFCC169B88DA177E4EA17E1E35ABEC5A82E2A75192FDAF1E"
+  },
+  "ProtectedManifestPath": "handoffs/007-alta-compania-chat/evidence/TEST-live-recovery-20261208/fixture-manifest.json",
+  "ProtectedManifestSha256": "67119B2D9555DCB127B843A846A91A22AADCB5464CCA4EC266725CC647926F66",
+  "ProtectedStateObserved": "RESET",
+  "RootBasalFromHandoff": "GenericBaseline PASS01:31:06,5/10/owned0,pending0",
+  "Scope": "Dos carreras Code/Name con login normal, dosganadores y cleanup exacto; doshistóricos se conservan",
+  "CandidateFromHandoff": "B0FE/R4",
+  "GitBranch": "main",
+  "GitHead": "469a8b19274cc729180b4f3e11f6936b812d645d",
+  "Feature": "specs/007-alta-compania-chat",
+  "Review": {
+    "CoreUnchanged": true,
+    "NormalAuthAndFinallyLogout": true,
+    "NoEisoSuiteRepeat": true,
+    "ManifestNonceRequestRecovery": true,
+    "ExactSerializableCleanup": true,
+    "DeltaAnchorApproved": true,
+    "EightAccessHashes": true,
+    "ValidOtherFieldPreserved": true,
+    "SameBarrierTwoClients": true
+  },
+  "NoBrowser": true,
+  "PrivateManifestIdsNotPublished": true
+}

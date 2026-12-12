@@ -1,0 +1,15 @@
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(49,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(56,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(70,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\MultiApplicationAuthTests.cs(159,113): warning CS8619: La nulabilidad de los tipos de referencia en el valor de tipo "Task<AuthRepository.RefreshTokenRow>" no coincide con el tipo de destino "Task<AuthRepository.RefreshTokenRow?>". [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+
+Compilación correcta.
+
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(49,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(56,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(70,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\MultiApplicationAuthTests.cs(159,113): warning CS8619: La nulabilidad de los tipos de referencia en el valor de tipo "Task<AuthRepository.RefreshTokenRow>" no coincide con el tipo de destino "Task<AuthRepository.RefreshTokenRow?>". [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+    4 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:02.15

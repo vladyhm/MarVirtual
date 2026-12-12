@@ -1,0 +1,8 @@
+{
+    "Producer":  "Tester",
+    "Scope":  "Probe sintético de tipos framework, sin SECRET/API/SQL",
+    "RecordedAt":  "2026-12-07T23:44:49.3958379-06:00",
+    "PowerShellVersion":  "5.1.26100.9818",
+    "HttpClientTypeAvailable":  false,
+    "HttpRequestMessageTypeAvailable":  false
+}

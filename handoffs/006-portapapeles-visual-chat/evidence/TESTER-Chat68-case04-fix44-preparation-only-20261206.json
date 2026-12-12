@@ -1,0 +1,44 @@
+{
+  "testId": "TEST-006-138",
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "declaredCandidate": {
+    "fix": "fix44",
+    "packageSha256": "8F2D79E2CB4DCA3AA8A658467F65C12F715E67D42BF7E6694C988AB4DE16499D",
+    "manifestSha256": "f810adff7f2e642b83e5f084705c16051f1758cbb6392ecc7beb593cada32013"
+  },
+  "candidateVerifiedForThisSession": false,
+  "runtime": {
+    "faroDevVisible": true,
+    "tabUrl": "http://localhost:4200/administracion-accesos",
+    "browserRuntime": "Chrome extension",
+    "iabAvailable": false
+  },
+  "preparation": {
+    "sentOnce": true,
+    "revannchaVisible": true,
+    "expectedSyntheticUserRefPresent": true,
+    "expectedReferenceEmailOnly": true,
+    "totalUserReferences": 2,
+    "additionalReferenceSyntheticStatus": "UNVERIFIED",
+    "selected": false
+  },
+  "followup": {
+    "sent": false,
+    "messageCount": 0
+  },
+  "telemetry": {
+    "httpStatus": "NOT_OBSERVED",
+    "foundryCalls": "NOT_OBSERVED"
+  },
+  "verdict": "BLOCKED",
+  "verdictStage": "Before selection/follow-up; isolation/candidate precondition not demonstrated",
+  "notFunctionalFail": true,
+  "piiSaved": false,
+  "priorResultsPreserved": [
+    "TEST-006-134",
+    "TEST-006-136",
+    "TEST-006-137",
+    "PASS caso03"
+  ]
+}

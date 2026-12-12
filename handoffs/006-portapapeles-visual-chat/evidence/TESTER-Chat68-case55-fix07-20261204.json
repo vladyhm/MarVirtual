@@ -1,0 +1,85 @@
+{
+  "startedAt": "2026-12-04T21:46:46.804Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix07→MarVirtualDb_Dev",
+  "candidatePackageSha256": "F61A681EB98CF2C9461B3BAE96834FFFDD79D089A3112F5EA48E8D037598BC9C",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "F61A681EB98CF2C9461B3BAE96834FFFDD79D089A3112F5EA48E8D037598BC9C",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "F61A681EB98CF2C9461B3BAE96834FFFDD79D089A3112F5EA48E8D037598BC9C",
+      "queryHmac": "A19716D8C8AA852A7D6DDC3B98018A8459076178A845273F03E4C6A234A2F145",
+      "selectableUi": {
+        "count": 0,
+        "allUser": true,
+        "allKeyboard": true,
+        "distinctIds": true,
+        "fixture01": false,
+        "fixture02": false,
+        "noRawEmail": true,
+        "firstSelection": {
+          "found": false,
+          "type": "USER",
+          "noChatRequest": true
+        },
+        "secondSelection": {
+          "found": false,
+          "type": "USER",
+          "noChatRequest": true
+        },
+        "boxReplacement": {
+          "oneUserBox": false,
+          "showsSecond": false,
+          "doesNotShowFirst": true
+        },
+        "zeroExtraChatRequests": true
+      },
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "0A08C96A25D8BDCCF95B682F759FA50E09076092BB1ACA6DD668951F19268424",
+      "structuredReferences": [],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_USER",
+      "presentationKind": "message",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 0,
+      "empty": true,
+      "transportResult": "OBSERVED",
+      "contentStatus": "FAIL",
+      "contentReason": "Expected homonym clarification with two selectable synthetic USER references; API returned no clarification and zero selectable references."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "CASE55_FAIL",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-04T21:46:50.057Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

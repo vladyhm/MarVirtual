@@ -1,0 +1,70 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-100",
+  "candidate": "fix35",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "source": {
+    "baseline": "fix34",
+    "baselinePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+    "baselinePulledControllerSha256": "540D71419032BEA0826ED0B0ED38BE7A4C5A68A3C533E3A861E2ED0667CCD5F4",
+    "candidateControllerSha256": "257FFDAE037444456D6080452230A88E4E789E5911D5A51EC632C570A3BFA1AF",
+    "changedRuntimeFiles": ["MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs"],
+    "change": "Unfiltered company catalog responses report intent COMPANY; relation context is unchanged."
+  },
+  "build": {
+    "apiReleaseCandidate": {"result":"PASS","errors":0,"warnings":64},
+    "sourceCopyReleaseBuild": {"result":"PASS","errors":0},
+    "angularBuild": {"result":"PASS","warnings":["Initial bundle 509.50 kB exceeded 500.00 kB budget by 9.50 kB","access-admin-page.scss 5.35 kB exceeded 4.00 kB budget by 1.35 kB"]},
+    "angularFocusedSpec": {"result":"PASS","tests":18,"passed":18}
+  },
+  "regressions": {
+    "cases27And39Focused": {"result":"PASS","tests":1,"passed":1},
+    "spec006Catalog": {"result":"PASS","tests":14,"passed":14},
+    "spec005": {"result":"PASS","tests":35,"passed":35},
+    "spec004FaultHarness": {"result":"PASS","tests":5,"passed":5},
+    "unfilteredRunner": {"result":"PARTIAL","failed":16,"reason":"Several tests reference SDD files outside the checked-out workspace; focused SPEC006/005/004 suites passed."}
+  },
+  "runtime": {
+    "target": "Mantarraya DEV only",
+    "tag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814c17a32d332",
+    "packageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+    "ociManifestListSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+    "preparar": "PASS",
+    "enviar": "PASS; runbook reported Swagger validation",
+    "estado": "PASS; Swagger responds",
+    "postDeploySourcePull": "D:/Proyectos/API_dev/staging/SPEC006-fix35-postdeploy-pull-20261206.tar.gz",
+    "postDeploySourcePullSha256": "573322CB5556AAFD896E658BDF3D0883C77AD6E9E4206AC2FB637109728ACCDE",
+    "sourceDifferencesAfterDeployment": 0,
+    "apiSmokeEvidence": "DEV-Chat68-cases27-39-57-fix35-api-rerun2-20261206.json",
+    "apiSmokeSha256": "9BD84431D88F9D341DF43A5E09D7B9F202CE3EC83BAD06FC3723AAE11575F2B1",
+    "smokeRunnerSha256": "1900BAB9BA9E9FA18F32526330C4090169D973EDBBBE0104C87141009136AD45",
+    "apiSmoke": {
+      "login": 200,
+      "logout": 200,
+      "case27": {"http":200,"intent":"COMPANY","foundry":0,"companyReferenceCount":5,"expectedVisibleLabels":true,"typedCompanyReferences":true},
+      "case39": {"http":200,"intent":"COMPANY","foundry":0,"companyReferenceCount":5,"expectedVisibleLabels":true,"typedCompanyReferences":true},
+      "case57": {"http":200,"intent":"APPLICATION_USER","foundry":0,"userReferenceCount":2,"expectedSyntheticUsers":true,"typedReferences":true,"emailOnlyReferences":true}
+    },
+    "rollbackManual": {"package":"D:/Proyectos/API_dev/staging/SPEC006-Chat68-case09-10-fix34-20261206.tar.gz","sha256":"D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8"}
+  },
+  "excludedDiagnosticAttempt": {
+    "evidence": "DEV-Chat68-cases27-39-57-fix35-api-20261206.json",
+    "sha256": "16AF065B8FD18246EC4873E3CC44214C110049483A31DB7DE8C3F5B0B1E44C4C",
+    "reason": "The case57 probe used SPEC005PQA_APP_A; the approved synthetic fixture vector is SPEC006CHAT68QA_APP_A. This attempt is excluded and superseded by the corrected rerun."
+  },
+  "initialHostResourceErrors": {
+    "angularBuild": "fatal error: pageAlloc: out of memory",
+    "dotnetRunner": "Fatal error. Releasing the double mapped memory failed",
+    "rerun": "Focused Angular tests/build and API runners later completed without host configuration changes or changes to pre-existing user processes."
+  },
+  "qa": "NOT_RUN; no independent Tester verdict",
+  "angularSourceSha256": {
+    "accessAdminPageTs": "AD5179759555DDCA290DA7A629EB4CF1C66DC1DC227C023AABABBDBD0F23B8A6",
+    "accessAdminPageHtml": "763DE7443193FED46CF189C0C1C748D7979E144EE7FA6FADEA04DB7F1F20ED21",
+    "accessAdminPageSpec": "83E03328B4AA5B8264B195FCA3AA1EE748B8EBC653FEFB2ACD3318A9B803178D"
+  },
+  "sqlOrDataChanges": "none",
+  "productionChanges": "none",
+  "credentialsPersisted": false
+}

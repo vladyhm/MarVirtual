@@ -1,0 +1,75 @@
+{
+    "Mode":  "ForeignConfirm",
+    "Identity":  "A-SIN-CHAT",
+    "OwnerIdentity":  "A-CHAT",
+    "RecordedAt":  "2026-12-08T01:08:39.0096510-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Result":  "PASS",
+    "FailureCode":  null,
+    "Checks":  {
+                   "TargetMatched":  true,
+                   "SetOptionsMatched":  true,
+                   "MetadataMatched":  true,
+                   "ActorAndApplicationMatched":  true,
+                   "OwnershipMatched":  true,
+                   "RequesterIdentityMatched":  true,
+                   "RequesterDistinctFromOwner":  true,
+                   "MyScreensZero":  true,
+                   "ManifestMatched":  true,
+                   "ManifestUnchanged":  true,
+                   "PreconditionMatched":  true,
+                   "ForeignStepUnchanged":  true,
+                   "AnonymousUnauthorized":  true,
+                   "OperationUnchanged":  true,
+                   "HistoricalCompanyAbsent":  true,
+                   "CandidateCountExpected":  true,
+                   "CandidateHasZeroLinks":  true,
+                   "ResultLinkedToCandidate":  true,
+                   "CompanyCatalogUnchanged":  true,
+                   "CompanyApplicationsUnchanged":  true,
+                   "AccessFingerprintsUnchanged":  true,
+                   "LogoutAttempted":  true,
+                   "LogoutSucceeded":  true
+               },
+    "Http":  [
+                 {
+                     "Step":  "LOGIN",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 },
+                 {
+                     "Step":  "MY_SCREENS",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 },
+                 {
+                     "Step":  "FOREIGN_CONFIRM",
+                     "Status":  403,
+                     "ExpectedStatus":  403,
+                     "Code":  null,
+                     "StatusMatched":  true,
+                     "CodeMatched":  true
+                 },
+                 {
+                     "Step":  "ANONYMOUS_CONFIRM",
+                     "Status":  401,
+                     "ExpectedStatus":  401,
+                     "Code":  null,
+                     "StatusMatched":  true,
+                     "CodeMatched":  true
+                 },
+                 {
+                     "Step":  "LOGOUT",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 }
+             ],
+    "CredentialValuesEmitted":  false,
+    "PrivateIdentifiersEmitted":  false,
+    "BodiesEmitted":  false,
+    "SqlDmlExecuted":  false,
+    "LoginAndLogoutAreNormalSessionOperations":  true
+}

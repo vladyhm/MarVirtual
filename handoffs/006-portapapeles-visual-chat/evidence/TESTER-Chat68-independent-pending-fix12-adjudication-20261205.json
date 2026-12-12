@@ -1,0 +1,80 @@
+{
+  "DateLocal": "2026-12-04 America/Mexico_City",
+  "Candidate": {
+    "ApiPackageSha256": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+    "AngularBuildSha256": "NO_DISPONIBLE",
+    "SqlProcedure": "MARVIRTUAL.Chat_ExploreAccess",
+    "SqlProcedureSha256Reported": "EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916"
+  },
+  "Preflight": {
+    "AngularLocalhost4200LoginHttp": 200,
+    "ApiProxy": "Angular localhost:4200 /api -> Mantarraya DEV",
+    "EdgeProfile": "aislado y temporal",
+    "QaLoginHttp": 200,
+    "QaLogoutHttp": 200,
+    "DataMutation": "ninguna; sin SQL/Load/Reset/DML/fixture",
+    "PersonalSession": false
+  },
+  "Inventory": {
+    "CasesExecuted": [1,2,3,8,9,10,11,12,13,14,15,25,26,34,35,36,37,38,42,47,49,50,51,52,53,54,56],
+    "ExcludedNotRepeated": [40,41,43,44,46,48,55,57,63,64],
+    "ExclusionReason": "ya incluidos en TEST-006-055; no se repitieron",
+    "CasesWithPreviousRunnerChecker": "Las primeras capturas se preservan sin sobrescritura; los dictámenes abajo usan la observación funcional y las repeticiones saneadas indicadas."
+  },
+  "CaseResults": [
+    {"Case":1,"Status":"PASS","Intent":"clarify","Items":2,"Foundry":0,"Checks":"dos referencias USER, emails sintéticos distintos, IDs distintos, email-only"},
+    {"Case":2,"Status":"PASS","Intent":"clarify","Items":2,"Foundry":0,"Checks":"misma aclaración y cuentas diferenciadas que caso01"},
+    {"Case":3,"Status":"FAIL","Intent":"APPLICATION_USER","Items":1,"Foundry":0,"Checks":"referencia USER seleccionable; selección no envía; inserción no es email-only conforme Q-011"},
+    {"Case":8,"Status":"PASS","Intent":"clarify","Items":0,"Foundry":0,"Checks":"falta usuario; pide aclaración y no devuelve filas"},
+    {"Case":9,"Status":"PASS","Intent":"clarify","Items":2,"Foundry":0,"Checks":"el nombre sintético es ambiguo; dos referencias USER distinguibles y email-only"},
+    {"Case":10,"Status":"FAIL","Intent":"clarify","Items":0,"Foundry":1,"Checks":"variante equivalente no devuelve las dos referencias ni conserva Foundry=0"},
+    {"Case":11,"Status":"PASS","Intent":"ROLE_USER","Items":5,"Foundry":0,"Checks":"cinco roles esperados: App A, App B, ELFARO, REVANNCHA y TURNNO; HINEBA excluida"},
+    {"Case":12,"Status":"PASS","Intent":"ROLE_USER","Items":1,"Foundry":0,"Checks":"un rol de ELFARO, filtro explícito conservado"},
+    {"Case":13,"Status":"PASS","Intent":"ROLE_USER","Items":1,"Foundry":0,"Checks":"misma respuesta de caso12 ante variante de orden"},
+    {"Case":14,"Status":"PASS","Intent":"ROLE_USER","Items":1,"Foundry":0,"Checks":"un rol de REVANNCHA, otras aplicaciones excluidas"},
+    {"Case":15,"Status":"FAIL","Intent":"clarify","Items":0,"Foundry":1,"Checks":"correo y TURNNO explícitos; no devuelve la relación ROLE_USER esperada"},
+    {"Case":25,"Status":"PASS","Intent":"USER_PHONE","Items":0,"Foundry":0,"Checks":"solo el marcador de teléfono sintético esperado; sin correo ni teléfono extra"},
+    {"Case":26,"Status":"PASS","Intent":"USER_EMAIL","Items":0,"Foundry":0,"Checks":"solo el email sintético esperado; sin teléfono"},
+    {"Case":34,"Status":"FAIL","Intent":"clarify","Items":0,"Foundry":0,"Checks":"rol ELFARO explícito; no devuelve la persona sintética esperada"},
+    {"Case":35,"Status":"FAIL","Intent":"clarify","Items":0,"Foundry":0,"Checks":"rol y HINEBA explícitos; no devuelve respuesta determinista vacía esperada"},
+    {"Case":36,"Status":"PASS","Intent":"ROLE_USER","Items":5,"Foundry":0,"Checks":"cinco roles esperados distribuidos por aplicación"},
+    {"Case":37,"Status":"PASS","Intent":"ROLE_USER","Items":5,"Foundry":0,"Checks":"variante nominal equivalente a caso36"},
+    {"Case":38,"Status":"PASS","Intent":"ROLE_USER","Items":5,"Foundry":0,"Checks":"variante con verbo equivalente a caso36"},
+    {"Case":47,"Status":"PASS","Intent":"SCREEN_ROLE","Items":1,"Foundry":0,"Checks":"una pantalla esperada del rol TURNNO"},
+    {"Case":53,"Status":"PASS","Intent":"clarify","Items":2,"Foundry":0,"Checks":"dos referencias de usuario homónimo, IDs distintos y email-only"},
+    {"Case":54,"Status":"FAIL","Intent":"clarify","Items":0,"Foundry":1,"Checks":"variante equivalente a caso53; no presenta referencias y llama Foundry"},
+    {"Case":56,"Status":"FAIL","Intent":"clarify","Items":0,"Foundry":1,"Checks":"usuario y REVANNCHA explícitos; no devuelve la pantalla esperada"}
+  ],
+  "Case42T067": {
+    "Question": "¿Qué pantallas tiene HINEBA?",
+    "ExpectedCodes": ["CatalogoFamilias","CatalogoMarca","ConsultaCatalogo","SPEC006CHAT68QA_SCREEN"],
+    "Http": 200,
+    "Intent": "APPLICATION_SCREEN",
+    "Groups": 1,
+    "Items": 4,
+    "Foundry": 0,
+    "FixtureMarkerPresent": true,
+    "ExactMatch": true,
+    "Status": "PASS",
+    "ExpectedDisplayLabels": ["Familias","Marcas","ConsultaCatalogo","SPEC006CHAT68QA Screen HINEBA"],
+    "Reason": "Cotejo independiente Angular fix12 de las cuatro etiquetas contra el mapeo read-only Developer T067; 4/4 exactas, sin extras, Foundry=0. El resultado DEV/fix16 queda separado."
+  },
+  "AdditionalFollowups": [
+    {"Case":49,"Status":"FAIL","Intent":"APPLICATION_USER","Http":200,"Foundry":0,"Items":0,"Checks":"selección del filtro App A insertada sin envío en la consulta; la respuesta no devuelve los dos usuarios sintéticos esperados del fixture."},
+    {"Case":50,"Status":"FAIL","Intent":"clarify","Http":200,"Foundry":1,"Items":0,"Checks":"USER homónimo seleccionado e insertado como correo-only sin envío; al enviar consulta de membresías para ese correo, el API aclara y llama Foundry en vez de listar las aplicaciones esperadas."},
+    {"Case":51,"Status":"FAIL","Intent":null,"Http":503,"Foundry":0,"Items":0,"Checks":"USER homónimo seleccionado e insertado como correo-only sin envío; consulta de dispositivos del usuario devolvió HTTP 503."},
+    {"Case":52,"Status":"BLOCKED","SetupHttp":200,"SetupIntent":"clarify","SetupFoundry":1,"DeviceReferenceAvailable":false,"Checks":"la consulta previa no produjo una referencia DEVICE seleccionable; no fue posible continuar la dirección DEVICE→USER sin inventar el dispositivo. Dependencia: Development debe corregir/proveer la respuesta sintética del setup USER_DEVICE en DEV; Tester repite caso52 luego."}
+  ],
+  "Evidence": [
+    {"File":"evidence/TESTER-Chat68-independent-pending-fix12-20261205.json","Sha256":"943D35CDA6CE8B9DEB046EB3C0B9DE214F52FAC75351C2E44633D85C16C0507E","Note":"captura inicial sin sobrescritura; checker original parcialmente obsoleto"},
+    {"File":"evidence/TESTER-Chat68-identity-followup-fix12-20261205.json","Sha256":"F1B004DA3FCF31698448359FEAE32C4D6E4E22DD1FFA5DE5CD5F002EA941786B","Cases":[1,2,3,9,53]},
+    {"File":"evidence/TESTER-Chat68-role-search-fix12-20261205.json","Sha256":"CB0243D9BAF22F4557F3E50ADC077017A194FADD9D810D08E360DE8D6C2E2AF4","Cases":[3,11,12,13,14,36,37,38]},
+    {"File":"evidence/TESTER-Chat68-case42-canonical-fix12-T067-adjudicated-20261205.json","Sha256":"13A89EBC82FBB6D5911B74B9826FB67237EF7C72170E0A027CF611B876977FD0","Cases":[42]},
+    {"File":"evidence/TESTER-Chat68-case42-canonical-fix12-T067-final-20261205.json","Sha256":"61BDEF006B0EB3B0E4B7AF0CD672EC61659DE3B6EDC22D708FB45ADD7773735C","Cases":[42]},
+    {"File":"evidence/TESTER-Chat68-case49-user-application-fix12-20261205.json","Sha256":"47D2C41C63B22BDB2B9EF41725C5E9221CA9C8B75E2C3FA12D5283B2374231D3","Cases":[49]},
+    {"File":"evidence/DEV-Chat68-case42-screen-code-labels-readonly-20261205.json","Sha256":"EF0424FD0B943CE0EC8024E678B86E3CE79BB4D2AA73DDDFF6F37EFEA7AAFF56","Note":"mapeo Code→DisplayLabel usado para cotejar Angular"},
+    {"File":"evidence/TESTER-Chat68-device-followups-fix12-retest2-20261205.json","Sha256":"BB8FA7A0157404DC132E10D2B84D0B208D9BFE6C8C61A7D7333C8EB7A74957FC","Cases":[50,51,52]},
+    {"File":"evidence/TESTER-Chat68-independent-pending-fix12-20261205.mjs","Sha256":"7C3CBC3BB36EC7DE3257C075BFE448B02CCB1A2ECB12A0BB089029BA2A1E9DC0","Note":"Tester-owned runner; captures safe booleans/counts/HMACs; no app code changes"}
+  ],
+  "Totals": {"ExecutedCases":27,"Pass":16,"Fail":10,"Partial":0,"Blocked":1,"QAPassed":false,"ReadyToClose":false}
+}

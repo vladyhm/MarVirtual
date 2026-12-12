@@ -1,0 +1,55 @@
+{
+  "testId": "TEST-006-129",
+  "spec": "SPEC006",
+  "caseId": "Chat68-04",
+  "dateLocal": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "label": "fix39",
+    "packageSha256": "06D3ACE2049C84678A522B94B78DFE59714C013FAFE251F653B912F741291D5E",
+    "packageHashVerified": true,
+    "manifest": "sha256:89eebcf128530109d5c0d4c858b35eab249d52432a85f362536b2ab96680cf5d",
+    "runtimeIdentity": "PASS source pull equals candidate staging: 127/127 files; runtime tar SHA B1D2CDE06993D0FECD25ABEA624B69B0FB8F9D65704A43011D0140FADF28C745",
+    "imageManifestIndependentlyObserved": false
+  },
+  "preflight": {
+    "angularLoaded": true,
+    "qaSessionVisible": true,
+    "swaggerDevResponded": true,
+    "anonymousReadOnlyConversationsListStatus": 401,
+    "runbookEstado": "Swagger responds",
+    "activeSourceMatchCount": 127,
+    "candidateSourceFileCount": 127,
+    "sourceDiffCount": 0
+  },
+  "attempt": {
+    "newConversation": true,
+    "approvedPreparationSentOnce": true,
+    "preparationIncludedExplicitREVANNCHA": true,
+    "syntheticUserVisible": false,
+    "userReferenceCount": 0,
+    "applicationFilterVisible": false,
+    "noActiveRecordsMessage": true,
+    "followupDelgadoSent": false,
+    "retry": false,
+    "userTurns": 1,
+    "httpStatus": null,
+    "faroAgentCalls": null,
+    "httpChatRequestCount": null,
+    "networkPanelAvailable": false
+  },
+  "verdict": "BLOCKED",
+  "reason": "PO-confirmed preparation wording was sent exactly once, but Faro returned no active records and exposed no synthetic USER reference. Per assignment, stop before sending Delgado. Status HTTP, X-Faro-Agent-Calls and network request count were unavailable because Chrome Network capture was not accessible in this CUA session; no value is inferred.",
+  "previousAttempt": "TEST-006-128 used a different, unapproved phrase and remains non-adjudicable; not repeated.",
+  "case03": "Historical PASS intact; not reopened or repeated.",
+  "constraints": {
+    "sql": false,
+    "dml": false,
+    "fixtureChanges": false,
+    "rawBodySaved": false,
+    "idsSaved": false,
+    "emailsSaved": false,
+    "responseBodySaved": false,
+    "production": false
+  }
+}

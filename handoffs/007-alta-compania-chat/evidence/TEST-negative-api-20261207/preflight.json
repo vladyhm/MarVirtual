@@ -1,0 +1,33 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:43:42.0913388-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Status": "PRE_IN_QA_FOCAL_API_DEV",
+  "Scope": "A-SIN-CHAT: sesión propia normal y denegación API; no WEB/Google/alta/ResetAU",
+  "Handoff": "Asignación específica Coordinator en este chat, HMS060",
+  "HelperSha256": "4A4CB47CC12822C07A93ABA3C07569E686493E1083AEABAD60A0E42295F3080F",
+  "Url": "http://localhost:4200",
+  "ShellStatus": 200,
+  "Branch": "main",
+  "Head": "469a8b19274cc729180b4f3e11f6936b812d645d",
+  "CandidateTarFromDeveloperHandoff": "751B9776193909CB4B8F447EE368DBB9C295187C0C4B4EF63F8A26BC9FED0294",
+  "SqlShaFromHandoff": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "SourceInspection": {
+    "SqlReadOnly": true,
+    "ExactSqlSectionOnly": true,
+    "FinallyLogout": true,
+    "NoCredentialArguments": true,
+    "ExactQaSectionOnly": true,
+    "Set7": true,
+    "NewOutputOnly": true,
+    "SqlIdentityGuardBeforeLogin": true,
+    "FixedProxy": true
+  },
+  "Limits": [
+    "SQL autenticado se acredita por la guarda ejecutada dentro del helper antes del login, no por la shell200",
+    "Invariantes del helper son conteos, no fingerprints de filas u operaciones",
+    "Hash de imagen remota no medido por este helper",
+    "Los24AC no quedan aprobados por este control API"
+  ]
+}

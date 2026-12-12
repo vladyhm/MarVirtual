@@ -1,0 +1,12 @@
+{
+  "task": "T042 catalog distinction; one read-only query after fresh SQL preflight",
+  "observedAt": "2026-12-12T07:18:05.745Z",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "readStage": "SQLCMD_ONE_SELECT",
+  "result": "PASS_READ_ONLY",
+  "applicationMatches": 1,
+  "activeScreenCount": 0,
+  "screens": [],
+  "error": null,
+  "helperSha256": "c1aa1bbfbda8ac1502d5b95d0fb681c7555d9ebd00b4659a97f19898978d3f38"
+}

@@ -1,0 +1,70 @@
+{
+  "spec": "SPEC006",
+  "caseId": "Chat68-18",
+  "date": "2026-12-07 America/Mexico_City",
+  "adjudication": "PARTIAL_EVIDENCE_NOT_PASS",
+  "approvedPrompt": "Tráeme todos los usuarios de HINEBA",
+  "promptSource": "specs/006-portapapeles-visual-chat/tests/test-plan.md#CT-006-31",
+  "expected": {
+    "direction": "LEFT_TO_RIGHT",
+    "intent": "APPLICATION_USER",
+    "applicationQuery": "HINEBA",
+    "exactSyntheticSetRequired": true,
+    "output": "USER"
+  },
+  "rawT066": [
+    {
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "candidateIndependentlyVerified": false,
+      "cases": 17,
+      "sha256": "7882C3AFBFCB2220CB7F589072DE5A90E9DDAF4A01EDBADB5C1474B4EA3AF983",
+      "evidence": {
+        "intentExpected": 17,
+        "requestQuestionMatches": 17,
+        "expectedMarkerVisible": 0,
+        "resultCount": 2,
+        "agentCallsZero": 17,
+        "http200": 17,
+        "syntheticAppScopeMarkersAppB": 0,
+        "syntheticAppScopeMarkersAppA": 0
+      },
+      "artifact": "TESTER-Q022-fix36-rel-application-user-ltr-20261206.json",
+      "promptFormTarget": "Application-user LTR batch anchored on synthetic App A"
+    },
+    {
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "candidateIndependentlyVerified": false,
+      "sha256": "0FF00164484ACDF96EAAEF3F1823D9153B6B861BC913E245473AF3F450735EA5",
+      "evidence": {
+        "http200": 9,
+        "agentCallsZero": 9,
+        "intentExpected": 9,
+        "expectedMarkerVisible": 0,
+        "resultCount": 60,
+        "filter": "unscoped"
+      },
+      "artifact": "TESTER-Q022-fix36-full-20261206.json",
+      "globalUserCases": 9
+    }
+  ],
+  "runner": {
+    "artifact": "TESTER-Q022-fix36-focused-continuation-20261206.mjs",
+    "applicationUserLtrAnchor": "SPEC006CHAT68QA_APP_A",
+    "rawPromptsStored": false,
+    "sha256": "E3613350B301177114F4C843CD0F9EA863940AC9722D04FCB72E2E54E418A2E3"
+  },
+  "exactPromptSha256Utf8": "543B4312CC5994A0D2F8A156BBE1736D47C1F962082B4339C7B8B090414BF643",
+  "exactPromptHashMatchedT066": false,
+  "criteriaAccredited": [
+    "El plan aprobado define inequívocamente la frase y el expected APPLICATION_USER/LEFT_TO_RIGHT, filtro HINEBA y salida USER.",
+    "T066 batches testearon otras formulaciones; LTR usó App A como ancla.",
+    "Global-user batch no aplicó filtro."
+  ],
+  "missing": "No existe raw T066 de la frase exacta que acredite ApplicationQuery=HINEBA y el exact-set sintético de usuarios; requestQuestionMatches solo valida consistencia con el prompt almacenado por ese runner. El candidato tampoco fue independientemente verificado.",
+  "limitations": [
+    "Offline adjudication only; no API/Angular/runtime/database/SP queries.",
+    "No actual users, rows, response bodies, or real data included.",
+    "No code, fixtures, criteria, or report from another role modified."
+  ],
+  "verdict": "No PASS; caso18 continúa sin evidencia funcional suficiente."
+}

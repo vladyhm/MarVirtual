@@ -1,0 +1,36 @@
+{
+  "task": "T014-RECOVER-03 exact correlation and conditional cleanup for attempt-03 Open",
+  "startedAt": "2026-12-11T23:19:02.639Z",
+  "fixture": {
+    "code": "QA010_BDACFC9B03D64A38BEB35E36D1B2FCCE",
+    "route": "/__qa/spec010/t014/bdacfc9b03d64a38beb35e36d1b2fcce"
+  },
+  "windowUtc": {
+    "start": "2026-12-11T23:15:08.000",
+    "endExclusive": "2026-12-11T23:15:09.000"
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "read": "COMPLETE",
+  "actorCount": 1,
+  "candidateCount": 1,
+  "candidate": {
+    "operationId": "8D5EFB8E-…-49FF81F5F985",
+    "creationRequestId": "54EA9053-…-35DFB4B9E0BD",
+    "conversationId": "95FE21BA-…-B4A03DA2C205",
+    "viewId": "FB7D5FE1-…-5E42C782D7E0",
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "targetApplicationIdNull": true,
+    "codeNull": true,
+    "routeNull": true,
+    "resultScreenIdNull": true,
+    "exactExpectedState": true
+  },
+  "cancelRequestCount": 1,
+  "cancel": {
+    "kind": "REQUEST_FAILED"
+  },
+  "postcheck": "POSTCHECK|1|1|0|0|0|0",
+  "outcome": "CANCEL_AND_CLEANUP_PASS",
+  "stage": "EXACT_POSTCHECK"
+}

@@ -1,0 +1,397 @@
+[
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 preflight SQL aislado y fixture SPEC005PQA reiniciable"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 COMPANY_APPLICATION LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 COMPANY_APPLICATION RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 APPLICATION_SCREEN LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 APPLICATION_SCREEN RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 SCREEN_ROLE LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 SCREEN_ROLE RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 ROLE_USER LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 ROLE_USER RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 APPLICATION_USER LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 APPLICATION_USER RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 USER_DEVICE LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 USER_DEVICE RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento COMPANY_APPLICATION LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento COMPANY_APPLICATION RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento APPLICATION_SCREEN LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento APPLICATION_SCREEN RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento SCREEN_ROLE LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento SCREEN_ROLE RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento ROLE_USER LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento ROLE_USER RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento APPLICATION_USER LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento APPLICATION_USER RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento USER_DEVICE LEFT_TO_RIGHT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-27 seguimiento USER_DEVICE RIGHT_TO_LEFT"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-28 homónimos con ID distinto y atributos comunes"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-09 seleccionar una cuenta tras coincidencias en consulta de aplicaciones"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-29 cero resultados y detalle solo bajo pedido"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-26/30 seguimiento sin Foundry y reapertura estructurada"
+  },
+  {
+    "Phase": "Mantarraya-LocalDB",
+    "Status": "PASS",
+    "Case": "T005-17 permiso denegado antes de Foundry"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 POST rejects invalid JSON before consultation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 GET and POST share five states and error responses"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Michoacan front preserves permanent validity"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Guerrero keeps full name without splitting identity"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 license fields distinguish absent illegible and ambiguous"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 unsupported document exposes no extracted identity"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 INE birth inferred from CURP requires explicit review"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 license preserves name accents and flags contradictory validity"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 signed JWT application policy covers every RAG endpoint"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 first OCR timeout consumes a single 30 second budget"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 second OCR timeout returns usable partial without resetting budget"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 two OCR readings fit the shared budget"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 caller cancellation remains cancellation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 competing OCR identities remain ambiguous without merging"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 OCR multipart supports legacy INE and explicit document selector"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 OCR rejects invalid files and total multipart overhead"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 OCR preserves upstream errors and timeout responses"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 partial OCR cannot register incomplete identity"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Swagger preserves GET and documents additive POST OCR contracts"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry returns allowlisted company-application relation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry parses entity-only listing"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry returns allowlisted application-screen relation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry returns allowlisted screen-role relation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry returns allowlisted role-user relation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry returns allowlisted application-user relation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry returns allowlisted user-device relation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry recognizes canonical effective-screen traversal"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry rejects unknown relation"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Foundry rate limit remains a controlled 429"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 followup Roles retains selected user without Foundry classification"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 Faro screens clarification preserves application and accepts username"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 followup Pantallas on a user resolves effective screens"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 entity choice refines stored relation without Foundry classification"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 followup expired context requires a new selection"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 listing applications uses plural related entity"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 all-applications list clears only a generic model filter"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 presentation groups by identity, separates states and filters technical detail"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 named lookup ignores connector de and asks which account"
+  },
+  {
+    "Phase": "Mantarraya-SPEC005",
+    "Status": "PASS",
+    "Case": "SPEC005 named user search preserves filter and asks to resolve homonyms"
+  },
+  {
+    "Phase": "Mantarraya-SPEC004",
+    "Status": "PASS",
+    "Case": "SPEC004 RAG-MarVirtual allows Faro admin only"
+  },
+  {
+    "Phase": "Mantarraya-SPEC004",
+    "Status": "PASS",
+    "Case": "SPEC004 RAG-MarVirtual denies non-Faro and non-admin identities"
+  },
+  {
+    "Phase": "Mantarraya-SPEC004",
+    "Status": "PASS",
+    "Case": "SPEC004 FaultHarness rejects malformed Foundry structured JSON"
+  },
+  {
+    "Phase": "Mantarraya-SPEC004",
+    "Status": "PASS",
+    "Case": "SPEC004 FaultHarness classifies Foundry HTTP 429"
+  },
+  {
+    "Phase": "Mantarraya-SPEC004",
+    "Status": "PASS",
+    "Case": "SPEC004 FaultHarness reproduces Foundry timeout without retry"
+  },
+  {
+    "Phase": "Mantarraya-SPEC004",
+    "Status": "PASS",
+    "Case": "SPEC004 FaultHarness classifies Foundry HTTP 5xx"
+  },
+  {
+    "Phase": "Mantarraya-SPEC004",
+    "Status": "PASS",
+    "Case": "SPEC004 FaultHarness maps isolated SQL connection failure safely"
+  },
+  {
+    "Phase": "Angular",
+    "Status": "PASS",
+    "Case": "SPEC005 Angular chat T005-27/28 muestra un encabezado de SPEC005PQA_APP_A y distingue dos homónimos"
+  },
+  {
+    "Phase": "Angular",
+    "Status": "PASS",
+    "Case": "SPEC005 Angular chat T005-28 mantiene los estados variables junto a cada resultado"
+  },
+  {
+    "Phase": "Angular",
+    "Status": "PASS",
+    "Case": "SPEC005 Angular chat T005-29 muestra el mensaje vacío sin grupos"
+  }
+]

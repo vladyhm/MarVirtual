@@ -1,0 +1,11 @@
+{
+  "task": "T016-APPLICATION-EXPIRY",
+  "outcome": "PASS",
+  "sqlcmdExitCode": 0,
+  "sanitizedResult": "T016_RESULT=PASS|BEFORE=OPEN|AT_DEADLINE=EXPIRED|CAPTURE_BLOCK=PASS|SAVE_BLOCK=PASS|DRAFT_PRESERVED=PASS|HISTORY_PRESERVED=PASS|CANCEL=DELETED|RESET=PASS",
+  "runnerSha256": "10BA7F0EA94ACDD5A7DA713AF01B9B01F3167943FC33F89ED838EBCD3B2613B2",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "secretRecorded": false,
+  "idsRecorded": false
+}

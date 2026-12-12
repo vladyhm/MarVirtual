@@ -1,0 +1,38 @@
+{
+  "spec": "SPEC006",
+  "task": "T056",
+  "candidateSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+  "runtimeControllerSha256": "A5BC1C3E4DF50F4D17BEE97FFC463F1E81753E462F577454B898D94AEF297F27",
+  "manifestList": "sha256:be9a3a8a72340ee8f45e1b0a3ff704b15e772f8bcf45db3fe84a43072fe37c0b",
+  "agentVersionPin": 5,
+  "target": "Mantarraya DEV normal API",
+  "startedUtc": "2026-12-06T19:38:00.5351479+00:00",
+  "swaggerStatus": 200,
+  "loginStatus": 200,
+  "direct": {
+    "httpStatus": 200,
+    "agentCalls": "0",
+    "intent": "COMPANY_APPLICATION",
+    "groupCount": 1,
+    "itemCount": 2,
+    "result": "PASS"
+  },
+  "noMatch": {
+    "httpStatus": 200,
+    "agentCalls": "1",
+    "agentAction": "reintentar",
+    "catalogRetry": "ACCEPTED",
+    "intent": "ROLE_USER",
+    "groupCount": 0,
+    "itemCount": 0,
+    "messagePresent": true,
+    "messageIsGenericFallback": false,
+    "messageLength": 53,
+    "messageWithinSafetyChecks": true,
+    "emptyResult": true,
+    "result": "PASS"
+  },
+  "logoutStatus": 200,
+  "outcome": "PASS_T056_API_SMOKE",
+  "finishedUtc": "2026-12-06T19:38:04.5552637+00:00"
+}

@@ -1,0 +1,42 @@
+{
+  "spec": "SPEC006",
+  "testId": "TEST-006-097",
+  "candidateVersion": "fix34",
+  "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+  "candidateTag": "mantarraya-dev:rel-d49eaf7d41eeb865a78ab610c8fe5a017360a49b687286ef7e3ad95efc0573f8",
+  "sourceExecutionEvidence": "evidence/TESTER-Chat68-cases09-10-fix34-20261206.json",
+  "sourceExecutionSha256": "BA530E024036BBABF503ACBF13EFDE00FEB4DE58664428C88426A1A8F8796947",
+  "preflightEvidence": "evidence/TESTER-Chat68-cases09-10-fix34-preflight-20261206.json",
+  "preflightSha256": "B8B33BD4BECAE3D03D01CECD3855DB70E79080338BB2B42FB96E7B556E5A2E73",
+  "runnerSha256": "AF08959F5B87432AABC9FA14E7FE1C0AC68E38A30A3E8DC76C5EF1D06FB09124",
+  "cases": [
+    {
+      "dictamen": "PASS_FOCAL_FIX34",
+      "httpStatus": 200,
+      "caseId": "09",
+      "expectedReferencesAndDistinctIds": true,
+      "selectableTypeIdCardInsertionAndNoSend": true,
+      "originalAnswerVisible": true,
+      "clarification": true,
+      "expectedReferenceCount": 2,
+      "expectedEmailSetExact": true,
+      "distinctOpaqueIds": true
+    },
+    {
+      "dictamen": "PASS_FOCAL_FIX34",
+      "httpStatus": 200,
+      "caseId": "10",
+      "expectedReferencesAndDistinctIds": true,
+      "selectableTypeIdCardInsertionAndNoSend": true,
+      "originalAnswerVisible": true,
+      "clarification": true,
+      "expectedReferenceCount": 2,
+      "expectedEmailSetExact": true,
+      "distinctOpaqueIds": true
+    }
+  ],
+  "piiPersisted": false,
+  "sqlDmlOrFixtureChanged": false,
+  "globalQaPassed": false,
+  "specClosed": false
+}

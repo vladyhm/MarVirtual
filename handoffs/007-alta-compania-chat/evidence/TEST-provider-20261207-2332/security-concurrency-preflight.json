@@ -1,0 +1,32 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:34:28.0575784-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Status": "LISTO_PARA_IN_QA_FOCAL",
+  "Scope": "AC14/20/24 y AC15/16/17, solo E-ISO; sin SECRET/DEV compartido/WEB",
+  "Reviewed": "JWT efímero sin emisión, validación real de firma/vigencia, policy/SP normales; LocalDB GUID+marcador, hash de tablas sintéticas de acceso, conservación de campo válido y STATUS durable",
+  "SourceHashes": [
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api.Tests/Spec007SecurityFocalTests.cs",
+      "Sha256": "48F0EDB048B5486DC09E1C19F3E229BBB7796857AA681A5DAD5444897AF914DB"
+    },
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api.Tests/Program.cs",
+      "Sha256": "0BEB7D040E20B423DB42831163CA38C27E9655282D8969FCD323A242D201CD63"
+    },
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api.Tests/bin/Debug/net8.0/Mantarraya.Auth.Api.Tests.dll",
+      "Sha256": "E7C3AC79D063DD5C231A8B564E1553CDF5292D9B985E7A7E9D157ED9C18885CD"
+    },
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api/bin/Debug/net8.0/Mantarraya.Auth.Api.dll",
+      "Sha256": "247B188E046283284839692CF2114B3DE0D042E9D77EE1F0164560C8E7537E2A"
+    },
+    {
+      "Path": "../API_dev/DataBase/RAG-MarVirtual/SPEC007/001_CompanyRegistration.sql",
+      "Sha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA"
+    }
+  ],
+  "NoFullSuiteRepeat": true
+}

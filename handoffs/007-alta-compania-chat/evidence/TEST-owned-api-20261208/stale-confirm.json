@@ -1,0 +1,54 @@
+{
+    "Mode":  "StaleConfirm",
+    "Identity":  "A-CHAT",
+    "RecordedAt":  "2026-12-08T00:43:11.1320793-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Result":  "PASS",
+    "FailureCode":  null,
+    "Checks":  {
+                   "TargetMatched":  true,
+                   "SetOptionsMatched":  true,
+                   "MetadataMatched":  true,
+                   "ActorAndApplicationMatched":  true,
+                   "OwnershipMatched":  true,
+                   "ManifestMatched":  true,
+                   "ManifestUnchanged":  true,
+                   "PreconditionMatched":  true,
+                   "OperationUnchanged":  true,
+                   "CandidateCountExpected":  true,
+                   "CandidateHasZeroLinks":  true,
+                   "ResultLinkedToCandidate":  false,
+                   "CompanyCatalogUnchanged":  true,
+                   "CompanyApplicationsUnchanged":  true,
+                   "AccessFingerprintsUnchanged":  true,
+                   "LogoutAttempted":  true,
+                   "LogoutSucceeded":  true
+               },
+    "Http":  [
+                 {
+                     "Step":  "LOGIN",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 },
+                 {
+                     "Step":  "STALE_CONFIRM",
+                     "Status":  409,
+                     "ExpectedStatus":  409,
+                     "Code":  "SUMMARY_STALE",
+                     "StatusMatched":  true,
+                     "CodeMatched":  true
+                 },
+                 {
+                     "Step":  "LOGOUT",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 }
+             ],
+    "CredentialValuesEmitted":  false,
+    "PrivateIdentifiersEmitted":  false,
+    "BodiesEmitted":  false,
+    "SqlDmlExecuted":  false,
+    "LoginAndLogoutAreNormalSessionOperations":  true
+}

@@ -1,0 +1,47 @@
+{
+  "case": "T028 / AC-010-10/11 attempt-13",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "selector": {
+    "itemCount": 2,
+    "exactNameCodeCount": 1,
+    "matchingOptionCount": 1,
+    "matchingOptionVisible": true
+  },
+  "checks": {
+    "selector": "PASS_FOCAL",
+    "unicode": "NOT_RUN",
+    "autoscroll": "NOT_RUN",
+    "composer": "NOT_RUN",
+    "cancel": "PASS_FOCAL",
+    "postcheck": "PASS_FOCAL"
+  },
+  "scroll": [],
+  "apiStatus": {
+    "open": 200,
+    "search": 200,
+    "cancel": 200
+  },
+  "cleanup": {
+    "status": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "failureCode": null,
+  "stage": "CANCEL",
+  "postcheckSummary": {
+    "oneCancelledOperation": true,
+    "screenCount": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  },
+  "outcome": "PARTIAL"
+}

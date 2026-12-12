@@ -1,0 +1,27 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T01:38:00.7796615-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Result": "PASS",
+  "ReadOnly": true,
+  "TargetAndActorGuardsMatched": true,
+  "Set7Matched": true,
+  "ManifestState": "RESET",
+  "Counts": {
+    "Companies": 5,
+    "CompanyApplications": 10,
+    "OwnedCompanies": 0,
+    "OwnedOperations": 0,
+    "OwnedViews": 0,
+    "OwnedCompanyLinks": 0,
+    "RetainedRaceHistories": 2,
+    "ProtectedHistory": 1,
+    "GlobalPending": 0
+  },
+  "CatalogAndEightAccessHashesEqualBaseline": true,
+  "HistoryPreservedWithinNormalReset": true,
+  "FinalHistoryCountIndependentlyRead": true,
+  "ApiOrLoginCalled": false,
+  "CredentialValuesOrPrivateIdsEmitted": false,
+  "SqlDmlExecuted": false
+}

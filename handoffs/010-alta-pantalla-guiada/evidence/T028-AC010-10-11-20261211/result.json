@@ -1,0 +1,36 @@
+{
+  "case": "T028 / AC-010-10/11",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "phases": [],
+  "messages": [],
+  "screenshots": [],
+  "checks": {
+    "unicode": "NOT_RUN",
+    "autoscroll": "NOT_RUN",
+    "composer": "NOT_RUN",
+    "cancel": "NOT_RUN",
+    "postcheck": "NOT_RUN"
+  },
+  "cleanup": null,
+  "failure": "OPEN_HTTP_200_UNCORRELATED",
+  "postcheck": {
+    "outcome": "NOT_RUN",
+    "reason": "No se obtuvieron IDs de Open verificables"
+  },
+  "outcome": "PARTIAL"
+}

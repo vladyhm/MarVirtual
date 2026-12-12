@@ -1,0 +1,54 @@
+{
+    "Mode":  "ForbiddenPayloads",
+    "Identity":  "A-CHAT",
+    "RecordedAt":  "2026-12-08T00:43:23.4312717-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Result":  "PASS",
+    "FailureCode":  null,
+    "Checks":  {
+                   "TargetMatched":  true,
+                   "SetOptionsMatched":  true,
+                   "MetadataMatched":  true,
+                   "ActorAndApplicationMatched":  true,
+                   "OwnershipMatched":  true,
+                   "ManifestMatched":  true,
+                   "ManifestUnchanged":  true,
+                   "PreconditionMatched":  true,
+                   "OperationUnchanged":  true,
+                   "CandidateCountExpected":  true,
+                   "CandidateHasZeroLinks":  true,
+                   "ResultLinkedToCandidate":  false,
+                   "CompanyCatalogUnchanged":  true,
+                   "CompanyApplicationsUnchanged":  true,
+                   "AccessFingerprintsUnchanged":  true,
+                   "LogoutAttempted":  true,
+                   "LogoutSucceeded":  true
+               },
+    "Http":  [
+                 {
+                     "Step":  "LOGIN",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 },
+                 {
+                     "Step":  "FORBIDDEN_PAYLOAD",
+                     "Status":  400,
+                     "ExpectedStatus":  400,
+                     "Code":  "INVALID_REQUEST",
+                     "StatusMatched":  true,
+                     "CodeMatched":  true
+                 },
+                 {
+                     "Step":  "LOGOUT",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 }
+             ],
+    "CredentialValuesEmitted":  false,
+    "PrivateIdentifiersEmitted":  false,
+    "BodiesEmitted":  false,
+    "SqlDmlExecuted":  false,
+    "LoginAndLogoutAreNormalSessionOperations":  true
+}

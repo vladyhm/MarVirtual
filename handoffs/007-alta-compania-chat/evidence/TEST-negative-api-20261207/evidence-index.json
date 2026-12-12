@@ -1,0 +1,67 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:47:32.0034881-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Files": [
+    {
+      "Path": "console-retest2.log",
+      "Sha256": "4CF5F03268EB9E1F6E1EE82E60ABE592653458F4CDC500C0CA4116371158BCAC"
+    },
+    {
+      "Path": "console.log",
+      "Sha256": "DD2B05B81967B5A7F22EE77F4CCE508A12116BF87120946B3A4981CE3E4BD18A"
+    },
+    {
+      "Path": "evidence-index-v001.json",
+      "Sha256": "4F0A3BAE6F7222912E2465453C996A67A4C7EC47A7A4B147704B417DC4EBCA13"
+    },
+    {
+      "Path": "execution-retest2.json",
+      "Sha256": "83B628465CE9B00C980929C4A5A69FCA20ADCFBAD0D4F90FF33E4F5390974107"
+    },
+    {
+      "Path": "execution.json",
+      "Sha256": "D335D1276BD3B60DE3C4269E70903E07DD7B0E8512A091EDE78FBA3751D85EB6"
+    },
+    {
+      "Path": "framework-probe.json",
+      "Sha256": "407B71192FE225F9E1AD41990EFAAF62C4AB1CF950F509B8CCC0DD6EFD877C3B"
+    },
+    {
+      "Path": "postcheck.json",
+      "Sha256": "2950F805703D9B21962C4338D04DA229D65FA17F3793CE8F7E20F637137B5793"
+    },
+    {
+      "Path": "preflight-retest2.json",
+      "Sha256": "3523FE285B909C664B3506FE860F4B6A9050A376990337F0F79788FE155A2564"
+    },
+    {
+      "Path": "preflight.json",
+      "Sha256": "8B7C7B86373571D43221B189645B4356945C74A85ED2505D9BEA21097A0E79C2"
+    },
+    {
+      "Path": "result-retest2.json",
+      "Sha256": "3D0914B8A8989C25E16AE4439E8F5DC05F7222DE025240912D8B9B5C5BAD4F53"
+    },
+    {
+      "Path": "result.json",
+      "Sha256": "2BE069E92E7A40AB324308DC195E8E80264C6BA69B1779FC73C07D0C1F45FC1A"
+    },
+    {
+      "Path": "runtime-estado.console.log",
+      "Sha256": "A3B3A869231DE9F62ECA750377127DDCD896D078240C0E772CAF6E9F490171B4"
+    },
+    {
+      "Path": "runtime-estado.json",
+      "Sha256": "E3166DD4741EC251083F09740DE55828E8F0EF735DE807DF713FA0498F6CC519"
+    },
+    {
+      "Path": "TEST-negative-api-v001.md",
+      "Sha256": "594A9307D06B9AC441D3733F37A8B170AFB21067DA549D852ADED03B7BF7004B"
+    },
+    {
+      "Path": "TEST-negative-api-v002.md",
+      "Sha256": "0D44445F1771F46365021357958757E2F689B633216F80931A8E0E97FB761B40"
+    }
+  ]
+}

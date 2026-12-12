@@ -1,0 +1,60 @@
+{
+  "startedUtc": "2026-12-05T20:44:35.1676879+00:00",
+  "candidatePackageSha256": "FD0DF04E70F0F53B63A27C6CEC599F0A89D487E8A4EB7D99B1A9D2D02D7DBD2A",
+  "target": "Angular proxy localhost:4200 -> Mantarraya DEV API",
+  "loginStatus": 200,
+  "case48": {
+    "caseId": "48",
+    "questionSha256": "286483FAE5D4BDC3CAD67F0D88A7325E4B200C943A92F55A6DD01FBB7864F58F",
+    "httpStatus": 200,
+    "intent": "ROLE_USER",
+    "foundryCalls": "0",
+    "presentationKind": "results",
+    "resultItems": 1,
+    "resultGroups": 1,
+    "selectableUserReferences": 1,
+    "referenceProjection": [
+      {
+        "entityTypeUser": true,
+        "expectedSyntheticReference": true,
+        "emailOnly": true
+      }
+    ],
+    "expectedSyntheticValuesPresent": true,
+    "q011EmailOnlyApplies": true,
+    "userReferencesEmailOnly": true,
+    "responseSha256": "90FDEE095305AEDDBEA91217BCDE6A065E80E0C68390E77054ABCCEC916C8F97",
+    "outcome": "PASS_API_FOCAL"
+  },
+  "case49": {
+    "caseId": "49",
+    "questionSha256": "216E6011EE2D27C372738F2A4AC842F63D198AF535E8E68B77F62795D1A7DA37",
+    "httpStatus": 200,
+    "intent": "APPLICATION_USER",
+    "foundryCalls": "0",
+    "presentationKind": "results",
+    "resultItems": 2,
+    "resultGroups": 1,
+    "selectableUserReferences": 2,
+    "referenceProjection": [
+      {
+        "entityTypeUser": true,
+        "expectedSyntheticReference": true,
+        "emailOnly": false
+      },
+      {
+        "entityTypeUser": true,
+        "expectedSyntheticReference": true,
+        "emailOnly": false
+      }
+    ],
+    "expectedSyntheticValuesPresent": true,
+    "q011EmailOnlyApplies": false,
+    "userReferencesEmailOnly": null,
+    "responseSha256": "74635E0D0FDCD049503D995C3A19BF053FE47EF9BB3CA1BD7FE0F671A974348E",
+    "outcome": "PASS_API_FOCAL"
+  },
+  "logoutStatus": 200,
+  "result": "PASS_API_FOCAL",
+  "finishedUtc": "2026-12-05T20:44:44.0998193+00:00"
+}

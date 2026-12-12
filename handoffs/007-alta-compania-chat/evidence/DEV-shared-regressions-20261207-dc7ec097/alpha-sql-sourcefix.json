@@ -1,0 +1,11 @@
+{
+  "Filter": "SPEC018 SQL",
+  "WorkingDirectory": "D:/Proyectos/MarVirtualPlatform",
+  "StartedAt": "2026-12-07T22:59:44.9604646-06:00",
+  "FinishedAt": "2026-12-07T22:59:46.0523585-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 0,
+  "Pass": 3,
+  "Fail": 0,
+  "Failures": []
+}

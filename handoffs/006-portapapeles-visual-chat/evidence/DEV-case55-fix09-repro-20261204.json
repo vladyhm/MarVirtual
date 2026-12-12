@@ -1,0 +1,33 @@
+{
+  "StartedUtc": "2026-12-04T23:13:40.9440387+00:00",
+  "CandidateSha256": "A7AD21BF332A7F4D86C8DA180DDBB9F4682E8179629947EC698DEAD8C2FACEE5",
+  "Layer": "Proxy Angular → API DEV → SQL/Foundry reales",
+  "Cases": [
+    {
+      "SelectableUserInsertions": [
+        "SPEC006CHAT68QA_USER01",
+        "SPEC006CHAT68QA_USER02"
+      ],
+      "SelectableUserCount": 2,
+      "AgentCalls": "0",
+      "Result": "PASS",
+      "AnswerSha256": "2620C801D13FA985F60884E532E4110CE12EACA1E59619A99503B764B8C7F6FD",
+      "Case": "unresolved-agent",
+      "SyntheticMarkerFound": true,
+      "CatalogRetry": "",
+      "ExpectedAgentCalls": "0",
+      "Intent": "clarify",
+      "IdentityError": "",
+      "AgentAction": "",
+      "Status": 200,
+      "ErrorCode": null,
+      "FailureClass": null,
+      "EmptyExpectedSatisfied": true,
+      "SemanticExpectedSatisfied": true
+    }
+  ],
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "PASS_SMOKE_ONLY",
+  "FinishedUtc": "2026-12-04T23:13:41.3193807+00:00"
+}

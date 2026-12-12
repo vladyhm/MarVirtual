@@ -1,0 +1,40 @@
+{
+  "code": "QA010_52ce4d4cfc3848f9a2229ce1c915ba53",
+  "route": "/__qa/spec010/44d3ea9f657a4e5aa8f5bc429b6792db",
+  "appCode": "HINEBA",
+  "phases": [],
+  "endpoints": [],
+  "screenshots": [],
+  "cleanup": null,
+  "outcome": "PARTIAL",
+  "failure": "QA_CASE_SETUP_FAILED",
+  "sessionFailure": {
+    "stage": "open-form",
+    "loginStatus": null,
+    "authentication": "NOT_VERIFIED",
+    "formDiagnostics": {
+      "httpStatus": null,
+      "localPath": null,
+      "usernameVisible": null,
+      "passwordVisible": null,
+      "passwordTypeIsPassword": null,
+      "failureCode": "NAVIGATION_FAILED"
+    },
+    "authorizationProbe": "AUTHORIZATION_NOT_VERIFIED",
+    "probes": {
+      "history": {
+        "status": null,
+        "code": null
+      },
+      "companyConfirm": {
+        "status": null,
+        "code": null
+      }
+    },
+    "cleanup": {
+      "logoutStatus": null,
+      "contextClearStatus": null,
+      "browserClosed": true
+    }
+  }
+}

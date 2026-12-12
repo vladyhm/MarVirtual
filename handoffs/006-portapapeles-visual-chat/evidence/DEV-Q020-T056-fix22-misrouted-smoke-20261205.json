@@ -1,0 +1,12 @@
+{
+  "StartedUtc": "2026-12-05T18:11:43.1069741+00:00",
+  "CandidateSha256": "9DA46B5649F84F532E9C0FF78EDE21D95C01AD9DBE381F336E36C8D017075EAE",
+  "RuntimeTag": "mantarraya-dev:rel-9da46b5649f84f532e9c0ff78ede21d95c01ad9dbe381f336e36c8d017075eae",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Direct": {"HttpStatus": 200, "AgentCalls": "0", "Intent": "COMPANY_APPLICATION", "GroupCount": 1, "ItemCount": 2, "SyntheticMarkers": true, "Result": "PASS"},
+  "ZeroRows": {"HttpStatus": 200, "AgentCalls": "0", "AgentAction": "", "CatalogRetry": "", "Intent": "COMPANY_APPLICATION", "GroupCount": 0, "ItemCount": 0, "MessageValid": true, "GenericMessage": true, "SafeNaturalMessage": false, "SyntheticMarkerVisible": false, "Result": "FAIL"},
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-05T18:11:43.8488010+00:00",
+  "Note": "Misrouted synthetic query; did not reach the targeted retry/no-match branch."
+}

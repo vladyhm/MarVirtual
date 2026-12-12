@@ -1,0 +1,34 @@
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1902: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-gwg2-r3hj-4w44
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1903: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-j3p4-wp97-rph4
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1903: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-j9gm-c75j-xc9q
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1903: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1903: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-v76p-62qx-wwq2
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1902: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-wmxv-xphr-5c9g
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(49,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(56,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(70,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\MultiApplicationAuthTests.cs(159,113): warning CS8619: La nulabilidad de los tipos de referencia en el valor de tipo "Task<AuthRepository.RefreshTokenRow>" no coincide con el tipo de destino "Task<AuthRepository.RefreshTokenRow?>". [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+PASS SPEC006 catalog search validates and forwards only authenticated scope
+PASS SPEC006 catalog search enforces and reflects the three explicit query modes
+PASS SPEC006 catalog rejects invalid and caller-supplied identity fields
+PASS SPEC006 catalog maps unauthenticated and unauthorized callers
+PASS SPEC006 catalog projects exact groups and facets from seven result sets
+PASS SPEC006 catalog recent searches and Swagger stay in their approved contracts
+PASS SPEC006 role searches preserve screen/application scope
+PASS SPEC006 application user and role listings resolve deterministically
+PASS SPEC006 homonym clarification provides selectable user references
+PASS SPEC006 catalog returns selectable application references
+PASS SPEC006 catalog maps all six entity types
+PASS SPEC006 catalog prompts resolve all six entity listings deterministically
+PASS SPEC006 filtered catalog prompts are not captured by generic listing
+FAIL SPEC006 users by role preserve exact role and application: The role and explicit application filters were not preserved.
+FAIL SPEC006 role labels split role and application from structured text: The composite role label was not split into role and application.
+FAIL SPEC006 role lookup by email works across application groups: The explicit application filter for role-by-email was lost.
+PASS SPEC006 role-user grouping header and role rows remain independently selectable
+PASS SPEC006 catalog preserves homonymous result identity
+PASS SPEC006 catalog hides source keys and sensitive device identifiers
+PASS SPEC006 catalog keeps old responses compatible
+PASS SPEC006 catalog serializes and reopens selectable metadata
+PASS SPEC006 catalog serializes and reopens legacy history
+
+3 test(s) failed.

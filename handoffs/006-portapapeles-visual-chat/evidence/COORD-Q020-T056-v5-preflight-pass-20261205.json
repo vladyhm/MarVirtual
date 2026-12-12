@@ -1,0 +1,15 @@
+{
+  "prueba": "T056_V5_ENDPOINT_PREFLIGHT",
+  "fechaUtc": "2026-12-05T15:37:18.5941405+00:00",
+  "resultado": "PASS",
+  "agente": "faro-control-accesos",
+  "versionSolicitada": "5",
+  "fijacion": "x-agent-version-override",
+  "credencial": "EnvironmentCredential",
+  "http": 200,
+  "accion": "reintentar",
+  "identificadorSinteticoPreservado": true,
+  "filtroAplicacionPreservado": true,
+  "respuestaSha256": "D03761CF85C699E010BA599BD8162611F5C47501AB481142B638C5BC629522B3",
+  "motivo": "Una llamada directa al endpoint v5; JSON valido; identificador y aplicacion explicitos preservados. Sin SQL."
+}

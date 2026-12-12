@@ -1,0 +1,45 @@
+{
+  "case": "T029 / AC-010-12: consulta ordinaria previa, estado inicial limpio y Cancel exacto",
+  "observedAt": "2026-12-11T19:06:14.018Z",
+  "environment": "Angular localhost:4200 + API DEV por proxy vigente",
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "authentication": null,
+  "standardPreflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "ordinaryQuery": {
+    "status": 200,
+    "conversationIdPresent": true,
+    "messageDelta": 2,
+    "markerOccurrences": 1,
+    "transcriptSha256": "0BF1A1F4EF369EAE28FC31ECF3EC8E12493912C2DC2CC1981F8FBF126561B7FC"
+  },
+  "history": {
+    "listItemsBefore": 3,
+    "listItemsAfterQuery": 0,
+    "listItemsAfterCancel": null,
+    "afterCancelCountMatches": null
+  },
+  "guidedOpen": {
+    "status": null,
+    "pending": false,
+    "applicationStep": false,
+    "separateConversation": null,
+    "visibleMessageCount": null,
+    "priorMarkerOccurrences": null,
+    "cleanPrompt": false
+  },
+  "checks": {
+    "ordinaryQuery": "NOT_RUN",
+    "priorHistoryOnce": "NOT_RUN",
+    "cleanInitialState": "NOT_RUN",
+    "cancel": "NOT_RUN",
+    "postcheck": "NOT_RUN"
+  },
+  "cleanup": null,
+  "failureCode": "HISTORY_LIST_DELTA_INVALID",
+  "stage": "ORDINARY_QUERY",
+  "outcome": "PARTIAL"
+}

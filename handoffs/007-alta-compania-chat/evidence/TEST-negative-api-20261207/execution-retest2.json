@@ -1,0 +1,9 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:45:42.1604396-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Attempt": 2,
+  "ExitCode": 0,
+  "Shell": "powershell.exe -NoProfile",
+  "HelperSha256": "E68F2F302A0FED96875BE2C723382A73F0AB6ADF25BF69FB943601F738DDF44E"
+}

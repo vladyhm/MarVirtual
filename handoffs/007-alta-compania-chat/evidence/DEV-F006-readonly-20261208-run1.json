@@ -1,0 +1,29 @@
+{
+    "Identity":  "A-CHAT",
+    "RecordedAt":  "2026-12-08T00:51:59.0780412-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Result":  "PASS",
+    "FailureCode":  null,
+    "SourceSha256":  "ABBC3F1E6F76F64FC8A61A14A078B7DCFB5F9C4D607414A54F215840E445D35E",
+    "Observed":  {
+                     "FixtureCompanyExact":  true,
+                     "RequiredAppsExact":  3,
+                     "RequiredUsersExact":  4,
+                     "NaturalKeyCollisions":  0,
+                     "AppARawMembershipCount":  2,
+                     "AppAActiveExpectedCount":  2,
+                     "UnexpectedMembershipCount":  0
+                 },
+    "OracleUser01AndUser04Matched":  true,
+    "ExpectedUserAliases":  [
+                                "USER01",
+                                "USER04"
+                            ],
+    "ReadOnly":  true,
+    "ApiCalled":  false,
+    "LoadOrResetExecuted":  false,
+    "RealProfilesOrEmailsEmitted":  false,
+    "CredentialValuesEmitted":  false,
+    "Spec007FixtureTouched":  false,
+    "Scope":  "Identidades sintÃ©ticas y membresÃ­a APP_A; no verificaciÃ³n integral de todas las relaciones F006"
+}

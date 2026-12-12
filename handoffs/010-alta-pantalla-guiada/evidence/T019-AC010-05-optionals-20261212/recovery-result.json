@@ -1,0 +1,25 @@
+{
+  "case": "T019 optional fields — recovery exact postcheck/cleanup",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "candidate": {
+    "activeApplicationCount": "1",
+    "operationCount": "1",
+    "screenCount": "1",
+    "committedWithNullOptionals": "1",
+    "screenHasNullOptionalsAndDefaults": "1",
+    "roleScreenCount": "0",
+    "ids": {
+      "operationId": "2CF25E07-…-ED1E508A356D",
+      "creationRequestId": "B991A6E6-…-49C6B13048D1",
+      "conversationId": "D3D1C58A-…-A79661C90092",
+      "viewId": "0AFC81A4-…-F4F12054EA7F",
+      "targetApplicationId": "ECE928A9-…-000D3AF7A76F",
+      "resultScreenId": "INVALID",
+      "screenId": "1066"
+    }
+  },
+  "cleanup": "NOT_RUN",
+  "postcheck": "NOT_RUN",
+  "outcome": "PARTIAL",
+  "failure": "EXACT_COMMITTED_CANDIDATE_NOT_UNIQUE_OR_MISMATCH"
+}

@@ -1,0 +1,82 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-116",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix36",
+  "candidatePackageSha256Expected": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateManifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "caseIds": [
+    "55"
+  ],
+  "runner": "Edge headless, perfil temporal aislado Tester",
+  "dataMutation": "none; no SQL, DML, Load, Reset, Verify, fixture or product changes",
+  "candidatePackageSha256Observed": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "angularLoginPageHttp": 200,
+  "swaggerHttp": 200,
+  "anonymousChatProxyHttp": 401,
+  "qaLoginHttp": 200,
+  "profileIsolated": true,
+  "credentialsAndTokensPersisted": false,
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "questionHmac": "8E85D563E7BD28B856CA356BEBD8D505A6779973C92C51568E1FD2B0925EB655",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "answerHmac": "38D43394F705A84A9B1B33137D43E366A0E63F3510578090D71D45E4A9F72B9F",
+      "answerMatchesDedicatedParagraph": true,
+      "referenceCounts": {
+        "USER": 2,
+        "COMPANY": 0,
+        "APPLICATION": 0,
+        "ROLE": 0,
+        "SCREEN": 0,
+        "DEVICE": 0
+      },
+      "checks": {
+        "http200": true,
+        "clarification": true,
+        "exactlyTwoUserRefs": true,
+        "expectedEmailsLinkedToDistinctIds": true,
+        "opaqueIds": true,
+        "bothCardsAndInsertionsEmailOnly": false,
+        "eachSelectionPreservesId": false,
+        "noSendEitherSelection": true,
+        "foundryZero": true
+      },
+      "verdict": "FAIL",
+      "selection01": {
+        "found": true,
+        "idOpaque": true,
+        "idMatched": false,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": true
+      },
+      "selection02": {
+        "found": true,
+        "idOpaque": true,
+        "idMatched": false,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": true
+      }
+    }
+  ],
+  "caseCount": 1,
+  "summary": {
+    "PASS": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "BLOCKED": 0
+  },
+  "result": "FOCAL_RUN_COMPLETED",
+  "qaLogoutHttp": 200,
+  "profileRemoved": true,
+  "finishedAt": "2026-12-06T18:41:02.721Z"
+}

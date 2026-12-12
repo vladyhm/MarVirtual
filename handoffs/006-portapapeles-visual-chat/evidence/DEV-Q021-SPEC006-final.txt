@@ -1,0 +1,47 @@
+PASS SPEC006 catalog search validates and forwards only authenticated scope
+PASS SPEC006 catalog search enforces and reflects the three explicit query modes
+PASS SPEC006 catalog rejects invalid and caller-supplied identity fields
+PASS SPEC006 catalog maps unauthenticated and unauthorized callers
+PASS SPEC006 catalog projects exact groups and facets from seven result sets
+PASS SPEC006 catalog recent searches and Swagger stay in their approved contracts
+PASS SPEC006 Q020 identity diagnostic exposes only allowlisted code in authorized context
+PASS SPEC006 Q020 typed client DI resolves and invokes with registered application credential
+PASS SPEC006 Q020 malformed outer response shapes fail closed
+PASS SPEC006 Q020 invocation counter requires authorized chat context marker
+PASS SPEC006 Q020 identity unavailable makes zero provider calls
+PASS SPEC006 Q020 clarification preserves agent text
+PASS SPEC006 Q020 out of scope preserves agent text
+PASS SPEC006 Q020 rejects unknown action
+PASS SPEC006 Q020 rejects empty retry
+PASS SPEC006 Q020 rejects missing message
+PASS SPEC006 Q020 rejects markup message
+PASS SPEC006 Q020 rejects oversized message
+PASS SPEC006 Q020 rejects direct-model old schema
+PASS SPEC006 Q020 rejects duplicate contract property
+PASS SPEC006 Q020 forbidden controlled with one call
+PASS SPEC006 Q020 server failure controlled with one call
+PASS SPEC006 role searches preserve screen/application scope
+PASS SPEC006 full chat resolver preserves role/app/screen intents and safe diagnostic handling
+PASS SPEC006 application user and role listings resolve deterministically
+PASS SPEC006 homonym clarification provides selectable user references
+PASS SPEC006 catalog returns selectable application references
+PASS SPEC006 catalog maps all six entity types
+PASS SPEC006 catalog prompts resolve all six entity listings deterministically
+PASS SPEC006 filtered catalog prompts are not captured by generic listing
+PASS SPEC006 users by role preserve exact role and application
+PASS SPEC006 role labels split role and application from structured text
+PASS SPEC006 role lookup by email works across application groups
+PASS SPEC006 resolved role intents project the expected results
+PASS SPEC006 role-user grouping header and role rows remain independently selectable
+PASS SPEC006 catalog preserves homonymous result identity
+PASS SPEC006 catalog hides source keys and sensitive device identifiers
+PASS SPEC006 catalog keeps old responses compatible
+PASS SPEC006 catalog serializes and reopens selectable metadata
+PASS SPEC006 catalog serializes and reopens legacy history
+PASS SPEC006 Q021 common patterns and aliases map six explicit global catalogs
+PASS SPEC006 Q021 catalog aliases have whole-word boundaries and preserve filters
+PASS SPEC006 Q021 explicit catalogs outrank contextual selection without losing approved followups
+PASS SPEC006 Q021 general catalogs project all six typed selectable entities
+PASS SPEC006 Q021 global homonyms preserve application scope and hide source IDs
+
+45 test(s) passed.

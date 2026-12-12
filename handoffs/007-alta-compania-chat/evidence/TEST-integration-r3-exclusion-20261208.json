@@ -1,0 +1,162 @@
+{
+  "Producer": "Tester raíz",
+  "RecordedAt": "2026-12-08T01:09:04.8997194-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ManifestSha": "6DD720FAAFF639A278C261CF204890F68B006AE2EF98A736FBD530B0A52D503A",
+  "Files": [
+    {
+      "Path": "assets/branding/elfaro.png",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/branding/logo.png",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/branding/logo2.png",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/figma/login/email.svg",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/figma/login/external-link.svg",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/figma/login/password-eye.svg",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/figma/login/password-lock.svg",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/figma/login/submit-arrow.svg",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/figma/login/support-shield.svg",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/template/bootstrap.min.css",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/template/company-registration-preclinic.scss",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/template/fonts/tabler-icons.woff2",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/template/icons/google-logo.svg",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/template/tabler-icons.css",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "assets/template/users/user-01.jpg",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "chunk-DYN7VPYW.js",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "chunk-QNCGTZRC.js",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "chunk-TL6WMBA5.js",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "index.html",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "main-JGIQYR66.js",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "media/tabler-icons-U72NZS6W.woff2",
+      "ManifestMatches": true,
+      "R9Matches": true
+    },
+    {
+      "Path": "styles-CO3CFPTE.css",
+      "ManifestMatches": true,
+      "R9Matches": true
+    }
+  ],
+  "Exclusions": [
+    {
+      "Marker": "spec007-integration",
+      "Absent": true
+    },
+    {
+      "Marker": "SPEC007_DEV_INTEGRATION",
+      "Absent": true
+    },
+    {
+      "Marker": "SPEC007_QA_RESPONSE_LOST",
+      "Absent": true
+    },
+    {
+      "Marker": "spec007-arm-loss",
+      "Absent": true
+    },
+    {
+      "Marker": "spec007-integration-trace",
+      "Absent": true
+    },
+    {
+      "Marker": "prior_synthetic_request",
+      "Absent": true
+    },
+    {
+      "Marker": "DevLoginSessionService",
+      "Absent": true
+    },
+    {
+      "Marker": "login-user",
+      "Absent": true
+    },
+    {
+      "Marker": "login-password",
+      "Absent": true
+    },
+    {
+      "Marker": "signInDev",
+      "Absent": true
+    }
+  ],
+  "GoogleRoutesPresent": true,
+  "AllPassed": true
+}

@@ -1,0 +1,50 @@
+{
+  "testId": "TEST-006-052",
+  "dateUtc": "2026-12-05",
+  "timezone": "America/Mexico_City",
+  "candidateApiSha256": "CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E",
+  "angularBuildSha256": "NO_DISPONIBLE",
+  "sourceEvidence": "TESTER-Chat68-relations-fix10-20261205.json",
+  "sourceEvidenceSha256": "6767E6B605EC23FA8AEBED774DFCF1DAF47F7C0B4B2DBEBC1FCBADD95819D039",
+  "runner": "TESTER-Chat68-relations-fix10-20261205.mjs",
+  "runnerSha256": "63677E00B49EFF3855E9A01BD7471D88CAEA4E8EFE7C2694579A141F03AB7A1F",
+  "cases": [
+    {
+      "foundryCalls": 0,
+      "filtersPreserved": true,
+      "intent": "COMPANY_APPLICATION",
+      "observedCount": 2,
+      "case": "40",
+      "expectedCount": 2,
+      "http": 200,
+      "selectionNoSend": true,
+      "verdict": "PASS"
+    },
+    {
+      "foundryCalls": 0,
+      "filtersPreserved": true,
+      "intent": "COMPANY_APPLICATION",
+      "observedCount": 2,
+      "case": "41",
+      "expectedCount": 2,
+      "http": 200,
+      "selectionNoSend": true,
+      "verdict": "PASS"
+    },
+    {
+      "roleAndApplicationFiltersPreserved": true,
+      "foundryCalls": 0,
+      "note": "El fixture declara un usuario activo sintético asociado al rol de App A; respuesta sin usuarios. No se guarda el correo, nombre ni fila.",
+      "intent": "ROLE_USER",
+      "observedCount": 0,
+      "case": "48",
+      "expectedCount": 1,
+      "http": 200,
+      "selectionNoSend": true,
+      "verdict": "FAIL"
+    }
+  ],
+  "fixtureVerify": "NOT_RUN: Tester no ejecutó SQL, Verify, Load, Reset ni DML",
+  "overall": "FAIL: caso48",
+  "status": "HTTP 200 no cuenta como PASS funcional"
+}

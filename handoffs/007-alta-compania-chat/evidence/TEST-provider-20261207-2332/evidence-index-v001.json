@@ -1,0 +1,47 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:28:52.5189133-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Files": [
+    {
+      "Path": "002_CompanyRegistrationRollback-6D1F631C5DB6.sql",
+      "Sha256": "6D1F631C5DB6DAB1375237EA1AEF499B0482968F5B58AE669C5B007C047DBDB7"
+    },
+    {
+      "Path": "cleanup-verification.json",
+      "Sha256": "970BC2C9462291ACDBDA9CE9031F324D52AC45BE2E1F9D9796A1A496D27CBBF1"
+    },
+    {
+      "Path": "final-http-race.console.log",
+      "Sha256": "3D51A5A8F0890D4728433F6741E821D70F913417A1A06FFF95B8746E6FDF4D75"
+    },
+    {
+      "Path": "final-http-race.execution.json",
+      "Sha256": "1F3503BEC50E7EB828DED8E9F79D7987F70D89ADD621CB864E2CA0D5E00D1ED0"
+    },
+    {
+      "Path": "final-http-race.json",
+      "Sha256": "E0A415DEFE6674C3396554E7AAB7DE8656744B0D934FF1CADB6C70D4B1245713"
+    },
+    {
+      "Path": "ownership-rollback.console.log",
+      "Sha256": "9FD1B9FB472AA965D20E03AACF4A06E1D7E8766C8F59B115193659866B254819"
+    },
+    {
+      "Path": "ownership-rollback.execution.json",
+      "Sha256": "AE9DCA813E79F67A772192332B0D3EE3B733DDF832D4FA244FEEC0E44B8FDB4E"
+    },
+    {
+      "Path": "ownership-rollback.json",
+      "Sha256": "418F7662EBD2F68EECDACF5454DC2C9A1DB287579AFEB72395ACFE5301A21830"
+    },
+    {
+      "Path": "preflight.json",
+      "Sha256": "69F23385516D2CB6A7E6BCB3B17D3B7A53269CD26A3A3C56949C7E675C201BA5"
+    },
+    {
+      "Path": "source-postcheck.json",
+      "Sha256": "191CC2DC2BF379D39F2DEB09C5CC335CE1465E7D3DE04C091AC355193ACE1CE1"
+    }
+  ]
+}

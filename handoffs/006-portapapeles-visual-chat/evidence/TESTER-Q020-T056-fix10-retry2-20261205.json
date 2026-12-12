@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-05T00:41:01.050Z",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular → proxy Mantarraya DEV r4 (Coordinator-reported) → MarVirtualDb_Dev; direct plus one agent-backup case",
+  "candidate": null,
+  "suiteMode": "FOCUSED_INVESTIGATION",
+  "isolatedEdgeProfile": true,
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "testStatus": "BLOCKED_OR_FAILED",
+  "agentCallsHeader": "X-Faro-Agent-Calls",
+  "agentVersionObservedFromBrowser": false,
+  "storedProcedureCountObservedFromBrowser": false,
+  "cases": [],
+  "failure": "Coordinator must provide the candidate package SHA-256 before execution",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "agentCallsHeaderOnly": true,
+  "storedProcedureCallsObserved": false,
+  "agentVersionVerifiedAtRuntime": false,
+  "finishedAt": "2026-12-05T00:41:01.072Z"
+}

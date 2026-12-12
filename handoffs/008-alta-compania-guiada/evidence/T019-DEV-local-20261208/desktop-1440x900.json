@@ -1,0 +1,65 @@
+{
+  "environment": "Angular real AccessAdminPage con harness temporal T019 y servicios sintéticos in-memory; proxy vacío; sin DEV/API/SQL/SECRET",
+  "route": "/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "before": {
+    "chat": {
+      "scrollTop": 0,
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "atBottom": true
+    },
+    "pageY": 0,
+    "documentY": 0,
+    "entityBand": {
+      "left": 96,
+      "top": 138,
+      "width": 1303,
+      "height": 186
+    },
+    "capturePanel": {
+      "left": 84,
+      "top": 340,
+      "width": 331.75,
+      "height": 615
+    }
+  },
+  "after": {
+    "chat": {
+      "scrollTop": 1323,
+      "clientHeight": 480,
+      "scrollHeight": 1803,
+      "atBottom": true
+    },
+    "pageY": 0,
+    "documentY": 0,
+    "entityBand": {
+      "left": 96,
+      "top": 138,
+      "width": 1303,
+      "height": 186
+    },
+    "capturePanel": {
+      "left": 84,
+      "top": 340,
+      "width": 331.75,
+      "height": 615
+    }
+  },
+  "counts": {
+    "history": 1,
+    "open": 0,
+    "send": 0,
+    "view": 1,
+    "capture": 8,
+    "confirm": 0,
+    "reject": 0
+  },
+  "turnCount": 23,
+  "state": "review",
+  "externalRectsStable": true,
+  "noBusinessWrites": true
+}

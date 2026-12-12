@@ -1,0 +1,860 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Mantarraya.Auth.Api.Data;
+using Mantarraya.Auth.Api.Models.RagMarVirtual;
+using Mantarraya.Auth.Api.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+
+namespace Mantarraya.Auth.Api.Controllers.Rag;
+
+[ApiController]
+[Route("api/RAG-MarVirtual")]
+[Authorize(Policy = RagMarVirtualAccessPolicy.Name)]
+[ApiExplorerSettings(GroupName = "RAG-MarVirtual")]
+public sealed partial class RagMarVirtualController : ControllerBase
+{
+    private readonly RagMarVirtualRepository _repository; private readonly IRagChatIntentClassifier _classifier; private readonly ILogger<RagMarVirtualController> _logger;
+    public RagMarVirtualController(RagMarVirtualRepository repository,IRagChatIntentClassifier classifier,ILogger<RagMarVirtualController> logger){_repository=repository;_classifier=classifier;_logger=logger;}
+
+    [HttpPost("chat")]
+    [ProducesResponseType(typeof(RagChatResponse),StatusCodes.Status200OK)]
+    public async Task<IActionResult> Chat([FromBody] RagChatRequest? request,CancellationToken ct)
+    {
+        if(Request.QueryString.HasValue)return BadRequest(new RagChatApiError("QUERY_NOT_ALLOWED","La consulta debe enviarse en el cuerpo de la solicitud."));
+        var question=request?.Question?.Trim(); if(string.IsNullOrWhiteSpace(question)||question.Length>2000)return BadRequest(new RagChatApiError("INVALID_REQUEST","Escribe una consulta de hasta 2000 caracteres."));
+        if(!TryGetOperator(out var userId,out var appId))return Unauthorized(new RagChatApiError("INVALID_SESSION","La sesión de Faro no es válida. Inicia sesión nuevamente."));
+        try
+        {
+            await _repository.AssertFaroAdminAsync(userId,appId,ct);
+            RagChatConversationDetail? prior=null; RagChatContext? context=null;
+            if(request!.ConversationId is Guid id){prior=await _repository.GetConversationAsync(userId,appId,id,ct);if(prior is null)return NotFound(new RagChatApiError("CONVERSATION_NOT_FOUND","No se encontró la conversación solicitada."));context=await _repository.GetContextAsync(userId,appId,id,ct);}
+            if (context is { RelationCode: "NONE" } &&
+                prior?.Messages.LastOrDefault() is { Role: "assistant", Intent: "clarify" } &&
+                IsBareContextContinuation(question))
+            {
+                var relationClarification = new RagChatIntent("query", null, null, null)
+                {
+                    RelationCode = "NONE", NeedsClarification = true
+                };
+                return await SaveAnswer(userId, appId, request.ConversationId, question,
+                    Clarification(relationClarification), "clarify", relationClarification, ct);
+            }
+            if (context is null && prior is not null && IsBareContextContinuation(question) &&
+                prior.Messages.LastOrDefault() is { Role: "assistant", Intent: not null } expiredPrevious &&
+                IsContextualAssistantIntent(expiredPrevious.Intent))
+            {
+                return await SaveAnswer(userId, appId, request.ConversationId, question,
+                    "El contexto de la consulta anterior caducó. Vuelve a seleccionar la entidad o escribe de nuevo la consulta completa.",
+                    "clarify", null, ct);
+            }
+            if (context is { RelationCode: "APPLICATION_USER", DirectionCode: "RIGHT_TO_LEFT", SubjectQuery: not null } &&
+                context.ExpiresAtUtc > DateTime.UtcNow &&
+                prior?.Messages.LastOrDefault() is { Role: "assistant", Intent: "clarify" } previous &&
+                previous.Content.StartsWith(AccountClarificationHeading, StringComparison.Ordinal) &&
+                System.Text.RegularExpressions.Regex.IsMatch(question, @"^[\p{L}\p{N}][\p{L}\p{N}._@+-]{0,99}$"))
+            {
+                var pending = new RagChatIntent("query", null, context.SubjectQuery, null)
+                {
+                    RelationCode = "APPLICATION_USER",
+                    DirectionCode = "RIGHT_TO_LEFT",
+                    ApplicationQuery = context.ApplicationQuery
+                };
+                var choices = await _repository.ExploreAsync(userId, appId, pending, ct);
+                var selected = choices.Where(row => string.Equals(row.LeftCode, question, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (selected.Length > 0)
+                {
+                    var resolved = pending with { SubjectQuery = question };
+                    var result = ProjectAnswer(resolved, selected);
+                    return await SaveAnswer(userId, appId, request.ConversationId, question,
+                        PresentationText(result), resolved.RelationCode, resolved, ct, result);
+                }
+            }
+            if (context is { RelationCode: "USER_EMAIL" or "USER_PHONE", DirectionCode: "LEFT_TO_RIGHT", SubjectQuery: not null } &&
+                context.ExpiresAtUtc > DateTime.UtcNow &&
+                prior?.Messages.LastOrDefault() is { Role: "assistant", Intent: "clarify" } contactClarification &&
+                contactClarification.Content.StartsWith(AccountClarificationHeading, StringComparison.Ordinal) &&
+                Regex.IsMatch(question, @"^[\p{L}\p{N}][\p{L}\p{N}._@+-]{0,99}$"))
+            {
+                var pendingContact = new RagChatIntent("query", null, context.SubjectQuery, null)
+                {
+                    RelationCode = context.RelationCode,
+                    DirectionCode = "LEFT_TO_RIGHT"
+                };
+                var choices = await _repository.ExploreAsync(userId, appId, pendingContact, ct);
+                var selected = choices.Where(row => string.Equals(row.LeftCode, question, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (selected.Length > 0)
+                {
+                    var resolved = pendingContact with { SubjectQuery = question };
+                    var result = ProjectAnswer(resolved, selected);
+                    return await SaveAnswer(userId, appId, request.ConversationId, question,
+                        PresentationText(result), resolved.RelationCode, resolved, ct, result);
+                }
+            }
+
+            var intent = ResolveDeterministicIntent(question, context);
+            if(intent is null && !_classifier.IsConfigured)return StatusCode(503,new RagChatApiError("FARO_CHAT_NOT_CONFIGURED","Faro Chat no configurado."));
+            intent ??= await _classifier.ClassifyAsync(question,ct);
+            intent = NormalizeNamedUserLookup(question, intent);
+            intent = NormalizeRoleUserLookup(question, intent);
+            intent = NormalizeEntityListing(question, intent);
+            if (intent.Intent == "query" && intent.RelationCode == "USER_VISIBLE_SCREENS" &&
+                string.IsNullOrWhiteSpace(intent.SubjectQuery))
+            {
+                intent = intent with { NeedsClarification = true };
+            }
+            if(intent.Intent=="out_of_scope")return await SaveAnswer(userId,appId,request.ConversationId,question,"Puedo consultar las seis relaciones de acceso en modo de solo lectura. No puedo cambiar permisos ni atender solicitudes fuera de ese alcance.","out_of_scope",null,ct);
+            if(intent.RelationCode=="NONE"||intent.NeedsClarification)return await SaveAnswer(userId,appId,request.ConversationId,question,Clarification(intent),"clarify",intent,ct);
+            intent = WithRequestedDetails(intent, question);
+            var rows=await _repository.ExploreAsync(userId,appId,intent,ct);
+            if (rows.Count == 0 && TryGetNameSearchTokens(intent, out var nameTokens))
+            {
+                var tokenMatches = new List<IReadOnlyList<RagExplorerRow>>(nameTokens.Length);
+                foreach (var token in nameTokens)
+                {
+                    var tokenIntent = intent with { SubjectQuery = token };
+                    var matches = await _repository.ExploreAsync(userId, appId, tokenIntent, ct);
+                    if (matches.Count == 0) break;
+                    tokenMatches.Add(matches);
+                }
+
+                if (tokenMatches.Count == nameTokens.Length)
+                {
+                    var matchingUsers = tokenMatches
+                        .Skip(1)
+                        .Select(matches => matches.Select(UserResultIdentity).ToHashSet(StringComparer.OrdinalIgnoreCase))
+                        .Aggregate(tokenMatches[0].Select(UserResultIdentity).ToHashSet(StringComparer.OrdinalIgnoreCase),
+                            (intersection, matches) => { intersection.IntersectWith(matches); return intersection; });
+                    rows = tokenMatches[0].Where(row => matchingUsers.Contains(UserResultIdentity(row))).ToArray();
+                }
+            }
+            rows = PreferExactUserName(intent, rows);
+            var homonyms=FindHomonyms(intent,rows);
+            if (homonyms is not null)
+            {
+                var homonymPresentation = BuildHomonymClarificationPresentation(intent, rows);
+                return await SaveAnswer(userId, appId, request.ConversationId, question,
+                    homonyms, "clarify", intent, ct, homonymPresentation);
+            }
+            var presentation = ProjectAnswer(intent, rows);
+            return await SaveAnswer(userId,appId,request.ConversationId,question, PresentationText(presentation), intent.RelationCode, intent, ct, presentation);
+        }
+        catch(SqlException ex) when(ex.Number==51601){return StatusCode(403,new RagChatApiError("FARO_ADMIN_REQUIRED","Esta función requiere una sesión administrativa de Faro vigente."));}
+        catch(SqlException ex){_logger.LogError("RAG-MarVirtual SQL operation failed. SQL error number {SqlErrorNumber}.",ex.Number);return StatusCode(503,new RagChatApiError("ACCESS_DATA_UNAVAILABLE","No fue posible consultar los accesos en este momento."));}
+        catch(RagChatProviderException ex) when(ex.Code=="FARO_CHAT_NOT_CONFIGURED"){return StatusCode(503,new RagChatApiError("FARO_CHAT_NOT_CONFIGURED","Faro Chat no configurado."));}
+        catch(RagChatProviderException ex) when(ex.StatusCode==429){_logger.LogWarning("RAG-MarVirtual Foundry rate limit reached. Error code {ErrorCode}.",ex.Code);return StatusCode(429,new RagChatApiError(ex.Code,"El asistente alcanzó el límite de consultas. Inténtalo más tarde."));}
+        catch(RagChatProviderException ex){_logger.LogWarning("RAG-MarVirtual Foundry request failed. Error code {ErrorCode}.",ex.Code);return StatusCode(503,new RagChatApiError(ex.Code,"El asistente no está disponible en este momento."));}
+        catch(JsonException){_logger.LogWarning("RAG-MarVirtual Foundry returned invalid structured intent.");return StatusCode(502,new RagChatApiError("INVALID_MODEL_OUTPUT","No se pudo validar la intención de la consulta."));}
+        catch(OperationCanceledException) when(!ct.IsCancellationRequested){return StatusCode(504,new RagChatApiError("FOUNDRY_TIMEOUT","La consulta tardó demasiado. Inténtalo nuevamente."));}
+    }
+
+    [HttpPost("context/clear")]
+    public async Task<IActionResult> ClearContext(CancellationToken ct){if(Request.QueryString.HasValue)return BadRequest(new RagChatApiError("QUERY_NOT_ALLOWED","La solicitud no admite parámetros en la URL."));if(!TryGetOperator(out var userId,out var appId))return Unauthorized(new RagChatApiError("INVALID_SESSION","La sesión de Faro no es válida."));try{await _repository.ClearContextAsync(userId,appId,ct);return NoContent();}catch(SqlException ex) when(ex.Number==51601){return StatusCode(403,new RagChatApiError("FARO_ADMIN_REQUIRED","Esta función requiere una sesión administrativa de Faro vigente."));}catch(SqlException ex){_logger.LogError("RAG-MarVirtual context clear failed. SQL error {SqlErrorNumber}.",ex.Number);return StatusCode(503,new RagChatApiError("CHAT_CONTEXT_UNAVAILABLE","No fue posible limpiar el contexto."));}}
+
+    [HttpPost("conversations/list")]
+    public async Task<IActionResult> ListConversations([FromBody] RagChatListRequest? request,CancellationToken ct){if(Request.QueryString.HasValue)return BadRequest(new RagChatApiError("QUERY_NOT_ALLOWED","La solicitud no admite parámetros en la URL."));if(!TryGetOperator(out var userId,out var appId))return Unauthorized(new RagChatApiError("INVALID_SESSION","La sesión de Faro no es válida."));try{await _repository.AssertFaroAdminAsync(userId,appId,ct);return Ok(await _repository.ListConversationsAsync(userId,appId,ct));}catch(SqlException ex) when(ex.Number==51601){return StatusCode(403,new RagChatApiError("FARO_ADMIN_REQUIRED","Esta función requiere una sesión administrativa de Faro vigente."));}catch(SqlException ex){_logger.LogError("RAG-MarVirtual conversation list failed. SQL error {SqlErrorNumber}.",ex.Number);return StatusCode(503,new RagChatApiError("CHAT_HISTORY_UNAVAILABLE","No fue posible consultar el historial."));}}
+
+    [HttpPost("conversations/open")]
+    public async Task<IActionResult> OpenConversation([FromBody] RagChatOpenRequest? request,CancellationToken ct){if(Request.QueryString.HasValue)return BadRequest(new RagChatApiError("QUERY_NOT_ALLOWED","La solicitud no admite parámetros en la URL."));if(request is null||request.ConversationId==Guid.Empty)return BadRequest(new RagChatApiError("INVALID_REQUEST","Selecciona una conversación válida."));if(!TryGetOperator(out var userId,out var appId))return Unauthorized(new RagChatApiError("INVALID_SESSION","La sesión de Faro no es válida."));try{await _repository.AssertFaroAdminAsync(userId,appId,ct);var result=await _repository.GetConversationAsync(userId,appId,request.ConversationId,ct);return result is null?NotFound(new RagChatApiError("CONVERSATION_NOT_FOUND","No se encontró la conversación solicitada.")):Ok(result);}catch(SqlException ex) when(ex.Number==51601){return StatusCode(403,new RagChatApiError("FARO_ADMIN_REQUIRED","Esta función requiere una sesión administrativa de Faro vigente."));}catch(SqlException ex){_logger.LogError("RAG-MarVirtual conversation open failed. SQL error {SqlErrorNumber}.",ex.Number);return StatusCode(503,new RagChatApiError("CHAT_HISTORY_UNAVAILABLE","No fue posible abrir la conversación."));}}
+    private static RagChatIntent? ResolveDeterministicIntent(string question, RagChatContext? context) =>
+        TryResolveVisibilityDiagnosisQuestion(question)
+        ?? TryResolveUserAccessQuestion(question)
+        ?? TryResolveNamedUserQuestion(question)
+        ?? TryResolveApplicationUserListingQuestion(question)
+        ?? TryResolveUsersForRoleQuestion(question)
+        ?? TryResolveRoleUserQuestion(question)
+        ?? TryResolveRoleScreensQuestion(question)
+        ?? TryResolveRoleDescriptionQuestion(question)
+        ?? TryResolveRoleCatalogQuestion(question)
+        ?? TryResolveScreenRolesQuestion(question)
+        ?? TryResolveUserRoleListingQuestion(question)
+        ?? TryResolveUserContactQuestion(question)
+        ?? TryResolveCompanyApplicationsQuestion(question)
+        ?? TryResolveApplicationScreensQuestion(question)
+        ?? TryFollowUp(question, context)
+        ?? TryResolveUnscopedAll(question, context)
+        ?? TryResolveEntityCatalogListingQuestion(question);
+
+    private async Task<IActionResult> SaveAnswer(Guid user, Guid app, Guid? id, string question, string answer,
+        string intent, RagChatIntent? context, CancellationToken ct, RagChatPresentation? presentation = null)
+    {
+        presentation ??= new RagChatPresentation(intent == "clarify" ? "clarification" : "message", answer);
+        var conversationId = await _repository.SaveConversationTurnAsync(user, app, id, question, answer, intent, ct, presentation);
+        if (TryGetTokenExpiry(out var expiry))
+            await _repository.SaveContextAsync(user, app, conversationId, context, expiry, ct);
+
+        return Ok(new RagChatResponse(conversationId, intent, answer, [], [], intent == "clarify", presentation));
+    }
+
+    private bool TryGetTokenExpiry(out DateTime expiry){expiry=default;var claim=User.FindFirst(JwtRegisteredClaimNames.Exp)?.Value??User.FindFirst("exp")?.Value;if(!long.TryParse(claim,out var seconds))return false;try{expiry=DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime;return expiry>DateTime.UtcNow;}catch(ArgumentOutOfRangeException){return false;}}
+    private bool TryGetOperator(out Guid user,out Guid app){var id=User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value??User.FindFirst(ClaimTypes.NameIdentifier)?.Value;user=Guid.Empty;app=Guid.Empty;return Guid.TryParse(id,out user)&&Guid.TryParse(User.FindFirst("applicationId")?.Value,out app);}
+
+    private static RagChatIntent? TryResolveVisibilityDiagnosisQuestion(string question)
+    {
+        var normalized = NormalizeText(question);
+        if (!Regex.IsMatch(normalized, @"\bpor que\b.*\bno (?:puede\s+)?ver\b", RegexOptions.CultureInvariant)) return null;
+        return new RagChatIntent("out_of_scope", null, null, null);
+    }
+
+    private static RagChatIntent? TryResolveUserAccessQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*(?:que|cuales)\s+accesos?\s+tiene\s+(?:el\s+)?(?:usuario|cuenta)\s+(?<user>.+?)(?:\s+en\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>[\p{L}\p{N}][\p{L}\p{N}\s_-]*?))?[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success) return null;
+        var user = match.Groups["user"].Value.Trim().TrimEnd('.', '?', '!');
+        var application = match.Groups["application"].Success
+            ? CanonicalizeApplicationQuery(match.Groups["application"].Value.Trim().TrimEnd('.', '?', '!'))
+            : null;
+        if (user.Length is 0 or > 100 || application?.Length > 100) return null;
+        return new RagChatIntent("query", null, user, null)
+        {
+            RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT",
+            ApplicationQuery = application?.ToUpperInvariant(), ListEntityOnly = false
+        };
+    }
+
+    private static RagChatIntent? TryResolveNamedUserQuestion(string question)
+    {
+        var seed = new RagChatIntent("query", null, null, null)
+        {
+            RelationCode = "APPLICATION_USER",
+            DirectionCode = "RIGHT_TO_LEFT",
+            ListEntityOnly = true
+        };
+        var intent = NormalizeNamedUserLookup(question, seed);
+        return string.IsNullOrWhiteSpace(intent.SubjectQuery) ? null : intent;
+    }
+
+    private static bool TryGetNameSearchTokens(RagChatIntent intent, out string[] tokens)
+    {
+        tokens = [];
+        if (intent.RelationCode != "APPLICATION_USER" || intent.DirectionCode != "RIGHT_TO_LEFT" ||
+            intent.ListEntityOnly || string.IsNullOrWhiteSpace(intent.SubjectQuery)) return false;
+
+        var parts = intent.SubjectQuery.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        if (parts.Length is < 2 or > 5 || parts.Any(part => !Regex.IsMatch(part, @"^[\p{L}\p{M}'’-]+$", RegexOptions.CultureInvariant)))
+            return false;
+
+        tokens = parts;
+        return true;
+    }
+
+    private static string UserResultIdentity(RagExplorerRow row) =>
+        row.LeftIdentity ?? row.LeftCode ?? row.LeftName ?? string.Empty;
+
+    private static RagChatIntent NormalizeNamedUserLookup(string question, RagChatIntent intent)
+    {
+        if (intent.Intent != "query") return intent;
+
+        var match = System.Text.RegularExpressions.Regex.Match(
+            question,
+            @"\b(?:busca(?:r)?|encuentra|encu[eé]ntrame|localiza)\s+(?:(?:a|al)\s+)?(?:(?:el|la|los|las)\s+)?(?:usuarios?|cuentas?)\s+(?:de\s+)?(?<subject>[^?!.;\r\n]+)",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        if (!match.Success) return intent;
+
+        var subject = match.Groups["subject"].Value.Trim().Trim('"', '\'', ' ', '.', '!', '?');
+        if (!string.IsNullOrWhiteSpace(intent.ApplicationQuery))
+        {
+            var applicationSuffix = " en " + intent.ApplicationQuery.Trim();
+            if (subject.EndsWith(applicationSuffix, StringComparison.OrdinalIgnoreCase))
+                subject = subject[..^applicationSuffix.Length].Trim();
+        }
+
+        if (subject.Length is 0 or > 100) return intent;
+        return intent with
+        {
+            RelationCode = "APPLICATION_USER",
+            DirectionCode = "RIGHT_TO_LEFT",
+            SubjectQuery = subject,
+            ListEntityOnly = false,
+            NeedsClarification = false
+        };
+    }
+
+    private static RagChatIntent NormalizeRoleUserLookup(string question, RagChatIntent intent)
+    {
+        if (intent.Intent != "query" || intent.RelationCode != "ROLE_USER" || (intent.DirectionCode == "LEFT_TO_RIGHT" && TryResolveUsersForRoleQuestion(question) is not null)) return intent;
+
+        var normalized = NormalizeText(question);
+        var subjectMatch = Regex.Match(normalized,
+            @"^\s*(?:(?:el|la)\s+)?(?:usuario|cuenta)\s+(?<subject>[^,;?\r\n]+?)\s*,?\s*(?:¿\s*)?que\s+roles?\s+tiene\b",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!subjectMatch.Success)
+        {
+            subjectMatch = Regex.Match(normalized,
+                @"\b(?:del|de la)\s+(?:usuario|cuenta)\s+(?<subject>.+?)\s+que\s+roles?\b",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        }
+        if (!subjectMatch.Success)
+        {
+            subjectMatch = Regex.Match(normalized,
+                @"\bque\s+roles?\s+tiene\s+(?:(?:el|la)\s+)?(?:(?:usuario|cuenta)\s+)?(?<subject>.+?)(?=\s+en\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?[\p{L}\p{N}][\p{L}\p{N}\s_-]*[?.!]*$|[;,\r\n]|[?.!]*$)",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        }
+        var subject = subjectMatch.Success ? subjectMatch.Groups["subject"].Value.Trim() : intent.SubjectQuery?.Trim();
+        if (string.IsNullOrWhiteSpace(subject) || subject.Length > 100) return intent;
+
+        var applicationMatch = System.Text.RegularExpressions.Regex.Match(normalized,
+            @"\ben\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>[\p{L}\p{N}][\p{L}\p{N}\s_-]*)[?.!]*$",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        var application = applicationMatch.Success
+            ? CanonicalizeApplicationQuery(applicationMatch.Groups["application"].Value)
+            : CanonicalizeApplicationQuery(intent.ApplicationQuery);
+        if (!string.IsNullOrWhiteSpace(application)) application = application.ToUpperInvariant();
+
+        return intent with
+        {
+            RelationCode = "ROLE_USER",
+            DirectionCode = "RIGHT_TO_LEFT",
+            SubjectQuery = subject,
+            ApplicationQuery = application,
+            ListEntityOnly = false,
+            NeedsClarification = false
+        };
+    }
+
+    private static RagChatIntent? TryResolveUsersForRoleQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*(?:(?:que|cuales\s+son|dime|dame|muestrame|muestra|trae(?:me)?|lista(?:me)?)\s+)?(?:los\s+)?usuarios?\s+(?:que\s+)?tiene(?:n)?\s+(?:el\s+)?rol(?:es)?\s+(?<role>.+?)(?:\s+(?:de|en)\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>[\p{L}\p{N}][\p{L}\p{N}\s_-]*?))?[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success) return null;
+
+        var role = match.Groups["role"].Value.Trim().TrimEnd('.', '?', '!').ToUpperInvariant();
+        var explicitApplication = match.Groups["application"].Success
+            ? CanonicalizeApplicationQuery(match.Groups["application"].Value.Trim()).ToUpperInvariant()
+            : null;
+        if (role.Length is 0 or > 100 || explicitApplication?.Length > 100) return null;
+
+        var application = explicitApplication;
+        var separator = role.LastIndexOf('-');
+        if (separator > 0 && separator < role.Length - 1)
+        {
+            var suffix = role[(separator + 1)..].Trim();
+            if (IsKnownApplicationCode(suffix))
+            {
+                role = role[..separator].Trim();
+                application ??= CanonicalizeApplicationQuery(suffix).ToUpperInvariant();
+            }
+        }
+        if (role.Length is 0 or > 100) return null;
+
+        return new RagChatIntent("query", null, role, null)
+        {
+            RelationCode = "ROLE_USER",
+            DirectionCode = "LEFT_TO_RIGHT",
+            ApplicationQuery = application,
+            ListEntityOnly = false,
+            NeedsClarification = false
+        };
+    }
+
+    private static bool IsKnownApplicationCode(string application)
+    {
+        var code = NormalizeText(application).Replace(" ", "", StringComparison.Ordinal);
+        return code is "elfaro" or "faro" or "hineba" or "hinebaapp" or "revanncha" or "tprefacciones" or "turnno";
+    }
+
+    private static RagChatIntent? TryResolveUserRoleListingQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*(?:(?:dame|dime|muestrame|muestra|trae(?:me)?|lista(?:me)?)\s+)?(?:todos?\s+)?(?:los\s+)?roles?\s+(?:de|del|de la)\s+(?<subject>.+?)(?:\s+en\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>[\p{L}\p{N}][\p{L}\p{N}\s_-]*?))?[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        var roleByUserSyntax = false;
+        if (!match.Success)
+        {
+            match = Regex.Match(normalized,
+                @"^¿?\s*(?:(?:dame|dime|muestrame|muestra|trae(?:me)?|lista(?:me)?)\s+)?(?:que\s+)?roles?\s+tiene\s+(?:(?:(?:el|la)\s+)?(?:usuario|cuenta)\s+)?(?<subject>.+?)(?:\s+en\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>[\p{L}\p{N}][\p{L}\p{N}\s_-]*?))?[?.!]*$",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            roleByUserSyntax = match.Success;
+        }
+        if (!match.Success) return null;
+
+        var subject = match.Groups["subject"].Value.Trim().TrimEnd('.', '?', '!');
+        if (roleByUserSyntax && !match.Groups["application"].Success && IsKnownApplicationCode(subject)) return null;
+        var application = match.Groups["application"].Success
+            ? CanonicalizeApplicationQuery(match.Groups["application"].Value.Trim()).ToUpperInvariant()
+            : null;
+        if (subject.Length is 0 or > 100 || application?.Length > 100) return null;
+
+        return new RagChatIntent("query", null, subject, null)
+        {
+            RelationCode = "ROLE_USER",
+            DirectionCode = "RIGHT_TO_LEFT",
+            ApplicationQuery = application,
+            ListEntityOnly = false,
+            NeedsClarification = false
+        };
+    }
+
+    private static RagChatIntent? TryResolveEntityCatalogListingQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*(?:(?:dame|dime|muestrame|muestra|trae(?:me)?|lista(?:me)?)\s+)?(?:(?:todos?|todas?)\s+)?(?:(?:los|las)\s+)?(?<entity>companias|empresas|aplicaciones|apps|pantallas|roles|usuarios|cuentas|dispositivos)(?:\s+(?:que\s+tenemos|registrad[oa]s?|disponibles|activ[oa]s?))?[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success) return null;
+
+        var entity = match.Groups["entity"].Value;
+        var (relation, direction) = entity switch
+        {
+            "companias" or "empresas" => ("COMPANY_APPLICATION", "LEFT_TO_RIGHT"),
+            "aplicaciones" or "apps" => ("COMPANY_APPLICATION", "RIGHT_TO_LEFT"),
+            "pantallas" => ("APPLICATION_SCREEN", "RIGHT_TO_LEFT"),
+            "roles" => ("ROLE_DESCRIPTION", "LEFT_TO_RIGHT"),
+            "usuarios" or "cuentas" => ("APPLICATION_USER", "RIGHT_TO_LEFT"),
+            "dispositivos" => ("USER_DEVICE", "RIGHT_TO_LEFT"),
+            _ => ((string?)null, (string?)null)
+        };
+        if (relation is null || direction is null) return null;
+
+        return new RagChatIntent("query", null, null, null)
+        {
+            RelationCode = relation,
+            DirectionCode = direction,
+            CompanyQuery = null,
+            ApplicationQuery = null,
+            ListEntityOnly = true,
+            NeedsClarification = false
+        };
+    }
+    private static RagChatIntent? TryResolveRoleUserQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        if (!Regex.IsMatch(normalized, @"^¿?\s*(?:(?:el|la|del|de la)\s+)?(?:usuario|cuenta)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) return null;
+        var seed = new RagChatIntent("query", null, null, null)
+        {
+            RelationCode = "ROLE_USER",
+            DirectionCode = "RIGHT_TO_LEFT"
+        };
+        return NormalizeRoleUserLookup(question, seed);
+    }
+    private static string? CanonicalizeApplicationQuery(string? application)
+    {
+        if (string.IsNullOrWhiteSpace(application)) return application;
+        var normalized = NormalizeText(application).Trim();
+        return normalized switch
+        {
+            "elfaro" or "el faro" or "e faro" or "faro" => "ELFARO",
+            _ => application.Trim()
+        };
+    }
+
+    private static RagChatIntent NormalizeEntityListing(string question, RagChatIntent intent)
+    {
+        if (intent.Intent != "query" || intent.ListEntityOnly) return intent;
+        var normalizedQuestion = NormalizeText(question);
+        if (!ContainsAny(normalizedQuestion, ["lista", "listar", "muestra", "mostrar", "trae", "traer", "dame"])
+            || !ContainsAny(normalizedQuestion, ["todo", "toda", "todos", "todas"]))
+            return intent;
+
+        var entity = EntityName(intent.RelationCode, intent.DirectionCode, false);
+        if (!QuestionMentionsEntity(normalizedQuestion, entity)) return intent;
+
+        var normalized = intent;
+        var listOnly = true;
+        switch (intent.RelationCode)
+        {
+            case "COMPANY_APPLICATION":
+                if (intent.DirectionCode == "LEFT_TO_RIGHT")
+                    (normalized, listOnly) = ClearGenericFilter(intent, intent.CompanyQuery, entity, value => value with { CompanyQuery = null });
+                else
+                    (normalized, listOnly) = ClearGenericFilter(intent, intent.ApplicationQuery, entity, value => value with { ApplicationQuery = null });
+                break;
+            case "APPLICATION_SCREEN":
+                if (intent.DirectionCode == "LEFT_TO_RIGHT")
+                    (normalized, listOnly) = ClearGenericFilter(intent, intent.ApplicationQuery, entity, value => value with { ApplicationQuery = null });
+                else
+                    (normalized, listOnly) = ClearGenericFilter(intent, intent.SubjectQuery, entity, value => value with { SubjectQuery = null });
+                break;
+            case "SCREEN_ROLE":
+            case "ROLE_USER":
+            case "USER_DEVICE":
+                (normalized, listOnly) = ClearGenericFilter(intent, intent.SubjectQuery, entity, value => value with { SubjectQuery = null });
+                break;
+            case "APPLICATION_USER":
+                if (intent.DirectionCode == "LEFT_TO_RIGHT")
+                    (normalized, listOnly) = ClearGenericFilter(intent, intent.ApplicationQuery, entity, value => value with { ApplicationQuery = null });
+                else
+                    (normalized, listOnly) = ClearGenericFilter(intent, intent.SubjectQuery, entity, value => value with { SubjectQuery = null });
+                break;
+            default:
+                return intent;
+        }
+
+        return listOnly ? normalized with { ListEntityOnly = true } : intent;
+    }
+
+    private static (RagChatIntent Intent, bool CanList) ClearGenericFilter(
+        RagChatIntent intent, string? filter, string entity, Func<RagChatIntent, RagChatIntent> clear)
+    {
+        if (filter is null) return (intent, true);
+        var allowed = new HashSet<string>(["todo", "toda", "todos", "todas", "el", "la", "los", "las", "de", "activo", "activa", "activos", "activas", "active", "actives"]);
+        foreach (var token in EntityTokens(entity)) allowed.Add(token);
+        var tokens = NormalizeText(filter).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (tokens.Length == 0 || tokens.Any(token => !allowed.Contains(token))) return (intent, false);
+        return (clear(intent), true);
+    }
+
+    private static IEnumerable<string> EntityTokens(string entity) => entity switch
+    {
+        "Compañía" => ["compania", "companias", "empresa", "empresas"],
+        "Aplicación" => ["aplicacion", "aplicaciones", "app", "apps"],
+        "Pantalla" => ["pantalla", "pantallas"],
+        "Rol" => ["rol", "roles"],
+        "Usuario" => ["usuario", "usuarios", "cuenta", "cuentas"],
+        "Dispositivo" => ["dispositivo", "dispositivos"],
+        _ => [NormalizeText(entity)]
+    };
+
+    private static bool QuestionMentionsEntity(string normalizedQuestion, string entity) =>
+        EntityTokens(entity).Any(token => normalizedQuestion.Split(' ', StringSplitOptions.RemoveEmptyEntries).Contains(token, StringComparer.Ordinal));
+
+    private static bool ContainsAny(string value, IEnumerable<string> tokens) =>
+        tokens.Any(token => value.Split(' ', StringSplitOptions.RemoveEmptyEntries).Contains(token, StringComparer.Ordinal));
+
+    private static string NormalizeText(string value)
+    {
+        var decomposed = value.Normalize(System.Text.NormalizationForm.FormD);
+        var chars = decomposed.Where(character => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(character) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray();
+        return new string(chars).ToLowerInvariant();
+    }
+    private static RagChatIntent? TryResolveCompanyApplicationsQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*(?:(?:dame|muestra|muestrame|lista|listame|trae|traeme)\s+)?las?\s+aplicaciones\s+(?:de|para)\s+(?<company>.+?)[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success) return null;
+
+        var company = match.Groups["company"].Value.Trim().TrimEnd('.', '?', '!');
+        if (company.Length is 0 or > 100) return null;
+
+        return new RagChatIntent("query", null, null, null)
+        {
+            RelationCode = "COMPANY_APPLICATION",
+            DirectionCode = "LEFT_TO_RIGHT",
+            CompanyQuery = company
+        };
+    }
+
+    private static RagChatIntent? TryResolveApplicationUserListingQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*(?:(?:dame|muestra|muestrame|lista|listame|trae|traeme)\s+)?(?:todos?\s+)?(?:los\s+)?usuarios?\s+(?:de|en)\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>.+?)(?:\s+y\s+a\s+que\s+tienen\s+acceso)?[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success) return null;
+
+        var application = match.Groups["application"].Value.Trim().TrimEnd('.', '?', '!');
+        if (application.Length is 0 or > 100) return null;
+
+        return new RagChatIntent("query", null, null, null)
+        {
+            RelationCode = "APPLICATION_USER",
+            DirectionCode = "RIGHT_TO_LEFT",
+            ApplicationQuery = CanonicalizeApplicationQuery(application),
+            ListEntityOnly = true
+        };
+    }
+
+    private static RagChatIntent? TryResolveRoleCatalogQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*(?:(?:dime|dame|muestra|muestrame|lista|listame|trae|traeme)\s+)?(?:los\s+)?roles?(?:\s+(?:disponibles|registrados|existentes)\s+(?:para|en)|\s+de)\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>.+?)[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success)
+        {
+            match = Regex.Match(normalized,
+                @"^¿?\s*(?:que\s+)?roles?\s+tiene\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>[\p{L}\p{N}][\p{L}\p{N}_-]*)[?.!]*$",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        }
+        if (!match.Success) return null;
+
+        var application = match.Groups["application"].Value.Trim().TrimEnd('.', '?', '!');
+        var explicitApplication = Regex.IsMatch(normalized, @"\b(?:aplicacion|app)\s+", RegexOptions.CultureInvariant);
+        if (application.Length is 0 or > 100 || (!explicitApplication && !IsKnownApplicationCode(application))) return null;
+
+        return new RagChatIntent("query", null, null, null)
+        {
+            RelationCode = "ROLE_DESCRIPTION",
+            DirectionCode = "LEFT_TO_RIGHT",
+            ApplicationQuery = CanonicalizeApplicationQuery(application)
+        };
+    }
+
+    private static RagChatIntent? TryResolveRoleScreensQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*a\s+que\s+pantallas\s+tiene\s+acceso\s+(?:el\s+)?rol\s+(?<role>.+?)(?:\s+en\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>[\p{L}\p{N}][\p{L}\p{N}_-]*))?[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success) return null;
+
+        var role = match.Groups["role"].Value.Trim().TrimEnd('.', '?', '!');
+        string? application = match.Groups["application"].Success
+            ? CanonicalizeApplicationQuery(match.Groups["application"].Value).ToUpperInvariant()
+            : null;
+        var description = Regex.Match(role, @"^(?<name>.+?)\s*[·-]\s*descripcion:\s*(?<detail>.+)$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (description.Success)
+        {
+            role = description.Groups["name"].Value.Trim();
+            foreach (var known in new[] { "ELFARO", "HINEBAAPP", "HINEBA", "REVANNCHA", "TPREFACCIONES", "TURNNO" })
+                if (Regex.IsMatch(description.Groups["detail"].Value, $@"\b{Regex.Escape(known.ToLowerInvariant())}\b", RegexOptions.CultureInvariant))
+                { application = known; break; }
+        }
+        var suffix = Regex.Match(role, @"-(?<app>ELFARO|HINEBAAPP|HINEBA|REVANNCHA|TPREFACCIONES|TURNNO)$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (suffix.Success)
+        {
+            application ??= suffix.Groups["app"].Value.ToUpperInvariant();
+            role = role[..suffix.Index].Trim();
+        }
+        if (role.Length is 0 or > 100) return null;
+        return new RagChatIntent("query", null, role, null)
+        {
+            RelationCode = "SCREEN_ROLE", DirectionCode = "LEFT_TO_RIGHT", ApplicationQuery = application
+        };
+    }
+
+    private static RagChatIntent? TryResolveScreenRolesQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^¿?\s*(?:(?:que|cuales\s+son|dime|dame|muestra|muestrame|lista|listame|trae|traeme)\s+)?(?:los\s+)?roles?\s+(?:(?:que\s+)?dan\s+acceso\s+a\s+(?:(?:la\s+)?pantalla\s+)?|asociados?\s+a\s+(?:la\s+)?pantalla\s+|de\s+(?:la\s+)?pantalla\s+|de\s+)(?<screen>.+?)(?:\s+en\s+(?:(?:la\s+)?(?:aplicacion|app)\s+)?(?<application>.+?))?[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success)
+        {
+            match = Regex.Match(normalized,
+                @"^¿?\s*(?:que|cuales)\s+roles?\s+tiene\s+(?:la\s+)?pantalla\s+(?<screen>.+?)[?.!]*$",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        }
+        if (!match.Success) return null;
+
+        var screen = match.Groups["screen"].Value.Trim().TrimEnd('.', '?', '!');
+        if (screen.Contains('@') || Regex.IsMatch(screen, @"^(?:(?:el|del)\s+)?(?:usuario|cuenta)\b", RegexOptions.CultureInvariant)) return null;
+        var application = match.Groups["application"].Success
+            ? match.Groups["application"].Value.Trim().TrimEnd('.', '?', '!')
+            : null;
+        if (screen.Length is 0 or > 100 || application?.Length > 100) return null;
+
+        return new RagChatIntent("query", null, screen, null)
+        {
+            RelationCode = "SCREEN_ROLE",
+            DirectionCode = "RIGHT_TO_LEFT",
+            ApplicationQuery = application is null ? null : CanonicalizeApplicationQuery(application)
+        };
+    }
+    private static RagChatIntent? TryResolveApplicationScreensQuestion(string question)
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(
+            NormalizeText(question.Trim()),
+            @"^¿?\s*(?:(?:muestrame|muestra|dame|lista|listame|trae|traeme)\s+)?(?:(?:las\s+)?pantallas\s+de|que\s+pantallas\s+tiene)\s+(?:(?:la\s+)?aplicacion\s+)?(?<application>elfaro|e(?:l)?\s+faro|revann?cha)(?<access>\s+a\s+las\s+(?:cuales|que)\s+tiene\s+acceso)?[?.!]*$");
+        if (!match.Success) return null;
+
+        var asksForAccess = match.Groups["access"].Success;
+        return new RagChatIntent("query", null, null, null)
+        {
+            RelationCode = asksForAccess ? "USER_VISIBLE_SCREENS" : "APPLICATION_SCREEN",
+            ApplicationQuery = match.Groups["application"].Value.StartsWith("revan", StringComparison.Ordinal) ? "REVANNCHA" : "ELFARO",
+            NeedsClarification = asksForAccess
+        };
+    }
+
+    private static RagChatIntent? TryResolveUserContactQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        var match = Regex.Match(normalized,
+            @"^\s*(?:(?:dame|muestrame|muestra|indica(?:me)?|dime)\s+)?(?:(?:el|la)\s+)?(?<field>telefono|celular|numero telefonico|email|correo(?: electronico)?)\s+(?:del usuario|de la cuenta|del|de)\s+(?<subject>.+?)\s*[?.!]*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        if (!match.Success) return null;
+
+        var subject = match.Groups["subject"].Value.Trim().TrimEnd('.', '?', '!');
+        if (subject.Length is 0 or > 100) return null;
+        if (Regex.IsMatch(NormalizeText(subject), @"^(?:(?:los|las|todos|todas|cada)\s+)?(?:usuarios?|cuentas?)(?:\s|$)",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) return null;
+
+        var field = match.Groups["field"].Value;
+        var relation = field is "telefono" or "celular" or "numero telefonico" ? "USER_PHONE" : "USER_EMAIL";
+        return new RagChatIntent("query", null, subject, null)
+        {
+            RelationCode = relation,
+            DirectionCode = "LEFT_TO_RIGHT"
+        };
+    }
+
+    private static RagChatIntent? TryResolveRoleDescriptionQuestion(string question)
+    {
+        var normalized = NormalizeText(question.Trim());
+        if (!normalized.Contains("descripcion", StringComparison.Ordinal) ||
+            !System.Text.RegularExpressions.Regex.IsMatch(normalized, @"\brol\b")) return null;
+
+        var roleMatch = System.Text.RegularExpressions.Regex.Match(normalized,
+            @"\brol\s+(?<role>.+)$",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        if (!roleMatch.Success) return null;
+
+        var role = roleMatch.Groups["role"].Value.Trim().TrimEnd('.', '?', '!');
+        if (role.Length is 0 or > 100) return null;
+
+        string? application = null;
+        var applicationMatch = System.Text.RegularExpressions.Regex.Match(role,
+            @"\s+en\s+(?:la\s+)?aplicacion\s+(?<application>.+)$",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        if (applicationMatch.Success)
+        {
+            application = CanonicalizeApplicationQuery(applicationMatch.Groups["application"].Value.Trim().TrimEnd('.', '?', '!'));
+            role = role[..applicationMatch.Index].Trim();
+        }
+
+        if (role.Length is 0 or > 100) return null;
+        return new RagChatIntent("query", null, role, null)
+        {
+            RelationCode = "ROLE_DESCRIPTION",
+            DirectionCode = "LEFT_TO_RIGHT",
+            ApplicationQuery = application
+        };
+    }
+
+    private static RagChatIntent? TryFollowUp(string question, RagChatContext? context)
+    {
+        if (context is null || context.ExpiresAtUtc <= DateTime.UtcNow) return null;
+        var term = question.Trim().TrimEnd('.', '?', '!').Trim();
+        var lower = term.ToLowerInvariant();
+        if (IsAllContinuation(lower))
+        {
+            return new RagChatIntent("query", null, context.SubjectQuery, null)
+            {
+                RelationCode = context.RelationCode ?? "NONE", DirectionCode = context.DirectionCode ?? "LEFT_TO_RIGHT",
+                CompanyQuery = context.CompanyQuery, ApplicationQuery = context.ApplicationQuery, ListEntityOnly = false
+            };
+        }
+        var next = lower switch
+        {
+            "roles" => "ROLE_USER",
+            "aplicaciones" or "apps" => context.RelationCode == "COMPANY_APPLICATION" ? "COMPANY_APPLICATION" : "APPLICATION_USER",
+            "pantallas" => context.SubjectQuery is not null ? "USER_VISIBLE_SCREENS" : "APPLICATION_SCREEN",
+            "dispositivos" => "USER_DEVICE",
+            "usuarios" => "APPLICATION_USER",
+            _ => null
+        };
+        if (next is not null)
+        {
+            var direction = lower switch { "roles" => "RIGHT_TO_LEFT", "dispositivos" => "LEFT_TO_RIGHT", "pantallas" => context.SubjectQuery is not null ? "LEFT_TO_RIGHT" : context.DirectionCode ?? "LEFT_TO_RIGHT", _ => context.DirectionCode ?? "LEFT_TO_RIGHT" };
+            return new RagChatIntent("query", null, context.SubjectQuery, null)
+            {
+                RelationCode = next, DirectionCode = direction, CompanyQuery = context.CompanyQuery,
+                ApplicationQuery = context.ApplicationQuery, ListEntityOnly = false
+            };
+        }
+        if (context.RelationCode == "USER_VISIBLE_SCREENS" && string.IsNullOrWhiteSpace(context.SubjectQuery) &&
+            term.Length <= 100 && System.Text.RegularExpressions.Regex.IsMatch(term, @"^[\p{L}\p{N}][\p{L}\p{N}._@+-]*$"))
+        {
+            return new RagChatIntent("query", null, term, null)
+            {
+                RelationCode = "USER_VISIBLE_SCREENS",
+                ApplicationQuery = context.ApplicationQuery
+            };
+        }
+
+        if (!context.ListEntityOnly || term.Length is 0 or > 100 || question.Contains('?') || question.Contains('\n')) return null;
+        var selected = new RagChatIntent("query", null, context.SubjectQuery, null)
+        {
+            RelationCode = context.RelationCode ?? "NONE", DirectionCode = context.DirectionCode ?? "LEFT_TO_RIGHT",
+            CompanyQuery = context.CompanyQuery, ApplicationQuery = context.ApplicationQuery, ListEntityOnly = false
+        };
+        var leftSelected = selected.DirectionCode == "LEFT_TO_RIGHT";
+        switch (selected.RelationCode)
+        {
+            case "COMPANY_APPLICATION": if (leftSelected) selected = selected with { CompanyQuery = term }; else selected = selected with { ApplicationQuery = term }; break;
+            case "APPLICATION_SCREEN": if (leftSelected) selected = selected with { ApplicationQuery = term }; else selected = selected with { SubjectQuery = term }; break;
+            case "SCREEN_ROLE": selected = selected with { SubjectQuery = term }; break;
+            case "ROLE_USER": selected = selected with { SubjectQuery = term }; break;
+            case "APPLICATION_USER": if (leftSelected) selected = selected with { ApplicationQuery = term }; else selected = selected with { SubjectQuery = term }; break;
+            case "USER_DEVICE": selected = selected with { SubjectQuery = term }; break;
+            default: return null;
+        }
+        return selected;
+    }
+
+    private static RagChatIntent? TryResolveUnscopedAll(string question, RagChatContext? context)
+    {
+        if (context is not null || !IsAllContinuation(question.Trim().TrimEnd('.', '?', '!').Trim().ToLowerInvariant())) return null;
+        return new RagChatIntent("query", null, null, null)
+        {
+            RelationCode = "NONE", DirectionCode = "LEFT_TO_RIGHT", NeedsClarification = true
+        };
+    }
+
+    private static bool IsAllContinuation(string term) => term is "todo" or "toda" or "todos" or "todas";
+
+    private static bool IsBareContextContinuation(string question) =>
+        Regex.IsMatch(question.Trim(), @"^[\p{L}\p{N}][\p{L}\p{N}._@+-]{0,99}$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    private static bool IsContextualAssistantIntent(string intent) => intent is "clarify" or "COMPANY_APPLICATION" or
+        "APPLICATION_SCREEN" or "SCREEN_ROLE" or "ROLE_USER" or "APPLICATION_USER" or "USER_DEVICE" or "USER_VISIBLE_SCREENS" or
+        "ROLE_DESCRIPTION" or "USER_EMAIL" or "USER_PHONE";
+
+    private static string Clarification(RagChatIntent i)
+    {
+        if (i.RelationCode == "USER_VISIBLE_SCREENS" && string.IsNullOrWhiteSpace(i.SubjectQuery))
+            return string.IsNullOrWhiteSpace(i.ApplicationQuery)
+                ? "¿De qué usuario quieres consultar las pantallas a las que tiene acceso? Indica su nombre de usuario o correo."
+                : $"¿De qué usuario quieres consultar las pantallas a las que tiene acceso en {i.ApplicationQuery}? Indica su nombre de usuario o correo.";
+
+        return i.RelationCode=="NONE"?"¿Qué relación quieres consultar: compañías y aplicaciones, aplicaciones y pantallas, pantallas y roles, roles y usuarios, aplicaciones y usuarios, o usuarios y dispositivos?":"Indica el nombre de la compañía, aplicación, pantalla, rol, usuario o dispositivo que quieres consultar.";
+    }
+    private const string AccountClarificationHeading = "Encontré varias cuentas que coinciden. Indica el nombre de usuario:";
+
+    private static string? FindHomonyms(RagChatIntent intent, IReadOnlyList<RagExplorerRow> rows)
+    {
+        if (string.IsNullOrWhiteSpace(intent.SubjectQuery) || rows.Count == 0 || intent.RelationCode is not ("ROLE_USER" or "APPLICATION_USER" or "USER_DEVICE" or "USER_VISIBLE_SCREENS" or "USER_EMAIL" or "USER_PHONE")) return null;
+        var userOnRight = (intent.RelationCode == "ROLE_USER" && intent.DirectionCode == "LEFT_TO_RIGHT")
+            || (intent.RelationCode == "APPLICATION_USER" && intent.DirectionCode == "LEFT_TO_RIGHT")
+            || (intent.RelationCode == "USER_DEVICE" && intent.DirectionCode == "RIGHT_TO_LEFT")
+            || (intent.RelationCode == "USER_VISIBLE_SCREENS" && intent.DirectionCode == "RIGHT_TO_LEFT");
+        var users = rows.Select(row => userOnRight ? (Name: row.RightName, UserName: row.RightCode) : (Name: row.LeftName, UserName: row.LeftCode))
+            .Where(user => !string.IsNullOrWhiteSpace(user.UserName))
+            .DistinctBy(user => user.UserName, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        return users.Length > 1
+            ? AccountClarificationHeading + Environment.NewLine + string.Join(Environment.NewLine, users.Select(user =>
+                string.IsNullOrWhiteSpace(user.Name) || user.Name.Equals(user.UserName, StringComparison.OrdinalIgnoreCase)
+                    ? $"• {user.UserName}"
+                    : $"• {user.UserName} ({user.Name})"))
+            : null;
+    }
+
+    private static IReadOnlyList<RagExplorerRow> PreferExactUserName(RagChatIntent intent, IReadOnlyList<RagExplorerRow> rows)
+    {
+        if (intent.RelationCode != "APPLICATION_USER" || intent.DirectionCode != "RIGHT_TO_LEFT" ||
+            string.IsNullOrWhiteSpace(intent.SubjectQuery)) return rows;
+
+        var exact = rows.Where(row => string.Equals(row.LeftCode, intent.SubjectQuery, StringComparison.OrdinalIgnoreCase)).ToArray();
+        return exact.Length > 0 ? exact : rows;
+    }
+
+    private static string FormatAnswer(RagChatIntent intent, IReadOnlyList<RagExplorerRow> rows) => PresentationText(ProjectAnswer(intent, rows));
+    private static string PluralizeEntity(string entity)=>entity switch { "Compañía" => "Compañías", "Aplicación" => "Aplicaciones", "Pantalla" => "Pantallas", "Rol" => "Roles", "Usuario" => "Usuarios", "Dispositivo" => "Dispositivos", "Pantalla visible" => "Pantallas visibles", _ => entity };
+    private static string Code(string? code)=>string.IsNullOrWhiteSpace(code)?"":$" ({code})";
+    private static string EntityName(string relation,string direction,bool right){var forward=relation switch{"COMPANY_APPLICATION"=>new[]{"Compañía","Aplicación"},"APPLICATION_SCREEN"=>new[]{"Aplicación","Pantalla"},"SCREEN_ROLE"=>new[]{"Pantalla","Rol"},"ROLE_USER"=>new[]{"Rol","Usuario"},"APPLICATION_USER"=>new[]{"Aplicación","Usuario"},"USER_DEVICE"=>new[]{"Usuario","Dispositivo"},"USER_VISIBLE_SCREENS"=>new[]{"Usuario","Pantalla visible"},_=>new[]{"Entidad","Entidad"}};if(direction=="RIGHT_TO_LEFT")Array.Reverse(forward);return forward[right?1:0];}
+}
+
+
+
+
+
+
+
+
+

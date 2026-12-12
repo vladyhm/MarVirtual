@@ -1,0 +1,33 @@
+{
+  "spec": "007",
+  "change": "QUERY005",
+  "authorization": "SDD007078",
+  "recordedAt": "2026-12-08T02:48:37.0301908-06:00",
+  "timezone": "America/Mexico_City",
+  "action": "Enviar",
+  "runbook": "C:\\Users\\vlady\\Mantarraya-Dev-Acceso\\Mantarraya-Dev.ps1",
+  "invocation": "pwsh.exe -NoProfile -File <runbook> -Accion Enviar -Paquete <package>",
+  "packagePath": "D:\\Proyectos\\API_dev\\comparaciones\\20261208-024238-spec007-query005\\SPEC007-QUERY005-candidate.tar.gz",
+  "packageShaBefore": "574BAE5FCF5F4B390217B65EB45D4F5A016AD2305490747CD61AA4237E822A65",
+  "packageShaAfter": "574BAE5FCF5F4B390217B65EB45D4F5A016AD2305490747CD61AA4237E822A65",
+  "sendNativeExitCode": 0,
+  "sendConfirmation": "Despliegue DEV validado por Swagger",
+  "scriptReported": "Container mantarraya-dev recreated and started",
+  "transientOutput": "curl: (52) Empty reply from server",
+  "swaggerStateNativeExitCode": 0,
+  "estadoOutput": "Mantarraya DEV: Swagger responde en la Mac",
+  "dockerBuild": {
+    "configDigest": "sha256:0a9c65e933ca1a5e7101db7762d0ac0406d679c3209946294d8f4b261e41ce27",
+    "attestationDigest": "sha256:454891963cc6c64bc04695a190c67cb133bed55a147355ff3381a1721d0e725d",
+    "digestSource": "Docker build output during Enviar; not a later container inspect",
+    "tag": "mantarraya-dev:rel-574bae5fcf5f4b390217b65eb45d4f5a016ad2305490747cd61aa4237e822a65",
+    "imageIdInspected": false,
+    "manifestListDigest": "sha256:439c1042207ec621a82b95b99dab2ff24957c75ed48c3d4fd8fb06dd85be2204"
+  },
+  "sendCount": 1,
+  "sqlUsed": false,
+  "accountMembershipChanged": false,
+  "qaQueriesMade": false,
+  "production": false,
+  "status": "DEPLOYED_DEV_SWAGGER_VALIDATED_AWAITING_IAB_RETEST"
+}

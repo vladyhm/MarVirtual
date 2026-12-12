@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "task": "T013 independent cancel/query only",
+  "observedAt": "2026-12-09T18:07:16.565Z",
+  "environment": "localhost:4200 + Mantarraya DEV proxy; image exact not verified",
+  "attribution": "observado en DEV; imagen exacta no verificada",
+  "preflight": {
+    "http": 200,
+    "formVisible": true
+  },
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": 200,
+    "authorization": "HISTORY_ALLOWED"
+  },
+  "checks": {
+    "AC-008-01/21 plus new synthetic conversation": {
+      "status": "PARTIAL",
+      "viewHttp": 200,
+      "oneExactCommandRequest": true,
+      "commandMessagesVisible": 2,
+      "duplicateCommandVisual": true,
+      "entitiesRemainVisible": true,
+      "historyHiddenDuringCapture": true,
+      "activeInfoClass": true,
+      "nameCodePending": true,
+      "mobileNoPageOverflow": true,
+      "limitation": "no se eliminó la conversación creada; su persistencia posterior a Cancelar no se verificó y la decisión de retención sigue pendiente"
+    },
+    "AC-008-11 cancel at Name": {
+      "status": "PARTIAL",
+      "rejectHttp": 200,
+      "historyRestored": true,
+      "infoRestored": true,
+      "entitiesStillVisible": true,
+      "noCaptureBeforeCancel": true,
+      "noConfirmBeforeCancel": true
+    },
+    "AC-008-13 read-only query after exit": {
+      "status": "PARTIAL",
+      "chatHttp": 200,
+      "inputWasCanonicalSyntheticReadQuery": true
+    }
+  },
+  "events": [
+    {
+      "method": "POST",
+      "path": "chat",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "company-registration/v1/view",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "company-registration/v1/reject",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "chat",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "context/clear",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ],
+  "cleanup": {
+    "contextClearStatus": 204,
+    "logoutStatus": 200,
+    "browserClosed": true,
+    "source": "respuestas HTTP en eventos de la misma sesión; cierre de runLocalQaCase"
+  },
+  "initialState": {
+    "w": 1440,
+    "sw": 1440,
+    "entitiesVisible": true,
+    "historyListHidden": true,
+    "asideLabel": "Navegación principal",
+    "timeline": [
+      {
+        "text": "NombrePendiente",
+        "complete": false,
+        "circle": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "CódigoPendiente",
+        "complete": false,
+        "circle": "rgb(255, 255, 255)"
+      }
+    ],
+    "alert": {
+      "classes": [
+        "alert",
+        "py-2",
+        "px-3",
+        "mb-0",
+        "alert-success"
+      ],
+      "text": "Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen"
+    },
+    "chatText": "Dar de alta una compañía\n\n¿Cuál es el código y el nombre de la compañía?\n\nDar de alta una compañía\n\n¿Cómo se llama la compañía?"
+  },
+  "mobileState": {
+    "w": 390,
+    "sw": 390,
+    "entitiesVisible": true,
+    "alert": {
+      "classes": [
+        "alert",
+        "py-2",
+        "px-3",
+        "mb-0",
+        "alert-success"
+      ],
+      "text": "Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen"
+    }
+  },
+  "afterCancel": {
+    "historyVisible": true,
+    "entitiesVisible": true,
+    "alert": {
+      "classes": [
+        "alert",
+        "py-2",
+        "px-3",
+        "mb-0",
+        "alert-info"
+      ],
+      "text": "Consultas y alta de compañías · Sin cambios automáticos"
+    }
+  },
+  "exactCommandCount": 1,
+  "commandMessagesVisible": 2,
+  "eventSummary": [
+    {
+      "method": "POST",
+      "path": "chat",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "company-registration/v1/view",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "company-registration/v1/reject",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "chat",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "conversations/list",
+      "status": 200
+    }
+  ]
+}

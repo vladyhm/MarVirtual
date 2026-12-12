@@ -1,0 +1,14 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "alertCountInChat": 1,
+  "alertClasses": [
+    "alert border py-2 px-3 mb-0 alert-info border-info"
+  ],
+  "alertText": [
+    "Consultas y alta de compañías · Sin cambios automáticos"
+  ],
+  "duplicateLeftAlertCount": 0
+}

@@ -1,0 +1,8 @@
+T035 verificación local (2026-12-02, America/Mexico_City)
+
+- dotnet run --project 'D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests' --no-restore -- --filter SPEC006 : PASS 15/15.
+- dotnet run --project 'D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests' --no-restore -- --filter SPEC005 : PASS 43/43.
+- npm run test -- --watch=false (desde MarVirtualWeb) : PASS 14/14.
+- API pruebas usan dobles sintéticos; Angular valida que selección/inserción permanece local. No se consultó API/SQL DEV autenticada ni datos reales del catálogo.
+- No se creó ni envió paquete T035. `READY_FOR_QA=NO`; CT-006-28..30 quedan pendientes de Tester independiente/candidato.
+- Git en D:\Proyectos\API_dev: NO_DISPONIBLE (la ruta no es repositorio Git verificable). Sin commit/push.

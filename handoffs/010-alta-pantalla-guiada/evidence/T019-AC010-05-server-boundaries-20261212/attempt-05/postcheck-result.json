@@ -1,0 +1,17 @@
+{
+  "case": "T019 attempt-05 exact corrected postcheck",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "correlator": "AVAILABLE_EXACT",
+  "read": "COMPLETE",
+  "outputProjection": "COUNTS_AND_STATUS_ONLY",
+  "outcome": "CANCELLED_CLEANUP_PASS",
+  "summary": {
+    "operationCount": 1,
+    "status": "CANCELLED",
+    "resultScreenIdNullCount": 1,
+    "screenCount": 0,
+    "roleScreenCount": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "diagnosticoReadOnly": {
+    "action": "aclarar",
+    "retry": "NOT_REQUESTED",
+    "version": "deployed classifier source sets x-agent-version-override=5",
+    "rootCause": "Exact agent rationale cannot be proven without response/log body. Local prompt wording permits correction (“puedes corregir”) rather than requiring it; this is a likely code-side contract gap, not proof of Foundry/provider failure.",
+    "agentResponseBody": "not retained",
+    "filter": "REVANNCHA visible in sanitized in-memory check",
+    "suggestedNext": "Change wording to mandatory correction for only the two approved typo tokens, add regression, local gates, then a new single synthetic smoke after Coordinator reauthorizes candidate.",
+    "availableEvidence": "Smoke flags only; runbook exposes Estado/Traer/Preparar/Enviar, not container logs"
+  },
+  "bodySaved": false,
+  "smokeEvidenceSha256": "201D81857BBF070F481A17B7DB10100B94B9C53FB2C57D28748BF6A12E0F0813",
+  "overall": "FAIL_API_SMOKE",
+  "spec": "SPEC006",
+  "agentCodeVersionOverride": "5",
+  "requests": [
+    {
+      "http": 200,
+      "intent": "APPLICATION_USER",
+      "name": "direct-singular",
+      "unexpectedEmailCount": 0,
+      "items": 1,
+      "filterVisible": true,
+      "userRefs": 1,
+      "result": "PASS_API_FOCAL",
+      "groups": 1,
+      "agentCalls": 0,
+      "note": "El capturador esperaba incorrectamente X-Faro-Catalog-Retry=NOT_REQUESTED; el header viene vacío en ruta directa. Adjudicación semántica PASS desde flags existentes.",
+      "syntheticRef": 1
+    },
+    {
+      "items": 0,
+      "name": "typo-v5-single-retry",
+      "intent": "clarify",
+      "unexpectedEmailCount": 0,
+      "http": 200,
+      "note": "No se alcanzó el retry de catálogo ni se obtuvo resultado. No se repitió la llamada.",
+      "result": "FAIL_API_FOCAL",
+      "syntheticRef": 0,
+      "filterVisible": true,
+      "groups": 0,
+      "catalogRetry": "NOT_REQUESTED",
+      "userRefs": 0,
+      "agentCalls": 1,
+      "agentAction": "aclarar"
+    }
+  ],
+  "effectiveAgentVersion": "No verificada independientemente; servicio registró una llamada y action aclarar",
+  "task": "T078",
+  "candidateSha256": "1C834E548647CE9F08EF1CEC31B1E596DD0D480FE5A309A2F302C13133197A81",
+  "devRollback": {
+    "postRollbackPullSha256": "C90114A2363F1F2D0A42A05071C4E9C6DE56C2EEADF51FD9225427B005FF2C02",
+    "tag": "mantarraya-dev:rel-036f50bfa0d0598dbd4eb7e8b5b4d59f1bf77227661d2f052951b69063a4ec6d",
+    "packageSha256": "036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D",
+    "classifierSha256": "DE63387DCDAA0EAAFBDB682A99F02F30FFEC76D78302305DA8FAAF139F12F325",
+    "controllerSha256": "5526693753F76A39F6B4FD8DCD8BF3D04C624EBFAE2E9CA18E0DFCB82E62B58C",
+    "sendManifest": "sha256:7077c741f8a57488b3e792b6e03945708ada0ac37a8bd451ea7705705370c5fa",
+    "swagger": "PASS"
+  },
+  "rawPreserved": true
+}

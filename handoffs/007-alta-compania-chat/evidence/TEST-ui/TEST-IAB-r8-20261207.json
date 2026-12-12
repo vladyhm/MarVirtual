@@ -1,0 +1,24 @@
+{
+  "producer":"Tester runtime raíz, mismo IAB del chat",
+  "recordedDate":"2026-12-07",
+  "timezone":"America/Mexico_City",
+  "candidate":"E-UI r6/r8; originales directos r7/r8; CSS idéntico D83A5F1C5EC1E0E8017FCAEBE39E75D5B435A613634C6A8DF7B93AB257D6AF58",
+  "r8ManifestSha256":"FD1005A2D23C44BB7225CBC09C6E1F229C62CCAA67C71B355AFA5701393D8993",
+  "originalTemplateSha256":"0BE1C878C2F41DC2FDEA4F9A0911DFF75177ED92345BE04D37A83C740EC4E506",
+  "urls":{"faro":"http://127.0.0.1:4220/administracion-accesos?scenario=confirm-pending&candidate=r8","original":"http://127.0.0.1:4220/preclinic-original?candidate=r8"},
+  "viewports":[{"width":1440,"height":900,"measuredBy":"innerWidth/innerHeight"},{"width":390,"height":844,"measuredBy":"innerWidth/innerHeight de cada pestaña"}],
+  "font":{"status":"ready en Faro y original","descriptors":["400 14px Inter","500 14px Inter","600 14px Inter"],"facesLoadedPerDescriptor":1,"checkEach":true,"normalVariableFace":"Inter 100 900 loaded, U+0-FF incluye Compañía NORTE","loadedInterFaces":1},
+  "commonButtonMetrics":{"font":"Inter, Arial, Helvetica, sans-serif","size":"12px","weight":"600","lineHeight":"18px","padding":"6px 10px","borderWidth":"1px","radius":"5px","height":32},
+  "statesMatchBothViewports":{
+    "success":{"class":"btn btn-outline-success","normal":{"bg":"rgb(255, 255, 255)","colorAndBorder":"rgb(39, 174, 96)","opacity":"1"},"hover":{"bgAndBorder":"rgb(39, 174, 96)","color":"rgb(255, 255, 255)","hover":true},"keyboardFocus":{"bgAndBorder":"rgb(25, 135, 84)","color":"rgb(255, 255, 255)","shadow":"rgba(25, 135, 84, 0.5) 0px 0px 0px 4px","focusVisible":true,"hover":false},"disabledDirect":{"bgAndBorder":"rgb(39, 174, 96)","color":"rgb(255, 255, 255)","opacity":"0.65","attribute":true,"pseudoDisabled":true}},
+    "primary":{"class":"btn btn-outline-primary","normal":{"bg":"rgb(255, 255, 255)","colorAndBorder":"rgb(46, 55, 164)","opacity":"1"},"hover":{"bgAndBorder":"rgb(46, 55, 164)","color":"rgb(255, 255, 255)","hover":true},"keyboardFocus":{"bgAndBorder":"rgb(13, 110, 253)","color":"rgb(255, 255, 255)","shadow":"rgba(13, 110, 253, 0.5) 0px 0px 0px 4px","focusVisible":true,"hover":false},"disabledDirect":{"bgAndBorder":"rgb(46, 55, 164)","color":"rgb(255, 255, 255)","opacity":"0.65","attribute":true,"pseudoDisabled":true}}
+  },
+  "framesBothSizes":{"greenCount":5,"size":[32,32],"radius":"6px","bg":"rgb(236, 253, 245)","border":"rgb(167, 243, 208)","color":"rgb(4, 120, 87)","plusInsideAndBelow":true,"deviceAmberWithoutPlus":true,"companyAccessibleName":"Dar de alta una compañía","companyKeyboardFocusVisible":true,"companyFocusOutline":"rgb(16, 16, 16) auto 1px"},
+  "textChecks":["Alta desde el chat","Consultas y alta de compañías · Sin cambios automáticos"],
+  "busyMockBothSizes":{"confirm":1,"writesBeforeRelease":0,"bothButtonsNativeDisabled":true,"writesAfterUiRelease":1,"message":"Compañía Compañía sintética de QA (QA007) registrada. No se asignaron aplicaciones ni accesos.","realSqlWrites":false},
+  "instrumentCorrection":"r7 fieldset heredado producía un disabled diferente; no era el mismo estado DOM. r8 aplica disabled directo a botones originales existentes y restaura estados iniciales; template/CSS originales intactos. No se registra como defecto del producto.",
+  "observerLimitations":["Viewport capability no cambió todas las pestañas: se comprobaron dimensiones reales y se usó una pestaña móvil nueva; no se etiquetó como móvil ninguna lectura que siguió1440.","Tras resolver COMMITTED desaparece la región resumen; primer lookup de esa región venció, luego snapshot confirmó mensaje y writes1. Error del observador, no del guardado.","Capturas observadas inline CUA, sin archivos exportados."],
+  "viewportResetObserved":{"width":1280,"height":720},
+  "results":{"AC01":"PASS E-UI","AC02":"PASS E-UI","AC03":"PASS previo r5 y control Enter r8 sinenvío","AC04":"PASS previo r5, sin cambio de producto afectado","AC05-UI":"PASS previo r5; padre siguePARTIAL"},
+  "apiSqlSecretUsed":false
+}

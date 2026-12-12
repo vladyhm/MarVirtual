@@ -1,0 +1,77 @@
+{
+  "Spec": "007",
+  "Producer": "Developer",
+  "RecordedAt": "2026-12-07T22:38:43.8730851-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExactDatabases": [
+    {
+      "Database": "FaroSpec007_d3f98dd0776c489eaff32a2bbf5a7d9d",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_db6e1483d51746afb29842a19ebfb43e",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_22b25abf93174e749a2a59e6ec59d449",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_50245ab90901403e9eeefea4e5fee2af",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_5becd63f09c942238a148312e9141b49",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_47b0689f0a4a461fb45efdde8aa78a75",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_6e6e5d9b0b12430ab5994d9d86eb11f6",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_8bb55310e3684c0db6c32cbda9b64a36",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_61f4a5ad9ffe45e599622e99048f91e4",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_d42ab4aaa48e4df788c5425679c8297a",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_43221f0565f54fe7804ae32b4b9aad5c",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_a9f115368c3a4579a8a535503aa568ca",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_351299a359b442e88019a3dc50e20b04",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_15db222756314ccab9d8805250c56598",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_2e82b4833e6a45a0abd4ed0c64052e8e",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_433a9f8a2b37467c885a34f85848ebc7",
+      "Exists": 0
+    },
+    {
+      "Database": "FaroSpec007_4d9d791b51814b4c9e1c434464771c34",
+      "Exists": 0
+    }
+  ],
+  "Remaining": 0
+}

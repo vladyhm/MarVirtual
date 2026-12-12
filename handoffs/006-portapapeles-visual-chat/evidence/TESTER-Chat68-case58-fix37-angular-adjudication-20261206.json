@@ -1,0 +1,68 @@
+{
+  "spec": "SPEC006",
+  "caseId": "58",
+  "task": "TESTER case58 fix37 Angular",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "verdict": "PASS_FOCAL",
+  "candidateSha256": "39D7420A5E18581E61B6D8DD7E734A7C944F8E59F04E1D2722FBC2BBB60C6B88",
+  "candidateManifest": "sha256:b970a1881ad1e5f19d4c188520e0e2c5904499e42f570b9ae331a9d31bc5a04e",
+  "preflight": {
+    "activeSourceMatch127of127": true,
+    "swaggerHttp": 200,
+    "angularRouteHttp": 200,
+    "qaLogin": true,
+    "qaLogout": true,
+    "profile": "isolated Edge"
+  },
+  "setup": {
+    "userReferencePresent": true,
+    "typeUser": true,
+    "opaqueId": true,
+    "idPreserved": true,
+    "cardEmailOnly": true,
+    "insertEmailOnly": true,
+    "selectedWithoutSend": true,
+    "emailFilterPreservedInDraft": true,
+    "applicationFilterPreservedInDraft": true,
+    "appSelectionWithoutSend": true,
+    "foundryCalls": 0,
+    "setupRequests": 2
+  },
+  "followup": {
+    "http": 200,
+    "intent": "ROLE_USER",
+    "expectedIntent": "ROLE_USER",
+    "foundryCalls": "0",
+    "retry": "NOT_USED",
+    "groups": 1,
+    "items": 1,
+    "exactlyOneAdminRole": true,
+    "appAPresent": true,
+    "appBAbsent": true,
+    "answerVisible": true,
+    "totalChatRequests": 3,
+    "setupRequests": 2,
+    "oneFinalRequest": true
+  },
+  "adjudicationNote": "Harness exactMatch=false was a false negative: special case58 branch records userEmailPreservedInDraft, applicationFilterPreservedInDraft, userIdPreserved and user selection no-send inside case58Precondition, while generic adjudicator incorrectly reads missing interactive.selectedUser04InDraft and searches interactive.selections for USER. Combined captured precondition and response flags satisfy approved expected.",
+  "evidence": {
+    "raw": "evidence/TESTER-Chat68-case58-fix37-angular-run-20261206.json",
+    "rawSha256": "8ABEDD7924A2CAD269DD9917989D53822BBEE50546F16D85BDDB4C9D44693233",
+    "runner": "evidence/TESTER-Chat68-case58-fix37-angular-20261206.mjs",
+    "runnerSha256": "57B50FEEFAD6D9DA9A5648486FA1B09555F4184436D69D58868BF23D481BE019",
+    "preflight": "evidence/TESTER-Chat68-case58-fix37-runtime-preflight-20261206.json",
+    "preflightSha256": "E7697FD11ABD1DD5F37C75963E80CFD7A82328407F5BAD42EF57DE7A50E20E94",
+    "apiSmoke": "evidence/DEV-Chat68-case58-fix37-api-smoke-20261206.json",
+    "apiSmokeSha256": "B2871302032483C69C102E93B8349F32004DCAECBFDF6B4E16810D6B535C78CB"
+  },
+  "privacy": {
+    "rawQuestionsOrAnswersStored": false,
+    "emailsOrPersonalNamesStored": false,
+    "entityIdsStored": false,
+    "secretsOrTokensStored": false,
+    "sqlDmlFixtureChanges": "none"
+  },
+  "qaGlobal": "NO",
+  "readyToClose": "NO"
+}

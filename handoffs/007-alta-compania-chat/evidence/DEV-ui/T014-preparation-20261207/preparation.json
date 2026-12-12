@@ -1,0 +1,73 @@
+{
+  "spec": "007",
+  "task": "T014",
+  "producer": "Developer",
+  "runId": "spec007-ui-2026-12-07T23-28-45-026Z-fc86c75f",
+  "recordedAt": "2026-12-07T23:28:45.036Z",
+  "timezone": "UTC",
+  "mode": "PREPARE_ONLY",
+  "result": "PARTIAL",
+  "browserExecuted": false,
+  "testerQa": "NO_INICIADO",
+  "channel": "@Browser requerido; este runner no acredita por sí solo el canal/perfil del cliente.",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "viewportMode": "Viewport del iframe same-origin; no equivale a afirmar el tamaño de ventana del navegador.",
+  "cases": [
+    {
+      "id": "AC-007-01",
+      "status": "BLOCKED",
+      "reason": "Preparado; falta ejecución/observación de navegador."
+    },
+    {
+      "id": "AC-007-03",
+      "status": "BLOCKED",
+      "reason": "Preparado; falta ejecución/observación de navegador."
+    },
+    {
+      "id": "AC-007-04",
+      "status": "BLOCKED",
+      "reason": "Preparado; falta ejecución/observación de navegador."
+    },
+    {
+      "id": "AC-007-05-UI",
+      "status": "BLOCKED",
+      "reason": "Preparado; falta ejecución/observación de navegador."
+    }
+  ],
+  "isolation": {
+    "harness": "SPEC006 existente, proveedores sintéticos de auth/chat sin cambios",
+    "proxy": "NO_EXISTE: servidor estático propio sin reenvío",
+    "apiAndSql": "No se usan API, SQL, cuentas, SECRET o sesión del PO",
+    "outbound": "CSP self-only; intentos /api y /auth rechazados por el servidor",
+    "fonts": "Recursos externos bloqueados: no declarar Inter real ni aceptación visual T002",
+    "browserProfile": "No se crea ni reutiliza perfil desde el script; el ejecutor debe acreditar @Browser aislado"
+  },
+  "preservedSources": {
+    "src/test-harness/spec006/main.ts": "7DFF10126F338AD62037FD5007497FEB3F83DF2F3A430B16799CDAD78EE66824",
+    "scripts/spec006-clipboard-smoke.mjs": "CD9DC0D164679A9863461BE5097FCF68329BC8384415C856F208C7EF787A869C",
+    "angular.json": "366F89CAA44F5F6CA23AFFF58EE0CFDACBE51F7A83423DB5EE8B08820D65A807"
+  },
+  "candidateSources": {
+    "scripts/spec007-company-registration.mjs": "DA791A60998EFC6FCCFA18979A4F9B02929E99AEDBCEE47EA5ADD364181706AA",
+    "src/app/features/access-admin/pages/access-admin-page.ts": "F7B85B377BE28DA62D83263E5F865A904962ADE1A4C434A491289A249A8A50B2",
+    "src/app/features/access-admin/pages/access-admin-page.html": "5A421425E283E33295C95B2A999F9A03D703D0CF42308EFE3C465423CBA692B9",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts": "795AE2D7AA913FF133A276DE8AA5EDEC5D5B515097EA05ED7584D8B28D6D7ADF",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.html": "760806BBEF62CD1FB0970903FE4776AD545DF6ED50E40EF524C8C74EDCD7729E",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.scss": "85978ED5DB96A93258B3D092E9FD51B4F295E7BEB4CD1EA185BB4928BE99882D"
+  },
+  "limitations": [
+    "No prueba AC05-API ni guardado, servidor o autorización reales.",
+    "Computed/DOM no sustituyen la comparación aprobada, capturas, fuente renderizada o QA de Tester.",
+    "Los eventos de teclado sintéticos no acreditan Enter/Espacio: se observan eventos nativos isTrusted.",
+    "No se ejecuta ni modifica la suite SPEC006; se conservan sus hashes."
+  ]
+}

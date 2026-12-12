@@ -1,0 +1,54 @@
+{
+  "StartedUtc": "2026-12-05T17:57:14.6476204+00:00",
+  "CandidateSha256": "2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115",
+  "RuntimeTag": "mantarraya-dev:rel-2ab13ed45f1995c43a5d4e77b57f2813cebdf40d575729477E68DE5371263115",
+  "Layer": "API DEV normal, QA ELFARO, preguntas sintéticas, no datos personales",
+  "Cases": [
+    {
+      "ItemCount": 0,
+      "CatalogRetry": "NOT_REQUESTED",
+      "AgentCalls": "1",
+      "Intent": "clarify",
+      "PresentationKind": "clarification",
+      "Case": "clarification",
+      "AgentAction": "aclarar",
+      "GenericMessage": false,
+      "AgentMessageValid": true,
+      "GroupCount": 0,
+      "HttpStatus": 200,
+      "Result": "PASS"
+    },
+    {
+      "ItemCount": 0,
+      "CatalogRetry": "NOT_REQUESTED",
+      "AgentCalls": "1",
+      "Intent": "out_of_scope",
+      "PresentationKind": "message",
+      "Case": "out_of_scope",
+      "AgentAction": "fuera_de_alcance",
+      "GenericMessage": false,
+      "AgentMessageValid": true,
+      "GroupCount": 0,
+      "HttpStatus": 200,
+      "Result": "PASS"
+    },
+    {
+      "ItemCount": 0,
+      "CatalogRetry": "NOT_REQUESTED",
+      "AgentCalls": "1",
+      "Intent": "clarify",
+      "PresentationKind": "clarification",
+      "Case": "no_match",
+      "AgentAction": "aclarar",
+      "GenericMessage": false,
+      "AgentMessageValid": true,
+      "GroupCount": 0,
+      "HttpStatus": 200,
+      "Result": "BLOCKED_AGENT_DID_NOT_PRODUCE_NO_MATCH_BRANCH"
+    }
+  ],
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "PARTIAL",
+  "FinishedUtc": "2026-12-05T17:57:23.1407831+00:00"
+}

@@ -1,0 +1,81 @@
+{
+  "case": "T019 / AC-010-05 — límites server-side Code/Route/Title/SortOrder — límites restantes",
+  "observedAt": "2026-12-12T03:25:35.405Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "code80Length": 80,
+    "code80Sha256": "811dd8094896dd547343bfc9a176c16a998916afcff5895f7fdbd7721c231ade",
+    "route200Length": 200,
+    "route200Sha256": "dafb58b43360908365ac2fe4ba25c4c69adfbb6e23f467c0784bb8c82959320e",
+    "route201Length": 201,
+    "route201Sha256": "3ea413e6881305605666ec091f58c4c02d25312d7d846bfdd581f41975d62de5",
+    "title120Length": 120,
+    "title120Sha256": "ac66e63e00d9df24aaa1479176a398eb87e0e3adccd9f7ba69748ff10d621ad7",
+    "title121Length": 121,
+    "title121Sha256": "958c0bd775f3cbbb11a4f37dc24198ab7fa4bbb93ae40852d0d5d4801be87a98",
+    "sortOrder": 42
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "fixtureScreenCount": 0,
+    "fixtureOperationCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "CALLBACK_FINALLY_CANCEL_POSTCHECK_FAILED"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture-code-valid",
+      "status": 200
+    },
+    {
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "validation": [],
+  "cancel": {
+    "httpStatus": 200,
+    "callState": "RESOLVED",
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|0|0|0|0|0|0",
+  "outcome": "PARTIAL",
+  "helperSha256": "a75ae7b895d873d298d771bf212305cc395823b0ad310e5d43397f986bbb5746",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "browser": "159.0.8154.6",
+  "ids": {
+    "creationRequestId": "85834b79-…-74fdc2530503",
+    "operationId": "9e19877e-…-2a085addc604",
+    "conversationId": "31840d9f-…-2abd718c10d4",
+    "viewId": "02a8f7fe-…-b8d7b66d550a"
+  },
+  "postcheckPass": false,
+  "failure": "UNCLASSIFIED_FAILURE"
+}

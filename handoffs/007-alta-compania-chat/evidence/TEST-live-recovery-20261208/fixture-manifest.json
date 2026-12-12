@@ -1,0 +1,106 @@
+{
+  "SchemaVersion": 1,
+  "Spec": "007",
+  "RunId": "2c4bf8c8-ae94-495f-905c-bc63a4fb8dc3",
+  "Target": "Dev",
+  "Server": "127.0.0.1,11433",
+  "Database": "MarVirtualDb_Dev",
+  "State": "RESET",
+  "LoadedAtUtc": "2026-12-08T07:24:46.1953304",
+  "RecordedAt": "2026-12-08T01:24:48.4929657-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Companies": [
+    {
+      "Key": "CONTROL",
+      "Id": "317C433E-F36B-1410-89C5-007ABD9C3A9B",
+      "Code": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_CTRL",
+      "Name": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 CONTROL",
+      "IsActive": true,
+      "CreatedAt": "2026-12-08T07:24:46.1953304"
+    },
+    {
+      "Key": "DUP_CODE_ACTIVE",
+      "Id": "327C433E-F36B-1410-89C5-007ABD9C3A9B",
+      "Code": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_CA",
+      "Name": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 DUP_CODE_ACTIVE",
+      "IsActive": true,
+      "CreatedAt": "2026-12-08T07:24:46.1953304"
+    },
+    {
+      "Key": "DUP_CODE_INACTIVE",
+      "Id": "337C433E-F36B-1410-89C5-007ABD9C3A9B",
+      "Code": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_CI",
+      "Name": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 DUP_CODE_INACTIVE",
+      "IsActive": false,
+      "CreatedAt": "2026-12-08T07:24:46.1953304"
+    },
+    {
+      "Key": "DUP_NAME_ACTIVE",
+      "Id": "347C433E-F36B-1410-89C5-007ABD9C3A9B",
+      "Code": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_NA",
+      "Name": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 DUP_NAME_ACTIVE",
+      "IsActive": true,
+      "CreatedAt": "2026-12-08T07:24:46.1953304"
+    },
+    {
+      "Key": "DUP_NAME_INACTIVE",
+      "Id": "357C433E-F36B-1410-89C5-007ABD9C3A9B",
+      "Code": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_NI",
+      "Name": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 DUP_NAME_INACTIVE",
+      "IsActive": false,
+      "CreatedAt": "2026-12-08T07:24:46.1953304"
+    },
+    {
+      "Key": "LIMIT_49_99",
+      "Id": "367C433E-F36B-1410-89C5-007ABD9C3A9B",
+      "Code": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_49aaaaaaaaa",
+      "Name": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 99aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "IsActive": true,
+      "CreatedAt": "2026-12-08T07:24:46.1953304"
+    },
+    {
+      "Key": "LIMIT_50_100",
+      "Id": "377C433E-F36B-1410-89C5-007ABD9C3A9B",
+      "Code": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_50bbbbbbbbbb",
+      "Name": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 100bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "IsActive": true,
+      "CreatedAt": "2026-12-08T07:24:46.1953304"
+    }
+  ],
+  "Candidate": {
+    "Key": "NEW",
+    "Code": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_NEW",
+    "Name": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 New company",
+    "Id": "397C433E-F36B-1410-89C5-007ABD9C3A9B",
+    "IsActive": true,
+    "CreatedAt": "2026-12-08T07:25:07.5050263"
+  },
+  "Boundaries": {
+    "Code51": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_51ccccccccccc",
+    "Name101": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 101ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "CodeLowerCase": "s007_2c4bf8c8ae94495f905cbc63a4fb8dc3_ca",
+    "NameUpperCase": "SPEC007 2C4BF8C8AE94495F905CBC63A4FB8DC3 DUP_NAME_ACTIVE",
+    "CodeWithSpaces": " S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_CA ",
+    "NameWithSpaces": " SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 DUP_NAME_ACTIVE ",
+    "CodeUnaccented": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_Mapa",
+    "CodeAccented": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_Mápa",
+    "NameUnaccented": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 Mapa",
+    "NameAccented": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 Mápa",
+    "CodeSurrogatePair50": "S007_2c4bf8c8ae94495f905cbc63a4fb8dc3_Ssssssssss🚀",
+    "NameSurrogatePair100": "SPEC007 2c4bf8c8ae94495f905cbc63a4fb8dc3 Sssssssssssssssssssssssssssssssssssssssssssssssssssssssss🚀",
+    "Blank": "   "
+  },
+  "Identity": {
+    "OperatorUserId": "88fd12d9-5033-4557-8805-eb02f16cfd28",
+    "OperatorApplicationId": "b412433e-f36b-1410-89c1-007abd9c3a9b",
+    "ConversationId": "307c433e-f36b-1410-89c5-007abd9c3a9b"
+  },
+  "Views": [
+    "B9C61E3F-CA7A-4FFC-9EC1-95390026EB7E"
+  ],
+  "Operations": [
+    "44D8802F-0456-4A12-AD97-19446782020B"
+  ],
+  "CompanyApplicationsDigest": "08FADF99AFE17AAE90D4058356C1A375E6231E7CBF7B43AE614F94AB15564F73",
+  "LastVerification": "2026-12-08T07:26:07.262447"
+}

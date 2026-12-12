@@ -1,0 +1,38 @@
+# Solicitudes y autorizaciones — SPEC 007
+
+Registro append-only. Fechas del 2026-12-07, America/Mexico_City. Los IDs locales
+identifican instrucciones efectivamente recibidas; no convierten solicitudes en
+aprobaciones adicionales.
+
+## PO-007-DOC-001 — Redacción de SPEC
+
+- **Fuente:** solicitud del PO en el chat vigente, «Nuevo SPEC: Alta de Compañía desde el chat de Faro».
+- **Autoriza:** redactar el SPEC con diagrama, ejemplo, originales PreClinic,
+  catálogo/responsable/permiso, pruebas y decisiones pendientes; investigar por lectura.
+- **Límite explícito:** «No implementes ni escribas datos hasta que el PO apruebe el SPEC».
+- **Alcance funcional propuesto:** crear solo compañías, sin edición/baja ni
+  asignación de aplicaciones, usuarios, roles o permisos. Otras altas no se habilitan.
+- **Estado:** solicitud documental vigente. No hay aprobación de SPEC/Plan/Tasks,
+  SQL, despliegue, commit, push o cierre.
+
+## PO-007-VIS-002 — Sustitución del disparador y cinco iconos verdes
+
+- **Fuente:** corrección posterior del PO: no agregar nuevo botón independiente;
+  homologar cinco cajas excluyendo Dispositivos y utilizar el diseño verde de Usuarios.
+- **Referencia:** `specs/007-alta-compania-chat/references/cajas-verdes-po.png`.
+- **Cambio específico:** recuadros de iconos de Compañías, Aplicaciones, Pantallas,
+  Roles y Usuarios como Usuarios, con '+' verde integrado. Sustituye el Primary
+  sólido independiente de la solicitud inicial.
+- **Límites:** Dispositivos conserva estado; no habilita altas de las otras cuatro
+  entidades ni recolorea badges/conectores. Las confirmaciones Outline
+  Success/Primary permanecen en el borrador.
+- **Estado:** instrucción visual incorporada a SPEC DRAFT; no es aprobación de implementación.
+
+## PO-007-VIS-003 — Ubicación del «+»
+
+- **Fuente:** respuesta del PO a la pregunta de ubicación en este chat:
+  «Sí, debajo del icono dentro del recuadro».
+- **Decisión:** ubicación fijada para los cinco recuadros verdes; no lateral ni
+  botón externo. Se conserva como criterio visual AC-007-01.
+- **Estado:** decisión visual específica. Falta aprobación del paquete y
+  preparación de la comparación; no se modificó código.

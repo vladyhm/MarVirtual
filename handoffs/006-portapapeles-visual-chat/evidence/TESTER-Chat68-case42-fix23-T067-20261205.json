@@ -1,0 +1,119 @@
+{
+  "startedAt": "2026-12-05T19:32:29.784Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "candidateVersion": "fix23/pin5 (reported by Development)",
+  "candidatePackageSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "candidateTag": "mantarraya-dev:rel-97b4afdf457dd2708b24a515c5749a3a467fadcfc626ab41052f798a53481813",
+  "candidateIndependentlyVerified": false,
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "42"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "candidatePackageSha256Observed": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "42",
+      "candidateSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "applicationScreenIntent": true,
+        "expectedScreenCount": true,
+        "expectedDisplayLabelsExact": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": true,
+      "queryHmac": "F8D796E4D1590FBA149813C7AF8E194160018BA711BA418E2A8BE05073B821AF",
+      "selectableUi": null,
+      "q011Selection": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "A3746B9CCAD19BE274055FFC4122FC90A9610FAF88B6DE1ECA5EF09561FB3452",
+      "structuredReferences": [
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "8A9810BCF769F731666E61EA019A9B66A9D3E7428426200CF4DE7A1018DB78D7"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "ConsultaCatalogo",
+          "valueHmac": "7865EE6131234B5AC6B7E3B719CA5FA64AF097DC81F745A5261FB2AADF74D3A7"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "Familias",
+          "valueHmac": "C4515C57941C8E35E37F57E47A3749E1B1DCC46D52506B23C2737FA4FD020756"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "Marcas",
+          "valueHmac": "F4C6BF586F88198EDF09FA55B05AC79D034A6D27A7ECA28D3319C691974D7091"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen HINEBA",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen HINEBA",
+          "screenCode": "SPEC006CHAT68QA Screen HINEBA",
+          "valueHmac": "7218541A17F5E67B7D935DE617D2887E10094E9C41D2549847BECF37716DFFF3"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_SCREEN",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 4,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "The exact 4-label expected set from T067 was compared in memory; only the exact-match boolean, synthetic-marker flags and counts persist."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "PASS_CASE42_EXACT_T067_FIX23",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T19:32:33.617Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "target": "Angular→proxy→Mantarraya DEV; case42 T067 exact set; fix23",
+  "testId": "TEST-006-075-42"
+}

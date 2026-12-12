@@ -1,0 +1,37 @@
+{
+  "viewport": {
+    "width": 756,
+    "height": 488,
+    "devicePixelRatio": 1
+  },
+  "badge": {
+    "className": "badge bg-secondary",
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(0, 211, 199)",
+    "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+    "fontWeight": "700",
+    "fontSize": "10.5px",
+    "lineHeight": "10.5px",
+    "borderRadius": "4.8px",
+    "padding": "3.675px 6.825px",
+    "width": 64.796875,
+    "height": 17.84375
+  },
+  "badgeText": "MarVirtual",
+  "badgeFontLoaded": true,
+  "card": {
+    "width": 140,
+    "height": 133,
+    "borderColor": "rgb(229, 231, 235)",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(248, 249, 251)"
+  },
+  "sectionTitle": {
+    "color": "rgb(75, 85, 99)",
+    "fontFamily": "Inter, sans-serif",
+    "fontWeight": "500",
+    "fontSize": "12px",
+    "lineHeight": "16px"
+  },
+  "composerPlaceholder": "rgb(108, 118, 136)"
+}

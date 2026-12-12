@@ -1,0 +1,16 @@
+PASS SPEC006 catalog search validates and forwards only authenticated scope
+PASS SPEC006 catalog search enforces and reflects the three explicit query modes
+PASS SPEC006 catalog rejects invalid and caller-supplied identity fields
+PASS SPEC006 catalog maps unauthenticated and unauthorized callers
+PASS SPEC006 catalog projects exact groups and facets from seven result sets
+PASS SPEC006 catalog recent searches and Swagger stay in their approved contracts
+PASS SPEC006 role searches preserve screen/application scope
+PASS SPEC006 homonym clarification provides selectable user references
+PASS SPEC006 catalog returns selectable application references
+PASS SPEC006 catalog maps all six entity types
+PASS SPEC006 catalog preserves homonymous result identity
+PASS SPEC006 catalog hides source keys and sensitive device identifiers
+PASS SPEC006 catalog keeps old responses compatible
+PASS SPEC006 catalog serializes and reopens selectable metadata
+PASS SPEC006 catalog serializes and reopens legacy history
+15 test(s) passed.

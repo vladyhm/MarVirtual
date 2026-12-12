@@ -1,0 +1,33 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-32",
+  "dateLocal": "2026-12-07",
+  "finding": "El detalle DEVICE visible contiene UTF-8 interpretado como Latin-1 en una o más capas; la proyección añadía Detail sin normalizarlo.",
+  "scope": "Solo el campo Detail de elementos proyectados como Dispositivo.",
+  "syntheticRegression": {
+    "inputContainsKnownMojibake": true,
+    "projectedDetailCorrect": true,
+    "surroundingDetailPreserved": true,
+    "validUtf8InputUnchanged": true,
+    "normalizationIdempotent": true,
+    "apiResponseJsonRoundTripPreserved": true,
+    "realDataUsed": false
+  },
+  "validation": {
+    "focusedRegression": "PASS 1/1",
+    "spec006": "PASS 83/83",
+    "spec005": "PASS 34/34",
+    "spec004": "PASS 7/7",
+    "apiBuild": "PASS; 0 errors; 6 package advisory warnings",
+    "broadHarness": "16 failures in unrelated tests; includes absent spec artifact paths under D:/Proyectos/specs/027 and /008. Focused SPEC006/SPEC005/SPEC004 suites above pass."
+  },
+  "runtime": {
+    "activeDevCandidate": "SPEC006 case24 fix24",
+    "case32DevRequestSent": false,
+    "deployPerformed": false,
+    "smoke": "BLOCKED_AUTH: no QA vault reader available in this Developer context; no anonymous POST and no personal browser session used"
+  },
+  "sourceSha256": "59E5624BE071D9AF9364C18409B8D7C1CB29649DC12DDBFCCD1F06B47DF045B3",
+  "regressionSha256": "8603BDDDE312AA84BAC829DF1929AEABFE4E417293682DF3DD8B245FEDC28131",
+  "git": "NO_DISPONIBLE"
+}

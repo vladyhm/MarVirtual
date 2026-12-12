@@ -1,0 +1,10 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T00:55:17.8612032-06:00",
+  "TimeZone": "America/Mexico_City",
+  "HelperSha256After": "CF50C948B1227A195608F3CE9F5D6A628CCB15445E079136B3F854A9286BAD2A",
+  "HelperUnchanged": true,
+  "FixtureSourceSha256After": "ABBC3F1E6F76F64FC8A61A14A078B7DCFB5F9C4D607414A54F215840E445D35E",
+  "SourceUnchanged": true,
+  "AdditionalSqlOrApiExecuted": false
+}

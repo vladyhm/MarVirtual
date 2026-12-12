@@ -1,0 +1,6 @@
+DatabaseName DatabaseUser CanCreateProcedure CanAlterMarvirtualSchema CanExecuteChatAuthorization
+------------ ------------ ------------------ ------------------------ ---------------------------
+MarVirtualDb_Dev marvirtual_dev 1 1 1
+Code Name IsActive ActiveApplicationLinks
+---- ---- -------- ----------------------
+MarV02 TPRefacciones Refa 1 0

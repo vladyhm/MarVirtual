@@ -1,0 +1,125 @@
+{
+  "case": "T019 / AC-010-05 — límites server-side Code/Route/Title/SortOrder",
+  "observedAt": "2026-12-12T03:05:15.190Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "code80Length": 80,
+    "code80Sha256": "147f1b4d57fff27c1d0bb0202c5963f4fad408a7efa82850bb65cce349fcf1e7",
+    "code81Length": 81,
+    "code81Sha256": "892c5cb95270907dcd765513cfc7dc7309687682e6a7d114d359b532e8060f1d",
+    "route200Length": 200,
+    "route200Sha256": "144e69ae145c684864fd8ff26af247f79f9ea3ca8ebfe5e5f4e205c50ced6540",
+    "route201Length": 201,
+    "route201Sha256": "3a2b25038aaf21a259f66d567f87d253cec8f58d4d044cb6a0603a1c7f2182f7",
+    "title120Length": 120,
+    "title120Sha256": "57d68b1625e80bb99f6dbe0464fc44a86cb5c4f1a4d47f3aaaabc635974d4d0e",
+    "title121Length": 121,
+    "title121Sha256": "0f81e5c80a5bb519ba774b9189d9ec5d63b84d2cebd31b5b1d99deafd6e1077d",
+    "sortOrder": 42
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "fixtureScreenCount": 0,
+    "fixtureOperationCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "CALLBACK_FINALLY_CANCEL_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture-code-invalid",
+      "status": 400
+    },
+    {
+      "action": "status-after-validation",
+      "status": 200
+    },
+    {
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "validation": [
+    {
+      "field": "CODE",
+      "httpStatus": 400,
+      "callState": "REJECTED",
+      "error": {
+        "code": "INVALID_REQUEST",
+        "field": null,
+        "message": "La solicitud contiene datos inválidos o campos no admitidos.",
+        "snapshot": null
+      },
+      "expectedLength": 80,
+      "statusAfterError": "PENDING_STATUS_CHECK"
+    }
+  ],
+  "cancel": {
+    "httpStatus": 200,
+    "callState": "RESOLVED",
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|1|0|0|0|0|0",
+  "outcome": "PARTIAL",
+  "helperSha256": "90ec08dab80241691d734075e56262e29bb1cab9258f983e15fcc148aaa43d57",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "browser": "159.0.8154.6",
+  "ids": {
+    "creationRequestId": "98fba9bc-…-7eee78116ca7",
+    "operationId": "1a16cdaf-…-a654c51fa3f3",
+    "conversationId": "e22c9a1f-…-0f153c0b977f",
+    "viewId": "6e327525-…-93ea2ac92eb8"
+  },
+  "statusDiagnostic": {
+    "httpStatus": 200,
+    "serviceState": "REJECTED",
+    "parserErrorCode": "SCREEN_REGISTRATION_RESPONSE_INVALID",
+    "operationIdMatches": false,
+    "responseFieldTypes": {
+      "version": "number",
+      "status": "string",
+      "currentStep": "null",
+      "revision": "number",
+      "targetApplicationId": "null",
+      "code": "null",
+      "route": "null",
+      "title": "null",
+      "sortOrder": "null",
+      "resultScreenId": "null",
+      "canConfirm": "boolean",
+      "message": "string"
+    },
+    "responseStatus": "PENDING",
+    "responseStep": null,
+    "responseRevision": 2,
+    "responseCanConfirm": false
+  },
+  "postcheckPass": true,
+  "failure": "STATUS_AFTER_VALIDATION_UNRESOLVED"
+}

@@ -1,0 +1,8 @@
+--- Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
++++ Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+-            @"^¿?\s*(?:(?:que|qué|cuales\s+son|cuáles\s+son|dime|dame|muestra|muestrame|muéstrame|lista|listame|lístame|trae|traeme|tráeme)\s+)?(?:los\s+)?roles?\s+(?:(?:que\s+)?dan\s+acceso\s+a\s+(?:(?:la\s+)?pantalla\s+)?|asociados?\s+a\s+(?:la\s+)?pantalla\s+|de\s+(?:la\s+)?pantalla\s+|de\s+)(?<screen>.+?)(?:\s+en\s+(?:(?:la\s+)?(?:aplicacion|aplicación|app)\s+)?(?<application>.+?))?[?.!]*$",
++            @"^¿?\s*(?:(?:que|qué|cuales\s+son|cuáles\s+son|dime|dame|busca|muestra|muestrame|muéstrame|lista|listame|lístame|trae|traeme|tráeme)\s+)?(?:los\s+)?roles?\s+(?:(?:que\s+)?dan\s+acceso\s+a\s+(?:(?:la\s+)?pantalla\s+)?|asociados?\s+a\s+(?:la\s+)?pantalla\s+|de\s+(?:la\s+)?pantalla\s+|de\s+)(?<screen>.+?)(?:\s+en\s+(?:(?:la\s+)?(?:aplicacion|aplicación|app)\s+)?(?<application>.+?))?[?.!]*$",
+--- Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs
++++ Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs
+-    ["traeme", "traime", "dame", "dime", "pasame", "muestrame", "ensename", "listame", "enumerame", "quiero ver", "lista", "lista de", "catalogo de"];
++    ["traeme", "traime", "dame", "dime", "busca", "pasame", "muestrame", "ensename", "listame", "enumerame", "quiero ver", "lista", "lista de", "catalogo de"];

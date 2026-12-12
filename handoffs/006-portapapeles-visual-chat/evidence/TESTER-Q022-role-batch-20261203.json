@@ -1,0 +1,375 @@
+{
+  "startedAt": "2026-12-04T04:27:13.530Z",
+  "suite": "SPEC006 / Q-022 / T066",
+  "baseUrl": "http://localhost:4200",
+  "candidateSha256DeclaredByCoordinator": "74516206CDEA143184597C87BD609BCD8084863950D8C686C49C11EDA6E60FE5",
+  "candidateIndependentlyVerified": false,
+  "testerOwnAngularSession": true,
+  "isolatedEdgeProfile": true,
+  "fixtureReadOnly": true,
+  "mode": "TARGETED:GLOBAL-ROLE-",
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "credentialsOrTokensStored": false,
+  "rawPromptsOrAnswersOrRowsStored": false,
+  "hmacKeyStored": false,
+  "agentCallHeader": "X-Faro-Agent-Calls",
+  "cases": [
+    {
+      "id": "GLOBAL-ROLE-01",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "DD30E60395C199DF7B060AE093A20DEEC87F3423CD353AF786EA4EB29036A77C",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-02",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "BC89F55A2770BF1034385CFC7A24F4AF8D7DA59DF8ED2D686B0F5D7FF2D670D9",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-03",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "1CD47004BAE2C7A42DFCDA61714C61727F27CB73C82DC9EA4CB88E16D2F0C705",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-04",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "1A422A383EC03885B8E537A38F201B698CA53650D5D1760B1C355D04CD8DC9B3",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-05",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "704DA62D06A03092C50C9A052A74C96A39825B3F71F4178BCC16D66C2BCFD90B",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-06",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "A7C5B94A62AC67713D653F5F51EA92FB68E3F9AA2530E2E89A5733BE9B02A7D5",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-07",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "E9150045DED0D5F99C08A365043D769BCCCD81F47CECD50D669386A10AE57F14",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-08",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "CD1801A6807CAA2511D02B855E972929F7706FED8C79792567EC9FFC00D14ABF",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-09",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "A8F71DA5F024D9ABAE9252B4796AFBFA84FB658CE7049BC30029D663AB6DD0C2",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-10",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "7D407373D2561CF68C4AEEE5A647E46382836F57ABE7A2F2E145EF343B503AE4",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-11",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "4A5F303418791D6D819BD629723766C82418E03F9E9A1335FB565D2295F583C2",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-12",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "56E8BCB6933E664F162CC27FB82962482F753724840A7A0B363B891FAA05A0B5",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-13",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "A32292564D0EF7B43BDE53FBBCB17F01F5F5DBC5F121760107E30C3A52DB547F",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-14",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "D70B4F1E4F360F05AE9DF4EC309C188414586D0E4AED52FB172577A0AC430D22",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-15",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "282CAB45038891F4C5B03E48FCE650F4B81A57D50995925C92D0C7556C4D11C9",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-16",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "D06B87DA591FF62D74AB70614B4117462888AD64084313587FA1DBAA168D9631",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-17",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "57C0C8A14973A1782589D6FC85364B9C9EBA98691062B4A9170420258529C22A",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "promptSha256": "66CF5513B37462BE52E7FE7B1791B7A6B704F97577680ACC2F270E365A1B01E3",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    }
+  ],
+  "result": "PASS_Q022_T066_ACCEPTANCE",
+  "angularLoginRouteStatus": 200,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "matrix": {
+    "globalFormsPerEntity": 17,
+    "globalEntities": 6,
+    "globalCases": 102,
+    "relationFormsPerOperation": 17,
+    "directedOperations": 13,
+    "relationCases": 221,
+    "focusedCases": -306
+  },
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAt": "2026-12-04T04:27:18.029Z"
+}

@@ -1,0 +1,42 @@
+{
+  "case": "T021 / AC-010-07 — repetición exacta de la misma confirmación",
+  "observedAt": "2026-12-12T02:43:17.872Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "codeLength": 33,
+    "codeSha256": "954b834beba03a1d57c21e192146aafaf221b3d7cf59fef82a8d155baf5e489c",
+    "route": "/__qa/spec010/t021-replay/84af6de832854b4bb902a9eb4baa36d0",
+    "title": "Pantalla QA T021 replay 84af6de8",
+    "sortOrder": 83
+  },
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "screenCodeCount": 0,
+    "screenRouteCount": 0,
+    "operationCodeCount": 0,
+    "operationRouteCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS"
+  ],
+  "endpoints": [],
+  "firstConfirm": "NOT_RUN",
+  "replay": "NOT_RUN",
+  "commitPostcheck": "NOT_RUN",
+  "cleanup": "NOT_RUN",
+  "cleanupPostcheck": "NOT_RUN",
+  "outcome": "PARTIAL",
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "PROTECTED_ROUTE_NOT_REACHED",
+    "routePath": "/login"
+  },
+  "failure": "A_CHAT_SESSION_NOT_VERIFIED",
+  "helperSha256": "dccbcc9db5a2839ee1976b19ee901af7d7dd723f0f03ba4893abb4953d297e08"
+}

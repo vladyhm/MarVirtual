@@ -1,0 +1,67 @@
+# Acceso autónomo QA — ELFARO DEV en el navegador del chat
+
+**Vigente:** 2026-12-07, America/Mexico_City. **Responsables:** Developer prepara el medio; Tester ejecuta sus comprobaciones desde este mismo chat. Coordinator registra los resultados. Este procedimiento es operativo y reutilizable; el alcance de datos y pruebas sigue siendo el aprobado para cada SPEC.
+
+## Medio, identidad y autorización
+
+- Windows de desarrollo: raíz `D:/Proyectos/MarVirtualPlatform`.
+- Navegador: exclusivamente el integrado de este chat, `@Browser`/IAB. No abrir Chrome personal ni otro chat para conseguir acceso.
+- Login real: `http://localhost:4200/login`, formulario DEV de ELFARO. Consume el `POST /api/Auth/login` existente mediante el proxy habitual a `http://127.0.0.1:15009`. Conserva la sesión y los permisos que valida el servidor.
+- Identidad actual autorizada: **A-CHAT**, sección exacta `# Usuario ADMIN portal FARO (QA)` de `.secrets/Credenciales.env`. Campos `userName`, `password`, `applicationCode`; el helper exige `ELFARO` y aborta ante discrepancia. No usar otra identidad por conjetura.
+- PO-007-DEV-017/018/019 autorizan este acceso DEV y los efectos estándar de sesión. La instrucción expresa de rellenar el formulario permite a los agentes introducir la credencial sin intervención de Vladimir. No se requiere volver a pedir aprobación rutinaria dentro de ese alcance.
+- El helper actual solo admite A-CHAT. **No usarlo para simular A-SIN-CHAT** ni considerar su acceso verificado. Otro alias necesita un lector acotado y autorización aplicable.
+
+La lectura directa de la sección con el helper es el mecanismo autorizado: no hace falta instalar `Get-Secret` ni crear un puente HTTP. Los valores no se imprimen, no se pasan como argumentos de herramientas/CLI y no se guardan en código, evidencia, logs o capturas. El formulario DEV no forma parte del build Release; producción conserva Google.
+
+## Recurso reutilizable ya disponible
+
+[Stage-AChat-Clipboard.ps1](007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1) lee la sección en memoria y deposita **un campo por acción** en el portapapeles nativo Windows. Marca exclusión de historial y nube mediante `ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory=0` y `CanUploadToCloudClipboard=0`.
+
+SHA-256 de la versión comprobada: `7FC0DBCD2FECC311B492A4A2F0AEFD5DD2A3D253099FF549439C375E99DE4DB1`. Verificar su huella antes de reutilizarla; un cambio exige revisar la nueva versión. El helper termina después de cargar el campo: **no tiene expiración automática**. Ejecutar `Clear` inmediatamente después de cada pegado y también al abortar.
+
+Desde la raíz, los únicos argumentos son acciones no secretas:
+
+```powershell
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action SyntheticSelfTest
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Probe
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Username
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Password
+powershell.exe -NoProfile -File handoffs/007-alta-compania-chat/evidence/Stage-AChat-Clipboard.ps1 -Action Clear
+```
+
+Son acciones separadas, **no una secuencia para ejecutar seguida**: entre Username y Password debe ocurrir el pegado y Clear correspondientes. `SyntheticSelfTest` y `Probe` no leen SECRET. No abrir ni volcar el archivo completo para localizar campos.
+
+## Secuencia obligatoria en CUA y el IAB
+
+1. Confirmar mediante el inventario CUA que el IAB pertenece a este chat y enlazar su pestaña por URL/ID observado. Enlazar también la ventana nativa **Codex** que contiene ese IAB. No reutilizar IDs ni coordenadas de una ejecución anterior.
+2. Empezar en `/login` con campos vacíos y sesión nueva. Para repetir una sesión de prueba propia, usar el cierre normal de Faro (`Abrir menú de perfil` → `Log Out`) y comprobar el retorno a `/login`. No transferir una sesión autenticada, token o almacenamiento desde Developer u otro navegador.
+3. Con el formulario vacío, observar la ventana nativa y hacer **clic nativo sobre el input visible** `#login-user`. Ejecutar `Probe` y pegar con `codexWindow.pressKey('Control+V')`. Confirmar el marcador sintético `SPEC007-CLIPBOARD-PROBE` en ese input. Limpiarlo con selección total y borrado; ejecutar `Clear`. Esta prueba se usa al preparar o recuperar un runtime/foco, no como repetición innecesaria de toda la suite.
+4. Confirmar de nuevo el foco nativo en el campo usuario **antes** de cargar el secreto. Ejecutar `Username`, pegar una sola vez mediante la ventana nativa y ejecutar `Clear` inmediatamente. Confirmar solo presencia booleana del campo; no devolver su valor.
+5. Pasar al campo `#login-password` con clic nativo observado o Tab nativo desde el usuario. Confirmar únicamente el ID del elemento enfocado y que `type=password`. Ejecutar `Password`, pegar una vez y ejecutar `Clear` inmediatamente. No activar «Mostrar contraseña». No tomar capturas con campos reales cargados.
+6. Confirmar únicamente que ambos campos están poblados y `Iniciar sesión` está habilitado. Pulsar ese botón del formulario normal. Esperar la resolución de la solicitud antes de repetir; no reenviar porque la primera lectura del estado aún muestre `/login`.
+7. Comprobar la redirección a `/administracion-accesos`, encabezados «Administración de accesos» y «Asistente para acceso a los sistemas». Registrar por separado el acceso al CHAT: la carga real del historial usa el endpoint protegido `conversations/list`, que verifica sesión y permiso del servidor. Una pantalla visible por sí sola no acredita autorización.
+8. Continuar los casos disponibles de la SPEC y registrar resultado por caso. Al terminar, cerrar normalmente la sesión propia si corresponde y ejecutar `Clear`. Si se interrumpe el control del navegador, detener las acciones UI; al recuperar el control, limpiar antes de retomar.
+
+**El foco nativo es imprescindible.** Un `.click()` sobre un locator DOM de la pestaña no garantiza que el foco Windows salga del compositor de Codex. En la prueba sintética se observó ese desajuste y se corrigió antes de cargar credenciales. Reconfirmar el destino después de scroll, cambio de ventana o intervención manual. Si el marcador aparece fuera del formulario, eliminarlo sin enviarlo, limpiar el portapapeles y repetir la prueba sintética; no cargar secretos hasta corregirlo.
+
+**No usar `tab.pressKey('Control+V')` para este procedimiento.** Esa API opera con el portapapeles virtual del IAB, que no comparte el contenido del host y produjo `Browser Use virtual clipboard has no data to paste`. Tampoco usar `playwright.evaluate(fetch(...))`: el evaluador es de lectura DOM y el intento anterior produjo `TypeError: fetch is not a function`. La vía comprobada es el pegado nativo en la ventana Codex que contiene el mismo IAB.
+
+## Dictamen, evidencia y tratamiento de fallos
+
+Guardar alias, fecha/zona, versión/huella de candidata disponible, helper usado, acciones, redirección, permiso efectivo y resultado por caso. Guardar estados HTTP solo si se observaron realmente; no deducir un `200` de una pantalla. No guardar cuerpos de login, tokens, correo completo ni imágenes del formulario cargado. La salida del helper es saneada.
+
+| Punto de fallo | Responsable | Acción concreta |
+|---|---|---|
+| IAB ausente en un subagente | Coordinator | Ejecutar el rol Tester en el runtime de este mismo chat que sí controla IAB; no volver a enviar la prueba al runtime que ya falló. Registrar productor real de la evidencia. |
+| Marcador no llega al input o aparece en el compositor | Developer | Corregir la secuencia de foco nativo; borrar el marcador sin enviar, ejecutar Clear y comprobar de nuevo antes de leer credenciales. |
+| Sección/archivo/campos no disponibles, o aplicación distinta | Developer | Conservar el error saneado del helper y verificar acceso de lectura al archivo exacto desde PowerShell en esta PC. No pedir credenciales por chat. |
+| El proceso realmente recibe acceso denegado al archivo | Coordinator | Registrar la ACL o capacidad exacta que falta. Solo si está fuera del alcance del equipo, pedir al PO que canalice lectura del archivo exacto para la cuenta Windows que ejecuta Codex/PowerShell; no acceso indiscriminado al almacén. |
+| Login rechazado o sin redirección | Developer | Diagnosticar formulario/login normal con evidencia saneada, sin cambiar usuario, policy o roles para pasar la prueba. |
+| Login funciona pero el servidor deniega historial/CHAT | Developer | Revisar autorización efectiva y reportar el rechazo; no añadir permisos ni tratarlo como fallo de Google o del portapapeles. |
+| Historial carga y la consulta responde «El asistente no está disponible en este momento» | Developer | Registrar disponibilidad del proveedor como incidencia distinta del login; obtener código saneado en el entorno autorizado. Continuar los casos UI independientes. |
+
+## Evidencia de uso real
+
+El 2026-12-07, Tester en este mismo chat cargó A-CHAT con el helper y pegado nativo, inició sesión sin intervención de Vladimir y obtuvo el historial protegido. Véanse [TEST_REPORT, TEST-007-IAB-001](007-alta-compania-chat/TEST_REPORT.md) y [registro saneado](007-alta-compania-chat/evidence/TEST-IAB-AChat-20261207.json). Developer confirmó el control de autorización de historial en [DEV_REPORT, DEV-007-016](007-alta-compania-chat/DEV_REPORT.md).
+
+El cierre normal devolvió `/login`. La segunda repetición quedó interrumpida por el control del navegador; no se declara ejecutada. La consulta al asistente mostró un error de disponibilidad posterior al acceso, pendiente de diagnóstico. Ninguno de esos pendientes invalida el primer login comprobado ni autoriza marcar PASS los casos funcionales no ejecutados.

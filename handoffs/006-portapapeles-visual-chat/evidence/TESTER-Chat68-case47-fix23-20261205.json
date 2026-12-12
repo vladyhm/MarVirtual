@@ -1,0 +1,93 @@
+{
+  "startedAt": "2026-12-05T18:50:55.603Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://127.0.0.1:4200",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 case47; MarVirtualDb_Dev",
+  "candidateVersion": "fix23 (deployment handoff)",
+  "candidatePackageSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "candidateManifest": "sha256:477bad339259f76278867bbc3647a2c88aaf05a1b943399e9a03ceb6841be872",
+  "candidateIdentitySource": "Coordinator/Development fix23 deployment and deployment handoff; Angular does not expose runtime image digest per request.",
+  "candidateIndependentlyVerified": false,
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "47"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "47",
+      "candidateSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "screenRoleIntent": true,
+        "oneExpectedTurnnoScreen": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "ABE40F5DB89C2B8ADEE03582898A9BBE3A8C6C2B1846AD81ED6D116815042D7E",
+      "selectableUi": null,
+      "q011Selection": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "699D3DAE557EE55386E998A8587973D61D5A885B3DA4AD6BB99EEEFCF591092D",
+      "structuredReferences": [
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN-TURNNO",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN-TURNNO",
+          "screenCode": null,
+          "valueHmac": "47BA489EBC7951CBAFACD4E8DEC4C098FBB636021084BB1338ADB3D2CB774B1E"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen TURNNO",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen TURNNO",
+          "screenCode": "SPEC006CHAT68QA Screen TURNNO",
+          "valueHmac": "182B648CB7B075BD05CF268D51916C4A826965CBC338A4B96E68A1971CE384F2"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "SCREEN_ROLE",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "PASS_CHAT68_CASE47_FIX23_FOCAL",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T18:50:59.522Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

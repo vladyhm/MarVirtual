@@ -1,0 +1,8 @@
+{
+  "spec": "005",
+  "runAt": "2026-12-02 16:31:57 -06:00",
+  "role": "Tester",
+  "result": "FAIL",
+  "error": "El puerto 4305 ya está ocupado; el runner no reemplazará otro servidor.",
+  "casesCompleted": []
+}

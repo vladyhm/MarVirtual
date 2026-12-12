@@ -1,0 +1,26 @@
+{
+  "Spec": "007",
+  "Tasks": [
+    "T005",
+    "T008",
+    "T023"
+  ],
+  "Producer": "Developer",
+  "Mode": "REAL_SQL_LOCALDB",
+  "RecordedAt": "2026-12-08T04:27:38.1952174+00:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_22b25abf93174e749a2a59e6ec59d449",
+  "DatabaseDropped": true,
+  "MigrationSha256": "79BB537BFB35C86B313F8A34B906EF34904635EB40F3F2A74C38C6248232462C",
+  "MigrationExecuted": false,
+  "FailedBatch": 19,
+  "SetupError": "SQL_208_LINE_15_PROC_",
+  "Cases": [
+    {
+      "Id": "P001-SETUP",
+      "Status": "FAIL",
+      "Error": "SQL_208_LINE_15_PROC_"
+    }
+  ],
+  "Limitation": "SQL provider real with synthetic auth records and unchanged extracted official chat procedures; not HTTP/browser/DEV migration."
+}

@@ -1,0 +1,33 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-62",
+  "date": "2026-12-07",
+  "destination": "mantarraya-dev",
+  "packageSha256": "036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D",
+  "preparedImage": "mantarraya-dev:rel-036f50bfa0d0598dbd4eb7e8b5b4d59f1bf77227661d2f052951b69063a4ec6d",
+  "preparedManifest": "sha256:b91844eab32a87088713a39eacc3ff936e387078cae7e02c90904e5fb09d8e91",
+  "sendManifest": "sha256:88433f039afa86ed36607bad1deec3e1bf87eb96403bfaef5087ceddb68c90e4",
+  "swagger": "PASS",
+  "postDeployState": "Swagger responde",
+  "postDeployPullSha256": "1AF1B71B32F2F97C9CBDDE2B46C8DB90F1E20D4230FAFB0CA8173CBFD03BE841",
+  "activeSourceFilesCompared": 118,
+  "activeSourceFilesMatched": 118,
+  "parserSha256": "8B4F1CDE3582B72921EE713A7F028770488A2845F6FB5B10CE9F7131BE85232F",
+  "developerVisualSmoke": {
+    "firstTurn": "¿Qué pantallas tiene la aplicación?",
+    "firstResponse": "¿Qué aplicación quieres consultar?",
+    "followup": "HINEBA.",
+    "responseHeader": "Pantallas por aplicación",
+    "applicationFilter": "HINEBA",
+    "screenNames": [
+      "ConsultaCatalogo",
+      "Familias",
+      "Marcas",
+      "SPEC006CHAT68QA Screen HINEBA"
+    ],
+    "extraClarification": false,
+    "sql": "not executed",
+    "foundry": "not instrumented"
+  },
+  "limitation": "Shell deployment command logged a transient curl empty reply/non-zero status during restart, but the runbook then reported Swagger validated, Estado confirmed Swagger, and the post-deploy pull matched the staged application 118/118."
+}

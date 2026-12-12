@@ -1,0 +1,49 @@
+{
+  "task": "T022 / AC-010-06 — observación focal de restauración visual tras Cancel desde REVIEW",
+  "observedAt": "2026-12-12T00:44:30.781Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": null,
+  "stage": "BASELINE",
+  "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": "PASS activeApplication=1 screen=0 roleScreen=0 operation=0",
+  "applicationMatch": "1F617ABD-…-000D3AFBE155",
+  "historyBefore": null,
+  "openStatus": null,
+  "selectionStatus": null,
+  "captureStatuses": [],
+  "reviewVisible": false,
+  "cancelStatus": null,
+  "cancelState": null,
+  "cancelResponseProjection": null,
+  "cancelFlowProjection": null,
+  "operationIdMatch": null,
+  "returnedToChat": null,
+  "composerVisible": null,
+  "composerEnabled": null,
+  "panelClosed": null,
+  "transcriptRestored": null,
+  "priorMarkerVisibleAfter": null,
+  "postcheck": "NOT_RUN",
+  "outcome": "PARTIAL",
+  "errorCode": "QA_CASE_SETUP_FAILED",
+  "sessionSetup": {
+    "stage": "submit-login",
+    "failureCategory": "TIMEOUT",
+    "failureCode": "NONE",
+    "formHttpStatus": 200,
+    "cleanup": {
+      "logoutStatus": null,
+      "contextClearStatus": null,
+      "browserClosed": true
+    }
+  },
+  "fixture": {
+    "codeLength": 44,
+    "routeLength": 58,
+    "titleLength": 32
+  },
+  "operationCorrelators": null
+}

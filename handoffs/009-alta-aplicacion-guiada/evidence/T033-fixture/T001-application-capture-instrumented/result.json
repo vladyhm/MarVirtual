@@ -1,0 +1,28 @@
+{
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "PROTECTED_ROUTE_NOT_REACHED",
+    "loginStatus": 200,
+    "historyStatus": null
+  },
+  "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+  "clientViewNonce": "37284e9d-5086-4e15-aa53-280d99326f98",
+  "syntheticName": "T033 Application visual 565cb121",
+  "openRequest": null,
+  "openResponse": null,
+  "panelOpened": false,
+  "captureEvents": [],
+  "nonCaptureCatalogRequests": [],
+  "desktop": null,
+  "mobilePanel": null,
+  "mobileChat": null,
+  "cancellation": null,
+  "errorStage": "AUTHORIZATION_PRECONDITION_FAILED",
+  "apiEvents": [
+    {
+      "method": "POST",
+      "path": "/api/Auth/logout",
+      "status": 200
+    }
+  ]
+}

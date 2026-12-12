@@ -1,0 +1,11 @@
+# Coordinación — diagnóstico TEST-006-073 y cambio mínimo T056
+
+**Fecha/zona:** 2026-12-05 · America/Mexico_City.
+
+Tester retesteó la rama de aclaración en Angular contra fix23: acción `aclarar`, una llamada Foundry, retry `NOT_REQUESTED`, HTTP200, cero resultados y burbuja igual a API. El contenido se evaluó sólo con booleanos: pidió aplicación=true y usuario faltante=false. Dictamen TEST-006-073 permanece PARTIAL; no se guardó texto raw. Evidencia SHA `AE5F68BD1BD400CD38B9A52BEECC05F9AFFB27A3D53A45A3F30A5EC7B347F594`.
+
+Development cotejó la fuente exacta fix23: la pregunta original llega al clasificador sin alteración; el contexto genérico pide aclarar únicamente el dato faltante, pero no especifica que `ROLE_USER` requiere identificador de usuario ni que con aplicación ya indicada se debe preguntar sólo por usuario; controller transmite `MensajeAlUsuario` sin reescritura y fija versión 5. No se inspeccionó snapshot de instrucciones guardadas de v5 ni se observó desde Angular un header de versión; por ello el análisis no concluye si v5 ignoró contexto o si su configuración diverge. Evidencia booleana `DEV-Q020-T056-clarification-context-analysis-20261205.json`, SHA `85056DB47D8C02A4E5B3AEE6164510E679E393E4661A17C39D4BD5ACA692A186`.
+
+El defecto de guía estática se corrige dentro del contexto mínimo neutral T056 aprobado en `specs/006-portapapeles-visual-chat/plan.md`: agregar una regla para `ROLE_USER` que declare obligatorio el usuario y, cuando la aplicación esté presente pero el usuario ausente, solicite sólo el usuario; nunca repetir filtro explícito ni inferirlo del historial. Handoff a Development para regresión, build, smoke API normal, candidato DEV con rollback fix23/pin5 y posterior QA Angular. No se modifica el recurso/instrucciones Foundry, agente/modelo, SQL, datos, UI, permisos o producción.
+
+Regresiones T056 de error/timeout/JSON: FaultHarness 33/33 PASS en fuente exacta fix23, evidencia `DEV-Q020-T056-fault-regressions-20261205.json` SHA `FFD499ADBFB21B9391B952D7CAC4AC219EFCF7B42E1F3C48EAF379AB45FB5074`. Guard HTTP no-admin 403 antes de repositorio: evidencia SHA `4F810ADB7E041F0C31CA76321EDA227BC72565FAF06C28F27058A194E9672CE1`. T056 global PARTIAL; `QA_PASSED=NO`, `READY_TO_CLOSE=NO`.

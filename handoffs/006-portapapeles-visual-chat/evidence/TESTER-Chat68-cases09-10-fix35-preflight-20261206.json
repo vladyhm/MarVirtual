@@ -1,0 +1,38 @@
+{
+  "startedAt": "2026-12-06T07:45:36.158Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 09/10 homonyms; no SQL/DML/fixture changes",
+  "candidateVersion": "fix35 (Development handoff)",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateTag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814c17a32d332",
+  "candidatePackageSha256Observed": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateManifestSourceTarSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "candidateControllerSha256": null,
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 0,
+  "requestedCaseIds": [],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [],
+  "authenticatedAngularChatReady": true,
+  "result": "FIX35_TESTER_PREFLIGHT_PASS",
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T07:45:38.295Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

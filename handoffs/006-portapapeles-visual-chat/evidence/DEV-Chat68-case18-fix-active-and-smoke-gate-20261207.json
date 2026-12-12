@@ -1,0 +1,42 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-18",
+  "fecha": "2026-12-07 America/Mexico_City",
+  "resultado": "DEV_DEPLOYED_SMOKE_BLOCKED_AUTH",
+  "candidata": {
+    "paqueteSha256": "AFCB3ADD37B6AED3EA911743B37B9F20CF820585A2DBB3BFEFB076F5CD47FE89",
+    "tag": "mantarraya-dev:rel-afcb3add37b6aed3ea911743b37b9f20cf820585a2dbb3bfefb076f5cd47fe89",
+    "manifest": "sha256:f826cff618d8e133097cb6e706fc1a7f5d30ea54e387e62690dd350f3e4f2cc4",
+    "fuentePresentationSha256": "11CC955C6A6DE41FC9D0F969C3BB3E0DD21F8C803FAC72D50EE1332C01F6525C",
+    "regresionSha256": "BAC461EB1823BEE81D2D2CF6FE6F9045E6E85F93E1BC79EC17E62E58EFE39DF7"
+  },
+  "verificacion": {
+    "activePullArchiveSha256": "2EA452FF5B7DE5CACF7A294D432E1865976FD2B43FAB790DA99F47367D205BE7",
+    "activeFilesCompared": 126,
+    "changed": 0,
+    "added": 0,
+    "removed": 0,
+    "runbookEstadoSwagger": "PASS",
+    "dockerStatus": "NO_DISPONIBLE"
+  },
+  "smoke": {
+    "estado": "BLOCKED_BEFORE_REQUEST",
+    "consultasEjecutadas": 0,
+    "consultaAmpliaEjecutada": false,
+    "causa": "No hay credencial QA disponible en el contexto Developer ni proveedor SecretManagement instalado; no ejecutar POST anónimo/no autenticado como sustituto.",
+    "respuestaHttp": "NO_MEDIDO",
+    "intencion": "NO_MEDIDA",
+    "foundryCalls": "NO_MEDIDO",
+    "textoRespuestaGuardado": false,
+    "piiGuardada": false
+  },
+  "cambiosFueraAlcance": {
+    "sqlSp": false,
+    "fixtureDatos": false,
+    "foundry": false,
+    "permisos": false,
+    "produccion": false,
+    "ui": false
+  },
+  "siguientePaso": "Habilitar en el contexto autorizado de Developer el lector del vault QA ya aprobado, sin exponer el secreto, o designar un operador autorizado para ejecutar el smoke y devolver solo status/intent/filtro/flags de pregunta y contador Foundry."
+}

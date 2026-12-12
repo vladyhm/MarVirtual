@@ -1,0 +1,23 @@
+[
+  {
+    "caseId": "S006-01",
+    "mode": "Preflight",
+    "result": "PASS",
+    "check": "six empty boxes and headings",
+    "candidateId": "spec006-angular-20261202-202523"
+  },
+  {
+    "caseId": "S006-02",
+    "mode": "Preflight",
+    "result": "PASS",
+    "check": "result list → application selection → box, with result retained",
+    "candidateId": "spec006-angular-20261202-202523"
+  },
+  {
+    "caseId": "S006-03",
+    "mode": "Preflight",
+    "result": "PASS",
+    "check": "preflight list → selection → box → insertion without sending",
+    "candidateId": "spec006-angular-20261202-202523"
+  }
+]

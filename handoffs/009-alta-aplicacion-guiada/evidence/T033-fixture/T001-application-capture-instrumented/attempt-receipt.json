@@ -1,0 +1,10 @@
+{
+  "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+  "clientViewNonce": "37284e9d-5086-4e15-aa53-280d99326f98",
+  "syntheticName": "T033 Application visual 565cb121",
+  "openRequest": null,
+  "openResponse": null,
+  "cancellation": null,
+  "errorStage": "AUTHORIZATION_PRECONDITION_FAILED",
+  "updatedAt": "2026-12-10T00:57:40.158Z"
+}

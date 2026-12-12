@@ -20,8 +20,14 @@
 .ti-apps:before {
   content: "\ebb6";
 }
+.ti-arrows-left-right:before {
+  content: "\edb0";
+}
 .ti-arrow-left:before {
   content: "\ea19";
+}
+.ti-building:before {
+  content: "\ea4f";
 }
 .ti-building-lighthouse:before {
   content: "\ed8a";
@@ -32,6 +38,18 @@
 .ti-circle:before {
   content: "\ea6b";
 }
+.ti-device-desktop:before {
+  content: "\ea89";
+}
+.ti-devices:before {
+  content: "\eb87";
+}
+.ti-license:before {
+  content: "\ebc0";
+}
+.ti-link:before {
+  content: "\eade";
+}
 .ti-send:before {
   content: "\eb1e";
 }
@@ -40,6 +58,20 @@
 }
 .ti-users-group:before {
   content: "\fa21";
+}
+
+/* Glifos copiados del paquete Tabler de Plantilla/angular/src/assets/icons/tabler-icons/tabler-icons.css. */
+.ti-microphone:before {
+  content: "\eaf0";
+}
+.ti-paperclip:before {
+  content: "\eb02";
+}
+.ti-plus:before {
+  content: "\eb0b";
+}
+.ti-search:before {
+  content: "\eb1c";
 }
 
 

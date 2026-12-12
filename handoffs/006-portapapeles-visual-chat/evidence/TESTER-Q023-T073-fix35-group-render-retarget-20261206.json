@@ -1,0 +1,360 @@
+{
+  "spec": "SPEC006",
+  "block": "Q023",
+  "task": "T073",
+  "startedAtUtc": "2026-12-06T07:29:09.784Z",
+  "timezone": "America/Mexico_City",
+  "channel": "Angular localhost:4200 /api proxy → Mantarraya DEV",
+  "candidateSha256DeclaredByDevelopment": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidatePackageIndependentlyCompared": true,
+  "candidatePackageSha256Observed": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateManifestPlatformSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "angularLoginRouteStatus": 200,
+  "protectedRouteUnauthenticatedStatus": 401,
+  "isolatedEdgeProfile": true,
+  "googleFontsBlocked": true,
+  "credentialSecretOrTokenPersisted": false,
+  "rawPromptsAnswersRowsOrIdsPersisted": false,
+  "fixtureAction": "No SQL, Verify, Load, Reset or DML; synthetic Angular chat only",
+  "candidateVersionLabel": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateRuntimeImageIdFromDevelopment": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814c17a32d332",
+  "candidateIdentitySource": "Development handoff T072 READY_FOR_QA fix35 and source/runtime comparison; Tester rehashes the local package and independently preflights Angular/Swagger. Angular does not expose a runtime digest.",
+  "excludedCases": [],
+  "cases": [
+    {
+      "caseId": "Q023-15",
+      "formulation": 1,
+      "result": "PASS",
+      "httpStatus": 200,
+      "expectedOperation": "COMPANY_SCREEN",
+      "expectedDirection": "COMPANY_TO_SCREEN_VIA_APPLICATIONS",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "filterMarkerFlags": {
+        "COMPANY": true
+      },
+      "allExplicitFiltersPresent": true,
+      "operationCorrect": true,
+      "directionValidatedByExpectedProjection": true,
+      "filtersPreserved": true,
+      "cardinalityExact": true,
+      "intent": "COMPANY_SCREEN",
+      "expectedIntent": "COMPANY_SCREEN",
+      "presentationKind": "results",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisibleInApiAndAngular": null,
+      "expectedTypePresent": true,
+      "forbiddenTextAbsent": null,
+      "syntheticTextChecks": {
+        "mentionsApplication": false,
+        "includesAppACode": true,
+        "includesAppBCode": true,
+        "includesRoleCode": false
+      },
+      "appGrouping": true,
+      "expectedGroupCount": 2,
+      "groupCount": 2,
+      "expectedExactSet": {
+        "expectedReferenceCount": 2,
+        "observedReferenceCount": 2,
+        "expectedEntityType": "SCREEN",
+        "expectedTypeReferenceCount": 2,
+        "exactTypeCount": true,
+        "exactMemberSet": true,
+        "exactGroups": true,
+        "expectedGroupCount": 2,
+        "observedGroupCount": 2,
+        "groupingApps": true,
+        "userRefsEmailOnly": null,
+        "pass": true
+      },
+      "resultItemCount": 2,
+      "groupsContainAppA": true,
+      "groupsContainAppB": true,
+      "structuredReferenceCountObserved": 2,
+      "structuredEntityTypesObserved": [
+        "SCREEN"
+      ],
+      "visibleAssistantMessage": true,
+      "answerMatchesDedicatedParagraph": null,
+      "answerHmac": "B60D7537212FA9667A1465B6318E8E6777D0F71130A7FC0BC77ABB83813A0D27",
+      "groupsDomPairPass": true,
+      "perAppGroupFlags": [
+        {
+          "app": "A",
+          "appLabelVisible": true,
+          "hasExpectedChild": true,
+          "expectedChildVisibleInSection": true
+        },
+        {
+          "app": "B",
+          "appLabelVisible": true,
+          "hasExpectedChild": true,
+          "expectedChildVisibleInSection": true
+        }
+      ],
+      "foundryCalls": "0",
+      "requestMatchesForm": true,
+      "hiddenFilterKeys": [],
+      "resultHmac": "790542083E95CEBE6A3F6E37E5470B0D433ACDE73FD2D7A8F42EDDD8305130F3",
+      "promptSha256": "D0DB28A4ABF29A45969A7231E5E399AB4AD6E235A90531F94DE58862380A8646",
+      "equivalentPair": true
+    },
+    {
+      "caseId": "Q023-15",
+      "formulation": 2,
+      "result": "PASS",
+      "httpStatus": 200,
+      "expectedOperation": "COMPANY_SCREEN",
+      "expectedDirection": "COMPANY_TO_SCREEN_VIA_APPLICATIONS",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "filterMarkerFlags": {
+        "COMPANY": true
+      },
+      "allExplicitFiltersPresent": true,
+      "operationCorrect": true,
+      "directionValidatedByExpectedProjection": true,
+      "filtersPreserved": true,
+      "cardinalityExact": true,
+      "intent": "COMPANY_SCREEN",
+      "expectedIntent": "COMPANY_SCREEN",
+      "presentationKind": "results",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisibleInApiAndAngular": null,
+      "expectedTypePresent": true,
+      "forbiddenTextAbsent": null,
+      "syntheticTextChecks": {
+        "mentionsApplication": false,
+        "includesAppACode": true,
+        "includesAppBCode": true,
+        "includesRoleCode": false
+      },
+      "appGrouping": true,
+      "expectedGroupCount": 2,
+      "groupCount": 2,
+      "expectedExactSet": {
+        "expectedReferenceCount": 2,
+        "observedReferenceCount": 2,
+        "expectedEntityType": "SCREEN",
+        "expectedTypeReferenceCount": 2,
+        "exactTypeCount": true,
+        "exactMemberSet": true,
+        "exactGroups": true,
+        "expectedGroupCount": 2,
+        "observedGroupCount": 2,
+        "groupingApps": true,
+        "userRefsEmailOnly": null,
+        "pass": true
+      },
+      "resultItemCount": 2,
+      "groupsContainAppA": true,
+      "groupsContainAppB": true,
+      "structuredReferenceCountObserved": 2,
+      "structuredEntityTypesObserved": [
+        "SCREEN"
+      ],
+      "visibleAssistantMessage": true,
+      "answerMatchesDedicatedParagraph": null,
+      "answerHmac": "B60D7537212FA9667A1465B6318E8E6777D0F71130A7FC0BC77ABB83813A0D27",
+      "groupsDomPairPass": true,
+      "perAppGroupFlags": [
+        {
+          "app": "A",
+          "appLabelVisible": true,
+          "hasExpectedChild": true,
+          "expectedChildVisibleInSection": true
+        },
+        {
+          "app": "B",
+          "appLabelVisible": true,
+          "hasExpectedChild": true,
+          "expectedChildVisibleInSection": true
+        }
+      ],
+      "foundryCalls": "0",
+      "requestMatchesForm": true,
+      "hiddenFilterKeys": [],
+      "resultHmac": "790542083E95CEBE6A3F6E37E5470B0D433ACDE73FD2D7A8F42EDDD8305130F3",
+      "promptSha256": "FE5A6C9747C2B481E089B66EABA81FA93D6E4B7B4AF77C8A627CDA02A386D55E",
+      "equivalentPair": true
+    },
+    {
+      "caseId": "Q023-17",
+      "formulation": 1,
+      "result": "PASS",
+      "httpStatus": 200,
+      "expectedOperation": "COMPANY_ROLE",
+      "expectedDirection": "COMPANY_TO_ROLE_VIA_APPLICATIONS",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "filterMarkerFlags": {
+        "COMPANY": true
+      },
+      "allExplicitFiltersPresent": true,
+      "operationCorrect": true,
+      "directionValidatedByExpectedProjection": true,
+      "filtersPreserved": true,
+      "cardinalityExact": true,
+      "intent": "COMPANY_ROLE",
+      "expectedIntent": "COMPANY_ROLE",
+      "presentationKind": "results",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisibleInApiAndAngular": null,
+      "expectedTypePresent": true,
+      "forbiddenTextAbsent": null,
+      "syntheticTextChecks": {
+        "mentionsApplication": false,
+        "includesAppACode": true,
+        "includesAppBCode": true,
+        "includesRoleCode": true
+      },
+      "appGrouping": true,
+      "expectedGroupCount": 2,
+      "groupCount": 2,
+      "expectedExactSet": {
+        "expectedReferenceCount": 2,
+        "observedReferenceCount": 2,
+        "expectedEntityType": "ROLE",
+        "expectedTypeReferenceCount": 2,
+        "exactTypeCount": true,
+        "exactMemberSet": true,
+        "exactGroups": true,
+        "expectedGroupCount": 2,
+        "observedGroupCount": 2,
+        "groupingApps": true,
+        "userRefsEmailOnly": null,
+        "pass": true
+      },
+      "resultItemCount": 2,
+      "groupsContainAppA": true,
+      "groupsContainAppB": true,
+      "structuredReferenceCountObserved": 2,
+      "structuredEntityTypesObserved": [
+        "ROLE"
+      ],
+      "visibleAssistantMessage": true,
+      "answerMatchesDedicatedParagraph": null,
+      "answerHmac": "8FAE98D81E3DAD3A75C1BF1FFFE00DCA9790B9BF92ABE829FAFA3EC83CC9225D",
+      "groupsDomPairPass": true,
+      "perAppGroupFlags": [
+        {
+          "app": "A",
+          "appLabelVisible": true,
+          "hasExpectedChild": true,
+          "expectedChildVisibleInSection": true
+        },
+        {
+          "app": "B",
+          "appLabelVisible": true,
+          "hasExpectedChild": true,
+          "expectedChildVisibleInSection": true
+        }
+      ],
+      "foundryCalls": "0",
+      "requestMatchesForm": true,
+      "hiddenFilterKeys": [],
+      "resultHmac": "0862060BE23DDF3D2D6E5B0B1E3A2D4C3F64175D640F85C34A089D43A23C887F",
+      "promptSha256": "62D87BA1E28695886E39478D6147783508D85F4F08BDB18FFA913B693D593F09",
+      "equivalentPair": true
+    },
+    {
+      "caseId": "Q023-17",
+      "formulation": 2,
+      "result": "PASS",
+      "httpStatus": 200,
+      "expectedOperation": "COMPANY_ROLE",
+      "expectedDirection": "COMPANY_TO_ROLE_VIA_APPLICATIONS",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "filterMarkerFlags": {
+        "COMPANY": true
+      },
+      "allExplicitFiltersPresent": true,
+      "operationCorrect": true,
+      "directionValidatedByExpectedProjection": true,
+      "filtersPreserved": true,
+      "cardinalityExact": true,
+      "intent": "COMPANY_ROLE",
+      "expectedIntent": "COMPANY_ROLE",
+      "presentationKind": "results",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisibleInApiAndAngular": null,
+      "expectedTypePresent": true,
+      "forbiddenTextAbsent": null,
+      "syntheticTextChecks": {
+        "mentionsApplication": false,
+        "includesAppACode": true,
+        "includesAppBCode": true,
+        "includesRoleCode": true
+      },
+      "appGrouping": true,
+      "expectedGroupCount": 2,
+      "groupCount": 2,
+      "expectedExactSet": {
+        "expectedReferenceCount": 2,
+        "observedReferenceCount": 2,
+        "expectedEntityType": "ROLE",
+        "expectedTypeReferenceCount": 2,
+        "exactTypeCount": true,
+        "exactMemberSet": true,
+        "exactGroups": true,
+        "expectedGroupCount": 2,
+        "observedGroupCount": 2,
+        "groupingApps": true,
+        "userRefsEmailOnly": null,
+        "pass": true
+      },
+      "resultItemCount": 2,
+      "groupsContainAppA": true,
+      "groupsContainAppB": true,
+      "structuredReferenceCountObserved": 2,
+      "structuredEntityTypesObserved": [
+        "ROLE"
+      ],
+      "visibleAssistantMessage": true,
+      "answerMatchesDedicatedParagraph": null,
+      "answerHmac": "8FAE98D81E3DAD3A75C1BF1FFFE00DCA9790B9BF92ABE829FAFA3EC83CC9225D",
+      "groupsDomPairPass": true,
+      "perAppGroupFlags": [
+        {
+          "app": "A",
+          "appLabelVisible": true,
+          "hasExpectedChild": true,
+          "expectedChildVisibleInSection": true
+        },
+        {
+          "app": "B",
+          "appLabelVisible": true,
+          "hasExpectedChild": true,
+          "expectedChildVisibleInSection": true
+        }
+      ],
+      "foundryCalls": "0",
+      "requestMatchesForm": true,
+      "hiddenFilterKeys": [],
+      "resultHmac": "0862060BE23DDF3D2D6E5B0B1E3A2D4C3F64175D640F85C34A089D43A23C887F",
+      "promptSha256": "BEBCD0018AE1C182D40B7F26E8C90B722D747F82F735956169F9B397D6698768",
+      "equivalentPair": true
+    }
+  ],
+  "result": "PASS_Q023_T073_FOCAL",
+  "loginStatus": 200,
+  "authenticatedAngularChatReady": true,
+  "matrix": {
+    "casePairs": 30,
+    "angularSubmissions": 60,
+    "passed": 4,
+    "failed": 0
+  },
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAtUtc": "2026-12-06T07:29:12.439Z"
+}

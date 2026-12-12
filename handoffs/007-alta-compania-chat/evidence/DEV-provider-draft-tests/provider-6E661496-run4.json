@@ -1,0 +1,86 @@
+{
+  "Spec": "007",
+  "Tasks": [
+    "T005",
+    "T008",
+    "T023"
+  ],
+  "Producer": "Developer",
+  "Mode": "REAL_SQL_LOCALDB",
+  "RecordedAt": "2026-12-08T04:29:08.1822999+00:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_db6e1483d51746afb29842a19ebfb43e",
+  "DatabaseDropped": true,
+  "MigrationSha256": "6E6614965E293F4C6C643E898056637246E5B2A7645D135D669BCF7C936FD759",
+  "MigrationExecuted": true,
+  "FailedBatch": null,
+  "SetupError": null,
+  "Cases": [
+    {
+      "Id": "P001-MIGRATION-COMPILES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P002-MIGRATION-IDEMPOTENT",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P003-AUTHORITY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P004-BEGIN-REPLAY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P005-PARTIAL-AND-UTF16",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P006-DUPLICATE-CODE-AND-NAME-INACTIVE",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P007-REVISION-CANCEL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P008-VIEW-REPLACEMENT-AND-OLD-NONCE",
+      "Status": "FAIL",
+      "Error": "EXPECTED_SQL_REJECTION_51706"
+    },
+    {
+      "Id": "P009-COMMIT-REPLAY-NO-ASSIGNMENTS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P010-EXPIRATION-AND-REVOKED-AUTH",
+      "Status": "FAIL",
+      "Error": "EXPECTED_SQL_REJECTION_51706"
+    },
+    {
+      "Id": "P011-PRECOMMIT-FAILURE-ROLLBACK",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P012-CONCURRENT-SAME-OPERATION",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P013-HISTORY-PRUNE-COMMIT-RETRIEVAL",
+      "Status": "PASS",
+      "Error": null
+    }
+  ],
+  "Limitation": "SQL provider real with synthetic auth records and unchanged extracted official chat procedures; not HTTP/browser/DEV migration."
+}

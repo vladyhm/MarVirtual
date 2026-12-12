@@ -1,0 +1,50 @@
+{
+  "spec": "SPEC006",
+  "block": "Chat68",
+  "caseId": "04",
+  "dateLocal": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "baselineCandidate": "fix38",
+  "baselinePackageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+  "qaFail": {
+    "testId": "TEST-006-127",
+    "evidenceSha256": "87426EFAACC93CA79ED4B7BC4853E9860B89A75252E9A221A3A1716B4D42A6ED",
+    "observed": "Continuous bare-name follow-up returned generic clarification; no expiry message; the answer did not evidence REVANNCHA or narrow to the synthetic user.",
+    "case03": "Historical PASS unchanged."
+  },
+  "rootCause": {
+    "confirmedFromCode": true,
+    "followupResolver": "TryFollowUp returned null for APPLICATION_USER/RIGHT_TO_LEFT named-user context because it only accepted arbitrary bare terms for ListEntityOnly contexts.",
+    "fallback": "The controller therefore invoked Foundry classification, which produced a generic clarification instead of a deterministic contextual follow-up.",
+    "selectionReference": "The selected USER clipboard reference is not included in RagChatRequest; Angular sends only question and conversationId. This is an approved writing shortcut, not an implicit filter/request value.",
+    "savedContext": "Conversation context stores the structured relation, subject, direction and any explicit application filter. The follow-up must preserve those saved fields."
+  },
+  "change": {
+    "summary": "Allow a bare name token to refine an active APPLICATION_USER RIGHT_TO_LEFT context; retain relation, direction, subject tokens and all stored filters. No app or surname is hardcoded. Missing or expired context is not reused; email identifiers are not altered.",
+    "files": [
+      "D:/Proyectos/API_dev/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs"
+    ],
+    "controllerSha256": "8B152F9C56407C468F4B0D7E3EC8A4AACC247DD725B7FAD0FC8EFA4EC0EDC45F",
+    "regressionFileSha256": "52BAFC5D2A86E267866226CCAB33AD950693F28E92FF8DE8AC0296BE1D6B1602"
+  },
+  "verification": {
+    "build": "PASS; 0 errors; existing package/nullability warnings remain.",
+    "focusedRegression": "PASS 1/1",
+    "followupRegressionSet": "PASS 7/7",
+    "activeMacSource": "Traer snapshot captured before source edit; API controller baseline SHA A5BC1C3E4DF50F4D17BEE97FFC463F1E81753E462F577454B898D94AEF297F27 matched the prior local source; Utilerias and Hineba.AlphaInventory matched active snapshot inventories exactly.",
+    "git": "NO_DISPONIBLE (D:/Proyectos/API_dev is not a Git repository)."
+  },
+  "deployment": {
+    "target": "Mantarraya DEV only",
+    "packageSha256": "06D3ACE2049C84678A522B94B78DFE59714C013FAFE251F653B912F741291D5E",
+    "imageTag": "mantarraya-dev:rel-06d3ace2049c84678a522b94b78dfe59714c013fafe251f653b912f741291d5e",
+    "manifestDigest": "sha256:89eebcf128530109d5c0d4c858b35eab249d52432a85f362536b2ab96680cf5d",
+    "prepare": "PASS; image built without replacing active API.",
+    "send": "PASS per runbook output; exact package SHA reverified before Enviar.",
+    "state": "Swagger responded on Mantarraya DEV after deployment.",
+    "functionalApiSmoke": "NOT_RUN by Developer; no authenticated API response/Foundry count captured. Independent Angular QA is pending.",
+    "rollback": "Previous fix38 image retained by runbook; if focal retest fails, restore the previous DEV image using the authorized runbook rollback procedure."
+  },
+  "scope": "No SQL/SP, data, fixture, permissions, UI, Foundry, pin, infrastructure or production changes."
+}

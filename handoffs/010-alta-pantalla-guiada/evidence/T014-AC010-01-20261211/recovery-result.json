@@ -1,0 +1,12 @@
+{
+  "case": "T014 exact-open recovery",
+  "phase": "PREFLIGHT_PREVIOUSLY_PASS",
+  "query": "COMPLETE",
+  "cancel": "NOT_RUN",
+  "postcheck": "NOT_RUN",
+  "applicationActiveCount": "1",
+  "candidateCount": "0",
+  "screenCount": "0",
+  "roleScreenCount": "0",
+  "outcome": "STOPPED_GUARD_MISMATCH"
+}

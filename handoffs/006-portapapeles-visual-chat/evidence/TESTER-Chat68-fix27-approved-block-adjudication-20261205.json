@@ -1,0 +1,56 @@
+{
+  "reportId": "TEST-006-081",
+  "recordedAt": "2026-12-05T22:22:00-06:00",
+  "candidate": {
+    "label": "fix27",
+    "packageSha256": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+    "tag": "mantarraya-dev:rel-b2d985ec5958decef68a2e2709146f5424ba83eb515fed58ab12da3084191d6d",
+    "runtimeDigestIndependentlyObservable": false
+  },
+  "preflight": {
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200,
+    "browser": "Edge headless isolated temporary profile",
+    "profileCleaned": true,
+    "dataMutation": false
+  },
+  "cases": [
+    {"id":"03","status":"PARTIAL","http":200,"foundryCalls":0,"userReferenceCount":1,"expectedIdentityMatchedInMemory":true,"uiSelectableReferenceFound":false,"emailOnlyInsertionVerified":false,"noSendOnClick":true,"note":"UI reference locator did not find a selectable USER control; no raw body or email literal persisted."},
+    {"id":"11","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"ROLE_USER","expectedRoleCount":5,"groups":1},
+    {"id":"12","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"ROLE_USER","expectedRoleCount":1,"groups":1,"applicationFilter":"ELFARO"},
+    {"id":"13","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"ROLE_USER","expectedRoleCount":1,"groups":1,"applicationFilter":"ELFARO"},
+    {"id":"14","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"ROLE_USER","expectedRoleCount":1,"groups":1,"applicationFilter":"REVANNCHA"},
+    {"id":"15","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"ROLE_USER","expectedRoleCount":1,"groups":1,"applicationFilter":"TURNNO"},
+    {"id":"36-38","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"ROLE_USER","expectedRoleCountPerCase":5,"cases":3},
+    {"id":"40","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"COMPANY_APPLICATION","expectedItemCount":2,"selectionNoSend":true},
+    {"id":"41","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"APPLICATION_COMPANY","expectedItemCount":2},
+    {"id":"42","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"APPLICATION_SCREEN","expectedItemCount":4,"expectedSetExact":true},
+    {"id":"43","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"APPLICATION_SCREEN","expectedItemCount":1,"selectionNoSend":true},
+    {"id":"44","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"SCREEN_ROLE","expectedItemCount":1,"selectionNoSend":true},
+    {"id":"46","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"SCREEN_ROLE","expectedItemCount":1,"selectionNoSend":true},
+    {"id":"47","status":"PASS_FOCAL","http":200,"foundryCalls":0,"intent":"SCREEN_ROLE","expectedItemCount":1},
+    {"id":"55","status":"PASS_FOCAL_Q011","http":200,"foundryCalls":0,"userReferenceCount":2,"distinctOpaqueIds":true,"cardsEmailOnly":true,"insertionsEmailOnly":true,"clicksNoSend":true,"scope":"homonym clarification/selection only; no follow-up query"},
+    {"id":"63-64","status":"PASS_FOCAL","http":200,"foundryCalls":0,"cases":2,"expectedRoleCountPerCase":0,"emailOnly":true,"clicksNoSend":true}
+  ],
+  "t073": {
+    "status": "PREPARED_BLOCKED",
+    "matrixSize": 60,
+    "executed": false,
+    "gate": "Development must provide complete T072 PASS smoke on this exact fix27 candidate and current DB/SP before Angular 30-directions-by-2-formulations suite starts."
+  },
+  "excludedOrBlocked": [
+    {"cases":"39,45,50,56","status":"BLOCKED","owner":"Coordinator/Development","requirement":"approved synthetic expected-set and setup per CURRENT_TASK; do not query until supplied"},
+    {"cases":"51,52","status":"BLOCKED","owner":"Development","requirement":"51 needs logs/cause and corrected candidate; 52 needs a selectable synthetic DEVICE emitted by 51"},
+    {"cases":"22","status":"BLOCKED","owner":"Coordinator","requirement":"approved expected/result oracle and prerequisites"},
+    {"cases":"other cases without explicit synthetic oracle/setup","status":"NOT_RUN","owner":"Coordinator/Development","requirement":"publish exact expected relation, direction, filters and fixture markers before tester execution"}
+  ],
+  "limitations": [
+    "Angular did not expose a runtime image digest; fix27 attribution is from the Development handoff plus locally verified package hash.",
+    "These are focal case results only; no global Chat68 or SPEC006 QA pass is inferred.",
+    "No SQL, DML, Load, Reset, Verify, fixture changes, credentials, tokens, raw response body or email literal were persisted."
+  ],
+  "qaPassed": false,
+  "readyToClose": false
+}

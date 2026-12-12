@@ -1,0 +1,16 @@
+T023 · aplicación SQL DEV y verificación inmediata
+Fecha: 2026-12-09 · America/Mexico_City
+
+Preflight: PASS; base MarVirtualDb_Dev; principal marvirtual_dev; ALTER=1; VIEW DEFINITION=1.
+Apply único: PASS; sqlcmd exit 0; script UTF-16LE BOM con guards de destino y SHA preaplicación.
+Definición activa leída inmediatamente:
+  RAW_HASH=DDDD265F1BE6058D813FE1877D9BD8B8B7ADEAC8DB24FDDCBA95EDE05945F395
+  NORMALIZED_HASH=0B589937A5147A3699B8CEC737CCA59DF4B126AD5DE79F7B074B72E9E345B1FA
+  MICROCOPY_EXACT=1
+  CAPTURE_DUPLICATE_CHECK_ABSENT=1
+  UPDATE_DUPLICATE_CHECKS_ABSENT=1
+  CONFIRM_UNIQUENESS_AND_VALUES_PRESERVED=1
+
+El RAW_HASH coincide exactamente con el SHA esperado de la candidata y con el guard de rollback. El wrapper de verificación terminó con POST_VERIFY_EXPECTATION_MISMATCH porque comparó por error el hash normalizado contra el hash RAW esperado; no representa discrepancia de la definición aplicada. No se ejecutó otra consulta después de esa lectura.
+
+Sin smoke, QA funcional, SQL de negocio, alta de compañía ni vínculo. La variable de proceso SQLCMDPASSWORD y los valores leídos en memoria se limpiaron en finally.

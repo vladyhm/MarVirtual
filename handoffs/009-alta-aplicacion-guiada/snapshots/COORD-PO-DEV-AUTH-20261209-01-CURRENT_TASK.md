@@ -1,0 +1,76 @@
+# HMS — SPEC 009 Alta guiada de Aplicaciones en Faro
+
+**Fecha/zona:** 2026-12-09 · America/Mexico_City  
+**Estado:** `DRAFT`; Clarify, Plan, Tasks y matriz L3 completos; Analyze revalidado sin hallazgos; paquete pendiente de aprobación PO y no aprobado para implementación.  
+**Nivel:** L3 por modificar el catálogo persistente de Aplicaciones usado en autenticación/autorización y el ciclo de vida de conversaciones.  
+**Origen:** instrucción del Product Owner en este chat.  
+**Destino propuesto en Plan:** `MarVirtualWeb/`, API compartida `D:\Proyectos\API_dev\Mantarraya.Auth.Api` y SQL Server mediante SP; ningún cambio externo se ha ejecutado ni queda autorizado hasta aprobación del paquete.  
+**Ruta del proyecto:** `D:\Proyectos\MarVirtualPlatform`.  
+**Selector Spec-Kit:** `.specify/feature.json` → `specs/009-alta-aplicacion-guiada`.
+
+## Paquete
+
+- [SPEC](../../specs/009-alta-aplicacion-guiada/spec.md)
+- [Clarify](../../specs/009-alta-aplicacion-guiada/clarify.md)
+- [Checklist de requisitos](../../specs/009-alta-aplicacion-guiada/checklists/requirements.md)
+- [Plan](../../specs/009-alta-aplicacion-guiada/plan.md)
+- [Research](../../specs/009-alta-aplicacion-guiada/research.md)
+- [Modelo de datos](../../specs/009-alta-aplicacion-guiada/data-model.md)
+- [Contratos](../../specs/009-alta-aplicacion-guiada/contracts/)
+- [Tasks](../../specs/009-alta-aplicacion-guiada/tasks.md)
+- [Matriz de pruebas](../../specs/009-alta-aplicacion-guiada/tests/test-plan.md)
+
+## Alcance propuesto
+
+Alta guiada de una Aplicación solicitando Nombre y Código en pasos; conversación de preguntas/respuestas en el chat y línea de vida/avance en el panel lateral; resumen, Guardar, Cancelar y recuperación de errores. Incluye la corrección acotada para que el alta de Compañías comparta la regla de borrar la conversación temporal creada por «+» cuando se cancela sin selección previa. No asume que las reglas de datos de Compañías apliquen a Aplicaciones.
+
+## Estado, decisiones y hallazgos
+
+- Las cuatro historias de usuario están documentadas en estado DRAFT.
+- Clasificación L3 confirmada para planificación por persistencia, autorización e integridad de conversaciones.
+- Resuelto Q1: reutilizar el permiso vigente de CHAT; toda persona con ese acceso puede realizar las acciones del chat, incluido el alta. El servidor valida el permiso.
+- Resuelto Q2: usar las reglas/defaults reales de `security.Applications`; DDL confirma Name requerido `nvarchar(100)`, Code requerido `nvarchar(50)` único, `IsActive=1` y defaults para Id/CreatedAt; Name no tiene unicidad documentada.
+- Resuelto Q3: al cancelar en conversación creada por «+» sin selección previa, eliminar esa conversación y el comando inicial, y restaurar los historiales/selección anteriores.
+- Resuelto Q4: aplicar la misma eliminación temporal al flujo de Compañías; no se cambian otros comportamientos de Compañías.
+- Resuelto Q5: no consultar duplicados durante captura; en Guardar comprobar Code único de forma atómica y preservar propuesta con `409` corregible. Name no tiene unicidad documentada.
+- Investigación Plan: el DDL confirma Code `nvarchar(50)` único, Name `nvarchar(100)` requerido, `IsActive=1`, defaults de Id/CreatedAt; la API no contiene operación de alta de Aplicaciones ni de borrado temporal de conversaciones.
+- El Plan propone contrato versionado y persistencia API/SP; el borrado temporal verifica autorización CHAT, propiedad, aplicación, flujo y marca de servidor, y elimina únicamente la conversación temporal.
+- Q4: se aplicará la misma regla de cancelación a Compañías, solo cuando «+» haya creado conversación nueva por ausencia de selección.
+- El Plan define propuestas de contrato/API/SP; este borrador no autoriza esos cambios.
+- La interfaz conserva preguntas/respuestas en el chat; el panel lateral muestra el progreso sin duplicar esos mensajes.
+
+### Registro de aclaraciones
+
+- 2026-12-09 · Q1: permiso CHAT existente para todas las acciones del chat, incluido el alta.
+- 2026-12-09 · Q2: utilizar reglas/defaults reales de Aplicaciones; límites y defaults confirmados contra DDL y documentados en SPEC/Plan/modelo.
+- Snapshot previo a Q2: `snapshots/COORD-CLARIFY-Q2-20261209-01/CURRENT_TASK.md`.
+- 2026-12-09 · Q3: cancelar elimina la conversación y el comando inicial creados solo para iniciar este alta, y restaura el estado previo.
+- Snapshot previo a Q3: `snapshots/COORD-CLARIFY-Q3-20261209-01/CURRENT_TASK.md`.
+- Snapshot previo a Q4: `snapshots/COORD-CLARIFY-Q4-PARITY-20261209-01/CURRENT_TASK.md`.
+- Snapshot previo a Plan/Tasks: `snapshots/COORD-PLAN-TASKS-ANALYZE-20261209-01-CURRENT_TASK.md`.
+- Snapshot previo a la actualización de reanálisis: `snapshots/COORD-ANALYZE-REVALIDATION-20261209-01-CURRENT_TASK.md`.
+- Snapshot previo a registrar timing de duplicidad: `snapshots/COORD-PO-APP-DUPLICATE-TIMING-20261209-01-CURRENT_TASK.md`.
+
+### Registro de alcance PO — paridad Compañías/Aplicaciones
+
+- 2026-12-09: al cancelar después de «+» con cero conversación seleccionada, eliminar solo la conversación temporal creada para el alta y sus mensajes, incluido el comando inicial; restaurar historiales y selección previos. Aplica a ambos flujos; ningún otro comportamiento de Compañías cambia.
+
+## Decisión PO — contrato reusable de ciclo de vida guiado
+
+2026-12-09 · America/Mexico_City. El PO autorizó consolidar Cancelar en una operación pública y hacer reutilizable el contrato para flujos guiados. El contrato define `open` idempotente para el «+» sin selección y `cancel` compartido, que despacha el handler registrado, descarta la propuesta y elimina solo conversaciones temporales verificadas. En SPEC009 quedan registrados Application y Company; otras entidades requieren registro y aprobación en su propio SDD. El comando manual conserva el comportamiento normal del chat. Evidencia documental: `specs/009-alta-aplicacion-guiada/contracts/temporary-guided-conversation-v1.md`, FR-016, T006/T023 y AC-009-22/23.
+
+## Analyze — revalidación documental
+
+2026-12-09 · America/Mexico_City. `check-prerequisites.ps1 -Json -RequireSpec -RequireTasks -IncludeTasks` seleccionó `specs/009-alta-aplicacion-guiada`; no hay `.specify/extensions.yml`. Revisión solo lectura de SPEC/Plan/Tasks/Constitution y matriz: 20 requisitos (16 FR + 4 SC), 30 tareas, 23 casos únicos; cobertura 100%; cero hallazgos críticos, inconsistencias o tareas sin mapear. No se ejecutaron pruebas, preflight SQL, migraciones ni implementación. La rama observada es `main`, HEAD `469a8b1`; el workspace ya tenía cambios previos no relacionados.
+
+## Decisión PO — timing de duplicidad en Aplicaciones
+
+2026-12-09 · America/Mexico_City. A solicitud del PO, se registró el patrón de confirmación tardía incorporado al flujo de Compañías, adaptado al esquema de Aplicaciones: durante captura validar formato/longitud, conservar la propuesta y no consultar duplicados; al Guardar, resolver Code único de manera atómica en la operación final. Un conflicto responde `409` asociado a Code, no inserta y conserva el borrador para corregir/reintentar; Name no se considera único porque el DDL no declara esa restricción. Referencias: SPEC Q5/FR-017/US1 AC6, contrato Application v1, T008/T015, AC-009-06/24.
+
+## Analyze — revalidación del timing de duplicidad
+
+2026-12-09 · America/Mexico_City. Reejecutado sobre selector 009 con prerequisites completos. Cobertura: 21 requisitos (17 FR + 4 SC), 30 tareas y 24 casos únicos; 100% de requisitos con tarea; cero hallazgos críticos, inconsistencias o tareas sin mapear. El conteo Q1–Q4 que se conservaba en checklist/Clarify se corrigió a Q1–Q5 antes del cierre del análisis. Solo validación documental; sin pruebas, preflight SQL, migraciones ni implementación.
+
+## Siguiente acción
+
+Product Owner: revisar y aprobar expresamente el paquete SPEC/Plan/Tasks para habilitar B0/Development dentro de su alcance y destinos. Tester no se despacha hasta la puerta L3 `READY_FOR_QA` con candidata, smoke, fixtures y acuse independiente. No asignar implementación antes de esa aprobación.

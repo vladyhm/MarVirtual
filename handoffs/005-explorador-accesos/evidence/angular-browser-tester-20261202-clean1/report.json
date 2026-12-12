@@ -1,0 +1,474 @@
+{
+  "spec": "005",
+  "runAt": "2026-12-02 17:06:13 -06:00",
+  "role": "Tester",
+  "browser": "Chrome/158.0.8127.38",
+  "url": "http://127.0.0.1:51316/administracion-accesos",
+  "profile": "temporal, aislado, eliminado al terminar",
+  "visualOnly": false,
+  "buildCommand": "npm run build -- --configuration spec005-harness",
+  "runnerCommand": "pwsh -NoProfile -File specs/005-explorador-accesos/tests/Run-Spec005AngularBrowserTests.ps1",
+  "assetsSha256": {
+    "main.js": "ABBFE2A4BA1BEFC49F6FEADC7E51B6B6FF72043592E663BFD02F34CBDB22084C",
+    "styles.css": "C5F62BFA26EE6117CE4A4E58CAF80254A1635491B8A7F5F37AF722C5C93667CB",
+    "index.html": "F9040A98B5F5F76DA0286930F9210F47F82F37E3B149842479E82BE5AEF142B8"
+  },
+  "cases": [
+    {
+      "case": "T005-33",
+      "question": "Dame la descripción del ROL User en EL FARO",
+      "result": "PASS",
+      "expectedFragments": [
+        "Descripción del rol User en ELFARO",
+        "ELFARO",
+        "User — Descripción sintética del rol público."
+      ],
+      "missingFragments": [],
+      "unexpectedFragments": [],
+      "observed": "Descripción del rol User en ELFARO\nELFARO\n• User — Descripción sintética del rol público.",
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-clean1\\T005-33.png",
+      "screenshotSha256": "8C19D43C1E0D42061B5D8319222CD336E43F956790F2FF7F1ABFDF4C66D4EB3B"
+    },
+    {
+      "case": "T005-32",
+      "question": "Dame la descripción del ROL User",
+      "result": "PASS",
+      "expectedFragments": [
+        "Descripción del rol User",
+        "SPEC005PQA_APP_A",
+        "User — Descripción sintética del rol público."
+      ],
+      "missingFragments": [],
+      "unexpectedFragments": [],
+      "observed": "Descripción del rol User\nSPEC005PQA_APP_A\n• User — Descripción sintética del rol público.",
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-clean1\\T005-32.png",
+      "screenshotSha256": "61BAD7170C687FF2CD5CD5DB5D8FE3AF21E3243A7720CED7BC69B133B5B8403C"
+    },
+    {
+      "case": "T028-desktop",
+      "result": "CAPTURED",
+      "observed": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "clientWidth": 1425,
+          "scrollWidth": 1425
+        },
+        "diagram": {
+          "clientWidth": 1251,
+          "scrollWidth": 1251
+        },
+        "title": {
+          "selector": ".section-title",
+          "color": "rgb(75, 85, 99)",
+          "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "relation": {
+          "selector": ".relation-chip",
+          "color": "rgb(30, 64, 175)",
+          "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "entityTitle": {
+          "selector": ".entity-copy h3",
+          "color": "rgb(26, 27, 34)",
+          "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "600",
+          "lineHeight": "22px"
+        },
+        "entityDetail": {
+          "selector": ".entity-copy p",
+          "color": "rgb(75, 85, 99)",
+          "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "instrumentSansLoaded": false,
+        "wixMadeforLoaded": false,
+        "fontFaces": [
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "tabler-icons",
+            "status": "loaded"
+          }
+        ],
+        "fontResources": [
+          "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+          "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Wix+Madefor+Display:wght@500;600;700&display=swap",
+          "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2"
+        ]
+      },
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-clean1\\T028-desktop.png",
+      "screenshotSha256": "82834E0A20A63D9AC7791C31F8D80E71F5A6F5CA97664901C0ADD707D2E67C2C"
+    },
+    {
+      "case": "T028-narrow",
+      "result": "CAPTURED",
+      "observed": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 375,
+          "scrollWidth": 375
+        },
+        "diagram": {
+          "clientWidth": 317,
+          "scrollWidth": 920
+        },
+        "title": {
+          "selector": ".section-title",
+          "color": "rgb(75, 85, 99)",
+          "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "relation": {
+          "selector": ".relation-chip",
+          "color": "rgb(30, 64, 175)",
+          "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "entityTitle": {
+          "selector": ".entity-copy h3",
+          "color": "rgb(26, 27, 34)",
+          "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "600",
+          "lineHeight": "22px"
+        },
+        "entityDetail": {
+          "selector": ".entity-copy p",
+          "color": "rgb(75, 85, 99)",
+          "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "instrumentSansLoaded": false,
+        "wixMadeforLoaded": false,
+        "fontFaces": [
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Instrument Sans",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "Wix Madefor Display",
+            "status": "unloaded"
+          },
+          {
+            "family": "tabler-icons",
+            "status": "loaded"
+          }
+        ],
+        "fontResources": [
+          "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+          "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Wix+Madefor+Display:wght@500;600;700&display=swap",
+          "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2"
+        ]
+      },
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-clean1\\T028-narrow.png",
+      "screenshotSha256": "7B25D2E92AA16E82E7569A64E8C568A2CFC8B060E8E1077088878B8250E26F36"
+    },
+    {
+      "case": "T028-narrow-end",
+      "result": "PASS",
+      "observed": {
+        "scrollLeft": 603,
+        "clientWidth": 317,
+        "scrollWidth": 920,
+        "entityNames": [
+          "Compañías",
+          "Aplicaciones",
+          "Pantallas",
+          "Roles",
+          "Usuarios",
+          "Dispositivos"
+        ],
+        "lastEntityVisible": true
+      },
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\angular-browser-tester-20261202-clean1\\T028-narrow-end.png",
+      "screenshotSha256": "B4299FF4EE6634D2137EC1DA72AB6F0FA99632E3187B019C4F7635FEEE1B2BB4"
+    }
+  ]
+}

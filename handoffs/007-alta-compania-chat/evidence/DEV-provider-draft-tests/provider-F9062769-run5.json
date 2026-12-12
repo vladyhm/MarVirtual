@@ -1,0 +1,101 @@
+{
+  "Spec": "007",
+  "Tasks": [
+    "T005",
+    "T008",
+    "T023"
+  ],
+  "Producer": "Developer",
+  "Mode": "REAL_SQL_LOCALDB",
+  "RecordedAt": "2026-12-07T22:30:32.403662-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_5becd63f09c942238a148312e9141b49",
+  "DatabaseDropped": true,
+  "MigrationSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "MigrationExecuted": true,
+  "FailedBatch": null,
+  "SetupError": null,
+  "Cases": [
+    {
+      "Id": "P001-MIGRATION-COMPILES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P002-MIGRATION-IDEMPOTENT",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P003-AUTHORITY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P004-BEGIN-REPLAY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P005-PARTIAL-AND-UTF16",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P006-DUPLICATE-CODE-AND-NAME-INACTIVE",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P007-REVISION-CANCEL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P008-VIEW-REPLACEMENT-AND-OLD-NONCE",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P009-COMMIT-REPLAY-NO-ASSIGNMENTS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P010-EXPIRATION-AND-REVOKED-AUTH",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P011-PRECOMMIT-FAILURE-ROLLBACK",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P012-CONCURRENT-SAME-OPERATION",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P013-HISTORY-PRUNE-COMMIT-RETRIEVAL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P014-POSTCOMMIT-RESPONSE-SUPPRESSED",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P015-CONCURRENT-DISTINCT-OPERATIONS-UNIQUE-FIELDS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P016-FIXTURE-FINAL-SCHEMA-COMPATIBILITY",
+      "Status": "PASS",
+      "Error": null
+    }
+  ],
+  "Limitation": "SQL provider real with synthetic auth records and unchanged extracted official chat procedures; not HTTP/browser/DEV migration."
+}

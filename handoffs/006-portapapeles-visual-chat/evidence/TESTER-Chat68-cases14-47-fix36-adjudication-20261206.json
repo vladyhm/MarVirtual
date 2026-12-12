@@ -1,0 +1,65 @@
+{
+  "testId": "TEST-006-111",
+  "recordedAtLocal": "2026-12-06T12:01:41.7988894-06:00",
+  "timeZone": "America/Mexico_City",
+  "candidate": {
+    "packageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "manifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+    "browserUrl": "http://localhost:4200/administracion-accesos",
+    "apiRoute": "/api/RAG-MarVirtual/chat"
+  },
+  "preflight": {
+    "packageShaMatchedExpected": true,
+    "apiProxyResponseObserved": 200,
+    "syntheticQueriesOnly": true,
+    "qaAuthorizationForExistingChromeFaroTab": "PO-approved for this focal QA",
+    "noSqlOrFixtureOperations": true
+  },
+  "cases": [
+    {
+      "case": 14,
+      "result": "PASS_FOCAL",
+      "operation": "ROLE_USER",
+      "filterApplicationPreserved": true,
+      "syntheticUserFilterPreserved": true,
+      "f1": {
+        "form": "imperative",
+        "status": 200,
+        "foundryAgentCalls": 0,
+        "roleReferenceCount": 1,
+        "userReferenceCount": 1,
+        "expectedRoleSetMatched": true,
+        "answerSetEquivalentToF2": true,
+        "instrumentedRunCount": 1,
+        "priorVisualOnlyRunAlsoObserved": true
+      },
+      "f2": {
+        "form": "interrogative",
+        "status": 200,
+        "foundryAgentCalls": 0,
+        "roleReferenceCount": 1,
+        "userReferenceCount": 1,
+        "expectedRoleSetMatched": true,
+        "answerSetEquivalentToF1": true,
+        "runCount": 1
+      },
+      "noRawQueryEmailsOrRecordIdsPersisted": true
+    },
+    {
+      "case": 47,
+      "result": "PASS_FOCAL",
+      "status": 200,
+      "intent": "SCREEN_ROLE",
+      "roleReferenceCount": 1,
+      "screenReferenceCount": 1,
+      "roleReferenceInSelectableContentGroupHeading": true,
+      "screenReferenceInSelectableContentGroupItems": true,
+      "roleAndScreenIdsDistinctAndOpaque": true,
+      "angularDisplaysBothSelectableReferences": true,
+      "foundryAgentCalls": 0,
+      "noRawResponseOrEntityIdsPersisted": true
+    }
+  ],
+  "qaGlobalPassed": false,
+  "readyToClose": false
+}

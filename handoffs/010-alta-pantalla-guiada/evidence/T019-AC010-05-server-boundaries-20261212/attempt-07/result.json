@@ -1,0 +1,206 @@
+{
+  "case": "T019 / AC-010-05 — límites server-side Code/Route/Title/SortOrder — límites restantes",
+  "observedAt": "2026-12-12T03:31:16.262Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "code80Length": 80,
+    "code80Sha256": "b8ec09eace0451025f53b38fa68a1fe33e78c91109bfc1e35b9ce3208c71849d",
+    "route200Length": 200,
+    "route200Sha256": "df2644b4e32d1b3b28a8a049d3850e3133e09463cd417d7ea62544af590b6047",
+    "route201Length": 201,
+    "route201Sha256": "83feef2e7274457710a5b9a66da1771d8333a859765d50c3550cec7de859ab74",
+    "title120Length": 120,
+    "title120Sha256": "293ea4b9ad269b239131e583ce15b65ec3e64d7884070c9f7480a527e109a274",
+    "title121Length": 121,
+    "title121Sha256": "5c485cbd8cde6c4efbaf1d793ef6dc2a02b5293cb6ba61b8d7a6a6dc635b6239",
+    "sortOrder": 42
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "fixtureScreenCount": 0,
+    "fixtureOperationCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "CALLBACK_FINALLY_CANCEL_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture-code-valid",
+      "status": 200
+    },
+    {
+      "action": "capture-route-invalid",
+      "status": 400
+    },
+    {
+      "action": "status-after-validation",
+      "status": 200
+    },
+    {
+      "action": "capture-route-valid",
+      "status": 400
+    },
+    {
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "httpEvents": [
+    {
+      "event": "request",
+      "action": "open"
+    },
+    {
+      "event": "response",
+      "action": "open",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "application-search"
+    },
+    {
+      "event": "response",
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 400
+    },
+    {
+      "event": "request",
+      "action": "status"
+    },
+    {
+      "event": "response",
+      "action": "status",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 400
+    },
+    {
+      "event": "request",
+      "action": "cancel"
+    },
+    {
+      "event": "response",
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "failureStage": "CAPTURE_ROUTE_VALID",
+  "failureClass": "UNCLASSIFIED_ERROR",
+  "validation": [
+    {
+      "field": "ROUTE",
+      "httpStatus": 400,
+      "callState": "REJECTED",
+      "error": {
+        "code": "FIELD_TOO_LONG",
+        "field": "route",
+        "message": "La ruta no puede exceder 200 caracteres.",
+        "snapshot": null
+      },
+      "messageActionable": true,
+      "statusAfterError": {
+        "status": "PENDING",
+        "revision": 3,
+        "currentStep": "ROUTE"
+      },
+      "stepPreserved": true,
+      "priorValuesPreserved": true,
+      "expectedLength": 200
+    }
+  ],
+  "accepted": [
+    {
+      "field": "CODE",
+      "httpStatus": 200,
+      "revision": 3,
+      "currentStep": "ROUTE",
+      "codeLength": 80,
+      "codeMatches": true,
+      "routeLength": null,
+      "routeMatches": false,
+      "titleLength": null,
+      "titleMatches": false,
+      "sortOrder": null,
+      "stateMatchesExpectation": true
+    }
+  ],
+  "cancel": {
+    "httpStatus": 200,
+    "callState": "RESOLVED",
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|1|1|0|0|0|0",
+  "outcome": "PARTIAL",
+  "helperSha256": "1662da95732d49959921ae2bc663c7ee45bf989d2ec995ae382f9f4d2da67d8b",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "browser": "159.0.8154.6",
+  "ids": {
+    "creationRequestId": "d6741943-…-4c87794cf099",
+    "operationId": "12064277-…-cf5fa22177d5",
+    "conversationId": "e839b044-…-e18632acb837",
+    "viewId": "49e07f5e-…-aabb852fa699"
+  },
+  "postcheckPass": true,
+  "failure": "VALID_ROUTE_NOT_ACCEPTED"
+}

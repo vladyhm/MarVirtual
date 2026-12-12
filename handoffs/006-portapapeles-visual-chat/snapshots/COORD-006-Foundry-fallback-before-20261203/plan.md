@@ -1,0 +1,239 @@
+# Plan — SPEC 006 Portapapeles visual del chat
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. **Nivel:** L3.  
+**Estado:** `IN_DEVELOPMENT`; Plan aprobado por PO-006-DEV-001 y alcance T026 autorizado por PO-006-DEV-002; los gates de bloque/caso siguen vigentes.  
+**Delta T035:** API anterior desplegada; aclaración Q-009 requiere corrección aditiva. Todo nuevo `Enviar` requiere autorización del SHA exacto.  
+**Rama:** `main`, sin cambio. **Entrada:** [SPEC](spec.md), Q-001..Q-009 aprobadas/registradas.
+
+## Resumen
+
+Añadir selección explícita desde resultados estructurados y un atajo temporal
+por cada una de las seis entidades. Insertar su texto en el composer preservando
+el borrador, sin envío ni llamadas. Conservar historial, mensajes, contexto,
+login y permisos vigentes; sólo se limpian las selecciones al finalizar la
+apertura del chat. Q-003 fija el Badge plano nativo `badge bg-secondary` de
+plantilla Angular, no Primary ni valores forzados de Figma. El [mapa visual](visual-map.md)
+identifica los recursos y preparación faltante.
+
+### Delta de alcance de roles — Q-006..Q-009
+
+La corrección solicitada añade tres comportamientos sin rediseño: (1) las
+respuestas ROLE no emiten el rótulo genérico `Estado de los resultados` ni
+atributos vacíos; (2) la referencia estructurada del rol usa
+`ROL-APLICACION` como `displayLabel`/`insertionText`, calculado desde los campos
+de rol y aplicación (por ejemplo, `ADMIN-TURNNO`), mientras el texto legible de
+la respuesta conserva su presentación actual; (3) consultas ROLE_USER pasan
+el filtro de aplicación aun con la forma “en REVANNCHA”; (4) el encabezado USER
+de ROLE_USER/RIGHT_TO_LEFT es informativo/no seleccionable, dejando sólo ROLE
+como selección en ese resultado. Otras referencias USER conservan su
+selección. Angular conserva el Badge y mecanismo de selección existentes; el
+API no persiste selección ni modifica permisos/SP. Q-009 mantiene los destinos
+aprobados: `MarVirtualWeb/` y API oficial
+`D:\Proyectos\API_dev`; cualquier nuevo `Enviar` requiere autorización del
+paquete exacto a DEV.
+
+## Contexto técnico
+
+| Área | Decisión |
+|---|---|
+| Cliente | Angular 22 standalone, TypeScript estricto, Signals/FormsModule/HttpClient existentes; `MarVirtualWeb/`. Sin nueva biblioteca ni framework. |
+| API | .NET 8, Mantarraya compartida en `../API_dev/Mantarraya.Auth.Api`; proyección aditiva de RAG-MarVirtual. No API paralela. |
+| Contrato | `presentation.selectionVersion/selectableContent` opcionales y strings compatibles. Request/endpoints actuales sin campos de selección. |
+| Identidad | UUID opaco de resultado por identidad interna/ámbito de respuesta; seis tipos allowlisted desde la proyección de servidor. Nunca inferir texto o publicar PK de dispositivo. |
+| Estado | Seis referencias en instancia de página; no singleton raíz ni storage. El historial puede conservar metadata del resultado, jamás selección. |
+| Datos | SP existentes ya proyectan identidades. Sin migraciones, tablas ni consultas SQL nuevas; no se ejecuta SQL en este diseño. |
+| Diseño | Badge plano nativo `badge bg-secondary` por Q-003; GAP-VIS-001 resuelta. Fuentes/layout existentes; GAP-FONT-001 y capturas/computed se preparan antes del bloque dependiente. |
+| Pruebas | API contract/regresiones aisladas y Angular real en Chromium con perfil temporal, fixtures sintéticos, reset y contadores. Vitest/TestBed complementan, no reemplazan navegador. |
+| Herramientas | PowerShell 7, Angular CLI, .NET y Chromium ya usados por el proyecto; servidor de harness con Python existente. Sin paquetes nuevos; controlar navegador mediante capacidades nativas/CDP. |
+| Destinos propuestos | Windows local para fuentes/pruebas; sólo Mac DEV `mantarraya-dev` si PO aprueba integración/despliegue del paquete. Producción, secretos e infraestructura excluidos. |
+| Escala/límites | Seis selecciones máximas; inserción literal, máximo vigente 2.000 caracteres, cero llamadas en selección/inserción. |
+
+## Comprobación de Constitución, antes y después del diseño
+
+| Regla | Evaluación documental |
+|---|---|
+| Rol/autoridad | Coordinator posee los documentos SDD; Development posee código y verificaciones técnicas; Tester posee QA independiente. El paquete fue aprobado después de SDD-006-002 por PO-006-DEV-001; ninguna evidencia de Development se presenta como QA. |
+| Arquitectura | Reutiliza Angular/Mantarraya/RAG-MarVirtual. No SQL en navegador ni nueva lógica de permisos. |
+| Negocio/SP | Sólo proyección de datos ya autorizados. Sin nuevas reglas de negocio ni duplicación de SQL en API. |
+| Datos sensibles | Referencias opacas; sin PK/device tokens/contactos extra; autorización por solicitud preservada. |
+| Fidelidad | Q-003 fija el Badge plano nativo de plantilla y resuelve GAP-VIS-001. No se fuerzan valores de Figma sobre ese Badge. Fuentes/capturas/computed siguen como preparación T002 antes de su consumidor. |
+| Testabilidad | Matriz ejecutable prevista, tareas de preparación previas y condiciones verificables; no se declara ejecutable un script aún inexistente. |
+| QA L3 | Tester autónomo, startup/reset antes de READY_FOR_QA, acuse separado de resultado; no Google ni navegador PO para la suite. |
+| Historia | No se reabren/corrigen dictámenes previos de SPEC 002–005; pendientes de baseline no se convierten en PASS. |
+| Cierre | Sólo orden expresa PO; sin commit/push ni despliegue implícitos. |
+
+No se propone excepción a Constitution. Las brechas de recursos/preparación no
+se presentan como cumplimiento ya ejecutado.
+
+## Diseño por historia
+
+- **US1/US3:** API genera contenido con fragmentos tipados desde filas ya
+  autorizadas; renderizar una sola versión de la lista. Página recibe la
+  referencia y la ubica en la posición del mismo tipo; subcomponente de cajas
+  presenta datos y emite eventos, sin servicios/API. En selección USER con
+  etiqueta correo + nombre parentético, la caja temporal usa sólo el correo
+  para mostrar e insertar; conserva el mensaje original y su ID/type (Q-005).
+- **US2:** página conserva cursor real antes de perder foco, inserta sin
+  reemplazar rangos ni truncar y devuelve foco. Botón de caja y acción de
+  resultado no son submit. No leer cajas en `sendMessage`.
+- **US4:** estado ligado a la instancia de página, destrucción/retorno/logout
+  limpian sólo clipboard. No se cargan selecciones desde respuestas, historial
+  o storage. No se altera `listConversations/openConversation/clearContext` ni
+  las reglas del chat al cambiar conversación dentro de la página.
+- **US5:** reutilizar la pieza exacta de Badge y semántica accesible sin cambiar
+  colores del resultado. T002 debe resolver fuentes/acción/foco/Badge desde
+  originales; se usa el Badge nativo fijado por Q-003, sin crear otra pieza visual.
+- **US6:** build/harness separado. Mocks sólo de identidad/respuestas sintéticas
+  y una ruta de salida propia del harness. Producto conserva su bootstrap,
+  guard y servicios. El runner conduce Angular en navegador real y detecta
+  solicitudes/almacenamiento; el contrato API se prueba aparte, sin afirmar
+  que el mock acredite el servidor.
+
+## Estructura y propiedad futura
+
+| Módulo/archivo | Cambio futuro permitido |
+|---|---|
+| `MarVirtualWeb/src/app/features/access-admin/models/access-admin-chat.models.ts` | DTOs aditivos tipados. |
+| `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts/.html/.scss` | Selección, renderizado, cursor y ciclo de vida; preservar estilos aprobados. |
+| `MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts/.html/.scss` | Entradas/salidas de las seis posiciones y Badge exacto; sin API ni CSS aproximado. |
+| `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts` | Casos técnicos de selección/edición/lifecycle. |
+| `../API_dev/Mantarraya.Auth.Api/Models/RagMarVirtual/RagChatContracts.cs` | Referencias y fragmentos opcionales, compatibilidad. |
+| `../API_dev/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualPresentation.cs` | Metadata segura y distinción desde identidad. No cambiar clasificador, SQL ni permisos. |
+| `../API_dev/Mantarraya.Auth.Api.Tests/` | Pruebas de proyección/serialización/autorización/compatibilidad según organización existente. |
+| `MarVirtualWeb/src/test-harness/spec006/`, `MarVirtualWeb/angular.json` | Bootstrap, fixture, driver y estilos/fuentes locales sólo de pruebas. No bypass en producto. |
+| `tests/Invoke-Spec006ClipboardSuite.ps1`, `tests/Serve-Spec006Harness.py` de este paquete | Runner/servidor futuros del candidato aislado. No existen ni se ejecutaron en esta etapa. |
+
+No crear carpetas vacías ni mover módulos. No modificar código de SPEC 005 por
+estar seleccionado como baseline; el cambio se limita a archivos comunes que
+requiera esta SPEC cuando se autorice Development.
+
+## Dependencias y secuencia
+
+| Bloque | Resultado | Proveedor / condición |
+|---|---|---|
+| B-006-001 | Preparación verificable de referencias, fixture/harness y baseline | PO aprueba paquete/preparación; T001–T005 acreditan recursos/comandos. |
+| B-006-002 | Proyección estructurada aditiva y segura | B-001; contratos y fixtures disponibles; comparar fuente activa API antes de editar. |
+| B-006-003 | Seleccionar/reemplazar en seis cajas | B-001/B-002; Badge/referencias exactas resueltas para piezas visibles. |
+| B-006-004 | Inserción en composer sin envío | B-003; cursor/eventos y escenarios de edición definidos. |
+| B-006-005 | Limpieza temporal y regresión del chat actual | B-003; historial/fixtures de baseline disponibles. |
+| B-006-006 | Fidelidad/accesibilidad de estados completos | B-001/B-003/B-004/B-005; sin brecha visual ni de fuentes. |
+| B-006-007 | Candidato, prueba de arranque autónoma y QA L3 | B-002..006 verificados; evidencia DEV y acuse Tester antes de promoción. |
+| B-006-008 | Presentación, selección y filtro de roles por aplicación | B-002 contrato/proyección y B-003 caja/metadata; T035 aprobado, pruebas sintéticas y fixture/canal QA para consulta real. USER de agrupación en ROLE_USER es informativo; sólo ROLE seleccionable. |
+| B-006-009 | Regresión de consultas y selección de usuarios/roles | B-002 contrato/proyección; T036/T037: usuarios de HINEBA usan `APPLICATION_USER/RIGHT_TO_LEFT`; role lookup con usuario prefijo resuelve correo y alias EL FARO; header USER de ROLE_USER es seleccionable, email-only. T040 amplía las variantes de roles por correo. Pruebas sintéticas y retest del candidato actualizado; sin SQL/SP/permisos. |
+| B-006-010 | Listados genéricos por entidad y consulta exacta de usuarios por rol | B-002 contrato/proyección y resolución determinista de intención: compañías/aplicaciones por `COMPANY_APPLICATION`, pantallas por `APPLICATION_SCREEN`, roles por `ROLE_DESCRIPTION`, usuarios por `APPLICATION_USER`, dispositivos por `USER_DEVICE`; asignaciones role-user por `ROLE_USER`. T038 cubre listados sin filtros para seis entidades y negativos con filtros explícitos; T039 cubre la pareja rol+aplicación exacta; T040 está en B-006-009 para roles por correo. Pruebas API sintéticas y retest independiente; sin cambios SQL/SP/permisos/Foundry/UI. |
+
+Grafo proveedor→consumidor sin ciclos. La preparación de B-001 es trabajo futuro
+que requiere autorización del PO; no queda READY_FOR_DEV automáticamente. Las
+piezas consumidoras no se despachan con un proveedor faltante. La matriz de
+decisiones, aceptación/riesgos y tareas por bloque vive en `tasks.md`.
+
+## Testabilidad y preflight
+
+`tests/test-plan.md` contiene los casos, capas, datos, reset, esperado/evidencia
+y responsables por criterio. T001–T005 preparan lo no disponible; Tester no
+debe descubrir cuentas/fixtures por su cuenta ni usar una sesión del PO.
+
+**Antes de READY_FOR_DEV de consumidores:** aprobación PO, decisiones materiales
+resueltas y recursos/casos ejecutables en el punto declarado. Faltan fuentes
+aisladas, referencias computadas y runner/fixture: no hay promoción en este diseño.
+
+**Antes de READY_FOR_QA:** Development entrega build/hash manifiesto/URL y versión
+de navegador, fixtures/reset, referencias, comando reproducible y smoke del mismo
+candidato. Tester ejecuta primero `-Mode Preflight` por su cuenta, abre el chat
+real, demuestra identidad sintética, reset y lista→selección→caja→inserción sin
+envío y registra acuse en CURRENT_TASK. Esta prueba inicial sólo acredita
+preparación; después repite casos completos. Sin ese acuse no hay READY_FOR_QA
+ni IN_QA. Un HTTP 200 o resultado TestBed no sustituye el recorrido.
+
+## Flujo de API compartida en DEV
+
+El PO autorizó el bloque de API y el destino DEV mediante `PO-006-DEV-001` y
+autorizó el despliegue de esta candidata mediante `PO-006-DEV-002`. Development revalida Git/API,
+trae la referencia Mac a carpeta aparte y compara sin sobrescribir API_dev;
+valida mapping Auth/Utilerias/Hineba.AlphaInventory; compila y prueba contrato y
+regresiones HINEBA/Faro. Empaqueta staging saneado con SHA-256 y `Preparar`.
+Para esta ejecución `Enviar` está autorizado sólo con el mismo paquete saneado
+de T025, SHA-256
+`289E88BADC3C8DE8512386642243564626AAFF168007AFEE78ED6251C53215B5`, hacia
+`mantarraya-dev` en la Mac `192.168.3.188`; conservar imagen anterior, validar
+Swagger/versión y dejar que el runbook revierta si falla. Esta autorización no
+incluye SQL, `.env.dev`, Azure, producción, commit/push ni otros paquetes o
+destinos. Tester verifica el flujo Angular por proxy `/api` al túnel DEV
+existente y coteja versión. Esto no sustituye la suite aislada solicitada.
+No se ejecuta este flujo para redactar SDD, ni se modifica `.env.dev`, Azure o
+SQL. Si se requiere consulta SQL DEV posterior, se actualiza alcance y se exige
+el preflight independiente de WORKFLOW; no se reutiliza el acceso anterior.
+
+## Riesgos y mitigación
+
+| Riesgo | Mitigación / propietario |
+|---|---|
+| Contrato público hoy sólo texto | B-002, versión opcional/fallback, tests de contenido e historial; Development. |
+| ID sensible o etiqueta homónima | UUID opaco, distinción API, whitelist de datos; B-002 y Tester. |
+| Borrador borrado o submit por bubbling | Inserción no destructiva y eventos semánticos; B-004, CT-006-08..13. |
+| Selecciones persistidas junto al mensaje | Estado sólo de instancia y aserciones request/storage/serialización; B-005. |
+| Historial/contexto alterados por solicitud inicial | Q-001 prevalece; regresión explícita, sin modo efímero de API. |
+| Fuentes/referencias no preparadas | Badge resuelto por Q-003; GAP-FONT-001 y captura/computed T002 pendientes, bloque dependiente detenido; Coordinator/Development. |
+| Harness simula todo y oculta defecto API | Distinguir contrato LocalDB del recorrido Angular→T042→`MarVirtualDb_Dev`; sólo este último prueba integración DEV. |
+| Fixture compartida podría alterar catálogo existente | Manifiesto con IDs deterministas y prefijo reservado; transacción; validar identidad de IDs/marcas; reset limitado a IDs manifiesto; verificar conteos/IDs sintéticos; abortar ante colisión; prohibidos `TRUNCATE` y cambios de filas preexistentes. |
+| Baseline SPEC 005 con pendientes | Registrar límite y retests afectados sin reetiquetar sus reportes. |
+
+## Artefactos de diseño
+
+`research.md`, `data-model.md`, `contracts/clipboard-chat.md`, `visual-map.md` y
+`quickstart.md`. Tasks y matriz se generan después de este diseño, antes de
+Analyze. No se identifican nuevas tecnologías o violaciones a justificar.
+
+## Reejecución formal — SDD-006-002 / paso 2: Plan
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. Se ejecutó
+`setup-plan.ps1 -Json` después de completar Clarify. El script confirmó raíz y
+reutilizó `plan.md` sin sobrescribirlo con una plantilla vacía.
+
+- Phase 0: research reexaminado; Q-001..003 y R-001..006 coherentes. No hay
+  incógnita material ni tecnología nueva que requiera otra investigación. No
+  se atribuye lectura de runtime a comprobaciones de fuente.
+- Phase 1: modelo, contrato, mapa visual y quickstart revisados. Se precisa
+  validación de versión/metadatos inválidos conservando texto legible, sin
+  convertir fallback en selección ni truncar etiquetas.
+- Constitution antes/después: sin excepción nueva ni cambio de autoridad;
+  recursos/runner/candidato pendientes con dueño y tarea. Las puertas de
+  producto no se dan por satisfechas por completar esta etapa.
+- Sin hooks before_plan/after_plan instalados. Git permanece en `main`; sin
+  cambio de producto, SQL, ambiente o dependencia tecnológica.
+
+Salida: Plan y artefactos de diseño revisados; siguiente etapa Tasks.
+
+## Addendum de plan Q-017 — acceso DEV de QA y aislamiento de Chat68
+
+El delta permanece L3 porque introduce autenticación/autorización de prueba y consulta datos de catálogo. El PO cambió expresamente el destino de fixture de una DB aislada a la base DEV compartida `MarVirtualDb_Dev`: la API candidata T042 y Angular atraviesan el mismo proxy/API actual, sin instancia paralela. Proveedor→consumidor: identidad QA existente verificada HTTP 200 y roles preservados → Angular local en perfil temporal → API T042 DEV → `MarVirtualDb_Dev` → Development carga un fixture aditivo con IDs deterministas/claves naturales únicas y prefijo `SPEC006CHAT68QA` → Tester verifica/query/reset/query desde Angular y, si pasa, corre Chat68. No se crean DB/esquema/tablas ni se alteran SP/permisos/configuración. `Load` sólo inserta filas ausentes del manifiesto; `Reset` restaura en sitio sólo valores/relaciones canónicos de esas filas dentro de transacción y conserva IDs identity; `Verify` comprueba manifiesto y destino/principal. Cualquier colisión, fila sintética ambigua o modificación fuera de valores canónicos aborta antes de escribir. No se ejecuta `TRUNCATE` ni DML a filas preexistentes. Las listas amplias pueden devolver otros registros DEV; se validan sólo sus referencias sintéticas y no se copian valores ajenos a evidencia.
+
+El login Google de producto permanece intacto. El endpoint existente `/auth/login` se usa desde el perfil Edge aislado de Tester con la identidad QA existente y sus roles actuales. No desplegar una UI QA, no reducir roles ni alterar `.env.dev`. Sólo DEV. El SQL fixture runner apunta a `127.0.0.1,11433` / `MarVirtualDb_Dev` como `marvirtual_dev`, lee la credencial de su almacén local autorizado de forma efímera, exige SSMS cerrado, confirma el destino antes de cada acción y limita escritura a IDs/valores sintéticos deterministas.
+
+Decisión de conexión resuelta por el PO el 2026-12-03: usar `MarVirtualDb_Dev` compartida; no provisionar otra DB ni cambiar la conexión de T042. `marvirtual_dev` no puede crear DB (`CREATE ANY DATABASE=0`, `ALTER ANY DATABASE=0`) pero sí DML en tablas del catálogo. Las consultas amplias pueden devolver otros registros DEV; la fixture no actualiza ni elimina esos registros y QA no conserva su contenido en evidencia. El preflight de escritura se realiza por sqlcmd con SSMS cerrado.
+
+## Reejecución formal — SDD-006-003 / delta T035
+
+Se mantiene el stack/destino anterior: proyección .NET en la API compartida y
+consumidor Angular existente, sin SQL, SP, permisos ni cambio visual. El bloque
+B-006-008 agrupa los tres resultados relacionados y depende de contrato y caja
+seleccionable. La etiqueta `ADMIN-TURNNO` se obtiene de rol y aplicación
+estructurados; no se deduce aplicación del texto visible. El normalizador del
+prompt extrae usuario y aplicación por separado, y la consulta conserva el
+filtro al repositorio. El PO autorizó el delta como `PO-006-SDD-003`; la aclaración
+Q-011 reemplaza Q-009: el encabezado USER en ROLE_USER/RIGHT_TO_LEFT tiene referencia explícita; seleccionar USER sólo afecta Usuarios, seleccionar ROLE sólo afecta Roles. T037 corrige además la dirección de listado de usuarios y el patrón con prefijo “El usuario…”.
+el resto de referencias USER conserva su selección. Development
+implementó el cambio local y obtuvo API SPEC006 15/15, regresión SPEC005 43/43 y
+Angular 14/14 PASS con pruebas sintéticas. La consulta autenticada con
+fixture/cuenta y reset acreditados aún debe demostrar datos DEV. Destinos de
+código: `MarVirtualWeb/` y `D:\Proyectos\API_dev`. El paquete T035 no se ha
+preparado ni enviado; cualquier `Enviar` requiere autorización del SHA exacto.
+
+### Q-016 — “Todas” y contexto expirado
+
+- **Proveedor:** API/controller debe aplicar relación y filtros del contexto vigente a “Todas”; ante un follow-up breve después de caducidad, pedir nueva selección. “Todas” sin contexto no inventa relación ni responde catálogo.
+- **Consumidor:** aclaración existente del chat; se conservan historial, draft, cajas y componente visual.
+- **Verificación:** LocalDB efímera con relaciones/filtros cruzados y operador/conversación aislados; probar “Todas” vigente, “Todas” sin contexto y “Roles” tras caducidad; validar datos, no sólo HTTP.
+- **Límites:** API oficial `D:\Proyectos\API_dev`; sin cambios SQL/SP, permisos, visuales o datos reales. Integración C exige túnel y fixture QA sintético reiniciable.
+
+

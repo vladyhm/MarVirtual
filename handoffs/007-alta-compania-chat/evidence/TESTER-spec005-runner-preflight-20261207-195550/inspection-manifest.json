@@ -1,0 +1,55 @@
+{
+  "Productor": "Tester",
+  "Fecha": "2026-12-07T19:59:33.4671894-06:00",
+  "Zona": "America/Mexico_City",
+  "OS": "Microsoft Windows NT 10.0.26300.0",
+  "Ejecutor": "pwsh.exe",
+  "PowerShell": "7.7.0",
+  "Node": "v24.19.0",
+  "Npm": "11.17.0",
+  "Python": "3.13.15",
+  "ChromeInstalado": "158.0.8127.108",
+  "SPECActiva": "specs/007-alta-compania-chat",
+  "VariablesSpecify": [],
+  "Rama": "main",
+  "HEAD": "469a8b19274cc729180b4f3e11f6936b812d645d",
+  "EstadoGitInicial": "384 entradas preexistentes; conservadas, sin commit ni push",
+  "Fuentes": [
+    {
+      "Archivo": "specs/005-explorador-accesos/tests/Run-Spec005AngularBrowserTests.ps1",
+      "Sha256Inicial": "84C9A9E3C2DF6376A2C9F78DCD65EF0AD2E3B8569FFDAF0274482B3EBB0835B7",
+      "Sha256Final": "84C9A9E3C2DF6376A2C9F78DCD65EF0AD2E3B8569FFDAF0274482B3EBB0835B7",
+      "SinCambio": true
+    },
+    {
+      "Archivo": "specs/005-explorador-accesos/tests/Serve-Spec005Harness.py",
+      "Sha256Inicial": "2DE881C1FBF910F60119FF2C862A1C6C5B7F8B18DD8CA89B9A91C654555059F7",
+      "Sha256Final": "2DE881C1FBF910F60119FF2C862A1C6C5B7F8B18DD8CA89B9A91C654555059F7",
+      "SinCambio": true
+    },
+    {
+      "Archivo": "MarVirtualWeb/src/test-harness/spec005/main.ts",
+      "Sha256Inicial": "897AF3BB1F6CB3B3B68F37485839B087381F71D9C1D5C347D3FAD0777CD6635B",
+      "Sha256Final": "897AF3BB1F6CB3B3B68F37485839B087381F71D9C1D5C347D3FAD0777CD6635B",
+      "SinCambio": true
+    },
+    {
+      "Archivo": "MarVirtualWeb/angular.json",
+      "Sha256Inicial": "366F89CAA44F5F6CA23AFFF58EE0CFDACBE51F7A83423DB5EE8B08820D65A807",
+      "Sha256Final": "366F89CAA44F5F6CA23AFFF58EE0CFDACBE51F7A83423DB5EE8B08820D65A807",
+      "SinCambio": true
+    },
+    {
+      "Archivo": "MarVirtualWeb/package.json",
+      "Sha256Inicial": "AD28580E0CA8C63E392FD7E33AE8232D070066AAABCD12F575D5B8EB6046F1C0",
+      "Sha256Final": "AD28580E0CA8C63E392FD7E33AE8232D070066AAABCD12F575D5B8EB6046F1C0",
+      "SinCambio": true
+    },
+    {
+      "Archivo": "MarVirtualWeb/package-lock.json",
+      "Sha256Inicial": "4138DB2AF26CE0831889CB57947F72849CBB5F15B6A08D314D1EE72FB226EC8A",
+      "Sha256Final": "4138DB2AF26CE0831889CB57947F72849CBB5F15B6A08D314D1EE72FB226EC8A",
+      "SinCambio": true
+    }
+  ]
+}

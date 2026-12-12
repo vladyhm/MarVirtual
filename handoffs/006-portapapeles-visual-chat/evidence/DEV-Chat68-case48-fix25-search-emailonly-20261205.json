@@ -1,0 +1,59 @@
+{
+  "prueba": "SPEC006 caso48: búsqueda APPLICATION_USER por nombre/alias, proyección USER email-only",
+  "fechaUtc": "2026-12-05T20:11:42.4607458Z",
+  "baseFix23": "T056-fix23-active-source-20261205",
+  "fuenteAislada": "Chat68-case48-fix25-search-emailonly-20261205",
+  "controllerBaseSha": "2472DE6711F16C2BAA1559381F3FBC55650EEDD6869F2342D5A0360F4AFE341F",
+  "controllerCandidateSha": "34B555ADD19582E6672574887911732BD9459BECAE096B141F5282905550220B",
+  "testSourceSha": "B6A80F55F87AFD4841C85566CFEBDFCDD3ABF4132E3BB820B1A0CCF2F28A24C8",
+  "cambioRuntime": "un solo archivo: RagMarVirtualController.cs",
+  "comportamiento": {
+    "emailLookup": "USER_EMAIL",
+    "sujetoUsuario": "lado izquierdo de APPLICATION_USER/RIGHT_TO_LEFT",
+    "textoVisibleOriginalPreservado": true,
+    "entityTypeUserPreservado": true,
+    "entityIdPreservado": true,
+    "displayLabelEmailOnly": true,
+    "insertionTextEmailOnly": true,
+    "sinEmailNoHayReferenciaAlias": true,
+    "foundryCalls": 0,
+    "datosRealesConsultados": false
+  },
+  "build": {
+    "resultado": "PASS",
+    "errores": 0,
+    "advertencias": 12,
+    "log": "D:/Proyectos/API_dev/staging/Chat68-case48-fix25-search-emailonly-20261205/build-release.log",
+    "logSha": "BACC75E6BEC4E7CB15C849EE35A3B4AC46398639DC9E0E65B3888DC98FC5A64C"
+  },
+  "testFocal": {
+    "resultado": "PASS",
+    "casos": "1/1",
+    "log": "D:/Proyectos/API_dev/staging/Chat68-case48-fix25-search-emailonly-20261205/test-user-search.log",
+    "logSha": "D7591902DE820F0C1D74C2FF634955DEF91E79F443F86644C0EA12704181C376"
+  },
+  "q011": {
+    "resultado": "PASS",
+    "casos": "3/3",
+    "log": "D:/Proyectos/API_dev/staging/Chat68-case48-fix25-search-emailonly-20261205/test-q011.log",
+    "logSha": "AEFE5EDCD65914B777B277AF9FC2AFEBD6921F61792A9B508BAE99B8CD747ED2"
+  },
+  "suiteSpec006": {
+    "resultado": "PARTIAL",
+    "pasan": "70",
+    "fallan": "3",
+    "fallos": [
+      "Chat68 targeted fix13 intents remain deterministic",
+      "global user catalog keeps selectable references email-only",
+      "Q023 selected role chip plus explicit application keeps users-of-role direction"
+    ],
+    "log": "D:/Proyectos/API_dev/staging/Chat68-case48-fix25-search-emailonly-20261205/test-spec006-full.log",
+    "logSha": "F87A85C56CBA240079D3112EFDE60CB11A22B50F3DFD087F15D37EA51FB94AD4"
+  },
+  "paquete": null,
+  "enviado": false,
+  "runtimeModificado": false,
+  "qaIndependiente": "Pendiente; no se inició",
+  "caso48": "FAIL hasta integración con otros resultados Tester y retest",
+  "siguiente": "Integrar con resultado Tester y posible fix case49; no desplegar esta copia todavía."
+}

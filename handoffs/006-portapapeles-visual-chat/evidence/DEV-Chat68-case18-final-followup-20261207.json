@@ -1,0 +1,50 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-18",
+  "task": "follow-up message after APPLICATION_USER listing",
+  "date": "2026-12-07 America/Mexico_City",
+  "rootCause": "ListEntityOnly presentation added the generic “which users” Suggestion for APPLICATION_USER/LEFT_TO_RIGHT regardless of explicit ApplicationQuery; PresentationText appended it to final answer.",
+  "change": {
+    "files": [
+      "D:/Proyectos/API_dev/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualPresentation.cs",
+      "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs"
+    ],
+    "scope": "Presentation suggestion only. No resolver, parser, catalog results, SQL/SP, UI, Foundry, fixture, or data changes.",
+    "positive": "APPLICATION_USER/LEFT_TO_RIGHT with ApplicationQuery=HINEBA and synthetic rows: answer keeps “Usuarios disponibles” and list; no “¿De cuál quieres consultar usuarios?”",
+    "negative": "Same synthetic list intent with ApplicationQuery absent retains the application clarification.",
+    "unrelatedRelations": "Other relation/list suggestion behavior unchanged."
+  },
+  "sourceVerification": {
+    "activeSnapshot": "evidence/T075-existing-DEV-active-pull-20261207/.../RagMarVirtualPresentation.cs",
+    "activeSnapshotSha256": "1A53B819309ECA59DF98DAC5D1E4491599929C09E32BE597F14EA93D35CC7091",
+    "modifiedSourceSha256": "11CC955C6A6DE41FC9D0F969C3BB3E0DD21F8C803FAC72D50EE1332C01F6525C",
+    "baselineFileMatchesFix44BeforeEdit": true
+  },
+  "verification": {
+    "focusedTest": "PASS 1/1",
+    "suiteSPEC006": "PASS 81/81",
+    "suiteSPEC005": "PASS 34/34",
+    "build": "PASS; 0 errors; 6 existing ImageSharp NU1902/NU1903 warnings",
+    "syntheticOnly": true,
+    "sharedRuntimeQueryExecuted": false,
+    "PIIStored": false
+  },
+  "candidate": {
+    "packageSha256": "NOT_PREPARED",
+    "runtimeCandidate": "NONE",
+    "reason": "Validated only with authorized local synthetic harness; no shared runtime query or deployment."
+  },
+  "artifacts": {
+    "patchPath": "evidence/DEV-Chat68-case18-followup-fix-diff-20261207.patch",
+    "patchSha256": "92B8D836CAB9F1101FA706CC9226102A1911FE089F05A5212E60EC10CF9A3DBE",
+    "sourceSha256": "11CC955C6A6DE41FC9D0F969C3BB3E0DD21F8C803FAC72D50EE1332C01F6525C",
+    "testFileSha256": "BAC461EB1823BEE81D2D2CF6FE6F9045E6E85F93E1BC79EC17E62E58EFE39DF7"
+  },
+  "manualPOObservation": "Kept separate; no manual listing contents or real emails copied into this evidence.",
+  "writes": {
+    "database": 0,
+    "fixture": 0,
+    "production": 0,
+    "deployment": 0
+  }
+}

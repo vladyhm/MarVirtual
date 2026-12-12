@@ -1,0 +1,184 @@
+{
+  "Spec": "007",
+  "Task": "T005",
+  "Mode": "PREPARACION_LOCALDB_NO_PRODUCTO",
+  "Zone": "America/Mexico_City",
+  "StartedAt": "2026-12-07T17:13:41.8294122-06:00",
+  "FinishedAt": "2026-12-07T17:13:43.5803895-06:00",
+  "Database": "FaroSpec007_34d92625527c491ab2d12a48b7c63ff8",
+  "Instance": "(localdb)\\MSSQLLocalDB",
+  "LocalDbIdentityVerified": true,
+  "DatabaseCreated": true,
+  "DatabaseDropped": true,
+  "FinalMigrationPresent": false,
+  "FinalMigrationExecuted": false,
+  "ProductApiExecuted": false,
+  "SqlVersion": "17.0.1155.3",
+  "State": "FAIL",
+  "Cases": [
+    {
+      "Id": "T005-PREP-GUARD",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "Guardas rechazan destinos distintos antes de abrir conexi\u00F3n.",
+      "Detail": "Sonda t\u00E9cnica real; no resultado de SQL final ni QA."
+    },
+    {
+      "Id": "T005-PREP-SCHEMA",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "Tipos/nulos/defaults/UQ del n\u00FAcleo coinciden con metadata aprobada.",
+      "Detail": "Sonda t\u00E9cnica real; no resultado de SQL final ni QA."
+    },
+    {
+      "Id": "T005-PREP-BASE-CODE",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "UQ original Code rechaza variante CI_AS aun con fila inactiva.",
+      "Detail": "Sonda t\u00E9cnica real; no resultado de SQL final ni QA."
+    },
+    {
+      "Id": "T005-PREP-INDEXABILITY",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "Expresiones sonda deterministas/precisas/indexables y PERSISTED.",
+      "Detail": "Sonda t\u00E9cnica real; no resultado de SQL final ni QA."
+    },
+    {
+      "Id": "T005-PREP-CODE-TRIM",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "\u00CDndice sonda rechaza Code equivalente con U\u002B0020 extremo.",
+      "Detail": "Sonda t\u00E9cnica real; no resultado de SQL final ni QA."
+    },
+    {
+      "Id": "T005-PREP-NAME-TRIM",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "\u00CDndice sonda rechaza Name equivalente CI_AS/trim independientemente del Code.",
+      "Detail": "Sonda t\u00E9cnica real; no resultado de SQL final ni QA."
+    },
+    {
+      "Id": "T005-PREP-ACCENT",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "Sonda conserva distinci\u00F3n de acento AS, sin normalizaci\u00F3n inventada.",
+      "Detail": "Sonda t\u00E9cnica real; no resultado de SQL final ni QA."
+    },
+    {
+      "Id": "T005-PREP-ROLLBACK",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "Inserci\u00F3n SQL sonda realmente ejecutada se revierte antes de commit.",
+      "Detail": "Sonda t\u00E9cnica real; no resultado de SQL final ni QA."
+    },
+    {
+      "Id": "T005-PREP-ENCAPSULATED-SET",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "FAIL",
+      "Description": "SP sonda captura opciones y ejecuta DML desde un llamador con SET diferentes.",
+      "Detail": "Error SQL 1934; texto/valores omitidos."
+    },
+    {
+      "Id": "T005-FINAL-MIGRATION",
+      "Scope": "SQL_FINAL_NO_EJECUTADO",
+      "Status": "BLOCKED",
+      "Description": "Aplicar el script final exacto, repetirlo y rechazar un objeto incompatible sin reescribir datos.",
+      "Detail": "No existe 001_CompanyRegistration.sql de T006. T006: SQL final revisado y mecanismo de destino aislado; todav\u00EDa no integrado."
+    },
+    {
+      "Id": "T005-FINAL-UNIQUENESS",
+      "Scope": "SQL_FINAL_NO_EJECUTADO",
+      "Status": "BLOCKED",
+      "Description": "Code/Name can\u00F3nicos \u00FAnicos, incluidos inactivos, l\u00EDmites UTF-16 y dos escritores concurrentes.",
+      "Detail": "No existe 001_CompanyRegistration.sql de T006. T006 y fixture final; las sondas no sustituyen estas pruebas."
+    },
+    {
+      "Id": "T005-FINAL-STATES",
+      "Scope": "SQL_FINAL_NO_EJECUTADO",
+      "Status": "BLOCKED",
+      "Description": "CAPTURING/READY/CANCELLED/COMMITTED/EXPIRED e IsPending coherentes; terminales no reviven.",
+      "Detail": "No existe 001_CompanyRegistration.sql de T006. T006 SP real, fixture sint\u00E9tico aislado y adaptador T008."
+    },
+    {
+      "Id": "T005-FINAL-VIEWS",
+      "Scope": "SQL_FINAL_NO_EJECUTADO",
+      "Status": "BLOCKED",
+      "Description": "Nonce/requestId reintentados son idempotentes; vista antigua no inicia ni confirma; historial no reactiva.",
+      "Detail": "No existe 001_CompanyRegistration.sql de T006. T006/T008: vistas, operaci\u00F3n y propietario sint\u00E9tico del ejecutor."
+    },
+    {
+      "Id": "T005-FINAL-REVISION",
+      "Scope": "SQL_FINAL_NO_EJECUTADO",
+      "Status": "BLOCKED",
+      "Description": "Cambio de datos invalida revisi\u00F3n anterior; confirmaci\u00F3n exacta revalida autoridad sin identidades reales.",
+      "Detail": "No existe 001_CompanyRegistration.sql de T006. T006/T008: SP y doble de identidad exclusivamente en entorno aislado."
+    },
+    {
+      "Id": "T005-FINAL-ROLLBACK",
+      "Scope": "SQL_FINAL_NO_EJECUTADO",
+      "Status": "BLOCKED",
+      "Description": "Fallo despu\u00E9s de escribir antes de commit revierte compa\u00F1\u00EDa/resultado; replay postcommit no duplica.",
+      "Detail": "No existe 001_CompanyRegistration.sql de T006. T006/T008/T023: SP real y se\u00F1al inequ\u00EDvoca de fallo pre/postcommit."
+    },
+    {
+      "Id": "T005-FINAL-CONSUMERS",
+      "Scope": "SQL_FINAL_NO_EJECUTADO",
+      "Status": "BLOCKED",
+      "Description": "Conservar lectores y dependencias reales; acreditar escritores/SET fuera del esquema n\u00FAcleo.",
+      "Detail": "No existe 001_CompanyRegistration.sql de T006. Inventario/acuse T004 y representaci\u00F3n de consumidores relevantes; las 21 FK no se simulan como reales."
+    },
+    {
+      "Id": "T005-PREP-CLEANUP",
+      "Scope": "PREPARACION_AISLADA",
+      "Status": "PASS",
+      "Description": "Limpieza de la base exacta creada por esta ejecuci\u00F3n.",
+      "Detail": "Nombre, LocalDB y marcador comprobados; sin borrado por prefijo."
+    }
+  ],
+  "Pending": [
+    {
+      "Id": "T005-FINAL-MIGRATION",
+      "Requirement": "FR-015/021; AC24",
+      "Expected": "Aplicar el script final exacto, repetirlo y rechazar un objeto incompatible sin reescribir datos.",
+      "Dependency": "T006: SQL final revisado y mecanismo de destino aislado; todav\u00EDa no integrado."
+    },
+    {
+      "Id": "T005-FINAL-UNIQUENESS",
+      "Requirement": "FR-008/009/015; AC08/09/17",
+      "Expected": "Code/Name can\u00F3nicos \u00FAnicos, incluidos inactivos, l\u00EDmites UTF-16 y dos escritores concurrentes.",
+      "Dependency": "T006 y fixture final; las sondas no sustituyen estas pruebas."
+    },
+    {
+      "Id": "T005-FINAL-STATES",
+      "Requirement": "FR-011/013/017; AC11/12/23",
+      "Expected": "CAPTURING/READY/CANCELLED/COMMITTED/EXPIRED e IsPending coherentes; terminales no reviven.",
+      "Dependency": "T006 SP real, fixture sint\u00E9tico aislado y adaptador T008."
+    },
+    {
+      "Id": "T005-FINAL-VIEWS",
+      "Requirement": "FR-011/025; AC19/22",
+      "Expected": "Nonce/requestId reintentados son idempotentes; vista antigua no inicia ni confirma; historial no reactiva.",
+      "Dependency": "T006/T008: vistas, operaci\u00F3n y propietario sint\u00E9tico del ejecutor."
+    },
+    {
+      "Id": "T005-FINAL-REVISION",
+      "Requirement": "FR-012/014; AC11/14",
+      "Expected": "Cambio de datos invalida revisi\u00F3n anterior; confirmaci\u00F3n exacta revalida autoridad sin identidades reales.",
+      "Dependency": "T006/T008: SP y doble de identidad exclusivamente en entorno aislado."
+    },
+    {
+      "Id": "T005-FINAL-ROLLBACK",
+      "Requirement": "FR-015/016/018; AC16/18",
+      "Expected": "Fallo despu\u00E9s de escribir antes de commit revierte compa\u00F1\u00EDa/resultado; replay postcommit no duplica.",
+      "Dependency": "T006/T008/T023: SP real y se\u00F1al inequ\u00EDvoca de fallo pre/postcommit."
+    },
+    {
+      "Id": "T005-FINAL-CONSUMERS",
+      "Requirement": "FR-021/025; AC21/24",
+      "Expected": "Conservar lectores y dependencias reales; acreditar escritores/SET fuera del esquema n\u00FAcleo.",
+      "Dependency": "Inventario/acuse T004 y representaci\u00F3n de consumidores relevantes; las 21 FK no se simulan como reales."
+    }
+  ],
+  "Limitation": "Solo esquema n\u00FAcleo GeneralCompanies de metadata DEV y objetos sonda propios. No clona los 21 consumidores ni acredita migraci\u00F3n, estados, autorizaci\u00F3n o recorrido final."
+}

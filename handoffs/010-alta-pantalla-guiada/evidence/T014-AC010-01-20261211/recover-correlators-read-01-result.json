@@ -1,0 +1,21 @@
+{
+  "case": "T014/AC-010-01 — lectura única de correladores",
+  "date": "2026-12-11 America/Mexico_City",
+  "sqlPreflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "actorCount": 1,
+  "candidateCount": 1,
+  "operationIdFragmentMatch": true,
+  "creationRequestIdFragmentMatch": true,
+  "conversationIdFragmentMatch": true,
+  "viewIdFragmentMatch": true,
+  "status": "PENDING",
+  "currentStep": "APPLICATION",
+  "targetApplicationIdNull": true,
+  "codeNull": true,
+  "routeNull": true,
+  "fullGuidsSavedOrPrinted": false,
+  "cancel": "NOT_RUN",
+  "postcheck": "NOT_RUN",
+  "stopReason": "readline continuation did not resolve because exec stdin was closed; Node exit 1 with unsettled top-level await",
+  "retry": false
+}

@@ -1,0 +1,26 @@
+{
+  "spec":"SPEC006",
+  "testId":"TEST-006-110",
+  "kind":"offline resumption gate verification",
+  "observedUtc":"2026-12-06T17:48:00Z",
+  "candidateSha256":"AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "manifestSha256":"ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "browserEnvironmentObserved": {
+    "availableProvider":"Chrome extension",
+    "reportedProfile":"vladimir",
+    "isolatedIabProviderAvailable":false,
+    "iabTabLookup":"Browser is not available: iab",
+    "qaIdentityOrIsolationConfirmed":false,
+    "personalBrowserInteractedWith":false
+  },
+  "execution": {
+    "case14F1":"NOT_EXECUTED",
+    "case14F2":"NOT_EXECUTED",
+    "case47":"NOT_EXECUTED",
+    "requestsSent":0,
+    "status":"BLOCKED"
+  },
+  "nextRequirement":"Expose the asserted isolated IAB tab to this Tester CUA session, with verifiable QA identity/isolation; then resume only cases 14 and 47.",
+  "qaPassedGlobal":false,
+  "readyToClose":false
+}

@@ -1,0 +1,24 @@
+{
+  "task": "T040",
+  "status": "BLOCKED",
+  "checkedAt": "2026-12-07 America/Mexico_City",
+  "source": "PO-007-DEV-013",
+  "preflight": "Mantarraya-Dev.ps1 -Accion Traer",
+  "archiveSha256": "B73A13CCEAEA0BC7CECF32380A681232119B803FB2079F53DA90C0E9F8F2C3B5",
+  "activeMacProgramSha256": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+  "apiDevProgramSha256": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+  "programFilesEqual": true,
+  "authArchitecture": [
+    "Program.cs: JWT bearer global; Jwt:Key required",
+    "Controllers/Rag/RagMarVirtualController.cs: [Authorize(Policy = RagMarVirtualAccessPolicy.Name)",
+    "Chat handler checks AssertFaroAdminAsync; denial maps SQL 51601 to HTTP 403"
+  ],
+  "secretReaderAvailable": false,
+  "credentialValuesRead": false,
+  "sqlDevAccessed": false,
+  "codeChanged": false,
+  "apiGit": "NO_DISPONIBLE",
+  "platformHead": "469a8b19274cc729180b4f3e11f6936b812d645d",
+  "blocker": "No authorized SECRET reader/credential values and no demonstrated isolated synthetic DEV-QA runtime/fixture mapping identities to existing CHAT policy.",
+  "requiredAction": "PO/custodian enables approved SECRET reader in Developer runtime without exposing values, and provides/authorizes local private runtime plus isolated synthetic fixture compatible with existing CHAT policy."
+}

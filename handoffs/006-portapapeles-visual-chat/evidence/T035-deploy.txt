@@ -1,0 +1,10 @@
+Despliegue T035 — 2026-12-02 · America/Mexico_City
+
+- Autorización exacta: PO-006-DEV-005 para tar SHA-256 2AB53D2DEF08F35D891BC1BA8670E2A3BE709BFE297D78802EC65CFB44B2E990 a mantarraya-dev / 192.168.3.188.
+- Hash revalidado antes de Enviar: 2AB53D2DEF08F35D891BC1BA8670E2A3BE709BFE297D78802EC65CFB44B2E990.
+- Mantarraya-Dev.ps1 -Accion Enviar: el runbook reportó “Despliegue DEV validado por Swagger”. Tag rel-2ab53d2def08f35d891bc1ba8670e2a3be709bfe297d78802ec65cfb44b2e990. Manifest posterior a Enviar sha256:d98eb3e890674699e3b96d6faa8bafc131f46aa1b5cb6b05e8f7434b3f803256; config sha256:08e825a0475332c2f424694fb370f732f06095928beb69146c8fb7898af1fb39.
+- Durante recreación, el primer curl del runbook devolvió Empty reply; el runbook completó sus reintentos/verificación y declaró despliegue válido. La llamada de comprobación exterior detectó el código transitorio curl y fue corregida separando el comando; no se tomó ese código como rollback.
+- Mantarraya-Dev.ps1 -Accion Estado posterior: PASS, Swagger responde en Mac DEV.
+- GET http://127.0.0.1:15009/swagger/RAG-MarVirtual/swagger.json: HTTP 200, v1; comprobado contiene selectionVersion, selectableContent, displayLabel e insertionText.
+- SHA local posterior al despliegue coincide con el aprobado. Rollback no requerido. Sin SQL/migraciones, .env.dev, Azure, producción, commit/push.
+- Esto verifica salud/contrato Swagger, no resultado funcional real de roles TURNNO/REVANNCHA. QA independiente CT-006-28..30 sigue pendiente.

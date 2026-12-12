@@ -1,0 +1,16 @@
+{
+  "task": "T014 bounded correlation recovery",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "read": "COMPLETE",
+  "candidateCount": 1,
+  "ids": {
+    "operationId": "A7B22E66-…-E26E6D4E5CC1",
+    "creationRequestId": "B1ED7AE2-…-05EEA5A6D902",
+    "conversationId": "1C397891-…-6AE76782682A",
+    "viewId": "8AD16EF9-…-C5C5A5137904"
+  },
+  "cancelRequestObserved": false,
+  "cancel": "SESSION_BLOCKED_BEFORE_CANCEL",
+  "postcheck": "NOT_RUN",
+  "outcome": "CANCEL_NOT_SENT_SESSION_BLOCKED"
+}

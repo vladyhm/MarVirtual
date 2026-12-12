@@ -1,0 +1,32 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-096 cases 09/10",
+  "candidateVersion": "fix33",
+  "candidatePackageSha256": "19EBAC2CA3083291F6162AF8AF7787B091CA7FABECD7731DE7557C1D2CAEB182",
+  "runtimeDeployment": "DEV only; superseded by fix34",
+  "smokeCases": [
+    {
+      "http": 200,
+      "intent": "clarify",
+      "result": "FAIL_API",
+      "userReferenceCount": 0,
+      "clarificationRequired": true,
+      "presentation": "clarification",
+      "case": "09",
+      "foundryCalls": 0
+    },
+    {
+      "http": 200,
+      "intent": "clarify",
+      "result": "FAIL_API",
+      "userReferenceCount": 0,
+      "clarificationRequired": true,
+      "presentation": "clarification",
+      "case": "10",
+      "foundryCalls": 0
+    }
+  ],
+  "diagnosis": "Explicit-origin ambiguity returned before selectable homonym projection; APPLICATION_USER/RIGHT_TO_LEFT had no selectable refs on that branch. The candidate was corrected and superseded by fix34.",
+  "rawQuestionOrAnswerInEvidence": false,
+  "secretOrTokenInEvidence": false
+}

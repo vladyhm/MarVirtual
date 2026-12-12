@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "task": "T013 focal retest after local UI fix; Name and Code once; no save",
+  "observedAt": "2026-12-09T18:19:37.240Z",
+  "environment": "Faro Angular localhost:4200 through Mantarraya DEV",
+  "candidateAttribution": "observado en DEV; imagen exacta no verificada",
+  "authentication": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": 200,
+    "authorization": "HISTORY_ALLOWED"
+  },
+  "conversation": {
+    "syntheticIntent": true,
+    "createdByPlus": "NOT_OBSERVED",
+    "exactCommandPostCount": null,
+    "exactCommandBubbleCount": null
+  },
+  "operations": [],
+  "checks": {},
+  "stopReason": "RUN_FAILED_SANITIZED_BEFORE_OPERATION_WAS_RECORDED; whether Plus sent /chat is unknown, so no retry was made",
+  "harnessLimitation": "el borrador inicial del recibo fijó createdByPlus=true y exactCommandPostCount=0 antes de observar la acción; los metadatos se corrigieron a NOT_OBSERVED/null, y la contradicción queda registrada como limitación del harness",
+  "cleanup": {
+    "performedByRunLocalQaCase": true
+  },
+  "finalAt": "2026-12-09T18:19:39.536Z"
+}

@@ -1,0 +1,6 @@
+T035 Angular unit verification — Development — 2026-12-02 · America/Mexico_City
+
+Command (MarVirtualWeb): npm run test -- --watch=false
+Result: PASS, 1 test file / 14 tests.
+Purpose: structured references may render fragment text distinct from displayLabel; box selection and insertion use the structured label/text while preserving response content.
+No production API deployment occurred in this verification. The API T035 package remains SHA-256 2AB53D2DEF08F35D891BC1BA8670E2A3BE709BFE297D78802EC65CFB44B2E990.

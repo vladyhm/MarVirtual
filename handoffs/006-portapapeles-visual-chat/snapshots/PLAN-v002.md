@@ -1,0 +1,155 @@
+# Plan — SPEC 006 Portapapeles visual del chat
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. **Nivel:** L3.  
+**Estado:** `DRAFT`; Analyze documental completado en `analysis.md`, pendiente de aprobación PO y preparación por bloque.  
+**Rama:** `main`, sin cambio. **Entrada:** [SPEC](spec.md), Q-001/Q-002/Q-003 resueltas.
+
+## Resumen
+
+Añadir selección explícita desde resultados estructurados y un atajo temporal
+por cada una de las seis entidades. Insertar su texto en el composer preservando
+el borrador, sin envío ni llamadas. Conservar historial, mensajes, contexto,
+login y permisos vigentes; sólo se limpian las selecciones al finalizar la
+apertura del chat. Q-003 fija el Badge plano nativo `badge bg-secondary` de
+plantilla Angular, no Primary ni valores forzados de Figma. El [mapa visual](visual-map.md)
+identifica los recursos y preparación faltante.
+
+## Contexto técnico
+
+| Área | Decisión |
+|---|---|
+| Cliente | Angular 22 standalone, TypeScript estricto, Signals/FormsModule/HttpClient existentes; `MarVirtualWeb/`. Sin nueva biblioteca ni framework. |
+| API | .NET 8, Mantarraya compartida en `../API_dev/Mantarraya.Auth.Api`; proyección aditiva de RAG-MarVirtual. No API paralela. |
+| Contrato | `presentation.selectionVersion/selectableContent` opcionales y strings compatibles. Request/endpoints actuales sin campos de selección. |
+| Identidad | UUID opaco de resultado por identidad interna/ámbito de respuesta; seis tipos allowlisted desde la proyección de servidor. Nunca inferir texto o publicar PK de dispositivo. |
+| Estado | Seis referencias en instancia de página; no singleton raíz ni storage. El historial puede conservar metadata del resultado, jamás selección. |
+| Datos | SP existentes ya proyectan identidades. Sin migraciones, tablas ni consultas SQL nuevas; no se ejecuta SQL en este diseño. |
+| Diseño | Badge plano nativo `badge bg-secondary` por Q-003; GAP-VIS-001 resuelta. Fuentes/layout existentes; GAP-FONT-001 y capturas/computed se preparan antes del bloque dependiente. |
+| Pruebas | API contract/regresiones aisladas y Angular real en Chromium con perfil temporal, fixtures sintéticos, reset y contadores. Vitest/TestBed complementan, no reemplazan navegador. |
+| Herramientas | PowerShell 7, Angular CLI, .NET y Chromium ya usados por el proyecto; servidor de harness con Python existente. Sin paquetes nuevos; controlar navegador mediante capacidades nativas/CDP. |
+| Destinos propuestos | Windows local para fuentes/pruebas; sólo Mac DEV `mantarraya-dev` si PO aprueba integración/despliegue del paquete. Producción, secretos e infraestructura excluidos. |
+| Escala/límites | Seis selecciones máximas; inserción literal, máximo vigente 2.000 caracteres, cero llamadas en selección/inserción. |
+
+## Comprobación de Constitución, antes y después del diseño
+
+| Regla | Evaluación documental |
+|---|---|
+| Rol/autoridad | Coordinator posee estos documentos; no implementa ni emite QA. Paquete DRAFT y orden de no ejecutar respetada. |
+| Arquitectura | Reutiliza Angular/Mantarraya/RAG-MarVirtual. No SQL en navegador ni nueva lógica de permisos. |
+| Negocio/SP | Sólo proyección de datos ya autorizados. Sin nuevas reglas de negocio ni duplicación de SQL en API. |
+| Datos sensibles | Referencias opacas; sin PK/device tokens/contactos extra; autorización por solicitud preservada. |
+| Fidelidad | Variante exacta y capturas PO fijadas. La falta de equivalencia de código es brecha bloqueante por pieza, no excepción tácita. |
+| Testabilidad | Matriz ejecutable prevista, tareas de preparación previas y condiciones verificables; no se declara ejecutable un script aún inexistente. |
+| QA L3 | Tester autónomo, startup/reset antes de READY_FOR_QA, acuse separado de resultado; no Google ni navegador PO para la suite. |
+| Historia | No se reabren/corrigen dictámenes previos de SPEC 002–005; pendientes de baseline no se convierten en PASS. |
+| Cierre | Sólo orden expresa PO; sin commit/push ni despliegue implícitos. |
+
+No se propone excepción a Constitution. Las brechas de recursos/preparación no
+se presentan como cumplimiento ya ejecutado.
+
+## Diseño por historia
+
+- **US1/US3:** API genera contenido con fragmentos tipados desde filas ya
+  autorizadas; renderizar una sola versión de la lista. Página recibe la
+  referencia y la ubica en la posición del mismo tipo; subcomponente de cajas
+  presenta datos y emite eventos, sin servicios/API.
+- **US2:** página conserva cursor real antes de perder foco, inserta sin
+  reemplazar rangos ni truncar y devuelve foco. Botón de caja y acción de
+  resultado no son submit. No leer cajas en `sendMessage`.
+- **US4:** estado ligado a la instancia de página, destrucción/retorno/logout
+  limpian sólo clipboard. No se cargan selecciones desde respuestas, historial
+  o storage. No se altera `listConversations/openConversation/clearContext` ni
+  las reglas del chat al cambiar conversación dentro de la página.
+- **US5:** reutilizar la pieza exacta de Badge y semántica accesible sin cambiar
+  colores del resultado. T002 debe resolver fuentes/acción/foco/Badge desde
+  originales; se usa el Badge nativo fijado por Q-003, sin crear otra pieza visual.
+- **US6:** build/harness separado. Mocks sólo de identidad/respuestas sintéticas
+  y una ruta de salida propia del harness. Producto conserva su bootstrap,
+  guard y servicios. El runner conduce Angular en navegador real y detecta
+  solicitudes/almacenamiento; el contrato API se prueba aparte, sin afirmar
+  que el mock acredite el servidor.
+
+## Estructura y propiedad futura
+
+| Módulo/archivo | Cambio futuro permitido |
+|---|---|
+| `MarVirtualWeb/src/app/features/access-admin/models/access-admin-chat.models.ts` | DTOs aditivos tipados. |
+| `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts/.html/.scss` | Selección, renderizado, cursor y ciclo de vida; preservar estilos aprobados. |
+| `MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts/.html/.scss` | Entradas/salidas de las seis posiciones y Badge exacto; sin API ni CSS aproximado. |
+| `MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts` | Casos técnicos de selección/edición/lifecycle. |
+| `../API_dev/Mantarraya.Auth.Api/Models/RagMarVirtual/RagChatContracts.cs` | Referencias y fragmentos opcionales, compatibilidad. |
+| `../API_dev/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualPresentation.cs` | Metadata segura y distinción desde identidad. No cambiar clasificador, SQL ni permisos. |
+| `../API_dev/Mantarraya.Auth.Api.Tests/` | Pruebas de proyección/serialización/autorización/compatibilidad según organización existente. |
+| `MarVirtualWeb/src/test-harness/spec006/`, `MarVirtualWeb/angular.json` | Bootstrap, fixture, driver y estilos/fuentes locales sólo de pruebas. No bypass en producto. |
+| `tests/Invoke-Spec006ClipboardSuite.ps1`, `tests/Serve-Spec006Harness.py` de este paquete | Runner/servidor futuros del candidato aislado. No existen ni se ejecutaron en esta etapa. |
+
+No crear carpetas vacías ni mover módulos. No modificar código de SPEC 005 por
+estar seleccionado como baseline; el cambio se limita a archivos comunes que
+requiera esta SPEC cuando se autorice Development.
+
+## Dependencias y secuencia
+
+| Bloque | Resultado | Proveedor / condición |
+|---|---|---|
+| B-006-001 | Preparación verificable de referencias, fixture/harness y baseline | PO aprueba paquete/preparación; T001–T005 acreditan recursos/comandos. |
+| B-006-002 | Proyección estructurada aditiva y segura | B-001; contratos y fixtures disponibles; comparar fuente activa API antes de editar. |
+| B-006-003 | Seleccionar/reemplazar en seis cajas | B-001/B-002; Badge/referencias exactas resueltas para piezas visibles. |
+| B-006-004 | Inserción en composer sin envío | B-003; cursor/eventos y escenarios de edición definidos. |
+| B-006-005 | Limpieza temporal y regresión del chat actual | B-003; historial/fixtures de baseline disponibles. |
+| B-006-006 | Fidelidad/accesibilidad de estados completos | B-001/B-003/B-004/B-005; sin brecha visual ni de fuentes. |
+| B-006-007 | Candidato, prueba de arranque autónoma y QA L3 | B-002..006 verificados; evidencia DEV y acuse Tester antes de promoción. |
+
+Grafo proveedor→consumidor sin ciclos. La preparación de B-001 es trabajo futuro
+que requiere autorización del PO; no queda READY_FOR_DEV automáticamente. Las
+piezas consumidoras no se despachan con un proveedor faltante. La matriz de
+decisiones, aceptación/riesgos y tareas por bloque vive en `tasks.md`.
+
+## Testabilidad y preflight
+
+`tests/test-plan.md` contiene los casos, capas, datos, reset, esperado/evidencia
+y responsables por criterio. T001–T005 preparan lo no disponible; Tester no
+debe descubrir cuentas/fixtures por su cuenta ni usar una sesión del PO.
+
+**Antes de READY_FOR_DEV de consumidores:** aprobación PO, decisiones materiales
+resueltas y recursos/casos ejecutables en el punto declarado. Faltan fuentes
+aisladas, referencias computadas y runner/fixture: no hay promoción en este diseño.
+
+**Antes de READY_FOR_QA:** Development entrega build/hash manifiesto/URL y versión
+de navegador, fixtures/reset, referencias, comando reproducible y smoke del mismo
+candidato. Tester ejecuta primero `-Mode Preflight` por su cuenta, abre el chat
+real, demuestra identidad sintética, reset y lista→selección→caja→inserción sin
+envío y registra acuse en CURRENT_TASK. Esta prueba inicial sólo acredita
+preparación; después repite casos completos. Sin ese acuse no hay READY_FOR_QA
+ni IN_QA. Un HTTP 200 o resultado TestBed no sustituye el recorrido.
+
+## Flujo futuro de API compartida en DEV
+
+Si el PO aprueba el bloque de API y destino DEV: Development revalida Git/API,
+trae la referencia Mac a carpeta aparte y compara sin sobrescribir API_dev;
+valida mapping Auth/Utilerias/Hineba.AlphaInventory; compila y prueba contrato y
+regresiones HINEBA/Faro. Empaqueta staging saneado con SHA-256 y `Preparar`.
+`Enviar` sólo si la aprobación lo incluye, mismo paquete, imagen anterior y
+Swagger/versiones. Tester verifica el flujo Angular por proxy `/api` al túnel
+DEV existente y coteja versión. Esto no sustituye la suite aislada solicitada.
+No se ejecuta este flujo para redactar SDD, ni se modifica `.env.dev`, Azure o
+SQL. Si se requiere consulta SQL DEV posterior, se actualiza alcance y se exige
+el preflight de WORKFLOW con SSMS cerrado; no se reutiliza el acceso anterior.
+
+## Riesgos y mitigación
+
+| Riesgo | Mitigación / propietario |
+|---|---|
+| Contrato público hoy sólo texto | B-002, versión opcional/fallback, tests de contenido e historial; Development. |
+| ID sensible o etiqueta homónima | UUID opaco, distinción API, whitelist de datos; B-002 y Tester. |
+| Borrador borrado o submit por bubbling | Inserción no destructiva y eventos semánticos; B-004, CT-006-08..13. |
+| Selecciones persistidas junto al mensaje | Estado sólo de instancia y aserciones request/storage/serialización; B-005. |
+| Historial/contexto alterados por solicitud inicial | Q-001 prevalece; regresión explícita, sin modo efímero de API. |
+| Fuentes/referencias no preparadas | Badge resuelto por Q-003; GAP-FONT-001 y captura/computed T002 pendientes, bloque dependiente detenido; Coordinator/Development. |
+| Harness simula todo y oculta defecto API | Separar contrato API real aislado de Angular con respuestas controladas; no reclamar E2E DEV por mocks. |
+| Baseline SPEC 005 con pendientes | Registrar límite y retests afectados sin reetiquetar sus reportes. |
+
+## Artefactos de diseño
+
+`research.md`, `data-model.md`, `contracts/clipboard-chat.md`, `visual-map.md` y
+`quickstart.md`. Tasks y matriz se generan después de este diseño, antes de
+Analyze. No se identifican nuevas tecnologías o violaciones a justificar.

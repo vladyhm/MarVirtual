@@ -1,0 +1,632 @@
+{
+  "case": "T028 / AC-010-10/11 attempt-21 desktop geometry after column constraint",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "selector": {
+    "itemCount": 2,
+    "exactNameCodeCount": 1,
+    "applicationIdPresent": true,
+    "applicationIdType": "string",
+    "applicationIdGuidValid": true
+  },
+  "checks": {
+    "unicode": "PASS_FOCAL",
+    "autoscroll": "PASS_FOCAL",
+    "composer": "PASS_FOCAL",
+    "cancel": "PASS_FOCAL",
+    "postcheck": "PASS_FOCAL"
+  },
+  "scroll": [
+    {
+      "event": "APPLICATION_SELECTED_REPLY",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "atBottom": true,
+      "hasOverflow": true,
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "geometry": {
+        "window": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "pageScrollY": 0
+        },
+        "workspace": {
+          "rect": {
+            "top": 58,
+            "bottom": 900,
+            "height": 842,
+            "left": 70,
+            "right": 1440,
+            "width": 1370
+          },
+          "clientHeight": 842,
+          "scrollHeight": 842,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "assistantRow": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 84,
+            "right": 1426,
+            "width": 1342
+          },
+          "clientHeight": 560,
+          "scrollHeight": 560,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "mainColumn": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 419.5,
+            "right": 1426,
+            "width": 1006.5
+          },
+          "clientHeight": 560,
+          "scrollHeight": 560,
+          "scrollTop": 0,
+          "overflowY": "hidden"
+        },
+        "card": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 431.5,
+            "right": 1414,
+            "width": 982.5
+          },
+          "clientHeight": 558,
+          "scrollHeight": 558,
+          "scrollTop": 0,
+          "overflowY": "hidden"
+        },
+        "header": {
+          "rect": {
+            "top": 341,
+            "bottom": 411,
+            "height": 70,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 69,
+          "scrollHeight": 69,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "chat": {
+          "rect": {
+            "top": 411,
+            "bottom": 836,
+            "height": 425,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 425,
+          "scrollHeight": 494,
+          "scrollTop": 69,
+          "overflowY": "auto"
+        },
+        "footer": {
+          "rect": {
+            "top": 836,
+            "bottom": 899,
+            "height": 63,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 62,
+          "scrollHeight": 62,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "form": {
+          "rect": {
+            "top": 849,
+            "bottom": 887,
+            "height": 38,
+            "left": 452.5,
+            "right": 1393,
+            "width": 940.5
+          },
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "composer": {
+          "rect": {
+            "top": 849,
+            "bottom": 887,
+            "height": 38,
+            "left": 485.5,
+            "right": 1327,
+            "width": 841.5
+          },
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "scrollTop": 0,
+          "overflowY": "clip"
+        }
+      }
+    },
+    {
+      "event": "CAPTURE_CODE",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "atBottom": true,
+      "hasOverflow": true,
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "geometry": {
+        "window": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "pageScrollY": 0
+        },
+        "workspace": {
+          "rect": {
+            "top": 58,
+            "bottom": 900,
+            "height": 842,
+            "left": 70,
+            "right": 1440,
+            "width": 1370
+          },
+          "clientHeight": 842,
+          "scrollHeight": 842,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "assistantRow": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 84,
+            "right": 1426,
+            "width": 1342
+          },
+          "clientHeight": 560,
+          "scrollHeight": 560,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "mainColumn": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 419.5,
+            "right": 1426,
+            "width": 1006.5
+          },
+          "clientHeight": 560,
+          "scrollHeight": 560,
+          "scrollTop": 0,
+          "overflowY": "hidden"
+        },
+        "card": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 431.5,
+            "right": 1414,
+            "width": 982.5
+          },
+          "clientHeight": 558,
+          "scrollHeight": 558,
+          "scrollTop": 0,
+          "overflowY": "hidden"
+        },
+        "header": {
+          "rect": {
+            "top": 341,
+            "bottom": 411,
+            "height": 70,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 69,
+          "scrollHeight": 69,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "chat": {
+          "rect": {
+            "top": 411,
+            "bottom": 836,
+            "height": 425,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 425,
+          "scrollHeight": 648,
+          "scrollTop": 223,
+          "overflowY": "auto"
+        },
+        "footer": {
+          "rect": {
+            "top": 836,
+            "bottom": 899,
+            "height": 63,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 62,
+          "scrollHeight": 62,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "form": {
+          "rect": {
+            "top": 849,
+            "bottom": 887,
+            "height": 38,
+            "left": 452.5,
+            "right": 1393,
+            "width": 940.5
+          },
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "composer": {
+          "rect": {
+            "top": 849,
+            "bottom": 887,
+            "height": 38,
+            "left": 485.5,
+            "right": 1327,
+            "width": 841.5
+          },
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "scrollTop": 0,
+          "overflowY": "clip"
+        }
+      }
+    },
+    {
+      "event": "CAPTURE_ROUTE",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "atBottom": true,
+      "hasOverflow": true,
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "geometry": {
+        "window": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "pageScrollY": 0
+        },
+        "workspace": {
+          "rect": {
+            "top": 58,
+            "bottom": 900,
+            "height": 842,
+            "left": 70,
+            "right": 1440,
+            "width": 1370
+          },
+          "clientHeight": 842,
+          "scrollHeight": 980,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "assistantRow": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 84,
+            "right": 1426,
+            "width": 1342
+          },
+          "clientHeight": 560,
+          "scrollHeight": 698,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "mainColumn": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 419.5,
+            "right": 1426,
+            "width": 1006.5
+          },
+          "clientHeight": 560,
+          "scrollHeight": 560,
+          "scrollTop": 0,
+          "overflowY": "hidden"
+        },
+        "card": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 431.5,
+            "right": 1414,
+            "width": 982.5
+          },
+          "clientHeight": 558,
+          "scrollHeight": 558,
+          "scrollTop": 0,
+          "overflowY": "hidden"
+        },
+        "header": {
+          "rect": {
+            "top": 341,
+            "bottom": 411,
+            "height": 70,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 69,
+          "scrollHeight": 69,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "chat": {
+          "rect": {
+            "top": 411,
+            "bottom": 836,
+            "height": 425,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 425,
+          "scrollHeight": 844,
+          "scrollTop": 419,
+          "overflowY": "auto"
+        },
+        "footer": {
+          "rect": {
+            "top": 836,
+            "bottom": 899,
+            "height": 63,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 62,
+          "scrollHeight": 62,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "form": {
+          "rect": {
+            "top": 849,
+            "bottom": 887,
+            "height": 38,
+            "left": 452.5,
+            "right": 1393,
+            "width": 940.5
+          },
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "composer": {
+          "rect": {
+            "top": 849,
+            "bottom": 887,
+            "height": 38,
+            "left": 485.5,
+            "right": 1327,
+            "width": 841.5
+          },
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "scrollTop": 0,
+          "overflowY": "clip"
+        }
+      }
+    },
+    {
+      "event": "CAPTURE_TITLE",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "atBottom": true,
+      "hasOverflow": true,
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "geometry": {
+        "window": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "pageScrollY": 0
+        },
+        "workspace": {
+          "rect": {
+            "top": 58,
+            "bottom": 900,
+            "height": 842,
+            "left": 70,
+            "right": 1440,
+            "width": 1370
+          },
+          "clientHeight": 842,
+          "scrollHeight": 980,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "assistantRow": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 84,
+            "right": 1426,
+            "width": 1342
+          },
+          "clientHeight": 560,
+          "scrollHeight": 698,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "mainColumn": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 419.5,
+            "right": 1426,
+            "width": 1006.5
+          },
+          "clientHeight": 560,
+          "scrollHeight": 560,
+          "scrollTop": 0,
+          "overflowY": "hidden"
+        },
+        "card": {
+          "rect": {
+            "top": 340,
+            "bottom": 900,
+            "height": 560,
+            "left": 431.5,
+            "right": 1414,
+            "width": 982.5
+          },
+          "clientHeight": 558,
+          "scrollHeight": 558,
+          "scrollTop": 0,
+          "overflowY": "hidden"
+        },
+        "header": {
+          "rect": {
+            "top": 341,
+            "bottom": 411,
+            "height": 70,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 69,
+          "scrollHeight": 69,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "chat": {
+          "rect": {
+            "top": 411,
+            "bottom": 836,
+            "height": 425,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 425,
+          "scrollHeight": 998,
+          "scrollTop": 573,
+          "overflowY": "auto"
+        },
+        "footer": {
+          "rect": {
+            "top": 836,
+            "bottom": 899,
+            "height": 63,
+            "left": 432.5,
+            "right": 1413,
+            "width": 980.5
+          },
+          "clientHeight": 62,
+          "scrollHeight": 62,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "form": {
+          "rect": {
+            "top": 849,
+            "bottom": 887,
+            "height": 38,
+            "left": 452.5,
+            "right": 1393,
+            "width": 940.5
+          },
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "scrollTop": 0,
+          "overflowY": "visible"
+        },
+        "composer": {
+          "rect": {
+            "top": 849,
+            "bottom": 887,
+            "height": 38,
+            "left": 485.5,
+            "right": 1327,
+            "width": 841.5
+          },
+          "clientHeight": 36,
+          "scrollHeight": 36,
+          "scrollTop": 0,
+          "overflowY": "clip"
+        }
+      }
+    }
+  ],
+  "apiStatus": {
+    "open": 200,
+    "search": 200,
+    "selectApplication": 200,
+    "capture_CODE": 200,
+    "capture_ROUTE": 200,
+    "capture_TITLE": 200,
+    "cancel": 200
+  },
+  "cleanup": {
+    "status": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "failureCode": null,
+  "stage": "CANCEL",
+  "postcheckSummary": {
+    "oneCancelledOperation": true,
+    "screenCount": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  },
+  "outcome": "PASS_FOCAL"
+}

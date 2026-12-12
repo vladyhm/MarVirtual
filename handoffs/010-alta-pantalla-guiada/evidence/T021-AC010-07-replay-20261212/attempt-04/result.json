@@ -1,0 +1,107 @@
+{
+  "case": "T021 / AC-010-07 — repetición exacta de la misma confirmación",
+  "observedAt": "2026-12-12T02:46:35.940Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "codeLength": 33,
+    "codeSha256": "720e5f145c92335f688c43d051c0d6dcddb00c3231f521d086502a9e8ea323f2",
+    "route": "/__qa/spec010/t021-replay/12f38afe66ef4c2b8d8a6c152ff6f37f",
+    "title": "Pantalla QA T021 replay 12f38afe",
+    "sortOrder": 83
+  },
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "screenCodeCount": 0,
+    "screenRouteCount": 0,
+    "operationCodeCount": 0,
+    "operationRouteCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "REVIEW_REACHED",
+    "PRECONFIRM_GATE_PASS",
+    "FIRST_CONFIRM_COMMITTED",
+    "REPLAY_RETURNED_SAME_COMMIT",
+    "EXACT_SINGLE_ROW_COMMIT_POSTCHECK_PASS",
+    "OWN_FIXTURE_CLEANUP_PASS",
+    "CLEANUP_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "first-confirm",
+      "status": 200
+    },
+    {
+      "action": "confirm-replay-same-angular-snapshot",
+      "status": 200
+    }
+  ],
+  "firstConfirm": {
+    "httpStatus": 200,
+    "status": "COMMITTED",
+    "operationIdMatches": true,
+    "resultScreenIdPresent": true,
+    "sameSnapshotRequest": true
+  },
+  "replay": {
+    "httpStatus": 200,
+    "status": "COMMITTED",
+    "operationIdMatches": true,
+    "resultScreenIdMatches": true
+  },
+  "commitPostcheck": "POSTCHECK|1|1|1|1|1|0",
+  "cleanup": "CLEANUP|1|1",
+  "cleanupPostcheck": "ABSENT|0|0|0|0|0|0|0",
+  "outcome": "PASS_FOCAL_SAME_CONFIRM_REPLAY",
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "ids": {
+    "creationRequestId": "7d7c9d9d-…-0d39ff5dd638",
+    "operationId": "1e91ff3b-…-468041006675",
+    "conversationId": "f67326ed-…-51118fc0dac4",
+    "viewId": "7187954e-…-45617e360d2e"
+  },
+  "preconfirmGate": "GATE|1|0|0|0",
+  "commitPostcheckPass": true,
+  "cleanupPostcheckPass": true,
+  "helperSha256": "a7174e5089bcdbf40e6655ec6950c949844830f441c1456060f90af2de4173fd"
+}

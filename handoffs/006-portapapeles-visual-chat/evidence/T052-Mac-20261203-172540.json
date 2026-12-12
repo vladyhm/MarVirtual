@@ -1,0 +1,13 @@
+{
+  "prueba": "T052",
+  "fechaUtc": "2026-12-03T23:25:40.6164261+00:00",
+  "resultado": "IDENTITY_UNAVAILABLE",
+  "agente": "faro-control-accesos",
+  "versionSolicitada": "4",
+  "fijacion": "x-agent-version-override",
+  "credencial": null,
+  "http": null,
+  "accion": null,
+  "respuestaSha256": null,
+  "detalle": "No se obtuvo token de aplicación para https://ai.azure.com; revisar configuración workload/Entra. Sin llamada al agente."
+}

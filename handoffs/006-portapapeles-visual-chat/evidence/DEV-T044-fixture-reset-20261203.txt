@@ -1,0 +1,6 @@
+result database_name database_user fixture_summary
+------ ------------- ------------- ---------------
+RESET_PASS MarVirtualDb_Dev marvirtual_dev company=1;apps=2;users=4;roles=6;screens=6;company_apps=4;app_users=14;user_roles=6;role_screens=6;devices=1
+result database_name database_user fixture_summary
+------ ------------- ------------- ---------------
+VERIFY_PASS MarVirtualDb_Dev marvirtual_dev company=1;apps=2;users=4;roles=6;screens=6;company_apps=4;app_users=14;user_roles=6;role_screens=6;devices=1

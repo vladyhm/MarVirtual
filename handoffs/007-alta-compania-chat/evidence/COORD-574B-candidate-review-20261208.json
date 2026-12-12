@@ -1,0 +1,17 @@
+{
+  "Producer": "Coordinator",
+  "RecordedAt": "2026-12-08T02:47:19.4650862-06:00",
+  "Result": "PASS",
+  "SourceAndActualStageHashesMatched": 125,
+  "ActualStageFiles": 125,
+  "MacChangedFiles": "Controllers\\Rag\\RagMarVirtualController.cs",
+  "PackageSha256": "574BAE5FCF5F4B390217B65EB45D4F5A016AD2305490747CD61AA4237E822A65",
+  "TarEntries": 143,
+  "AllowedFiles": 125,
+  "ForbiddenFiles": 0,
+  "RuntimeDelta": "Retira Detail de identidad SCREEN, una línea",
+  "ProgramSha256": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+  "SqlSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "AppPrecedenceImplemented": false,
+  "RuntimeDigestInspected": false
+}

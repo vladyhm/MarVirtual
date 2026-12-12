@@ -1,0 +1,37 @@
+{
+  "testId": "TEST-006-126",
+  "spec": "SPEC006",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "caseId": "04",
+  "candidate": "fix38",
+  "candidatePackageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+  "environment": "Faro DEV Angular localhost:4200",
+  "conversation": "new synthetic DEV conversation created under PO authorization",
+  "preparationTurn": {
+    "submitted": true,
+    "syntheticCarlosUserReturned": true,
+    "userReferenceType": "USER",
+    "userReferenceSelectableControlPresent": true,
+    "expectedApplicationFilterVisible": "REVANNCHA",
+    "httpStatusObserved": null,
+    "foundryCallsObserved": null
+  },
+  "selection": {
+    "actionAttempted": true,
+    "selectionConfirmed": false,
+    "composerContainsInsertedReference": false,
+    "observedReason": "Composer remained empty after selecting the USER control; no selected-state evidence was visible."
+  },
+  "followUp": {
+    "sent": false,
+    "text": null,
+    "contextNarrowingObserved": false
+  },
+  "case03": "Historical PASS preserved; not repeated or changed.",
+  "verdict": "BLOCKED",
+  "missing": ["Confirmed selection of the approved synthetic USER reference in the new conversation before sending the follow-up."],
+  "privacy": "No raw response, email, opaque ID, token, or credential persisted. Only synthetic identity/filter booleans were recorded.",
+  "qaGlobal": "NO",
+  "readyToClose": "NO"
+}

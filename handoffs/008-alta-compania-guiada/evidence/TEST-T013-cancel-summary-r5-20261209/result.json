@@ -1,0 +1,53 @@
+{
+  "task": "T013 cancel from ready summary, synthetic only; no confirm/save",
+  "observedAt": "2026-12-09T18:43:22.373Z",
+  "environment": "Faro Angular localhost:4200 + Mantarraya DEV",
+  "candidateAttribution": "observado en DEV; imagen exacta no verificada",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [
+    {
+      "operation": "plus-command",
+      "chatStatus": 200,
+      "viewStatus": 200,
+      "exactCommandPosts": 1
+    },
+    {
+      "operation": "capture-name",
+      "status": 200
+    },
+    {
+      "operation": "capture-code",
+      "status": 200
+    },
+    {
+      "operation": "cancel-reject",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "freshChatEmpty": true,
+    "ready": {
+      "summaryVisible": true,
+      "saveEnabled": true,
+      "timeline": [
+        true,
+        true
+      ],
+      "successAlert": true,
+      "summaryContainsExpectedFields": true
+    },
+    "afterCancel": {
+      "registrationClosed": true,
+      "historyVisible": true,
+      "infoAlert": true
+    },
+    "noConfirmInCancelScenario": true,
+    "oneReject": true
+  },
+  "cleanup": "runLocalQaCase finally closes own context",
+  "stopReason": "CANCEL_SCENARIO_COMPLETE"
+}

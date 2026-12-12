@@ -1,0 +1,16 @@
+--- TESTER-Chat68-fix34-residual-runner-before-comparator-20261205.mjs
++++ TESTER-Chat68-fix34-residual-20261205.mjs
+@@ case 50 selection expected value
+- selectAndInsert(USER, VLADY marker, null, expectedEntityId)
++ selectAndInsert(USER, VLADY marker, expectedSyntheticEmail, expectedEntityId)
+@@ case 50 persisted comparison flags
+- userEmailOnlyInsertion := insertedEmailOnly && expectedInsertionMatch
++ userEmailOnlyCard := cardEmailOnly
++ userEmailOnlyInsertion := insertedEmailOnly && expectedInsertionMatch
++ clipboardBoxEmailOnly := clipboardBoxEmailOnly
++ PASS requires all three booleans; email literal remains only in memory
+@@ role cases 21 and 22
+- combined substring matching and itemCount===4/answer coupling
++ case 21 records ROLE reference count, known-role count and label-presence flags; requires >=2 ROLE refs and TURNNO filter
++ case 22 requires exactly four ROLE refs matching ADMIN, KIOSK, SPEC006CHAT68QA_ADMIN and SysAdmin
++ answer text need not duplicate role labels; only UI/reference checks are used

@@ -1,0 +1,37 @@
+{
+  "FechaUtc": "2026-12-05T15:50:32Z",
+  "Scope": "Read-only source/SDD review; no code/runtime changes",
+  "Source": "D:/Proyectos/API_dev/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+  "SourceSha256": "AF1E73A094986A895E0C4197F034A4B99E31D4BE254B3067C5AA6508BEA62910",
+  "ObservedSignal": "X-Faro-Catalog-Retry=FILTER_REJECTED",
+  "ExactRootCauseProven": false,
+  "RejectBranches": [
+    "HasIncompleteExplicitUserIdentifier",
+    "PreservesAgentIdentifiers",
+    "TryPreserveContextualFilters"
+  ],
+  "ConversationIdNull": true,
+  "ContextualBranchApplicable": false,
+  "RemainingBranches": [
+    "HasIncompleteExplicitUserIdentifier",
+    "PreservesAgentIdentifiers"
+  ],
+  "NoRawQuestionOrReformulationSaved": true,
+  "PreviousFix15UserIdentifierDiagnosticSamePattern": true,
+  "AppliedToV5Run": false,
+  "Conclusion": "The v5 smoke does not identify which of the two explicit-identifier guards rejected; the prior fix15 diagnostic is not proof for this v5 run.",
+  "ScopeAssessment": "Tasks require T056 smoke and preservation guard; Plan allows coarse retry status enums but does not explicitly authorize a new subreason telemetry field. Do not prepare/send a diagnostic candidate until Coordinator confirms this minimal temporary instrumentation is within scope.",
+  "ProposedSafeReasonCodes": [
+    "INCOMPLETE_EXPLICIT_USER_IDENTIFIER",
+    "EXPLICIT_IDENTIFIER_NOT_PRESERVED",
+    "CONTEXT_FILTER_MISMATCH"
+  ],
+  "ProposedSafeBooleans": [
+    "reformulatedContainsExplicitEmail",
+    "subjectMatchesExplicitEmail",
+    "applicationFilterMatchesExplicitToken",
+    "intentGrounded",
+    "contextFiltersMatch"
+  ],
+  "NextAction": "Coordinator confirms scope or obtains explicit scope update; then a temporary v5 diagnostic candidate can emit only reason enum/booleans for one exact smoke and be manually rolled back to fix13/pin4."
+}

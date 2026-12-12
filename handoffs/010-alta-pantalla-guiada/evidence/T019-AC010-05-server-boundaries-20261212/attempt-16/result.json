@@ -1,0 +1,619 @@
+{
+  "case": "T019 / AC-010-05 — prueba Route desde la interfaz real",
+  "observedAt": "2026-12-12T03:58:16.986Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "codeLength": 38,
+    "codeSha256": "1d5b09537c132032d4d4854cab2980bb16eaa99b7cc29d0e263f2c693d43a3ad",
+    "routeLength": 51,
+    "routeSha256": "f647709d7e1ea7eb02d610c6f25b7563656d740e186b279258e3095834541f15",
+    "title120Length": 120,
+    "title120Sha256": "72d55339a39a08e05761567ef6accb10817ddb5c24b563af654cc7b6bd616dd1",
+    "title121Length": 121,
+    "title121Sha256": "742521404c2ed1d67b13f967adfb265b98bd5104b35febfb3996b2316362da88",
+    "sortValidType": "integer-string"
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "fixtureScreenCount": 0,
+    "fixtureOperationCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "CODE_ACCEPTED",
+    "ROUTE_ACCEPTED_UI",
+    "CANCEL_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "requests": [],
+  "responses": [
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/screen-registration/v1/open",
+      "status": 200,
+      "request": {
+        "keys": [
+          "creationRequestId"
+        ],
+        "types": {
+          "creationRequestId": "string"
+        },
+        "creationRequestId": "4bfb3128-…-b65d654605c5"
+      },
+      "response": {
+        "jsonObject": true,
+        "keys": [
+          "canConfirm",
+          "code",
+          "conversationId",
+          "currentStep",
+          "message",
+          "operationId",
+          "resultScreenId",
+          "revision",
+          "route",
+          "sortOrder",
+          "status",
+          "targetApplicationId",
+          "title",
+          "version",
+          "viewId"
+        ],
+        "types": {
+          "canConfirm": "boolean",
+          "code": "null",
+          "conversationId": "string",
+          "currentStep": "string",
+          "message": "string",
+          "operationId": "string",
+          "resultScreenId": "null",
+          "revision": "number",
+          "route": "null",
+          "sortOrder": "null",
+          "status": "string",
+          "targetApplicationId": "null",
+          "title": "null",
+          "version": "number",
+          "viewId": "string"
+        },
+        "status": "PENDING",
+        "revision": 1,
+        "currentStep": "APPLICATION",
+        "codeLength": null,
+        "codeMatches": false,
+        "routeLength": null,
+        "routeMatches": false,
+        "targetApplicationIdMatches": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-selector/v1/search",
+      "status": 200,
+      "request": {
+        "queryLength": 6,
+        "querySha256": "0b9574720d647631a5fb1b8e7111e113afeafa126fd137c9d413105c4ab7938e"
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/screen-registration/v1/capture",
+      "status": 200,
+      "request": {
+        "keys": [
+          "conversationId",
+          "field",
+          "operationId",
+          "revision",
+          "value",
+          "viewId"
+        ],
+        "types": {
+          "conversationId": "string",
+          "field": "string",
+          "operationId": "string",
+          "revision": "number",
+          "value": "string",
+          "viewId": "string"
+        },
+        "field": "APPLICATION",
+        "revision": 1,
+        "valueLength": 36,
+        "valueSha256": "ae37db11ce2febe8c6f1f9504d8b5d615167862c90ddc9892d46186aef87ea8e"
+      },
+      "response": {
+        "jsonObject": true,
+        "keys": [
+          "canConfirm",
+          "code",
+          "conversationId",
+          "currentStep",
+          "message",
+          "operationId",
+          "resultScreenId",
+          "revision",
+          "route",
+          "sortOrder",
+          "status",
+          "targetApplicationId",
+          "title",
+          "version",
+          "viewId"
+        ],
+        "types": {
+          "canConfirm": "boolean",
+          "code": "null",
+          "conversationId": "string",
+          "currentStep": "string",
+          "message": "string",
+          "operationId": "string",
+          "resultScreenId": "null",
+          "revision": "number",
+          "route": "null",
+          "sortOrder": "null",
+          "status": "string",
+          "targetApplicationId": "string",
+          "title": "null",
+          "version": "number",
+          "viewId": "string"
+        },
+        "status": "PENDING",
+        "revision": 2,
+        "currentStep": "CODE",
+        "codeLength": null,
+        "codeMatches": false,
+        "routeLength": null,
+        "routeMatches": false,
+        "targetApplicationIdMatches": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/screen-registration/v1/capture",
+      "status": 200,
+      "request": {
+        "keys": [
+          "conversationId",
+          "field",
+          "operationId",
+          "revision",
+          "value",
+          "viewId"
+        ],
+        "types": {
+          "conversationId": "string",
+          "field": "string",
+          "operationId": "string",
+          "revision": "number",
+          "value": "string",
+          "viewId": "string"
+        },
+        "field": "CODE",
+        "revision": 2,
+        "valueLength": 38,
+        "valueSha256": "1d5b09537c132032d4d4854cab2980bb16eaa99b7cc29d0e263f2c693d43a3ad"
+      },
+      "response": {
+        "jsonObject": true,
+        "keys": [
+          "canConfirm",
+          "code",
+          "conversationId",
+          "currentStep",
+          "message",
+          "operationId",
+          "resultScreenId",
+          "revision",
+          "route",
+          "sortOrder",
+          "status",
+          "targetApplicationId",
+          "title",
+          "version",
+          "viewId"
+        ],
+        "types": {
+          "canConfirm": "boolean",
+          "code": "string",
+          "conversationId": "string",
+          "currentStep": "string",
+          "message": "string",
+          "operationId": "string",
+          "resultScreenId": "null",
+          "revision": "number",
+          "route": "null",
+          "sortOrder": "null",
+          "status": "string",
+          "targetApplicationId": "string",
+          "title": "null",
+          "version": "number",
+          "viewId": "string"
+        },
+        "status": "PENDING",
+        "revision": 3,
+        "currentStep": "ROUTE",
+        "codeLength": 38,
+        "codeMatches": true,
+        "routeLength": null,
+        "routeMatches": false,
+        "targetApplicationIdMatches": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/screen-registration/v1/capture",
+      "status": 200,
+      "request": {
+        "keys": [
+          "conversationId",
+          "field",
+          "operationId",
+          "revision",
+          "value",
+          "viewId"
+        ],
+        "types": {
+          "conversationId": "string",
+          "field": "string",
+          "operationId": "string",
+          "revision": "number",
+          "value": "string",
+          "viewId": "string"
+        },
+        "field": "ROUTE",
+        "revision": 3,
+        "valueLength": 51,
+        "valueSha256": "f647709d7e1ea7eb02d610c6f25b7563656d740e186b279258e3095834541f15"
+      },
+      "response": {
+        "jsonObject": true,
+        "keys": [
+          "canConfirm",
+          "code",
+          "conversationId",
+          "currentStep",
+          "message",
+          "operationId",
+          "resultScreenId",
+          "revision",
+          "route",
+          "sortOrder",
+          "status",
+          "targetApplicationId",
+          "title",
+          "version",
+          "viewId"
+        ],
+        "types": {
+          "canConfirm": "boolean",
+          "code": "string",
+          "conversationId": "string",
+          "currentStep": "string",
+          "message": "string",
+          "operationId": "string",
+          "resultScreenId": "null",
+          "revision": "number",
+          "route": "string",
+          "sortOrder": "null",
+          "status": "string",
+          "targetApplicationId": "string",
+          "title": "null",
+          "version": "number",
+          "viewId": "string"
+        },
+        "status": "PENDING",
+        "revision": 4,
+        "currentStep": "TITLE_OPTIONAL",
+        "codeLength": 38,
+        "codeMatches": true,
+        "routeLength": 51,
+        "routeMatches": true,
+        "targetApplicationIdMatches": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/screen-registration/v1/capture",
+      "status": 200,
+      "request": {
+        "keys": [
+          "conversationId",
+          "field",
+          "operationId",
+          "revision",
+          "value",
+          "viewId"
+        ],
+        "types": {
+          "conversationId": "string",
+          "field": "string",
+          "operationId": "string",
+          "revision": "number",
+          "value": "string",
+          "viewId": "string"
+        },
+        "field": "TITLE",
+        "revision": 4,
+        "valueLength": 120,
+        "valueSha256": "72d55339a39a08e05761567ef6accb10817ddb5c24b563af654cc7b6bd616dd1"
+      },
+      "response": {
+        "jsonObject": true,
+        "keys": [
+          "canConfirm",
+          "code",
+          "conversationId",
+          "currentStep",
+          "message",
+          "operationId",
+          "resultScreenId",
+          "revision",
+          "route",
+          "sortOrder",
+          "status",
+          "targetApplicationId",
+          "title",
+          "version",
+          "viewId"
+        ],
+        "types": {
+          "canConfirm": "boolean",
+          "code": "string",
+          "conversationId": "string",
+          "currentStep": "string",
+          "message": "string",
+          "operationId": "string",
+          "resultScreenId": "null",
+          "revision": "number",
+          "route": "string",
+          "sortOrder": "null",
+          "status": "string",
+          "targetApplicationId": "string",
+          "title": "string",
+          "version": "number",
+          "viewId": "string"
+        },
+        "status": "PENDING",
+        "revision": 5,
+        "currentStep": "SORT_ORDER_OPTIONAL",
+        "codeLength": 38,
+        "codeMatches": true,
+        "routeLength": 51,
+        "routeMatches": true,
+        "targetApplicationIdMatches": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/screen-registration/v1/capture",
+      "status": 200,
+      "request": {
+        "keys": [
+          "conversationId",
+          "field",
+          "operationId",
+          "revision",
+          "value",
+          "viewId"
+        ],
+        "types": {
+          "conversationId": "string",
+          "field": "string",
+          "operationId": "string",
+          "revision": "number",
+          "value": "string",
+          "viewId": "string"
+        },
+        "field": "SORT_ORDER",
+        "revision": 5,
+        "valueLength": 2,
+        "valueSha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+      },
+      "response": {
+        "jsonObject": true,
+        "keys": [
+          "canConfirm",
+          "code",
+          "conversationId",
+          "currentStep",
+          "message",
+          "operationId",
+          "resultScreenId",
+          "revision",
+          "route",
+          "sortOrder",
+          "status",
+          "targetApplicationId",
+          "title",
+          "version",
+          "viewId"
+        ],
+        "types": {
+          "canConfirm": "boolean",
+          "code": "string",
+          "conversationId": "string",
+          "currentStep": "string",
+          "message": "string",
+          "operationId": "string",
+          "resultScreenId": "null",
+          "revision": "number",
+          "route": "string",
+          "sortOrder": "number",
+          "status": "string",
+          "targetApplicationId": "string",
+          "title": "string",
+          "version": "number",
+          "viewId": "string"
+        },
+        "status": "PENDING",
+        "revision": 6,
+        "currentStep": "REVIEW",
+        "codeLength": 38,
+        "codeMatches": true,
+        "routeLength": 51,
+        "routeMatches": true,
+        "targetApplicationIdMatches": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/screen-registration/v1/cancel",
+      "status": 200,
+      "request": {
+        "keys": [
+          "conversationId",
+          "operationId",
+          "viewId"
+        ],
+        "types": {
+          "conversationId": "string",
+          "operationId": "string",
+          "viewId": "string"
+        },
+        "field": null,
+        "revision": null,
+        "valueLength": null,
+        "valueSha256": null
+      },
+      "response": {
+        "jsonObject": true,
+        "keys": [
+          "canConfirm",
+          "code",
+          "conversationId",
+          "currentStep",
+          "message",
+          "operationId",
+          "resultScreenId",
+          "revision",
+          "route",
+          "sortOrder",
+          "status",
+          "targetApplicationId",
+          "title",
+          "version",
+          "viewId"
+        ],
+        "types": {
+          "canConfirm": "boolean",
+          "code": "null",
+          "conversationId": "string",
+          "currentStep": "null",
+          "message": "string",
+          "operationId": "string",
+          "resultScreenId": "null",
+          "revision": "number",
+          "route": "null",
+          "sortOrder": "null",
+          "status": "string",
+          "targetApplicationId": "null",
+          "title": "null",
+          "version": "number",
+          "viewId": "string"
+        },
+        "status": "CANCELLED",
+        "revision": 6,
+        "currentStep": null,
+        "codeLength": null,
+        "codeMatches": false,
+        "routeLength": null,
+        "routeMatches": false,
+        "targetApplicationIdMatches": false
+      }
+    }
+  ],
+  "validations": [
+    {
+      "field": "title",
+      "length": 121,
+      "sha256": "742521404c2ed1d67b13f967adfb265b98bd5104b35febfb3996b2316362da88",
+      "networkRequest": false,
+      "messageLength": 35,
+      "messageSha256": "0901f1b2d4c0a5b581735b6d0181e0c3b8a544e0d54a0393409162598ba7c34a"
+    },
+    {
+      "field": "sortOrder",
+      "valueType": "non-integer-string",
+      "valueSha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+      "networkRequest": false,
+      "messageLength": 35,
+      "messageSha256": "a56e6cce3fb627aa7ea69aa9be869a1a24bb819d019a99d00bccc49df77af546"
+    }
+  ],
+  "accepted": [
+    {
+      "field": "title",
+      "length": 120,
+      "sha256": "72d55339a39a08e05761567ef6accb10817ddb5c24b563af654cc7b6bd616dd1",
+      "currentStep": "SORT_ORDER_OPTIONAL"
+    },
+    {
+      "field": "sortOrder",
+      "valueType": "integer-string",
+      "valueSha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+      "currentStep": "REVIEW",
+      "sortOrder": 42
+    }
+  ],
+  "chatRequestCount": 0,
+  "cancel": {
+    "httpStatus": 200,
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|1|1|0|0|0|0",
+  "outcome": "PASS_FOCAL_ROUTE_TITLE_SORT_UI",
+  "helperSha256": "2d7959aa4ad27edf012f295f5662f62019542ac79b60da376d3e6e1141d33e0b",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "ids": {
+    "creationRequestId": "4bfb3128-…-b65d654605c5",
+    "operationId": "a238cfeb-…-dc89075aa176",
+    "conversationId": "51e61358-…-118e73663625",
+    "viewId": "8c429c94-…-08805d68677d"
+  },
+  "postcheckPass": true
+}

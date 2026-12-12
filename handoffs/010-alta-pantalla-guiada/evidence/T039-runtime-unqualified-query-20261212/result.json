@@ -1,0 +1,22 @@
+{
+  "task": "T039-RUNTIME: una frase sin calificador de Aplicación; no repetir T042",
+  "observedAt": "2026-12-12T07:30:59.615Z",
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "routePath": "/administracion-accesos",
+  "initialMessageCount": 0,
+  "requestCount": 1,
+  "requestMatchesExactQuery": true,
+  "requestHadConversationId": false,
+  "httpStatus": 200,
+  "responseConversationCreated": true,
+  "apiResponseText": "Esta aplicación no tiene pantallas asociadas.",
+  "visibleMessageCount": 2,
+  "visibleResponseText": "Esta aplicación no tiene pantallas asociadas.",
+  "visibleMatchesApi": true,
+  "classification": "APPLICATION_EMPTY",
+  "transcriptRetainedAsOwnSyntheticQa": true,
+  "outcome": "OBSERVED_FOCAL",
+  "error": null,
+  "helperSha256": "8C71C7BC542EF513D5449FC36669FA038BA5581759FD1E40FF881B6EAFBF0631"
+}

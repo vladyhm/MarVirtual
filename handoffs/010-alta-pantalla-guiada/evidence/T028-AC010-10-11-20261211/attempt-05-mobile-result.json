@@ -1,0 +1,80 @@
+{
+  "case": "T028 / AC-010-10/11",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "phases": [
+    "OPEN_PENDING",
+    "CANCELLED"
+  ],
+  "messages": [
+    {
+      "event": "OPEN_INITIAL_PROMPT",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollTop": 71,
+      "scrollHeight": 186,
+      "clientHeight": 115,
+      "hasOverflow": true,
+      "atBottom": true,
+      "lastMessage": "¿En qué aplicación?",
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "chatRect": {
+        "top": 665,
+        "bottom": 780
+      },
+      "composerRect": {
+        "top": 793,
+        "bottom": 831
+      },
+      "visibleText": "Asistente MarVirtualAI\nAlta de pantalla en curso · La pantalla no se registra hasta que confirmes el resumen\n\nDa de alta una pantalla\n\n¿En qué aplicación?"
+    }
+  ],
+  "screenshots": [
+    "mobile-OPEN_INITIAL_PROMPT-390x844.png"
+  ],
+  "checks": {
+    "unicode": "PASS_FOCAL",
+    "autoscroll": "PASS_FOCAL",
+    "composer": "PASS_FOCAL",
+    "cancel": "PASS_FOCAL",
+    "postcheck": "PASS_FOCAL"
+  },
+  "cleanup": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "failure": "page.waitForResponse: Timeout 25000ms exceeded while waiting for event \"response\"",
+  "ids": {
+    "creationRequestId": "9ec4c315-…-477b771fc007",
+    "operationId": "b0dbc865-…-9aec7e5058c9",
+    "conversationId": "ab3f2915-…-1fb55d2a3c66",
+    "viewId": "f4c35b2b-…-f4b6458a172b"
+  },
+  "postcheckPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "postcheck": {
+    "operationCount": 1,
+    "status": "CANCELLED",
+    "currentStep": "APPLICATION",
+    "resultScreenId": null,
+    "screenCount": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  },
+  "outcome": "PARTIAL"
+}

@@ -1,0 +1,10 @@
+PASS SPEC004 RAG-MarVirtual allows Faro admin only
+PASS SPEC004 RAG-MarVirtual denies non-Faro and non-admin identities
+PASS SPEC004 FaultHarness rejects malformed Foundry structured JSON
+PASS SPEC004 FaultHarness classifies Foundry HTTP 429
+PASS SPEC004 FaultHarness reproduces Foundry timeout without retry
+PASS SPEC004 FaultHarness classifies Foundry HTTP 5xx
+PASS SPEC004 FaultHarness maps isolated SQL connection failure safely
+
+7 test(s) passed.
+EXITCODE=0

@@ -11,6 +11,6 @@ El documento de rol es la fuente operativa canónica. Esta skill no amplía perm
 
 Respeta L1/L2/L3. L1 requiere autoverificación real y puede proponer `DEV_VERIFIED`; L2/L3 requieren preflight/smoke y evidencia suficiente antes de `READY_FOR_QA`. Para SQL usa sólo destino/autorización aprobados, fixtures seguros y nunca producción. Usa la plantilla `handoffs/templates/DEV_REPORT.md` y HMS; no inicia Tester salvo transferencia L2 expresamente autorizada.
 
-Cada resultado termina con la tabla de siguiente paso de `WORKFLOW.md`.
+Publica la tabla y la orden inmediatamente debajo en el chat del SPEC según `handoffs/WORKFLOW.md`. Si la siguiente acción puede continuar en el mismo turno, publícalas como avance, activa el rol indicado y ejecuta sin cerrar el turno. Si WORKFLOW o el runbook exige un turno separado, usa únicamente la cola verificada. No dupliques encargos.
 
 Consulta la [referencia de DEV_REPORT](references/dev-report.md) al preparar la entrega técnica.

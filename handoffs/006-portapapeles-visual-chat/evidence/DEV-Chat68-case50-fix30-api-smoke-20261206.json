@@ -1,0 +1,18 @@
+{
+  "startedUtc": "2026-12-06T00:49:11.9909020+00:00",
+  "candidatePackageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "route": "Angular proxy localhost:4200 to Mantarraya DEV",
+  "queryClass": "APPLICATION_USER explicit user",
+  "httpLogin": 400,
+  "httpChat": null,
+  "intent": null,
+  "foundryCalls": null,
+  "itemCount": null,
+  "groupCount": null,
+  "allItemsAreApplications": null,
+  "subjectFilterMatched": null,
+  "expectedCount6": false,
+  "outcome": "BLOCKED",
+  "failureStage": "QA_LOGIN_FAILED",
+  "finishedUtc": "2026-12-06T00:49:14.2890536+00:00"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "DEV-Q020-T056-fix20",
+  "fechaUtc": "2026-12-05",
+  "objetivo": "Mapear a filtros tipados ROLE_USER solo los identificadores explícitos que siguen literalmente presentes en la reformulación v5, conservando las guardas.",
+  "causaConfirmada": "La pregunta original incluía un correo y una aplicación explícitos. El clasificador podía devolver ROLE_USER pero el parser de la reformulación con typo no colocaba el correo en SubjectQuery y, en algunos formatos, dejaba ApplicationQuery vacío. Las guardas existentes rechazaban la propuesta antes de autorizar/consultar el catálogo.",
+  "correccion": "Se incorporó un paso ROLE_USER en la ruta de retry que restaura un único correo explícito a SubjectQuery solo si ese correo aparece también en la reformulación. Completa un ApplicationQuery solo si hay una única aplicación conocida en la pregunta original y su literal permanece en la reformulación. Un filtro existente distinto no se sobreescribe. No se cambiaron las guardas ni la autorización.",
+  "fuentesModificadas": [
+    {
+      "archivo": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "sha256": "631FF3FB043282D297C4A63CC7F3C39830147B8E7501014CEA89176753A76559"
+    },
+    {
+      "archivo": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/FoundryRagChatIntentClassifier.cs",
+      "sha256": "DE63387DCDAA0EAAFBDB682A99F02F30FFEC76D78302305DA8FAAF139F12F325"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/Spec005LocalChatTests.cs",
+      "sha256": "F3944C9CD1699109A2CCEB6CF2D004FD9AD12CA92F0FEEBFD1CB421D04422A53"
+    }
+  ],
+  "validacionLocal": {
+    "comando": "dotnet run --project Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj -- --spec005-local D:\\Proyectos\\API_dev",
+    "resultado": "63 PASS, 0 FAIL",
+    "evidencia": "D:\\Proyectos\\API_dev_candidate\\candidate-local.log",
+    "sha256": "E6C258A15292080127385FB89152D6D1117E7F2627B8460C9BC2EDAB2EABFB36",
+    "baselineFix13MismasPruebas": "62 PASS, 1 FAIL (únicamente la nueva regresión falla en fix13)",
+    "build": "dotnet build Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj -c Release --no-restore — 0 errores; 58 advertencias ya existentes."
+  },
+  "candidata": {
+    "paquete": "D:\\Proyectos\\API_dev\\staging\\SPEC006-T056-fix20-20261205.tar.gz",
+    "sha256": "7F820D6C8FEE39DAB55E15484F60DCC0AAB8B45CEBCF91747DF6B899C5DC3A3D",
+    "entradas": 146,
+    "rutasSensiblesGeneradas": "0",
+    "tag": "mantarraya-dev:rel-7f820d6c8fee39dab55e15484f60dcc0aab8b45cebcf91747df6b899c5dc3a3d",
+    "manifiesto": "sha256:8aa082fbe7906b260145063193a8e8b1ff816e2dc671e26f337a365a5c888b3e",
+    "configImagen": "sha256:cf7bc46c6bda84e0065c2edf6678f15a710433c57924220516056028468e8c79",
+    "deployment": "Mantarraya DEV solamente; hash cotejado antes/después de Preparar y Enviar; Estado Swagger responde."
+  },
+  "smokeApi": {
+    "evidencia": "evidence/DEV-Q020-T056-fix20-api-smoke-20261205.json",
+    "loginHttp": 200,
+    "logoutHttp": 200,
+    "catalogoDirecto": {
+      "http": 200,
+      "entity": "COMPANY_APPLICATION",
+      "foundryCalls": 0,
+      "grupos": 1,
+      "items": 2,
+      "appAMarker": true,
+      "appBMarker": true,
+      "result": "PASS"
+    },
+    "t056": {
+      "http": 200,
+      "entity": "ROLE_USER",
+      "kind": "results",
+      "foundryCalls": 1,
+      "agentAction": "reintentar",
+      "catalogRetry": "ACCEPTED",
+      "grupos": 1,
+      "items": 1,
+      "roleMarker": true,
+      "userMarker": true,
+      "applicationMarker": true,
+      "result": "PASS"
+    },
+    "result": "PASS_SMOKE_ONLY",
+    "limitacion": "No se ejecutó QA independiente Angular; no se inició ni reseteó fixture ni se modificaron datos."
+  },
+  "rollbackManual": "Reenviar con el runbook DEV el paquete fix13/pin4 conocido D:\\Proyectos\\API_dev\\staging\\SPEC006-case48-q020-context-fix13-20261205.tar.gz, verificando su SHA 0C78631EA01DCE769407F426F4E0A85454B6C785DDC21ACBA0CF61FDBFCD1459 y Estado Swagger.",
+  "git": "NO_DISPONIBLE"
+}

@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-06T00:34:47.207Z",
+  "timezone": "America/Mexico_City",
+  "channel": "Angular localhost:4200 → proxy → Mantarraya DEV",
+  "caseId": "22",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "22"
+  ],
+  "candidateVersion": "fix29",
+  "candidatePackageSha256": "64EBC61874CAE53812886443CDE352176C87E31D4DD65EB3B505D5CB5F253FC7",
+  "candidateTag": "mantarraya-dev:rel-64ebc61874cae53812886443cde352176c87e31d4dd65eb3b505d5cb5f253fc7",
+  "candidateIndependentlyVerified": false,
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "rawRoleNamesOrResponsePersisted": false,
+  "diagnosticOnly": true,
+  "candidatePackageSha256Observed": "64EBC61874CAE53812886443CDE352176C87E31D4DD65EB3B505D5CB5F253FC7",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "22",
+      "candidatePackageSha256": "64EBC61874CAE53812886443CDE352176C87E31D4DD65EB3B505D5CB5F253FC7",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "observedCount": 4,
+      "expectedCount": 4,
+      "assistantAnswerExpectedNameSetExact": false,
+      "structuredReferenceExpectedLabelSetExact": true,
+      "visibleAnswerExpectedNameSetExact": true,
+      "expectedCodePresenceNotRequired": true,
+      "foundryCalls": 0
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX29_CHAT68_FOCAL_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T00:34:50.418Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

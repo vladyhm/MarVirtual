@@ -1,0 +1,9 @@
+# AC-008-10 — runner r3, diagnóstico saneado de rutas abortadas
+
+r3 es una copia versionada posterior; conserva r1 y r2 sin cambios. Añade al handler de requests abortadas un registro acotado por allowlist estática de rutas encontradas en la fuente Angular. Conserva solo método, ruta conocida y causa enum (`ORIGIN_MISMATCH`/`NOT_ALLOWLISTED`), con conteo agregado. No guarda query, fragmento, URL completa, body, headers, origin, valores ni secretos. Rutas no catalogadas se representan como `UNCLASSIFIED_API_PATH`; por tanto el logger no expone segmentos potencialmente dinámicos.
+
+El logger no cambia la allowlist de red: cualquier ruta que r3 no permita sigue abortada. No se ejecutó el runner contra navegador ni DEV. Tester puede usarlo solo tras despacho nuevo; no contiene acciones automáticas adicionales.
+
+Rutas deducidas estáticamente: `POST /api/RAG-MarVirtual/conversations/list` se llama en `AccessAdminPage.ngOnInit()` y de nuevo dentro de `startCompanyRegistration()` tras `/chat`; es lectura de historial. `GET /api/auth/my-screens` es guard de sesión/autorización. En un inicio sin conversación, el cliente emite `POST /api/RAG-MarVirtual/chat` con metadata para iniciar el hilo, luego recarga lista y emite `POST /api/RAG-MarVirtual/company-registration/v1/view` para crear/recuperar vista técnica. `/chat` puede crear un turno; `/view` cambia estado técnico de flujo; no son equivalentes a una lectura. El código por sí solo no determina cuáles cuatro solicitudes observó Tester ni sus estados.
+
+La observación ahora requiere un retest separado para producir las rutas reales; r3 no las infiere ni amplía pass-through. Validación offline: `node --check` de `run-qa.mjs`, helper y sanitizador; pruebas sintéticas de sanitizador y waiter. Sin login, browser, red, DEV, API/SP, SQL ni cambios de datos.

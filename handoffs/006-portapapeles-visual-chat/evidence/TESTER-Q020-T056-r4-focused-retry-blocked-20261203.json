@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "suiteMode": "FOCUSED_INVESTIGATION",
+  "candidateSha256ReportedByCoordinator": "FF4030A759564A76036DAF5E46E8DD28BE46F93C7FE1BF1809F72C354380E02A",
+  "t055ReadyClaimed": false,
+  "result": "BLOCKED_RUNNER_OOM",
+  "runnerExitCode": 134,
+  "nodeVersion": "v24.19.0",
+  "nodeOptionsConfigured": false,
+  "heapSizeLimitBytes": 4496293888,
+  "freeMemoryBytesObservedAfterFailure": 4687028224,
+  "qaNodeOrEdgeProcessesRemaining": false,
+  "qaTemporaryProfilesRemaining": false,
+  "httpResponseCaptured": false,
+  "agentCallsHeaderCaptured": false,
+  "identityErrorHeaderCaptured": false,
+  "diagnostic": "Node terminated with JavaScript heap out of memory before writing a run evidence file. No endpoint result is inferred from this runner failure.",
+  "separateEvidence": {
+    "testerInitialAttempt": "TESTER-Q020-T056-r4-focused-20261203.json",
+    "coordinatorSmoke": "DEV-Q020-r4-smoke.json",
+    "coordinatorSmokeAttribution": "Development/Coordinator, not Tester"
+  }
+}

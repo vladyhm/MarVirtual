@@ -1,0 +1,58 @@
+{
+  "environment": "Angular real AccessAdminPage con harness temporal T020 y servicios sintéticos in-memory; proxy vacío; sin DEV/API/SQL/SECRET",
+  "route": "/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scenario": "empty",
+  "before": {
+    "question": "",
+    "pageY": 0,
+    "documentY": 0,
+    "entities": {
+      "left": 12,
+      "top": 225,
+      "width": 366,
+      "height": 176
+    },
+    "panel": {
+      "left": 0,
+      "top": 417,
+      "width": 390,
+      "height": 145.796875
+    }
+  },
+  "after": {
+    "question": "",
+    "placeholder": "¿Cómo se llama la compañía?",
+    "pageY": 0,
+    "documentY": 0,
+    "entities": {
+      "left": 12,
+      "top": 225,
+      "width": 366,
+      "height": 176
+    },
+    "panel": {
+      "left": 0,
+      "top": 417,
+      "width": 390,
+      "height": 285
+    }
+  },
+  "registrationActive": true,
+  "registrationStep": "name",
+  "notice": null,
+  "commandCount": 1,
+  "counts": {
+    "history": 1,
+    "open": 0,
+    "send": 0,
+    "view": 1,
+    "capture": 0
+  },
+  "externalPageStable": true,
+  "oneCommandOnly": true,
+  "noBusinessQuery": true
+}

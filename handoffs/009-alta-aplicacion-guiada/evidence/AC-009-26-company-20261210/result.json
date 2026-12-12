@@ -1,0 +1,23 @@
+{
+  "case": "AC-009-26 Company expiry with AC-009-27 cancellation residual",
+  "date": "2026-12-10",
+  "preflight": "PASS",
+  "sqlRunnerExit": 0,
+  "summary": {
+    "companyExactBoundaryAndTransaction": "PASS",
+    "companyOpenReplay": "PASS",
+    "companyExpiryPreservesHistory": "PASS",
+    "companyCancelOpenAndExpired": "PASS",
+    "preselectedCancelPreservedAndReset": "PASS",
+    "captureTransactionLeaked": 0,
+    "saveTransactionLeaked": 0
+  },
+  "cleanup": {
+    "expiredAndOpenTemporaryConversationAndMessages": "PASS by runner assertions",
+    "preselectedFixture": "PASS by guarded reset in runner",
+    "lifecycleAndCancellationTombstones": "retained by contract",
+    "postRunReadOnlyViewOperationAudit": "NOT_RUN"
+  },
+  "catalogInsert": "none; confirm at deadline was rejected",
+  "rawSqlOutput": "not retained; it contained generated fixture identifiers and synthetic values"
+}

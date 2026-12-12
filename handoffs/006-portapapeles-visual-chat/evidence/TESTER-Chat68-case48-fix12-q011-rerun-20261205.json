@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-05T01:05:40.225Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix12→MarVirtualDb_Dev",
+  "candidatePackageSha256": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "48",
+      "candidateSha256": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+      "queryHmac": "C57CB33610DA0B00ABED626CDBAE3AC1124347F19E33D13ABD1C446FA58164C9",
+      "interactionRequired": true,
+      "transportResult": "BLOCKED",
+      "contentStatus": "BLOCKED",
+      "failureCode": "Browser_evaluation_failed__ReferenceError_:_ReferenceError:_expectedEmail_is_not_defined_____at__anonymous_:1:647_____at"
+    }
+  ],
+  "completedCases": 1,
+  "logoutStatuses": [
+    200
+  ],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "Q022_RELATIONS_INCOMPLETE",
+  "finishedAt": "2026-12-05T01:05:48.469Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

@@ -1,0 +1,61 @@
+{
+  "scenario": "T021-FOCUS-FINAL-NORMAL-COMPOSER",
+  "state": "PARTIAL",
+  "route": "/administracion-accesos",
+  "viewport": "1440x900",
+  "networkIdleReached": true,
+  "browserVersion": "159.0.8154.6",
+  "preflight": "FORM_HTTP=200 FORM_VISIBLE=true",
+  "loginStatus": 200,
+  "myScreensStatus": 200,
+  "historyStatus": 200,
+  "authorization": "HISTORY_ALLOWED",
+  "focusSequence": "Tab-to-composer / Shift+Tab / Tab-to-composer",
+  "tabCount": 9,
+  "focus": {
+    "borderColor": "rgb(231, 232, 235)",
+    "name": "question",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "outlineStyle": "none",
+    "tag": "input",
+    "focusVisible": true,
+    "outlineWidth": "0px",
+    "targetIsActive": true
+  },
+  "events": [
+    {
+      "status": 200,
+      "endpoint": "login"
+    },
+    {
+      "status": 200,
+      "endpoint": "my-screens"
+    },
+    {
+      "status": 200,
+      "endpoint": "history"
+    },
+    {
+      "status": 204,
+      "endpoint": "context-clear"
+    },
+    {
+      "status": 200,
+      "endpoint": "logout"
+    }
+  ],
+  "cleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  },
+  "businessRequests": 0,
+  "registrationStateOpened": false,
+  "conversationSelected": false,
+  "controlsActivated": false,
+  "screenshot": "composer-focused.png",
+  "visualScreenshot": "Borde azul visible",
+  "computedScreenshotMismatch": true,
+  "cause": "NOT_DETERMINED",
+  "retries": 0
+}

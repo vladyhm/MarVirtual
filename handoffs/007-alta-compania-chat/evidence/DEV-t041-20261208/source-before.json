@@ -1,0 +1,46 @@
+[
+  {
+    "Path": "angular.json",
+    "SHA256": "62A3E9D359D9A8C036BFD5F73A25C45AD6AF06A7B79484257A2E584AA92696B9"
+  },
+  {
+    "Path": "src/app/app.config.ts",
+    "SHA256": "289487BBC842B206200A3DFF4C22CA13F0F03D20C39F0F6ED3C1B54B9B76B48E"
+  },
+  {
+    "Path": "src/app/app.routes.production.ts",
+    "SHA256": "AE088BE9F444DC94AFE0AE43E7ABF810CB3817FCD3C143DD3A12C341AA401F9F"
+  },
+  {
+    "Path": "src/app/core/auth/auth-session.service.ts",
+    "SHA256": "5D94F152F2E55E0CE1865F163562C8DCC40FE8795070D4261E57F7065FED883D"
+  },
+  {
+    "Path": "src/app/core/auth/auth-token.interceptor.ts",
+    "SHA256": "7891545018634E76BE76703FB86EEA64E7B5B8FADD33A9D78802F20795BC5C9F"
+  },
+  {
+    "Path": "src/app/core/guards/faro-access.guard.ts",
+    "SHA256": "29A95057EB494BB025124E019EBD875D7394AA5C9D5CDF0C7F3E62AC1AC9BBA9"
+  },
+  {
+    "Path": "src/app/features/login/pages/login-page.ts",
+    "SHA256": "D51A95946F7CE0C3F8E8344AF936B7979C122F6828D31CF27C0B9C09FBA1785A"
+  },
+  {
+    "Path": "src/app/features/login/pages/login-page.html",
+    "SHA256": "365DAFCF2FDE0429816415154E5D9518FDD898031A8EE1F71C57FC2CE2FDBCAB"
+  },
+  {
+    "Path": "src/app/features/login/pages/login-page.production.ts",
+    "SHA256": "33EF8082343D234AC6FDD89B9AA8F374693AEAF8C6BD237A704EA7DF7F781FDE"
+  },
+  {
+    "Path": "src/app/features/login/pages/login-page.production.html",
+    "SHA256": "21399963D28429A21B43BA2605FE4D79400C23DD19F7811EEE90AD95A76FDE79"
+  },
+  {
+    "Path": "src/app/features/login/services/dev-login-session.service.ts",
+    "SHA256": "19F9FD65B8E5220E3FDB02CCD1A6219B6B72ECF48879C3153128C42B360191B2"
+  }
+]

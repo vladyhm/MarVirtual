@@ -1,0 +1,148 @@
+{
+  "suite": "SPEC006 Q022 / T066",
+  "candidateSha256": "47E3BDE243B405EA5C5C2D8BE8DFA80D19073C66C0BEF9A405BA1D9F24FC6CEF",
+  "result": "PASS_Q022_T066_ACCEPTANCE",
+  "testerOwnAngularSession": true,
+  "isolatedEdgeProfile": true,
+  "qaLoginStatus": 200,
+  "qaLogoutStatus": 200,
+  "candidateActiveSourceVerification": "PASS_ACTIVE_SOURCE_MATCH",
+  "activeSourceFilesMatched": 126,
+  "manifestFiles": 126,
+  "globalCases": 102,
+  "globalPassed": 102,
+  "globalEntities": [
+    {
+      "entity": "APPLICATION",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "entity": "COMPANY",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "entity": "DEVICE",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "entity": "ROLE",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "entity": "SCREEN",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "entity": "USER",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    }
+  ],
+  "relationCases": 221,
+  "relationPassed": 221,
+  "directedOperations": [
+    {
+      "operation": "APPLICATION_SCREEN/LTR",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "APPLICATION_SCREEN/RTL",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "APPLICATION_USER/LTR",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "APPLICATION_USER/RTL",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "COMPANY_APPLICATION/LTR",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "COMPANY_APPLICATION/RTL",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "ROLE_USER/LTR",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "ROLE_USER/RTL",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "SCREEN_ROLE/LTR",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "SCREEN_ROLE/RTL",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "USER_DEVICE/LTR",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "USER_DEVICE/RTL",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    },
+    {
+      "operation": "USER_VISIBLE_SCREENS/LTR",
+      "cases": 17,
+      "passed": 17,
+      "zeroFoundry": 0
+    }
+  ],
+  "focusedCases": 13,
+  "focusedPassed": 13,
+  "foundryCallsNonzero": 0,
+  "smokeCases": 19,
+  "smokePassed": 19,
+  "smokeResult": "PASS_SMOKE_ONLY",
+  "syntheticFixtureReadOnly": true,
+  "credentialsTokensRawAnswersOrRowsStored": false,
+  "failedCases": 0,
+  "failedR4OrHarnessAttemptsSuperseded": [
+    "TESTER-Q022-DEV-full-20261203.json",
+    "TESTER-Q022-r5-focused-rerun-20261203.json",
+    "TESTER-Q022-r5-focused-scope-diagnostic-20261203.json"
+  ]
+}

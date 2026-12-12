@@ -1,0 +1,18 @@
+diff --git "a/handoffs\\007-alta-compania-chat\\evidence\\DEV-shared-regressions-20261207-dc7ec097\\AlphaInventorySqlContractTests.cs.before.snapshot" "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api.Tests\\AlphaInventorySqlContractTests.cs"
+index 1dc2429..e243c2e 100644
+--- "a/handoffs\\007-alta-compania-chat\\evidence\\DEV-shared-regressions-20261207-dc7ec097\\AlphaInventorySqlContractTests.cs.before.snapshot"
++++ "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api.Tests\\AlphaInventorySqlContractTests.cs"
+@@ -78,9 +78,10 @@ internal static class AlphaInventorySqlContractTests
+             DirectoryInfo? directory = new(start);
+             while (directory is not null)
+             {
+-                if (File.Exists(Path.Combine(directory.FullName, "AGENTS.md"))
+-                    && Directory.Exists(Path.Combine(directory.FullName, "Database", "Scripts", "Migrations")))
+-                    return directory.FullName;
++                foreach (var candidate in new[] { directory.FullName, Path.Combine(directory.FullName, "Hineba") })
++                    if (File.Exists(Path.Combine(candidate, "Database", "Scripts", "Migrations",
++                            "20261112_alphabot_alpha_inventory_001_schema.sql")))
++                        return candidate;
+                 directory = directory.Parent;
+             }
+         }

@@ -1,0 +1,20 @@
+{
+  "Producer": "Coordinator",
+  "RecordedAt": "2026-12-08T01:00:10.9125150-06:00",
+  "Timezone": "America/Mexico_City",
+  "ComparedFiles": 125,
+  "AllStagingHashesMatch": true,
+  "TrueBaseline": "staging SPEC007-20261207-B002-final (751)",
+  "ChangedFiles": [
+    {
+      "Component": "Auth",
+      "Path": "Controllers/Rag/RagMarVirtualController.cs",
+      "Baseline751Sha": "F90AAB9DC641393653E8711086CCE5730121B45FC138749D31B5D60109FD4742",
+      "NewSha": "EDF4CBE3D7CC3EBF39FECCAD5BF0404847ACCB50B4280B578FE057EA2368BACD"
+    }
+  ],
+  "PackageSha": "B55FB8C8DF26D31C0F31B8E542A7B1DBD8ADF9A9D331DD8CCF973F2B44E4ED97",
+  "ExpectedPackageMatched": true,
+  "SqlSha": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "SendAuthorized": false
+}

@@ -11,6 +11,6 @@ El documento de rol es la instrucción operativa canónica. Esta skill no duplic
 
 Después de `$speckit-tasks` genera o actualiza `specs/<SPEC-ID>/tests/test-plan.md` antes de Analyze. En L1 registra criterios, autoverificación y `DEV_VERIFIED`; en L2/L3 mantiene casos, Matriz Ejecutiva por Bloque y dictamen QA independiente. No modifica código, SQL productivo, Constitution, SPEC cerradas ni reportes de Development/Tester.
 
-Cada resultado termina con la tabla de siguiente paso definida en `handoffs/WORKFLOW.md`.
+Publica la tabla y la orden inmediatamente debajo en el chat del SPEC según `handoffs/WORKFLOW.md`. Si la siguiente acción puede continuar en el mismo turno, publícalas como avance, activa el rol indicado y ejecuta sin cerrar el turno. Si WORKFLOW o el runbook exige un turno separado, usa únicamente la cola verificada. No dupliques encargos.
 
 La [referencia auxiliar](references/workflow.md) identifica las fuentes canónicas cuando necesites localizar una regla de coordinación.

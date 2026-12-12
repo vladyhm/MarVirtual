@@ -1,0 +1,13 @@
+{
+  "case": "T019-TCP continuation; start gate",
+  "date": "2026-12-11 America/Mexico_City",
+  "startCommand": "npm --prefix MarVirtualWeb start",
+  "startExitCode": 1,
+  "startOutput": "Error: Port 4200 is already in use. Use '--port' to specify a different port.",
+  "angularReady": false,
+  "tcpObserver": "NOT_RUN because start gate failed; no port query",
+  "officialGetOrPreflight": "NOT_RUN",
+  "browser": "NOT_STARTED",
+  "cleanup": "No process started by this attempt",
+  "retry": false
+}

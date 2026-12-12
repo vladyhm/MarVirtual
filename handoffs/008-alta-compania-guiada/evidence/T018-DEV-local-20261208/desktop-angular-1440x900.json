@@ -1,0 +1,93 @@
+{
+  "environment": "Angular real AccessAdminPage con harness temporal T018 y servicios sintéticos in-memory; proxy vacío; sin DEV/API/SQL/SECRET",
+  "route": "/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scroll": {
+    "windowY": 0,
+    "documentTop": 0,
+    "bodyTop": 0
+  },
+  "alertCountInChat": 1,
+  "alertClasses": [
+    "alert border py-2 px-3 mb-0 alert-success border-success"
+  ],
+  "alertText": [
+    "Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen"
+  ],
+  "duplicateLeftAlertCount": 0,
+  "panel": {
+    "left": 96,
+    "width": 307.75,
+    "centerX": 249.875
+  },
+  "timeline": {
+    "left": 177.453125,
+    "width": 144.84375,
+    "centerX": 249.875,
+    "computedWidth": "144.844px"
+  },
+  "timelineMarkers": [
+    {
+      "complete": true,
+      "element": {
+        "left": 175.953125,
+        "width": 144.84375
+      },
+      "textLeft": 202.453125,
+      "line": {
+        "x": 176.453125,
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(231, 232, 235)"
+      },
+      "circle": {
+        "content": "\"\"",
+        "left": 164.453125,
+        "centerX": 176.453125,
+        "width": "24px",
+        "height": "24px",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(39, 174, 96)",
+        "borderColor": "rgb(39, 174, 96)"
+      },
+      "centerDeltaPx": 0
+    },
+    {
+      "complete": false,
+      "element": {
+        "left": 175.953125,
+        "width": 88.0625
+      },
+      "textLeft": 202.453125,
+      "line": {
+        "x": 176.453125,
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(231, 232, 235)"
+      },
+      "circle": {
+        "content": "\"\"",
+        "left": 164.453125,
+        "centerX": 176.453125,
+        "width": "24px",
+        "height": "24px",
+        "color": "rgb(206, 209, 215)",
+        "background": "rgb(255, 255, 255)",
+        "borderColor": "rgb(231, 232, 235)"
+      },
+      "centerDeltaPx": 0
+    }
+  ],
+  "syntheticCounts": {
+    "history": 1,
+    "open": 1,
+    "send": 0,
+    "view": 1,
+    "capture": 1,
+    "confirm": 0,
+    "reject": 0
+  }
+}

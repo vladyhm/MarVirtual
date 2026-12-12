@@ -1,0 +1,28 @@
+{
+  "spec": "SPEC006",
+  "caseId": 52,
+  "event": "COORD-006-242",
+  "date": "2026-12-07",
+  "timezone": "America/Mexico_City",
+  "source": "PO_MANUAL",
+  "decision": "PO acepta la evidencia manual y cierra el caso 52 como incidencia funcional",
+  "query": "¿A qué usuario corresponde este registro de dispositivo?",
+  "observedResponse": "Faro no tiene un identificador aprobado para localizar al usuario a partir del registro de un dispositivo. Puedo mostrarte los registros de un usuario específico.",
+  "matchesApprovedQ02324": true,
+  "qaStatus": "PARTIAL",
+  "testerIndependentPass": false,
+  "candidateContext": {
+    "deployedPackageSha256": "A2A72474DBAED7EEF801743CC047B1845E578598A43D3D93C89467D464096995",
+    "responseRequestCorrelationConfirmed": false
+  },
+  "limitations": [
+    "La transcripción no incluye status HTTP.",
+    "No se observaron llamadas a SQL o Foundry.",
+    "No se confirmó selección de referencia DEVICE sintética.",
+    "La confirmación manual no sustituye el dictamen independiente de Tester."
+  ],
+  "case60": "BLOCKED: requiere referencia DEVICE sintética seleccionable",
+  "specStatus": "OPEN",
+  "qaPassed": "NO",
+  "readyToClose": "NO"
+}

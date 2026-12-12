@@ -1,0 +1,19 @@
+{
+  "task": "T013 visual focal: one plus command, view, Name capture, Cancel; no Code or Save",
+  "date": "2026-12-09",
+  "environment": "Angular localhost:4200 + Mantarraya DEV proxy; exact image identity unverified",
+  "preflight": "runLocalQaCase reached the authenticated access-admin page; numeric login status was not persisted in a checkpoint",
+  "stage": "after_plus_click_waiting_for_chat_and_view_responses",
+  "error": "page.waitForResponse: Timeout 25000ms exceeded while waiting for event \"response\"",
+  "operations": {
+    "plusClick": "performed once",
+    "chatStatus": "AMBIGUOUS_NOT_PERSISTED",
+    "viewStatus": "AMBIGUOUS_NOT_PERSISTED",
+    "nameCapture": "NOT_REACHED",
+    "cancel": "NOT_REACHED",
+    "confirm": "NOT_ATTEMPTED"
+  },
+  "sideEffect": "The single plus click may have created a synthetic conversation; the claim file is the only surviving execution checkpoint. No inspection or cleanup was attempted.",
+  "cleanup": "runLocalQaCase finally closed its own browser context",
+  "candidateAttribution": "not established"
+}

@@ -1,0 +1,87 @@
+{
+  "stage": "before-cancel-flow",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": null
+  },
+  "scenarios": [
+    {
+      "scenario": "save-success",
+      "syntheticRow": {
+        "name": "REDACTED_SYNTHETIC",
+        "code": "REDACTED_SYNTHETIC"
+      },
+      "operations": [
+        {
+          "operation": "plus-chat",
+          "status": 200,
+          "exactCommandPosts": 1
+        },
+        {
+          "field": "name",
+          "status": 200
+        },
+        {
+          "field": "code",
+          "status": 200
+        },
+        {
+          "operation": "confirm-save",
+          "status": 200
+        }
+      ],
+      "checks": {
+        "ready": {
+          "registrationVisible": true,
+          "summaryVisible": true,
+          "saveEnabled": true,
+          "historyVisible": false,
+          "alertClasses": [
+            "alert",
+            "py-2",
+            "px-3",
+            "mb-0",
+            "alert-success"
+          ],
+          "timeline": [
+            true,
+            true
+          ],
+          "chatMessageCount": 6,
+          "chatText": "Dar de alta una compañía\n\n¿Cómo se llama la compañía?\n\nQA SPEC008 T013 0C50BC55C1\n\n¿Cuál es el código?\n\nQA80C50BC55C1\n\nVas a registrar QA SPEC008 T013 0C50BC55C1 con el código QA80C50BC55C1. ¿Confirmas el alta?"
+        },
+        "afterSave": {
+          "registrationVisible": false,
+          "summaryVisible": false,
+          "saveEnabled": false,
+          "historyVisible": true,
+          "alertClasses": [
+            "alert",
+            "py-2",
+            "px-3",
+            "mb-0",
+            "alert-info"
+          ],
+          "timeline": [],
+          "chatMessageCount": 3,
+          "chatText": "Dar de alta una compañía\n\n¿Cuál es el código y el nombre de la compañía?\n\nCompañía QA SPEC008 T013 0C50BC55C1 (QA80C50BC55C1) registrada. No se asignaron aplicaciones ni accesos."
+        },
+        "singleConfirm": true,
+        "uiReturnedToChat": true,
+        "infoRestored": true,
+        "successMessageVisible": true
+      }
+    },
+    {
+      "scenario": "cancel-from-summary",
+      "syntheticRow": {
+        "name": "REDACTED_SYNTHETIC",
+        "code": "REDACTED_SYNTHETIC"
+      },
+      "operations": [],
+      "checks": {}
+    }
+  ]
+}

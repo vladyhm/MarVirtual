@@ -1,0 +1,46 @@
+{
+  "prueba": "Chat68 caso48 - catálogo global de usuarios email-only",
+  "fechaUtc": "2026-12-05",
+  "entorno": "local API_dev; sin conexión a SQL ni cambios de datos",
+  "causa": "El catálogo general de usuarios descartaba el mapa USER_EMAIL al construir la proyección seleccionable; el alias/nombre de catálogo se reutilizaba como texto visible e insertionText.",
+  "cambios": [
+    "La ruta de ListEntities(USER) resuelve los correos mediante la relación autorizada USER_EMAIL y entrega el mapa a la proyección.",
+    "La proyección del catálogo aplica el correo a la tarjeta y referencia USER, preservando type e identidad estructurada.",
+    "Si falta un correo válido, omite la referencia seleccionable y no usa username/nombre como sustituto."
+  ],
+  "pruebaFocal": {
+    "nombre": "SPEC006 global user catalog keeps selectable references email-only",
+    "resultado": "PASS",
+    "verificaciones": {
+      "textoVisibleIgualAlCorreo": true,
+      "displayLabelIgualAlCorreo": true,
+      "insertionTextIgualAlCorreo": true,
+      "entityTypeUSER": true,
+      "entityIdEstructuradoNoVacio": true,
+      "fallbackNombreUsuarioCuandoFaltaCorreo": false
+    }
+  },
+  "regresionesSPEC006": {
+    "comando": "dotnet run --project D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj --configuration Release --no-build -- --filter SPEC006",
+    "resultado": "PASS",
+    "pasaron": 70,
+    "fallaron": 0
+  },
+  "build": {
+    "comando": "dotnet build D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj --configuration Release --no-restore",
+    "resultado": "PASS",
+    "errores": 0,
+    "advertencias": 62
+  },
+  "sha256": {
+    "RagMarVirtualController.cs": "D4FD20A7E77FC5222A5FA43DDC865FA015FE6A1A5501E0A85E4F459940613C8D",
+    "RagMarVirtualPresentation.cs": "1020B6F3AD2ED87E46330D40503465D1EA233DA30BBC178EEDFE4E2F678F6AD8",
+    "RagMarVirtualSelectablePresentation.cs": "E79CB21084E47A10371B309566374F17FA306D4ADC452B6497CF4E58DCA1178C",
+    "Spec006SelectablePresentationTests.cs": "0D857143815FA4C7F810FFDD637E0ABA60DAF7BEA48B7BA9B407FCBD7BAB0BCF"
+  },
+  "limitaciones": [
+    "No se generó candidato ni se desplegó código; el runtime DEV continúa fix23.",
+    "No se ejecutó smoke contra DEV; la regresión es una prueba local de proyección controlada.",
+    "API_dev ya divergía de fix23 en otros archivos antes de este cambio; no se incorporaron esos deltas al alcance del caso48."
+  ]
+}

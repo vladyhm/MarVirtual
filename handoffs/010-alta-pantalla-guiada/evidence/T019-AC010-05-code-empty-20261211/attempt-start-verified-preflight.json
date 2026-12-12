@@ -1,0 +1,13 @@
+{
+  "task": "T019 standard start and single preflight",
+  "date": "2026-12-11 America/Mexico_City",
+  "startCommand": "npm --prefix D:\\Proyectos\\MarVirtualPlatform\\MarVirtualWeb start",
+  "ngServe": "Build complete; watch mode enabled; Local http://localhost:4200/",
+  "preflightPermission": "require_escalated approved",
+  "preflightExitCode": 1,
+  "literalOutput": "FORM_HTTP=NONE FORM_VISIBLE=false ERROR=net::ERR_CONNECTION_TIMED_OUT",
+  "processStoppedAfterFailure": true,
+  "login": "NOT_RUN",
+  "businessRequests": 0,
+  "retry": false
+}

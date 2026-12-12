@@ -1,0 +1,71 @@
+{
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "HISTORY_ALLOWED",
+    "loginStatus": 200,
+    "historyStatus": 200
+  },
+  "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+  "clientViewNonce": "37284e9d-5086-4e15-aa53-280d99326f98",
+  "syntheticName": "T033 Application visual 565cb121",
+  "openRequest": {
+    "status": "SENT",
+    "flowKind": "APPLICATION_REGISTRATION",
+    "creationRequestId": "458f88bd-e61b-4ecd-9b8a-dc85ce17a338"
+  },
+  "openResponse": {
+    "status": 503,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "state": null,
+    "conversationId": null,
+    "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+    "replayed": null
+  },
+  "panelOpened": false,
+  "captureEvents": [
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 503
+    }
+  ],
+  "nonCaptureCatalogRequests": [],
+  "desktop": null,
+  "mobilePanel": null,
+  "mobileChat": null,
+  "cancellation": null,
+  "errorStage": "panel-and-name-capture",
+  "safeError": "TIMEOUT",
+  "apiEvents": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 503
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/context/clear",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "startedAt": "2026-12-05T22:05:48.863Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 case42; MarVirtualDb_Dev",
+  "candidateVersion": "fix27 (reported by Development)",
+  "candidatePackageSha256": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+  "candidateTag": "mantarraya-dev:rel-b2d985ec5958decef68a2e2709146f5424ba83eb515fed58ab12da3084191d6d",
+  "candidateIndependentlyVerified": false,
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "42"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "candidatePackageSha256Observed": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "42",
+      "candidateSha256": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "applicationScreenIntent": true,
+        "expectedScreenCount": true,
+        "expectedDisplayLabelsExact": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": true,
+      "queryHmac": "DB6166ED4A0A24C99AC3E8F9601920336CBA1AE6B65327B24C5847DECF4E1292",
+      "selectableUi": null,
+      "q011Selection": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "A63F92FE5CF2551F2A7C211DBE18696A304CFBA8D451995C7A4201464645CE44",
+      "structuredReferences": [
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "1F413A2247446A353884D753DF80648CF519789D33E9639064CF82F549C81C4D"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "ConsultaCatalogo",
+          "valueHmac": "6D4D983E14831FC0D47B11652D5216D0A2E8F1730C23733827A257F96BA8170A"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "Familias",
+          "valueHmac": "E89C6719CE81F17836C15D8FF8463D62A4A2285F7D713A73A0CEAD94E99955FA"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": "Marcas",
+          "valueHmac": "D4428A47E45D122CAD98F8A2BCA67792D2378CF3BD24F2024538793C0B6DE87C"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen HINEBA",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen HINEBA",
+          "screenCode": "SPEC006CHAT68QA Screen HINEBA",
+          "valueHmac": "469B57E2213D82D2EA01061DB0295D4288C12D62675776E4106252976627006E"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_SCREEN",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 4,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "The exact 4-label expected set from T067 was compared in memory; only the exact-match boolean, synthetic-marker flags and counts persist."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "PASS_CASE42_EXACT_T067_FIX23",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T22:05:52.114Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

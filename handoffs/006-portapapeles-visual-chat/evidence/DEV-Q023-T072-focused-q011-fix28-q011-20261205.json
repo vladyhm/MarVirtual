@@ -1,0 +1,49 @@
+{
+  "Spec": "SPEC006",
+  "Block": "Q023",
+  "Task": "T072",
+  "CandidateSha256": "ECB64EC90C8B89895F098B15534CC081D74E5A31F3C4BBCFF335158511796946",
+  "StartedUtc": "2026-12-05T22:28:08.0277064+00:00",
+  "Cases": [
+    {
+      "caseId": "Q023-07",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "expectedOriginalText": true,
+      "answerContainsEmail": false,
+      "userReferenceCount": 2,
+      "emailOnlyReference": false,
+      "typedIdPreserved": false,
+      "result": "FAIL"
+    },
+    {
+      "caseId": "Q023-11",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "expectedOriginalText": true,
+      "answerContainsEmail": false,
+      "userReferenceCount": 1,
+      "emailOnlyReference": true,
+      "typedIdPreserved": true,
+      "result": "PASS"
+    },
+    {
+      "caseId": "Q023-19",
+      "httpStatus": 200,
+      "intent": "USER_VISIBLE_SCREENS",
+      "foundryCalls": "0",
+      "expectedOriginalText": true,
+      "answerContainsEmail": false,
+      "userReferenceCount": 1,
+      "emailOnlyReference": true,
+      "typedIdPreserved": true,
+      "result": "PASS"
+    }
+  ],
+  "Result": "FAIL_Q011_FOCAL",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "FinishedUtc": "2026-12-05T22:28:08.3431027+00:00"
+}

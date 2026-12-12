@@ -1,0 +1,62 @@
+{
+  "capturedUtc": "2026-12-05T19:27:39Z",
+  "scope": "SPEC006/T056",
+  "runtime": "fix23 pin v5 (sin cambios en este trabajo)",
+  "runtimePackageSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "controllerSourceSha256": "2472DE6711F16C2BAA1559381F3FBC55650EEDD6869F2342D5A0360F4AFE341F",
+  "clarifyControllerTest": {
+    "name": "SPEC006 Q020 clarification response skips data catalog procedures",
+    "result": "PASS_CONTROLLED",
+    "testSourcePath": "D:\\Proyectos\\API_dev\\staging\\T056-fix22-source-20261205\\MarVirtualPlatform\\API\\Mantarraya.Auth.Api.Tests\\RagMarVirtualNoMatchControllerTests.cs",
+    "testSourceSha256": "1AEB3D7A6B9531533D7A6FC5983BCD7D54EFCB1CB97896B119D7ECDA10CA63B4",
+    "runnerLogPath": "D:\\Proyectos\\API_dev\\staging\\T056-fix22-controller-q020-tests-20261205.log",
+    "runnerLogSha256": "4F55F032F8E4C6B175CEE113842E7721D42376742B14BC04EDA391E06A3446D8",
+    "classifierCalls": 1,
+    "action": "aclarar",
+    "retry": "NOT_REQUESTED",
+    "exploreCalls": 0,
+    "listEntitiesCalls": 0,
+    "saveContextCalls": 0,
+    "savedConversationTurns": 1,
+    "sqlConnectionUsed": false,
+    "responseMessageForwarded": true,
+    "testType": "harness local con classifier y repositorio sintéticos; no es integración real Foundry/SQL"
+  },
+  "naturalNoMatchControllerTest": {
+    "name": "SPEC006 Q020 controller serializes a safe natural agent message after accepted retry and zero rows",
+    "result": "PASS_CONTROLLED",
+    "testSourcePath": "D:\\Proyectos\\API_dev\\staging\\T056-fix22-source-20261205\\MarVirtualPlatform\\API\\Mantarraya.Auth.Api.Tests\\RagMarVirtualNoMatchControllerTests.cs",
+    "testSourceSha256": "1AEB3D7A6B9531533D7A6FC5983BCD7D54EFCB1CB97896B119D7ECDA10CA63B4",
+    "runnerLogPath": "D:\\Proyectos\\API_dev\\staging\\T056-fix22-format-q020-tests-final2-20261205.log",
+    "runnerLogSha256": "83057D65B09D61C4912FB471351929DC764991038EB44F75878EEE519093F8C5",
+    "agentCalls": 1,
+    "retry": "ACCEPTED",
+    "returnedItems": 0,
+    "serializedNaturalMessage": true,
+    "safeFallbackUsedOnlyForUnsafeMessage": true,
+    "testType": "harness local; no es integración real Foundry/SQL"
+  },
+  "runtimeMessageShape": {
+    "evidenceFile": "DEV-Q020-T056-fix23-message-shape-20261205.json",
+    "evidenceSha256": "19FB545EC72D5537684214BBF5894A093CEF872F3209220A8367CE6C9447B7CB",
+    "answerPresent": true,
+    "answerEqualsFallback": false,
+    "presentationHeadingEqualsAnswer": true,
+    "answerLength": 53,
+    "passesExactControllerGuard": true
+  },
+  "checkerCorrection": {
+    "oldSmokeEvidence": "DEV-Q020-T056-ROLE_USER-clarification-smoke-20261205.json",
+    "oldSmokeEvidenceSha256": "9BD8A88404F74BB6518479FD08C0620B4DF86FC9CAE7C961CB482D50692E9B27",
+    "previousFalseFail": true,
+    "cause": "checker exigía una forma sintáctica de frase no presente en IsSafeNoMatch; el comparador correcto usa answer/heading contra fallback y la guarda real",
+    "productDefect": false
+  },
+  "clarification073": {
+    "previousTesterRun": "TEST-006-071 previo; su PARTIAL se conserva como evidencia histórica",
+    "correctedInterpretation": "La consulta no contenía filtro de aplicación ni identificador de usuario; solicitar aplicación es una aclaración pertinente y no demuestra defecto del agente/API",
+    "latestCoordinatorAdjudication": "PASS_FOCAL para TEST-006-073 tras cotejar cero accesos al catálogo/SP; el resultado global T056 permanece sujeto a gates",
+    "productChangeMade": false,
+    "foundryInstructionChangeMade": false
+  }
+}

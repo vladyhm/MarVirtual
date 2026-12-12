@@ -1,0 +1,26 @@
+FAIL SPEC006 catalog search validates and forwards only authenticated scope: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8006)
+FAIL SPEC006 catalog search enforces and reflects the three explicit query modes: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8013)
+FAIL SPEC006 catalog rejects invalid and caller-supplied identity fields: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8015)
+FAIL SPEC006 catalog maps unauthenticated and unauthorized callers: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8019)
+PASS SPEC006 catalog projects exact groups and facets from seven result sets
+FAIL SPEC006 catalog recent searches and Swagger stay in their approved contracts: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8021)
+PASS SPEC006 role searches preserve screen/application scope
+PASS SPEC006 application user and role listings resolve deterministically
+PASS SPEC006 homonym clarification provides selectable user references
+PASS SPEC006 catalog returns selectable application references
+PASS SPEC006 catalog maps all six entity types
+PASS SPEC006 catalog prompts resolve all six entity listings deterministically
+PASS SPEC006 filtered catalog prompts are not captured by generic listing
+PASS SPEC006 users by role preserve exact role and application
+PASS SPEC006 role labels split role and application from structured text
+PASS SPEC006 role lookup by email works across application groups
+PASS SPEC006 resolved role intents project the expected results
+PASS SPEC006 role-user grouping header and role rows remain independently selectable
+PASS SPEC006 catalog preserves homonymous result identity
+PASS SPEC006 catalog hides source keys and sensitive device identifiers
+PASS SPEC006 catalog keeps old responses compatible
+PASS SPEC006 catalog serializes and reopens selectable metadata
+PASS SPEC006 catalog serializes and reopens legacy history
+
+5 test(s) failed.
+EXITCODE=1

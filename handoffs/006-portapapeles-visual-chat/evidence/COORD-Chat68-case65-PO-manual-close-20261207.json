@@ -1,0 +1,11 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-65",
+  "date": "2026-12-07",
+  "decision": "FINALIZADO POR ACEPTACIÓN MANUAL DEL PO",
+  "criterion": "Consultar usuarios de HINEBA y sus accesos sin restaurar el flujo retirado ni exponer datos reales.",
+  "result": "El PO manifiesta conformidad con la respuesta del chat y ordena cerrar el caso.",
+  "classification": "PO_MANUAL_ACCEPTANCE; no independent Tester PASS",
+  "scope": "No restaurar flujo retirado; no exponer datos reales; no repetir consulta.",
+  "specQa": "QA_PASSED=NO; READY_TO_CLOSE=NO; SPEC006 remains open."
+}

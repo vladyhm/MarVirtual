@@ -1,0 +1,132 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-117",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix36",
+  "candidatePackageSha256Expected": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateManifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "caseIds": [
+    "55",
+    "56"
+  ],
+  "runner": "Edge headless, perfil temporal aislado Tester",
+  "dataMutation": "none; no SQL, DML, Load, Reset, Verify, fixture or product changes",
+  "candidatePackageSha256Observed": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "angularLoginPageHttp": 200,
+  "swaggerHttp": 200,
+  "anonymousChatProxyHttp": 401,
+  "qaLoginHttp": 200,
+  "profileIsolated": true,
+  "credentialsAndTokensPersisted": false,
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "questionHmac": "12DCD9DA87BA94516E2FFA1B6E8617E14840F246536E7B8F50FA4C2A33700608",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "answerHmac": "5161E60C9D8D7479C2DB063D403F8023514B6E0C1250363EDDF85357AA19BBDB",
+      "answerMatchesDedicatedParagraph": true,
+      "referenceCounts": {
+        "USER": 2,
+        "COMPANY": 0,
+        "APPLICATION": 0,
+        "ROLE": 0,
+        "SCREEN": 0,
+        "DEVICE": 0
+      },
+      "checks": {
+        "http200": true,
+        "clarification": true,
+        "exactlyTwoUserRefs": true,
+        "expectedEmailsLinkedToDistinctIds": true,
+        "opaqueIds": true,
+        "bothCardsAndInsertionsEmailOnly": false,
+        "eachSelectionPreservesId": false,
+        "noSendEitherSelection": true,
+        "foundryZero": true
+      },
+      "verdict": "FAIL",
+      "selection01": {
+        "found": true,
+        "idOpaque": true,
+        "idMatched": false,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": true
+      },
+      "selection02": {
+        "found": true,
+        "idOpaque": true,
+        "idMatched": false,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": true
+      }
+    },
+    {
+      "caseId": "56",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "questionHmac": "A322CF1514B62F5097AA3B56A1B99A29CC3F55E46B5BBC85389F74955516FE73",
+      "httpStatus": 200,
+      "intent": "USER_VISIBLE_SCREENS",
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "answerHmac": "815E4E369BF5E25E2CA6FE31E98FDDAF9B78BD49E9810476AA52FE3DF59DDB7A",
+      "answerMatchesDedicatedParagraph": null,
+      "referenceCounts": {
+        "USER": 1,
+        "COMPANY": 0,
+        "APPLICATION": 0,
+        "ROLE": 0,
+        "SCREEN": 1,
+        "DEVICE": 0
+      },
+      "checks": {
+        "setupHttp200": true,
+        "oneExpectedSyntheticUser": true,
+        "setupFoundryZero": true,
+        "selectedUserIdPreserved": false,
+        "selectedUserEmailOnly": false,
+        "selectionNoSend": true,
+        "screenIntent": true,
+        "explicitRevannchaFilterPreserved": true,
+        "oneScreen": true,
+        "expectedScreenTitle": true,
+        "screenReferenceTyped": true,
+        "foundryZero": true,
+        "http200": true
+      },
+      "verdict": "FAIL",
+      "setupFoundryCalls": "0",
+      "setupRequestCount": 1,
+      "followupRequestCount": 2,
+      "selectedUser": {
+        "found": true,
+        "idOpaque": true,
+        "idMatchesReference": false,
+        "boxIdMatches": true,
+        "emailOnly": false,
+        "insertionEmailOnly": false,
+        "noSend": true
+      },
+      "screenTitleMatch": true
+    }
+  ],
+  "caseCount": 2,
+  "summary": {
+    "PASS": 0,
+    "PARTIAL": 0,
+    "FAIL": 2,
+    "BLOCKED": 0
+  },
+  "result": "FOCAL_RUN_COMPLETED",
+  "qaLogoutHttp": 200,
+  "profileRemoved": true,
+  "finishedAt": "2026-12-06T18:42:30.909Z"
+}

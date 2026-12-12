@@ -1,0 +1,195 @@
+{
+  "Spec": "007",
+  "Tasks": [
+    "T005",
+    "T008",
+    "T023"
+  ],
+  "Producer": "Developer",
+  "Mode": "REAL_SQL_LOCALDB",
+  "RecordedAt": "2026-12-07T22:32:43.265156-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_47b0689f0a4a461fb45efdde8aa78a75",
+  "DatabaseDropped": true,
+  "MigrationSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "MigrationExecuted": true,
+  "FailedBatch": null,
+  "SetupError": null,
+  "Cases": [
+    {
+      "Id": "P001-MIGRATION-COMPILES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P002-MIGRATION-IDEMPOTENT",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P003-AUTHORITY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P004-BEGIN-REPLAY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P005-PARTIAL-AND-UTF16",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P006-DUPLICATE-CODE-AND-NAME-INACTIVE",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P007-REVISION-CANCEL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P008-VIEW-REPLACEMENT-AND-OLD-NONCE",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P009-COMMIT-REPLAY-NO-ASSIGNMENTS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P010-EXPIRATION-AND-REVOKED-AUTH",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P011-PRECOMMIT-FAILURE-ROLLBACK",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P012-CONCURRENT-SAME-OPERATION",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P013-HISTORY-PRUNE-COMMIT-RETRIEVAL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P014-POSTCOMMIT-RESPONSE-SUPPRESSED",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P015-CONCURRENT-DISTINCT-OPERATIONS-UNIQUE-FIELDS",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P016-FIXTURE-FINAL-SCHEMA-COMPATIBILITY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P017-REAL-KEYS-SP-AND-PRE-RPC-SET",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P018-DUPLICATE-CODE-PREFLIGHT-NO-PARTIAL-DDL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P019-DUPLICATE-NAME-PREFLIGHT-NO-PARTIAL-DDL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P020-COMPUTED-DRIFT-REFUSED-NO-PARTIAL-DDL",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P021-VERSION-DRIFT-REFUSED-ATOMICALLY",
+      "Status": "PASS",
+      "Error": null
+    }
+  ],
+  "Observations": {
+    "FinalComputedKeys": [
+      {
+        "Name": "FaroCodeKey",
+        "IsPersisted": true,
+        "IsDeterministic": 1,
+        "IsPrecise": 1,
+        "IsIndexable": 1
+      },
+      {
+        "Name": "FaroNameKey",
+        "IsPersisted": true,
+        "IsDeterministic": 1,
+        "IsPrecise": 1,
+        "IsIndexable": 1
+      }
+    ],
+    "FinalSpCapturedOptions": {
+      "AnsiNulls": 1,
+      "QuotedIdentifier": 1
+    },
+    "CallerBeforeInitialization": {
+      "ANSI_NULLS": 1,
+      "QUOTED_IDENTIFIER": 1,
+      "ANSI_PADDING": 1,
+      "ANSI_WARNINGS": 0,
+      "ARITHABORT": 0,
+      "CONCAT_NULL_YIELDS_NULL": 1,
+      "NUMERIC_ROUNDABORT": 1
+    },
+    "SameConnectionBeforeRpc": {
+      "ANSI_NULLS": 1,
+      "QUOTED_IDENTIFIER": 1,
+      "ANSI_PADDING": 1,
+      "ANSI_WARNINGS": 1,
+      "ARITHABORT": 1,
+      "CONCAT_NULL_YIELDS_NULL": 1,
+      "NUMERIC_ROUNDABORT": 0
+    },
+    "SameConnectionAfterRpc": {
+      "ANSI_NULLS": 1,
+      "QUOTED_IDENTIFIER": 1,
+      "ANSI_PADDING": 1,
+      "ANSI_WARNINGS": 1,
+      "ARITHABORT": 1,
+      "CONCAT_NULL_YIELDS_NULL": 1,
+      "NUMERIC_ROUNDABORT": 0
+    },
+    "DuplicateCode": {
+      "Database": "FaroSpec007_6e6e5d9b0b12430ab5994d9d86eb11f6",
+      "ObservedSqlError": 51710,
+      "DatabaseDropped": true
+    },
+    "DuplicateName": {
+      "Database": "FaroSpec007_8bb55310e3684c0db6c32cbda9b64a36",
+      "ObservedSqlError": 51711,
+      "DatabaseDropped": true
+    },
+    "ComputedDrift": {
+      "Database": "FaroSpec007_61f4a5ad9ffe45e599622e99048f91e4",
+      "ObservedSqlError": 51712,
+      "DatabaseDropped": true
+    },
+    "VersionDrift": {
+      "Database": "FaroSpec007_d42ab4aaa48e4df788c5425679c8297a",
+      "ObservedSqlError": 51712,
+      "DatabaseDropped": true
+    }
+  },
+  "Limitation": "SQL provider real with synthetic auth records and unchanged extracted official chat procedures; not HTTP/browser/DEV migration."
+}

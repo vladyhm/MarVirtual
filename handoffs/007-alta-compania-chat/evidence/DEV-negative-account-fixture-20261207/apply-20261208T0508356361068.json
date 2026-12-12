@@ -1,0 +1,19 @@
+{
+    "productor":  "Developer",
+    "alias":  "A-SIN-CHAT",
+    "approval":  "PO-007-DEV-021",
+    "mode":  "Apply",
+    "fecha":  "2026-12-07T23:08:35.1838851-06:00",
+    "zona":  "America/Mexico_City",
+    "status":  "APPLIED_WAITING_FOR_QA",
+    "sqlErrorNumber":  null,
+    "condition":  null,
+    "rowsChanged":  1,
+    "membershipCount":  1,
+    "exactFixtureRowCount":  1,
+    "applicationRoleCount":  0,
+    "credentialsEmitted":  false,
+    "identityValuesEmitted":  false,
+    "manifestPath":  "evidence/DEV-negative-account-fixture-20261207/fixture-manifest.json",
+    "querySha256":  "8B0E0A745798B068288A84692812FCD9DA75118CA14A6387FAE6C8FBB9BC3F55"
+}

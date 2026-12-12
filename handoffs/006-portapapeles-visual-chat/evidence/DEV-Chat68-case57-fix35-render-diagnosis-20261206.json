@@ -1,0 +1,43 @@
+{
+  "spec": "SPEC006",
+  "caseId": "57",
+  "candidate": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "testerEvidence": "TESTER-Chat68-fix35-cases27-39-57-20261206.json",
+  "testerEvidenceSha256": "D7DFB48F0C551D971E2C3617C1A0E3282DDDA4B0E2CC7AFA607DA865D10E9389",
+  "observedTesterChecks": {
+    "apiUserReferencesEmailOnly": true,
+    "twoDistinctOpaqueIds": true,
+    "bothCardsEmailOnly": true,
+    "bothInsertionsEmailOnly": true,
+    "noSendOnEitherSelection": true,
+    "noExtraChatRequests": true,
+    "foundryZero": true,
+    "fullAnswerRenderedUnchanged": false
+  },
+  "contractTrace": {
+    "apiAnswerField": "RagChatResponse.answer",
+    "angularService": "AccessAdminChatService.sendMessage returns RagChatResponse unchanged",
+    "componentMapping": "sendMessage maps response.answer to assistant RagChatMessage.content",
+    "answerRender": "The USER-reference branch renders message.content in its own paragraph",
+    "selectableRender": "Typed references render in a separate paragraph via selectableEntityDisplays; USER text is projected to email-only while entity type and ID are preserved",
+    "testerComparison": "Runner compares API answer to the entire assistant bubble innerText, which also contains the intentionally visible selectable email controls"
+  },
+  "localRegression": {
+    "test": "SPEC006 keeps the full APPLICATION_USER answer visible and renders selectable USER cards as email only",
+    "assertions": [
+      "Dedicated answer paragraph textContent equals message.content exactly",
+      "Separate selectable paragraph contains only the expected synthetic USER email labels",
+      "USER entity IDs are preserved",
+      "Selecting the reference updates clipboard and sends no chat request"
+    ],
+    "result": "PASS",
+    "passed": 18,
+    "total": 18
+  },
+  "angularBuild": "PASS; existing bundle and stylesheet budget warnings remain",
+  "productDefectConfirmed": false,
+  "runtimeChanges": "none",
+  "deploy": "not performed",
+  "qa": "Tester case57 remains FAIL until its rendered-answer comparison is scoped to the answer paragraph and independently adjudicated"
+}

@@ -1,0 +1,7 @@
+{
+  "Case": "AssertConversation rechaza ViewId o manifiesto de escritura",
+  "ExitCode": 1,
+  "ExpectedGuard": true,
+  "SecretRead": false,
+  "SqlOpened": false
+}

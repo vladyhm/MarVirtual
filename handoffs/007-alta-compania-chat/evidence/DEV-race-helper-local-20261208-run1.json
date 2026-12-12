@@ -1,0 +1,17 @@
+{
+  "Spec": "007",
+  "Producer": "Developer",
+  "Mode": "DEV_RACE_HELPER_ISOLATED",
+  "RecordedAt": "2026-12-08T01:16:35.8680586-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_0155e7c0cfb0420fb8dd30864ad5d54a",
+  "DatabaseDropped": true,
+  "Result": "PASS",
+  "FailureCode": null,
+  "MigrationSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "ApiAssemblySha256": "D8F23457B536AADAAB8DECF04D28B63C69A1FC5AE97E6D201FC2387321D1304E",
+  "DetailsFolder": "DEV-race-helper-local-20261208-run1-artifacts",
+  "SecretRead": false,
+  "DevConnected": false,
+  "Limitation": "JWT efimero de prueba y esquema sintetico representativo; API/repositorio/SP y funciones race/reset reales; no login ni DEV compartido."
+}

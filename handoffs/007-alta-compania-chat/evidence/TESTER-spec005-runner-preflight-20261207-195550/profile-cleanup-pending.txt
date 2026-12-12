@@ -1,0 +1,1 @@
+No se pudo borrar el perfil temporal C:\Users\vlady\AppData\Local\Temp\spec005-chrome-92ff9a076198493b9270b6723920d8a3 : The process cannot access the file 'C:\Users\vlady\AppData\Local\Temp\spec005-chrome-92ff9a076198493b9270b6723920d8a3\Default\Cache\No_Vary_Search\journal.baj' because it is being used by another process.

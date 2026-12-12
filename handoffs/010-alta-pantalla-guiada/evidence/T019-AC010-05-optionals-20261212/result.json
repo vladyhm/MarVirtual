@@ -1,0 +1,102 @@
+{
+  "case": "T019 / AC-010-05 — omitir Título y Orden opcionales; validar valores persistidos",
+  "observedAt": "2026-12-12T01:34:05.451Z",
+  "fixture": {
+    "applicationCode": "HINEBAAPP",
+    "code": "QA010_OPT_c4c45989fb174a60a0a162d98cf2780f",
+    "codeSha256": "7111869af4b27672ffd9eef40bf5a61a901fb991ce9cca9fa97fd0ff43c5f046",
+    "route": "/__qa/spec010/t019-optionals/c4c45989fb174a60a0a162d98cf2780f"
+  },
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "activeApplicationCount": 1,
+    "applicationId": "ECE928A9-…-000D3AF7A76F",
+    "codeScreenCount": 0,
+    "routeScreenCount": 0,
+    "codeOperationCount": 0,
+    "routeOperationCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "REVIEW_OPTIONALS_OMITTED",
+    "CONFIRM_ONCE_COMMITTED"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "skip-title",
+      "status": 200
+    },
+    {
+      "action": "skip-sort-order",
+      "status": 200
+    },
+    {
+      "action": "confirm-once",
+      "status": 200
+    }
+  ],
+  "review": {
+    "reached": true,
+    "titleNull": true,
+    "sortOrderNull": true,
+    "summaryShowsTitleOmitted": true,
+    "summaryShowsSortOrderOmitted": true
+  },
+  "commit": {
+    "status": "COMMITTED",
+    "screenIdPresent": true
+  },
+  "persisted": {
+    "committedOperationExact": "1",
+    "screenWithNullOptionalsAndDbDefaults": "1",
+    "codeCount": "1",
+    "routeCount": "1",
+    "roleScreenCount": "0"
+  },
+  "cleanup": "NOT_RUN",
+  "postcheck": "NOT_RUN",
+  "outcome": "BLOCKED_BEFORE_OPEN",
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "ids": {
+    "creationRequestId": "b991a6e6-…-49c6b13048d1",
+    "operationId": "2cf25e07-…-ed1e508a356d",
+    "conversationId": "d3d1c58a-…-a79661c90092",
+    "viewId": "0afc81a4-…-f4f12054ea7f"
+  },
+  "applicationSelected": {
+    "code": "HINEBAAPP",
+    "id": "ece928a9-…-000d3af7a76f"
+  },
+  "preconfirmGate": "GATE|1|0|0|0",
+  "persistedPass": false,
+  "failure": "PERSISTED_OPTIONALS_POSTCHECK_FAILED"
+}

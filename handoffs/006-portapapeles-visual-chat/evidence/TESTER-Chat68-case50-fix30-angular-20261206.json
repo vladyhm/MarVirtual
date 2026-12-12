@@ -1,0 +1,72 @@
+{
+  "startedAt": "2026-12-06T00:59:13.577Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "apiProxyTarget": "http://127.0.0.1:15009",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 case50 fix30",
+  "candidateVersion": "fix30",
+  "candidatePackageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "candidateTag": "mantarraya-dev:rel-6ea7b2b1d289818b4550a6e6d3834da6d7ac0fd177f3fd119c9bafbd4913e778",
+  "candidateManifest": "sha256:18cd5005d183cf73f1eb4b20e38276f28964f2faa8ed8ecb64563d13961a920c",
+  "candidateIndependentlyVerified": true,
+  "runtimeVersionSource": "DEV_REPORT runbook Preparar/Enviar/Estado; route confirmed by Tester",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "50"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "candidatePackageSha256Observed": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "50",
+      "candidateSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+      "exactMatch": false,
+      "contentStatus": "FAIL",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "itemCount": 6,
+      "acceptanceChecks": {
+        "userApplicationIntent": true,
+        "expectedCount6": true,
+        "visibleExpectedNameSetExact": true,
+        "visibleExpectedNameCount": 6,
+        "user04IdentityPreserved": true,
+        "userEmailOnlyInsertion": false,
+        "selectionNoChatRequest": true,
+        "foundryZero": true,
+        "typedApplicationReferenceCount": 6,
+        "applicationItemTypeRequired": false
+      },
+      "chatRequestCount": 2,
+      "referenceCount": 7,
+      "typedApplicationReferenceCount": 6,
+      "typedReferenceRequired": false
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [
+    "50"
+  ],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX29_CHAT68_FOCAL_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T00:59:17.468Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

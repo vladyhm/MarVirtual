@@ -1,0 +1,14 @@
+{
+  "mode": "Functional",
+  "result": "PASS",
+  "candidateId": "spec006-angular-20261202-202523",
+  "manifestSha256": "1BB168A7830F7B813CA54E8442C91D577697F8700EF0435C0C1A89551222CA45",
+  "candidatePath": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-Functional-20261202-202523\\candidate.json",
+  "evidencePath": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-Functional-20261202-202523\\Functional-evidence.json",
+  "casesJson": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-Functional-20261202-202523\\cases.json",
+  "casesCsv": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-Functional-20261202-202523\\cases.csv",
+  "browserVersion": "Edg/158.0.4370.45",
+  "checkCount": 19,
+  "computedStyles": null,
+  "screenshots": []
+}

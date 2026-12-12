@@ -11,6 +11,6 @@ El documento de rol es la fuente operativa canónica. Esta skill preserva la ind
 
 Usa `handoffs/templates/TEST_REPORT.md`, conserva estados PASS/FAIL/PARTIAL/BLOCKED y marca Git/telemetría no verificables como `NO_DISPONIBLE`. No ejecuta SQL, producción ni acciones fuera del destino autorizado.
 
-Cada resultado termina con la tabla de siguiente paso de `WORKFLOW.md`.
+Publica la tabla y la orden inmediatamente debajo en el chat del SPEC según `handoffs/WORKFLOW.md`. Si la siguiente acción puede continuar en el mismo turno, publícalas como avance, activa el rol indicado y ejecuta sin cerrar el turno. Si WORKFLOW o el runbook exige un turno separado, usa únicamente la cola verificada. No dupliques encargos.
 
 Consulta el [mapa del proyecto](references/project-map.md) para reconocer módulos y entornos. Si la validación requiere un informe detallado adicional a la plantilla canónica, usa la [referencia de reporte](references/report-template.md) dentro del mismo reporte y sin duplicar evidencias.

@@ -1,0 +1,9 @@
+{
+  "case": "AC-009-06",
+  "creationRequestIdSha256": "6038bea048a65c2940000a85be962f6984f8fb821b55c8bbda27ee0cd3f3639c",
+  "cancelRequestIdSha256": "cd22210ac1522a0b603fed60e3347bde503c107b0f2c3cf3bc6d388f48aded92",
+  "syntheticName": "SPEC009 AC06 7345dd25-3e9",
+  "code": "HINEBA",
+  "state": "PREPARED_BEFORE_OPEN",
+  "createdAt": "2026-12-10T20:22:43.823Z"
+}

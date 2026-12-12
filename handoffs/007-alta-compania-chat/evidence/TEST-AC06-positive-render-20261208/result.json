@@ -1,0 +1,32 @@
+{
+  "candidateUrl": "http://localhost:4200",
+  "sourceSha": "3A67C329BE06FF6E264262B684E15B0BABFA8CA90CB8D04B56E328D50DC8F88E",
+  "sourceShaMatch": "NOT_CHECKED",
+  "angularResourceCount": null,
+  "mainJsSha": null,
+  "loginStatus": 200,
+  "stages": {
+    "plusPrepared": false,
+    "plusNoSendVerified": false,
+    "commandHttp": null,
+    "captureHttp": null,
+    "viewHttp": null,
+    "summaryMatched": false,
+    "confirmHttp": null,
+    "successVisible": false
+  },
+  "company": {
+    "code": "TST07_19E9CC644BED4E668FDACA5B0F141AAC",
+    "name": "QA SPEC007 RENDER 20261208 DD997FB41D2C43DD84D0327D70B6DA66"
+  },
+  "operationId": null,
+  "apiRuntimeDigest": "NO_DISPONIBLE",
+  "requestStatusEvents": [],
+  "cleanup": {
+    "contextClearStatus": null,
+    "logoutStatus": 200,
+    "browserClosed": true
+  },
+  "stageError": "LOGIN_OR_CHAT_NOT_CONFIRMED",
+  "finalStatus": "INCOMPLETE_NO_RETRY"
+}

@@ -1,0 +1,7 @@
+PASS SPEC006 Q023 unified relations preserve direction, entity types and filters
+PASS SPEC006 Q023 common request forms preserve the same operation across relationships
+PASS SPEC006 Q023 company transit relations and explicit enabled-user alternative
+PASS SPEC006 Q023 asks for required application and rejects unsupported relationships locally
+PASS SPEC006 Q023 groups enabled users by application with selectable typed references
+
+5 test(s) passed.

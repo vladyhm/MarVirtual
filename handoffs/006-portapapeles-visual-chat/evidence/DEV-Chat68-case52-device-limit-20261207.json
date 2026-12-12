@@ -1,0 +1,29 @@
+{
+  "spec": "SPEC006",
+  "caso": "Chat68-52",
+  "fecha": "2026-12-07",
+  "zona": "America/Mexico_City",
+  "candidataBaseDev": "A46CFC1D2B9AD5134EC55120278AB77381743BB9EC5623613E2EAD25018CCB80",
+  "shaParserBaseActivo": "ADAB655F879FBA72F226F558E674761E4F2EE0EA7BDB16C1E16A9A54594D6B92",
+  "observacionManualPO": "Ante una pregunta sobre el usuario asociado al registro, Faro pidió plataforma o versión; no explicó el límite.",
+  "causaConfirmada": "La intercepción determinista de DEVICE→USER no reconocía el demostrativo «este», dejando pasar el texto al resolver anterior que pedía plataforma/versión.",
+  "correccion": "El patrón de DEVICE→USER acepta determinantes el/la/este/esta/ese/esa antes del registro opcional; devuelve la explicación local aprobada de Q023-24.",
+  "respuestaEsperada": "Faro no tiene un identificador aprobado para localizar al usuario a partir del registro de un dispositivo. Puedo mostrarte los registros de un usuario específico.",
+  "regresion": "La frase exacta del PO se añade al test de relaciones no soportadas y debe resolverse localmente en ParseRelation y ResolveDeterministicIntent.",
+  "verificacion": {
+    "focal": "PASS 1/1",
+    "SPEC006": "PASS 83/83",
+    "SPEC005": "PASS 34/34",
+    "build": "PASS, 0 errores, 6 advertencias",
+    "foundry": "No invocado",
+    "sql": "No invocado"
+  },
+  "limites": {
+    "empaquetado": false,
+    "desplegado": false,
+    "smokeDevAutenticado": false,
+    "qaTester": false,
+    "referenciaDeviceSeleccionableConfirmada": false,
+    "readyForQA": "NO"
+  }
+}

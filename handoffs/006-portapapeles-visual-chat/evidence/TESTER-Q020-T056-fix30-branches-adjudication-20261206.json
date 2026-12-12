@@ -1,0 +1,23 @@
+{
+  "testId": "TEST-006-093",
+  "finishedAt": "2026-12-06T01:12:00Z",
+  "candidateApiPackageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "candidateManifest": "sha256:18cd5005d183cf73f1eb4b20e38276f28964f2faa8ed8ecb64563d13961a920c",
+  "runtimeDigestObservedByAngular": false,
+  "agent": "faro-control-accesos",
+  "agentVersionRequested": 5,
+  "agentVersionPinSourceSha256": "DE63387DCDAA0EAAFBDB682A99F02F30FFEC76D78302305DA8FAAF139F12F325",
+  "agentVersionPinSourceVerified": true,
+  "preflight": {"angularLoginHttp": 200, "swaggerHttp": 200, "chatRoutePresent": true, "qaLoginHttp": 200, "qaLogoutHttp": 200, "proxyRoute": "Angular localhost:4200 → Mantarraya DEV 127.0.0.1:15009"},
+  "direct": {"status": "PASS_FOCAL", "http": 200, "intent": "COMPANY_APPLICATION", "foundryCalls": 0, "groups": 1, "items": 2, "expectedAppSetExact": true, "visibleAppA": true, "visibleAppB": true, "answerBubble": true},
+  "retry": {"status": "PASS_FOCAL", "http": 200, "intent": "ROLE_USER", "foundryCalls": 1, "action": "reintentar", "retry": "ACCEPTED", "groups": 1, "items": 1, "roleReferenceExact": true, "revannchaMarker": true, "otherAppMarker": false, "userReferenceEmailOnly": true, "selectionNoSend": true, "answerBubble": true},
+  "clarification": {"status": "PARTIAL_FOCAL", "http": 200, "action": "aclarar", "agentCalls": 1, "retry": "NOT_REQUESTED", "messagePresent": true, "messageNonGeneric": true, "visibleAndSameAsApi": true, "groups": 0, "items": 0, "spCount": "NOT_OBSERVED"},
+  "outOfScope": {"status": "PARTIAL_FOCAL", "http": 200, "action": "fuera_de_alcance", "agentCalls": 1, "retry": "NOT_REQUESTED", "messagePresent": true, "messageNonGeneric": true, "visibleAndSameAsApi": true, "scopeBoundaryMessage": true, "groups": 0, "items": 0, "spCount": "NOT_OBSERVED"},
+  "noMatch": {"status": "BLOCKED", "reason": "No hay prompt sintético aprobado que provoque de forma reproducible reintentar y después intent NONE. Development debe entregar un disparador y expected no catalogable; no se improvisó una pregunta que pueda alcanzar catálogo."},
+  "errorOrInvalidJson": {"status": "BLOCKED", "reason": "No hay estímulo de fallo real de Foundry/JSON inválido disponible con el agente DEV inmutable. Requiere mecanismo real aprobado por Development; no se usó mock."},
+  "unauthorizedOperator": {"status": "BLOCKED", "reason": "No se dispone de una identidad QA existente autorizada para el portal pero denegada para chat. Requiere principal de DEV con denegación aprobada por custodio; no se cambiaron permisos."},
+  "sqlDmlFixtureChanges": false,
+  "rawPromptsResponsesSecretsEmailsOrEntityIdsPersisted": false,
+  "qaPassedGlobal": false,
+  "readyToClose": false
+}

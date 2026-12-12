@@ -1,0 +1,20 @@
+{
+  "case": "T019 attempt-04 exact recovery",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "read": "COMPLETE",
+  "candidateCount": 1,
+  "observedStatus": "PENDING",
+  "resultScreenIdPresent": false,
+  "cancel": {
+    "requestObserved": true,
+    "state": "RESOLVED",
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true,
+    "httpErrorCode": null,
+    "field": null
+  },
+  "postcheck": "POSTCHECK|1|1|0|0|0|0",
+  "outcome": "CANCELLED_POSTCHECK_PASS",
+  "runtimeImageIdentity": "NOT_OBSERVED"
+}

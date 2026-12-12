@@ -1,0 +1,43 @@
+{
+  "task": "T033-DEV",
+  "state": "PASS_OPEN_CANCELLED",
+  "creationRequestId": "37c42106-9e39-46c6-9f1c-c1a57c35b634",
+  "issuedOpenRequests": 1,
+  "preconditions": {
+    "route": "/administracion-accesos",
+    "componentAvailable": true,
+    "noConversationSelected": true,
+    "openAvailable": true,
+    "cancelAvailable": true,
+    "guidedFlowInactive": true,
+    "waitedForAccessAdmin": true
+  },
+  "session": {
+    "result": "PASS_OPEN_CANCELLED",
+    "runnerCleanup": "FINALLY"
+  },
+  "open": {
+    "httpStatus": 200,
+    "code": null,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "state": "OPEN",
+    "conversationIdPresent": true
+  },
+  "conversationId": "147e433e…",
+  "cancel": {
+    "httpStatus": 200,
+    "state": "CANCELLED_AND_DELETED"
+  },
+  "preflight": {
+    "command": "node 'D:\\Proyectos\\MarVirtualPlatform\\tools\\faro-qa-runner\\src\\local-executor.mjs' preflight",
+    "formVisible": true,
+    "http": 200
+  },
+  "initialGate": {
+    "issuedOpenRequests": 0,
+    "state": "BLOCKED_BEFORE_OPEN",
+    "followup": "La espera de app-access-admin-page habilitó el componente en una sesión posterior; se reutilizó el mismo creationRequestId no enviado.",
+    "runnerCleanup": "FINALLY",
+    "route": "/login"
+  }
+}

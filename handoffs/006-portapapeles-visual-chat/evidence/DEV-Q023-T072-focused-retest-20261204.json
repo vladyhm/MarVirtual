@@ -1,0 +1,18 @@
+{
+  "CandidateSha256": "9176F6556871AF57658562AB742283EDF017ED57088CBA7A4C6FA61ADF1E3448",
+  "Layer": "QA identity → Mantarraya DEV API → MarVirtualDb_Dev",
+  "Question": "Dame los roles de la aplicación SPEC006CHAT68QA_APP_A",
+  "ExpectedIntent": "APPLICATION_ROLE",
+  "ExpectedSyntheticRole": "SPEC006CHAT68QA_ADMIN",
+  "StartedUtc": "2026-12-04T14:16:56.4536573+00:00",
+  "LoginStatus": 200,
+  "ChatStatus": 200,
+  "Intent": "APPLICATION_ROLE",
+  "FoundryCalls": "0",
+  "ExpectedRoleVisible": true,
+  "RequestId": "",
+  "AnswerSha256": "08A42066FE1F1D273357EBE32F50D813D4C115AFD7AB57D4AC68B3A7DE4362AD",
+  "LogoutStatus": 200,
+  "Result": "PASS_FOCUSED_T072",
+  "FinishedUtc": "2026-12-04T14:16:56.7464471+00:00"
+}

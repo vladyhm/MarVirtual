@@ -1,0 +1,58 @@
+{
+  "spec": "007",
+  "change": "D005/T036",
+  "recordedAt": "2026-12-08T06:52:48.1800737-06:00",
+  "timezone": "America/Mexico_City",
+  "state": "PREPARED_INACTIVE_AWAITING_COORDINATOR_REVIEW",
+  "sourceReport": "handoffs/007-alta-compania-chat/evidence/DEV-d005-application-role-20261208.md",
+  "sourceReportSha256": "B23BF9D68E7D8C7299100D5BA9F4493397F4E70C262587BA19D29BE093DD357C",
+  "sourceManifest": "handoffs/007-alta-compania-chat/evidence/DEV-d005-20261208/manifest.json",
+  "sourceManifestSha256": "F5D08DD3114A016BD28FDEF300DD5829C5165956E8F65BA3A73E574179C95EB0",
+  "preChangeTar": "D:/Proyectos/API_dev/comparaciones/20261208-064242-spec007-d005-before-change/Mantarraya-Mac-20261208-064242.tar.gz",
+  "preChangeTarSha256": "DF077C8E1131306000800C5C095A705581ABFB236CD6AE691C5C9CF60A151733",
+  "stagingRoot": "D:/Proyectos/API_dev/.scratch/spec007-d005-staging-20261208-064242",
+  "sourceStagingManifest": "handoffs/007-alta-compania-chat/evidence/DEV-d005-candidate-20261208/source-staging-manifest.json",
+  "sourceStagingManifestSha256": "27BD8270CB2B1426BCD147ED4CDD5D7299A16A3B80B9C822B1B6C1011259E945",
+  "stagingFiles": 125,
+  "macIdenticalFiles": 124,
+  "runtimeDelta": {
+    "sourceSha256": "7064C8D8F2DE968B46482DEB9E90E96175ED8D18A391D8B1F480E546603396C7",
+    "description": "D-005 exact application-code resolution before screen identity",
+    "preChangeMacSha": "3A484E896291987863C23D71FAE1D6237C4685AD7E4DD4BE3F47F403ACC93B0C",
+    "path": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs"
+  },
+  "unchangedChecks": {
+    "RagMarVirtualPresentation": "701A5EAA5F6D942F39D281095837084628D31F9702164D0C28F12207F4B17192",
+    "CompanyRegistrationSql": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+    "RagMarVirtualSelectablePresentation": "172E729C1A96C1CB3186B5A42D9D8489D9EE41F6060FE793D22E7B6EE13E4A97",
+    "RagChatCatalogLanguage": "A99ED5679A2FC9133D977573B20C56F06A86BFD8DA6B8CB4B7A731650FF84134",
+    "Program": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+    "RagMarVirtualRepository": "225AC2EFD360B61E6A83440DD9AFBE02D981D8A4893E9FB135F156DE56BB5B6D"
+  },
+  "packagePath": "D:\\Proyectos\\API_dev\\comparaciones\\20261208-064242-spec007-d005-before-change\\SPEC007-D005-candidate.tar.gz",
+  "packageSha256": "F39BC2AD3B22E2C4D67FB9D258FA9F0F84AE4D0F2D344BDDCA57BEFFB3E3E9FE",
+  "packageBytes": 193404,
+  "preparation": {
+    "packageShaAfter": "F39BC2AD3B22E2C4D67FB9D258FA9F0F84AE4D0F2D344BDDCA57BEFFB3E3E9FE",
+    "platformManifestDigest": "sha256:058207050356c108b60b81daac3958290065eaa9cccc96f0933a9b7099e6e25e",
+    "sendInvoked": false,
+    "tag": "mantarraya-dev:rel-f39bc2ad3b22e2c4d67fb9d258fa9f0f84ae4d0f2d344bddca57beffb3e3e9fe",
+    "message": "Imagen preparada, API sin cambios",
+    "nativeExitCode": 0,
+    "packageShaBefore": "F39BC2AD3B22E2C4D67FB9D258FA9F0F84AE4D0F2D344BDDCA57BEFFB3E3E9FE",
+    "attestationDigest": "sha256:8e8dfe79cd41909c17a8724a273f16ecf33c093ccfc251262ecc55608afb9604",
+    "action": "Preparar",
+    "configDigest": "sha256:3f720183b1a18398a4fdce0621b10e8708ce9d5b2c7dbacb3ca8b710dfed66be",
+    "digestSource": "Docker build output during Preparar; not active container inspection",
+    "manifestListDigest": "sha256:e064f43cd4234145a4b865582ff2caf1cb7afc8deee1d5dcfc5ecdd51757d5b8"
+  },
+  "technicalValidation": {
+    "functionalQa": "not performed by this task",
+    "browserCalled": false,
+    "sqlCalled": false,
+    "authenticationCalled": false,
+    "dockerPublish": "completed",
+    "testsFromFrozenReport": "D005 focal 6/6 PASS; SPEC007 23/23 PASS; SPEC006 91/91 PASS; Release 0 errors, 68 warnings"
+  },
+  "next": "Coordinator review and explicit GO before Enviar"
+}

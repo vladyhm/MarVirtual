@@ -1,0 +1,10 @@
+SPEC006 T036 — despliegue API DEV
+Fecha/zona: 2026-12-02 · America/Mexico_City
+Destino: mantarraya-dev · 192.168.3.188
+Autorización PO: respuesta «autorizo» al paquete SHA-256 exacto 302226FD04A495F97AE9E6FC5459C1012417ACB68EBEC6C48E8A648C40E4646B
+Paquete: handoffs/006-portapapeles-visual-chat/evidence/SPEC006-T036-20261202-r1.tar.gz
+Comando: Mantarraya-Dev.ps1 -Accion Enviar -Paquete <paquete exacto> -MacIP 192.168.3.188
+Resultado runbook: PASS, «Despliegue DEV validado por Swagger»; tag rel-302226fd04a495f97ae9e6fc5459c1012417acb68ebec6c48e8a648c40e4646b. Runbook validó Swagger. Primer curl recibió Empty reply durante reinicio; el runbook reintentó y reportó PASS; rollback no requerido.
+Verificación independiente: Estado PASS («Swagger responde en la Mac»); GET http://127.0.0.1:15009/swagger/RAG-MarVirtual/swagger.json HTTP 200, Swagger v1; selectionVersion/selectableContent/displayLabel/insertionText presentes.
+Límite: esto acredita disponibilidad y contrato, no una consulta de catálogo con datos DEV. CT-29 continúa bloqueado por falta de identidad/canal/fixture-reset QA autorizados. No SQL/SP/producción.
+

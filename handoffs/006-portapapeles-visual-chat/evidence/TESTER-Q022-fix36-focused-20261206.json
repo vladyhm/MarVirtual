@@ -1,0 +1,84 @@
+{
+  "startedAt": "2026-12-06T19:11:14.075Z",
+  "suite": "SPEC006 / Q-022 / T066",
+  "baseUrl": "http://localhost:4200",
+  "candidateSha256DeclaredByCoordinator": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateIndependentlyVerified": true,
+  "testerOwnAngularSession": true,
+  "isolatedEdgeProfile": true,
+  "fixtureReadOnly": true,
+  "mode": "FOCUSED_ONLY",
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "credentialsOrTokensStored": false,
+  "rawPromptsOrAnswersOrRowsStored": false,
+  "hmacKeyStored": false,
+  "agentCallHeader": "X-Faro-Agent-Calls",
+  "cases": [
+    {
+      "id": "FILTER-ROLE-USER-APP",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentation": "results",
+      "count": 1,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "4C0996A0EB8197A3CB6D83878EB082EA4A1C97E0E25E99411BCEF0A3FAFD4CDE",
+      "identityHmac": "22FE12F7196135FD6E5CE3C1C243889DA2EAFBFC8D3A6230D9BC3330A51D91F2",
+      "catalogHmac": "873A2BE0CF44802822A906A03DEABC151D94530197FCD71A79A60F1073034D36",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": false
+      },
+      "promptSha256": "2CA667AB461A078F4EDF397AC8E4AA79B4EEB9F8F44371F6275176455CDCB731"
+    },
+    {
+      "id": "HOMONYM-USER-CLARIFICATION",
+      "result": "PASS",
+      "status": 200,
+      "intent": "clarify",
+      "presentation": "clarification",
+      "agentCalls": "0",
+      "homonymPromptSha256": "B4293FBCEBC311EB379400EFC0DA33585BDA89CA50259FB8FE88D81028F5E45B"
+    },
+    {
+      "id": "MISSING-ANCHOR",
+      "result": "PASS",
+      "status": 200,
+      "intent": "clarify",
+      "expectedIntent": null,
+      "presentation": "clarification",
+      "count": 0,
+      "entityTypes": [],
+      "resultHmac": "1F9FA62F2E01BB6CC7055994C0CAEDBAE5574F0D4F7BAB2632CA333AD67B3B98",
+      "identityHmac": "663B03D054A338D871496F1F7689C30E3736960F2112E837A90172D257B6CEF5",
+      "catalogHmac": "663B03D054A338D871496F1F7689C30E3736960F2112E837A90172D257B6CEF5",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": null,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "7E12AB75A10A813D473770C8F0F2851AE5BA5EA5B6E6150F2F3B8F9C323F287C",
+      "expectedClarification": true
+    }
+  ],
+  "result": "BLOCKED_OR_FAILED",
+  "candidatePackageSha256Observed": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "angularLoginRouteStatus": 200,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "failureCode": "EXACT-NO-MATCH_API_TIMEOUT",
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAt": "2026-12-06T19:12:22.139Z"
+}

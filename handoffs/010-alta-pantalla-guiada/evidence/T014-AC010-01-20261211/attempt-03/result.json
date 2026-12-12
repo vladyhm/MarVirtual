@@ -1,0 +1,43 @@
+{
+  "case": "T014/AC-010-01",
+  "fixture": {
+    "code": "QA010_BDACFC9B03D64A38BEB35E36D1B2FCCE",
+    "route": "/__qa/spec010/t014/bdacfc9b03d64a38beb35e36d1b2fcce",
+    "title": "Pantalla Ñandú T014",
+    "sortOrder": 73
+  },
+  "application": "HINEBA",
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "BASELINE_PASS",
+    "OPEN_STARTED"
+  ],
+  "stepStates": [],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    }
+  ],
+  "screenshots": [
+    "before-open-desktop-1440x900.png"
+  ],
+  "retainedByPo": true,
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "applicationActiveCount": 1,
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "screenCollisionCount": 0,
+    "roleScreenCount": 0,
+    "operationCollisionCount": 0
+  },
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "outcome": "PARTIAL",
+  "failure": "OPEN_UNVERIFIABLE_200"
+}

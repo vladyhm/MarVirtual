@@ -1,0 +1,15 @@
+{
+  "Filter": "SPEC018",
+  "StartedAt": "2026-12-07T22:57:25.7659059-06:00",
+  "FinishedAt": "2026-12-07T22:57:29.4275356-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 1,
+  "Pass": 7,
+  "Fail": 4,
+  "Failures": [
+    "FAIL SPEC018 SQL schema contains only Alpha staging objects and required precision: Could not locate the HINEBA repository root.",
+    "FAIL SPEC018 SQL procedures enforce transaction, idempotency, and 100-row batches: Could not locate the HINEBA repository root.",
+    "FAIL SPEC018 SQL README declares the safe execution order and boundaries: Could not locate the HINEBA repository root.",
+    "FAIL SPEC018 B2 repository uses one transaction, 100-row TVP batches, and safe errors: Could not find a part of the path 'D:\\Proyectos\\API\\Mantarraya.Auth.Api\\Data\\RagAlphaInventoryRepository.cs'."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "testId": "TEST-006-128",
+  "spec": "SPEC006",
+  "caseId": "Chat68-04",
+  "dateLocal": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "label": "fix39",
+    "packageSha256": "06D3ACE2049C84678A522B94B78DFE59714C013FAFE251F653B912F741291D5E",
+    "manifest": "sha256:89eebcf128530109d5c0d4c858b35eab249d52432a85f362536b2ab96680cf5d",
+    "identitySource": "Development handoff; runtime exact package not independently rehashed by Tester"
+  },
+  "preflight": {
+    "angularUrl": "http://localhost:4200/administracion-accesos",
+    "angularLoaded": true,
+    "qaSessionVisible": true,
+    "swaggerDevResponded": true,
+    "anonymousReadOnlyConversationsListStatus": 401,
+    "runbookEstado": "Swagger responde en la Mac",
+    "protectedEndpoint": "POST /api/RAG-MarVirtual/conversations/list",
+    "candidateRuntimeHashIndependentlyVerified": false
+  },
+  "execution": {
+    "newConversation": true,
+    "preparationTurns": 1,
+    "preparationIncludedExplicitApplicationFilter": true,
+    "syntheticUserReferenceCount": 0,
+    "expectedCarlosVisible": false,
+    "expectedApplicationContextVisible": false,
+    "noActiveRecordsResponseVisible": true,
+    "followUpDelgadoSent": false,
+    "repeatedPreparation": false,
+    "retry": false,
+    "httpStatus": null,
+    "foundryCallCount": null,
+    "networkRequestCount": null
+  },
+  "verdict": "BLOCKED_NOT_ADJUDICABLE",
+  "reason": "La única preparación intentada devolvió que no encontró registros activos y no expuso una referencia USER. La formulación exacta de preparación y el expected aprobado no están confirmados; no se atribuye un defecto al producto ni se envió el seguimiento. Esperar confirmación del PO antes de otra consulta.",
+  "case03": "PASS histórico intacto; no reabierto ni repetido",
+  "constraints": {
+    "sql": false,
+    "dml": false,
+    "fixtureChanges": false,
+    "rawBodySaved": false,
+    "piiSaved": false,
+    "noAdditionalRequests": true
+  }
+}

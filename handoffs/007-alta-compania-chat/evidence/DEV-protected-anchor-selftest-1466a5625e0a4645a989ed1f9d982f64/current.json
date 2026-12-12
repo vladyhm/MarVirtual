@@ -1,0 +1,15 @@
+{
+    "SchemaVersion":  1,
+    "Spec":  "007",
+    "State":  "RESET",
+    "Target":  "Dev",
+    "Server":  "127.0.0.1,11433",
+    "Database":  "MarVirtualDb_Dev",
+    "RunId":  "d9b63870-51b6-4c04-8855-bc7f2ae3d3bb",
+    "Identity":  {
+                     "OperatorUserId":  "8e6ca57c-66b0-432c-aa4e-2d096f8ff8c3",
+                     "OperatorApplicationId":  "B412433E-F36B-1410-89C1-007ABD9C3A9B",
+                     "ConversationId":  "0d1d89d3-ab2d-43c2-9e57-64588f1cbd3b"
+                 },
+    "CompanyApplicationsDigest":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}

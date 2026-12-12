@@ -1,0 +1,20 @@
+{
+  "RecordedAt": "2026-12-08T03:21:56.6348090-06:00",
+  "TasksTotal": 40,
+  "TasksDone": 35,
+  "TaskIdsPending": [
+    "T003",
+    "T018",
+    "T032",
+    "T034",
+    "T036"
+  ],
+  "CasesTotal": 24,
+  "CasesPass": 23,
+  "CasesPartial": 1,
+  "CasesFail": 0,
+  "Candidate": "DF376D98D85C94C167E4954D28AB42C78B6FE1C29EEA6C262C58AAA2CEC70511",
+  "Recommendation": "No recomendar READY_TO_CLOSE",
+  "GoogleValidated": false,
+  "AppCodeProposalImplemented": false
+}

@@ -1,0 +1,11 @@
+{
+  "Filter": "SPEC018 SQL",
+  "WorkingDirectory": "D:/Proyectos/Hineba",
+  "StartedAt": "2026-12-07T22:58:29.7230050-06:00",
+  "FinishedAt": "2026-12-07T22:58:30.5836994-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 0,
+  "Pass": 3,
+  "Fail": 0,
+  "Failures": []
+}

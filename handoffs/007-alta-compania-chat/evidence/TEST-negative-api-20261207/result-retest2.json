@@ -1,0 +1,37 @@
+{
+    "Spec":  "007",
+    "Task":  "T026/T031",
+    "Producer":  "Tester",
+    "Mode":  "API_NEGATIVE_ONLY",
+    "RecordedAt":  "2026-12-07T23:45:41.4695399-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "ApiProxy":  "http://localhost:4200/api",
+    "ApplicationCodeMatched":  true,
+    "LoginStatus":  200,
+    "MyScreensStatus":  200,
+    "MyScreensCount":  0,
+    "ConversationsListStatus":  403,
+    "RegistrationViewWithoutSessionStatus":  401,
+    "RegistrationViewWithSessionStatus":  403,
+    "LogoutStatus":  200,
+    "LogoutAttempted":  true,
+    "NoCredentialsEmitted":  true,
+    "DatabaseBefore":  {
+                           "GeneralCompanies":  5,
+                           "CompanyApplications":  10
+                       },
+    "DatabaseAfter":  {
+                          "GeneralCompanies":  5,
+                          "CompanyApplications":  10
+                      },
+    "CatalogCountsUnchanged":  true,
+    "CompanyApplicationsUnchanged":  true,
+    "FailureType":  null,
+    "LoginAllowed":  true,
+    "ChatScreensEmpty":  true,
+    "ChatHistoryDenied":  true,
+    "DirectRegistrationDenied":  true,
+    "MissingSessionDenied":  true,
+    "SessionClosed":  true,
+    "Passed":  true
+}

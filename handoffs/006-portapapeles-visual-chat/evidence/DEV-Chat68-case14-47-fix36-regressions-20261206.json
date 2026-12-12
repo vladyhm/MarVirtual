@@ -1,0 +1,64 @@
+{
+  "spec": "SPEC006",
+  "block": "Chat68",
+  "dateLocal": "2026-12-06 America/Mexico_City",
+  "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "imageTag": "mantarraya-dev:rel-ad8386eaa2505a8b1bec770e61ccb8cf58602a623ae3fe3abc4d00e1288473de",
+  "prepareManifestDigest": "sha256:e6330fb2d28057c86b2d231018cead76e62ac0cd24f522fc5daf7779ee3e0730",
+  "deployManifestDigest": "sha256:ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "sourceSha256": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916",
+  "regressionFiles": [
+    {
+      "sha256": "833E844C42D656E088B873E6F65D3323A01487BB9878E7B6B994CBAEF4B02E1F",
+      "path": "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Spec006Q023RelationTests.cs"
+    },
+    {
+      "sha256": "E6A3A74FE57618F5F0932B65862BAEBDE0DF531E26963A7DC5262B92289B6AE1",
+      "path": "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Spec006SelectablePresentationTests.cs"
+    }
+  ],
+  "regressions": [
+    {
+      "result": "PASS",
+      "note": "F1/F2 same ROLE_USER, RIGHT_TO_LEFT, exact email/app preservation, no clarification",
+      "test": "Case14EquivalentRoleFormsResolveDeterministically"
+    },
+    {
+      "result": "PASS",
+      "note": "ROLE heading and SCREEN item each typed with distinct opaque EntityId",
+      "test": "ScreenRoleInverseKeepsBothReferences"
+    },
+    {
+      "suite": "Q023",
+      "passed": 11,
+      "result": "PASS"
+    },
+    {
+      "suite": "CatalogSelectable",
+      "passed": 14,
+      "result": "PASS"
+    },
+    {
+      "suite": "Chat68",
+      "passed": 7,
+      "result": "PASS"
+    },
+    {
+      "suite": "ReleaseBuild",
+      "result": "PASS",
+      "errors": 0
+    }
+  ],
+  "smokeEvidence": "evidence/DEV-Chat68-case14-fix36-api-smoke-run02-20261206.json",
+  "smokeEvidenceSha256": "E18FD022C596844412C64E0F863287FA409184EAB9D29AD8AD01D320238D2655",
+  "firstSmokeEvidence": "evidence/DEV-Chat68-case14-fix36-api-smoke-20261206.json",
+  "firstSmokeDisposition": "checker expectation was invalid (API exposes ROLE_USER, not generic query); no product failure; run02 re-executed with contract-correct relation intent",
+  "smokeScript": "tools/Invoke-Chat68-case14-smoke-fix36.ps1",
+  "smokeScriptSha256": "2C43E4E2098BEFAA9813BE074E33CF6ACD001272CF2B8DFEB96EFFF638935B5E",
+  "case14": "PASS_API_SMOKE",
+  "case47": "API_PROJECTION_PASS; Tester retest must collect selectableContent.groups[].heading plus items; current Tester collector omits headings",
+  "testerQa": "PENDING_INDEPENDENT_ANGULAR",
+  "sqlDmlChanges": false,
+  "foundryCalls": 0,
+  "secretsRecorded": false
+}

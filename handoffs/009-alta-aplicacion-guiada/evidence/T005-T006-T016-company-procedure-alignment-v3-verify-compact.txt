@@ -1,0 +1,3 @@
+DatabaseName|DatabaseUser|UsesAnsiNulls|UsesQuotedIdentifier|ModuleDefinitionSha256
+------------|------------|-------------|--------------------|----------------------
+MarVirtualDb_Dev|marvirtual_dev|1|1|8B892576331D0ACD255FDCE26EEFEBEC035CCF9B4E7EAD0BB94B00596B0C4F04

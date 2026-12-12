@@ -1,0 +1,53 @@
+{
+  "A_CHAT": {
+    "passwordPegado": true,
+    "urlFinal": "http://localhost:4200/administracion-accesos",
+    "loginNormal": "PASS",
+    "clipboardClearTrasCadaCampo": true,
+    "historialChatCargado": true,
+    "statusHTTP": "NO_OBSERVADO: no se leyó tráfico/cuerpo/token",
+    "entrada": "Sección exacta autorizada de SECRET",
+    "intervencionPOEnLogin": false,
+    "permisoChat": "PASS limitado a listado protegido de conversaciones",
+    "usuarioPegado": true,
+    "valoresEmitidos": false
+  },
+  "consulta": {
+    "resultado": "FAIL",
+    "texto": "dime las pantallas de TURNNO",
+    "errorVisible": "El asistente no está disponible en este momento.",
+    "causa": "Pendiente de diagnóstico Developer"
+  },
+  "browser": "IAB del mismo chat",
+  "helper": "Stage-AChat-Clipboard.ps1",
+  "fecha": "2026-12-07T22:10:20-06:00",
+  "UI": {
+    "avisoBorrador": true,
+    "alcance": "PARTIAL AC03/04: recorrido DOM real; sin contador de red ni validación SQL/fidelidad visual",
+    "borradorConservado": true,
+    "enterPreparaComando": true,
+    "espacioPreparaComando": true,
+    "altaNoEnviada": true,
+    "comandoIdenticoNoDuplica": true,
+    "mousePreparaComando": true
+  },
+  "url": "http://localhost:4200/login",
+  "pruebaSintetica": {
+    "pegadoNativo": "PASS",
+    "marcadorLimpiado": "PASS",
+    "observacion": "El primer foco DOM dejó el marcador sintético en el compositor de Codex; se limpió sin enviarlo. El click nativo en input IAB resolvió foco antes de credenciales."
+  },
+  "final": {
+    "qaIntegral": "Sin PASS global de AC",
+    "segundoIngreso": "BLOCKED: usuario detuvo Computer Use",
+    "botonLoginDeshabilitado": true,
+    "companiasCreadas": 0,
+    "A_SIN_CHAT": "NO_EJECUTADA",
+    "url": "http://localhost:4200/login",
+    "logoutNormal": "PASS"
+  },
+  "spec": "007",
+  "productor": "Tester",
+  "zona": "America/Mexico_City",
+  "helperSha256": "7FC0DBCD2FECC311B492A4A2F0AEFD5DD2A3D253099FF549439C375E99DE4DB1"
+}

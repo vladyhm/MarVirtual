@@ -1,0 +1,56 @@
+# Reporte Development — SPEC 006
+
+- **SPEC / bloque / ejecución:** 006 / B-006-001 (preparación) y avance de implementación autorizado / DEV-006-003.
+- **Nivel / autor / fecha-zona:** L3 · Development · 2026-12-02T16:44:20-06:00 · America/Mexico_City.
+- **Autorización:** `PO-006-DEV-001`; desarrollo local `MarVirtualWeb/`, referencia local oficial `D:\Proyectos\API_dev` y verificaciones DEV declaradas. Excluidos T026 `Enviar`, producción, SQL, `.env.dev`/Azure, commit y push.
+- **HMS:** `CURRENT_TASK.md`; decisiones y alcance en `AUTHORIZATIONS.md`.
+- **Baseline Git:** `MarVirtualPlatform` `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; árbol ya modificado, preservado. `API_dev`: Git `NO_DISPONIBLE` (no es repositorio utilizable); no se inicializó Git.
+
+## Cambios
+
+- Angular renderiza referencias seleccionables sólo cuando `selectionVersion=1` trae entidad tipada, UUID válido, etiqueta visible coincidente y texto de inserción válido. Agrega botones de resultado a las seis cajas; un tipo reemplaza sólo su valor. Usa el badge existente `badge bg-secondary`; no añade CSS de color/tamaño/tipografía.
+- El borrador recibe el texto en el cursor recordado (o al final), conserva el resto y no envía. Selecciones viven en señales de la página y se limpian al salir/destruir la vista, recargar o cerrar sesión; no se persisten en browser storage.
+- API agrega campos opcionales `selectionVersion`/`selectableContent`, referencias con enum cerrado de seis tipos e IDs opacos por respuesta. Mantiene las proyecciones legacy, requests y persistencia existente. Mapeo explícito por relación/dirección e identidades del resultado estructurado; homónimos se muestran distintos. Sin cambio SQL.
+- Arnés Angular sintético: seis tipos, reemplazo de aplicaciones, dos cuentas homónimas, perfil/sesión de prueba en memoria y servicio de chat aislado. El runner levanta servidor Angular y Edge headless con perfil temporal limpio, bloquea dominios de Google Fonts, cierra sus procesos y emite JSON con checks.
+
+## Fuentes y comparación
+
+- `Traer` oficial PASS desde peer SSH Mac `192.168.3.188`; identidad SSH fijada existente. Archivo `%TEMP%/Mantarraya-Mac-SPEC006-7c842f9496ee485dabdd3f05d25d43d6.tar.gz`, SHA-256 `B21729921309BD5D1BEE100C39997AD75F9D0F63D0BFF950E00DFF6E832401CB`; extracción independiente `%TEMP%/SPEC006-Mac-Reference-20261202-1604/`.
+- Comparación previa a escritura: API 116 archivos comunes idénticos y 14 sólo locales (preservados); `Utilerias` 6/6; `Hineba.AlphaInventory` 2/2. Los dos archivos API tocados se verificaron otra vez contra baseline antes de copiar; respaldos preescritura guardados bajo `%TEMP%/SPEC006-API-prewrite-20261202-*`.
+- `192.168.3.188` es peer SSH. El forward local conserva `/api` → `127.0.0.1:15009` → Mac `127.0.0.1:15008`. HTTP hacia el túnel no verificado; no se cambió el proxy.
+- Inter, Instrument Sans y Wix Madefor Display no aparecen como recursos locales en la plantilla revisada. Se preservan CSS y valores existentes; no se sustituyen fuentes. GAP-FONT-001 limita sólo la comparación visual que dependa de esos recursos.
+
+## Verificaciones realizadas
+
+| Verificación | Resultado | Alcance |
+|---|---|---|
+| `npm run build -- --configuration development --output-path %TEMP%\SPEC006-Angular-Build-*` | PASS | Angular de aplicación compiló; salida bajo `%TEMP%` por restricciones al escribir `dist`. |
+| `npm run build -- --configuration spec006-harness --output-path %TEMP%\SPEC006-Harness-Build` | PASS | Arnés Angular aislado compiló. |
+| `npm run test -- --watch=false` | PASS | 1 archivo, 4 pruebas Angular existentes de SPEC005. |
+| `node scripts/spec006-clipboard-smoke.mjs` | PASS | Edge headless aislado; 9 checks: cajas vacías, lista→selección→caja, reemplazo, seis tipos, homónimos, inserción con texto conservado sin envío, limpieza al salir/recargar/logout. Google Fonts bloqueado; procesos y perfil temporal cerrados. Evidencia `evidence/DEV-angular-smoke.json`. |
+| `dotnet run --project Mantarraya.Auth.Api.Tests --no-restore -- --spec006-catalog` desde `D:\Proyectos\API_dev` | PASS | 10 casos: controles existentes del catálogo más seis tipos, aplicaciones, homónimos y compatibilidad legacy. Sin SQL ni servicios externos. |
+| Traer/comparación Mac | PASS | Referencia activa separada y hashes indicados arriba. |
+| HTTP del forward / integración real | NO VERIFICADO | Restricción de sockets del sandbox; Traer SSH no demuestra HTTP. |
+| SQL / despliegue / `Enviar` | NA / no ejecutado | Fuera del alcance aprobado. |
+
+La suite API reportó advertencias de dependencias ImageSharp ya existentes y advertencias de nulabilidad/obsolescencia fuera de estos cambios. No se modificaron dependencias.
+
+## Comando disponible para Tester
+
+Desde `MarVirtualWeb/`, sin sesión personal, cuenta, Google, Mantarraya o datos vivos:
+
+```powershell
+node scripts/spec006-clipboard-smoke.mjs
+```
+
+El runner inicia `ng serve --configuration spec006-harness` en loopback y Microsoft Edge headless con perfil temporal; bloquea `fonts.googleapis.com` y `fonts.gstatic.com`; termina sus propios procesos; produce `SPEC006-angular-smoke.json` en `%TEMP%`. Para apuntar a otro Edge: `$env:SPEC006_EDGE_PATH='ruta\msedge.exe'`.
+
+La ejecución registrada fue de Development (`DEV-angular-smoke.json`), no es evidencia ni dictamen de Tester. Tester debe ejecutar el comando independientemente y dejar su propio reporte/evidencia. No se emitió `READY_FOR_QA` ni `IN_QA`.
+
+## Estado y siguiente paso
+
+Estado de Development: `IN_DEVELOPMENT`. Build y verificaciones locales pasan; queda pendiente el forward HTTP/API DEV, la integración con el candidato de referencia, recursos originales de fuentes para la comparación visual y el arranque/prueba independiente de Tester. `T026 Enviar` no se ejecutó. No se declara aprobado el cierre.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Revisar avance y reconciliar bloques/gates; después solicitar handoff independiente a Tester cuando el candidato y sus dependencias estén listos | Coordinator | L3 `IN_DEVELOPMENT`; integración HTTP/visuales pendientes; no `READY_FOR_QA` | Ninguna para verificaciones locales declaradas; no `Enviar` ni ampliar destinos. |

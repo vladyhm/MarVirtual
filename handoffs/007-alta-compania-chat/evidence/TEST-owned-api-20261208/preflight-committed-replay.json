@@ -1,0 +1,22 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T00:45:00.8070226-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Status": "PRE_IN_QA_COMMITTED_REPLAY",
+  "Authorization": "GO explícito Coordinator tras doble clic Angular y Verify1; UI quieta, exclusividad cedida",
+  "HelperSha256": "2E84BAF37DE3A0B085B47D4784F21DC5F3FB5FBDED32407FA067F4FB987A4A09",
+  "RequestedRevision": 4,
+  "RootVerification": "TEST-live-ui-20261208/verify-after-double-click.json",
+  "StateFromHandoff": "COMMITTED",
+  "CandidateCountFromHandoff": 1,
+  "GuardReview": [
+    "Verify1 y Candidate.Id real obligatorios en manifiesto",
+    "Resultado SQL ligado por ID/Code/Name a candidata exacta",
+    "POST retry200/replayed true y reject409 ALREADY_COMMITTED",
+    "Fingerprint acceso/catalogo y operación sin cambios",
+    "Login propio A-CHAT normal y logout finally"
+  ],
+  "NoNewCompanyCreationRequested": true,
+  "NoFixtureResetRequested": true
+}

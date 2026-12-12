@@ -1,0 +1,18 @@
+{
+  "spec": "SPEC006",
+  "block": "Q023",
+  "task": "T072",
+  "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+  "candidateImageTag": "mantarraya-dev:rel-d49eaf7d41eeb865a78ab610c8fe5a017360a49b687286ef7e3ad95efc0573f8",
+  "imageManifestDigest": "NOT_EXPOSED_BY_APPROVED_RUNBOOK",
+  "runtimeSourceTarSha256": "A9A1DB80C8AA9F94CAA89B0FE47776B540F793ED8A0041B9B51DDF43F503FD84",
+  "runtimeSourceContentMatchesCandidate": true,
+  "runtimeFileDiffCount": 0,
+  "controllerSha256": "540D71419032BEA0826ED0B0ED38BE7A4C5A68A3C533E3A861E2ED0667CCD5F4",
+  "swaggerStatus": 200,
+  "candidateDeploymentEvidence": "DEV_REPORT.md fix34 deployment addendum; runbook Enviar/Estado",
+  "matrixEvidence": "DEV-Q023-T072-api-matrix-fix34-20261205.json",
+  "matrixEvidenceSha256": "42A8785C042194078C73237F0B54C6D6AC6CD295AA0898F8220D7FAF17FCB715",
+  "rollbackPackageSha256": "1C58E93BEE651172B5985D5FF734B6EBF2CAA0CC9473A0C012486F6951505F89",
+  "noCredentialsOrRawAnswersStored": true
+}

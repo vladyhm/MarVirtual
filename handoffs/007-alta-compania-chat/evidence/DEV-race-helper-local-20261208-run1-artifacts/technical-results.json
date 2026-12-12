@@ -1,0 +1,44 @@
+﻿{
+    "RecordedAt":  "2026-12-08T01:16:35.7647510-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Result":  "PASS",
+    "FailureCode":  null,
+    "Cases":  [
+                  {
+                      "Id":  "R001-TWO-REAL-HTTP-RACES",
+                      "Result":  "PASS"
+                  },
+                  {
+                      "Id":  "R002-EXACT-RESET-BASELINE",
+                      "Result":  "PASS"
+                  },
+                  {
+                      "Id":  "R003-RETAINS-TWO-HISTORIES",
+                      "Result":  "PASS"
+                  },
+                  {
+                      "Id":  "R004-POSTCOMMIT-RECEIPT-RECOVERY",
+                      "Result":  "PASS"
+                  },
+                  {
+                      "Id":  "R005-UNTRACKED-OPERATION-REFUSED",
+                      "Result":  "PASS"
+                  },
+                  {
+                      "Id":  "R006-FOREIGN-FK-ROLLBACK-ATOMIC",
+                      "Result":  "PASS"
+                  },
+                  {
+                      "Id":  "R007-TAMPERED-COMPANY-ID-REFUSED",
+                      "Result":  "PASS"
+                  },
+                  {
+                      "Id":  "R008-CLEANUP-AFTER-FAULT-REMOVAL",
+                      "Result":  "PASS"
+                  }
+              ],
+    "Limit":  "Real API/controller/repository/SP and exact race core in own LocalDB; ephemeral test JWT, not normal DEV login or shared DEV",
+    "SecretRead":  false,
+    "DevConnected":  false,
+    "PrivateValuesEmitted":  false
+}

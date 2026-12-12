@@ -1,0 +1,147 @@
+# Solicitudes y autorizaciones — SPEC 007
+
+Registro append-only. Fechas del 2026-12-07, America/Mexico_City. Los IDs locales
+identifican instrucciones efectivamente recibidas; no convierten solicitudes en
+aprobaciones adicionales.
+
+## PO-007-DOC-001 — Redacción de SPEC
+
+- **Fuente:** solicitud del PO en el chat vigente, «Nuevo SPEC: Alta de Compañía desde el chat de Faro».
+- **Autoriza:** redactar el SPEC con diagrama, ejemplo, originales PreClinic,
+  catálogo/responsable/permiso, pruebas y decisiones pendientes; investigar por lectura.
+- **Límite explícito:** «No implementes ni escribas datos hasta que el PO apruebe el SPEC».
+- **Alcance funcional propuesto:** crear solo compañías, sin edición/baja ni
+  asignación de aplicaciones, usuarios, roles o permisos. Otras altas no se habilitan.
+- **Estado:** solicitud documental vigente. No hay aprobación de SPEC/Plan/Tasks,
+  SQL, despliegue, commit, push o cierre.
+
+## PO-007-VIS-002 — Sustitución del disparador y cinco iconos verdes
+
+- **Fuente:** corrección posterior del PO: no agregar nuevo botón independiente;
+  homologar cinco cajas excluyendo Dispositivos y utilizar el diseño verde de Usuarios.
+- **Referencia:** `specs/007-alta-compania-chat/references/cajas-verdes-po.png`.
+- **Cambio específico:** recuadros de iconos de Compañías, Aplicaciones, Pantallas,
+  Roles y Usuarios como Usuarios, con '+' verde integrado. Sustituye el Primary
+  sólido independiente de la solicitud inicial.
+- **Límites:** Dispositivos conserva estado; no habilita altas de las otras cuatro
+  entidades ni recolorea badges/conectores. Las confirmaciones Outline
+  Success/Primary permanecen en el borrador.
+- **Estado:** instrucción visual incorporada a SPEC DRAFT; no es aprobación de implementación.
+
+## PO-007-VIS-003 — Ubicación del «+»
+
+- **Fuente:** respuesta del PO a la pregunta de ubicación en este chat:
+  «Sí, debajo del icono dentro del recuadro».
+- **Decisión:** ubicación fijada para los cinco recuadros verdes; no lateral ni
+  botón externo. Se conserva como criterio visual AC-007-01.
+- **Estado:** decisión visual específica. Falta aprobación del paquete y
+  preparación de la comparación; no se modificó código.
+
+## PO-007-SCOPE-004 — Alta funcional exclusiva de Compañías
+
+- **Fecha/hora de registro:** 2026-12-07T15:33:34-06:00, America/Mexico_City.
+- **Fuente:** confirmación del PO en este chat: «Solo Compañias funcionara para este SPEC».
+- **Decisión:** únicamente Compañías inicia el flujo de alta. Los otros cuatro
+  «+» de la homologación son visuales y no ejecutan comandos ni operaciones.
+  Dispositivos sigue fuera del cambio. Consultas y referencias de SPEC006 se conservan.
+- **Trazabilidad:** FR-002/024 y AC-007-05 de la SPEC; no amplía permisos de datos.
+- **Estado:** alcance confirmado e incorporado al borrador. No constituye
+  aprobación del paquete SDD ni resuelve D-001..004.
+
+## PO-007-DOC-005 — Trabajo de Clarify, Plan y Tasks
+
+- **Fuente:** solicitud del PO «trbajemos en el CLARIFY, PLAN, TASKS».
+- **Alcance:** resolver ambigüedades y preparar artefactos SDD/plan de pruebas;
+  investigación de lectura necesaria para esa planificación, sin implementación,
+  migraciones ni escritura de datos.
+- **Límites:** conserva el alta exclusiva de Compañías y la espera de aprobación
+  del paquete para desarrollo. No autoriza despliegue, commit, push ni cierre.
+
+## PO-007-CLARIFY-006 — Q-001, autorización según acceso al CHAT
+
+- **Registro:** 2026-12-07T15:37:16-06:00, America/Mexico_City.
+- **Pregunta:** ¿Quién podrá iniciar y confirmar el alta de compañías desde Faro?
+- **Respuesta literal:** «Todos los que tengan acceso al CHAT».
+- **Decisión:** todas las personas con acceso autorizado vigente al CHAT pueden
+  iniciar y confirmar; el servidor revalida el mismo acceso en ambos puntos.
+  No se exige un permiso adicional ni se amplía el acceso al chat.
+- **Efecto SDD:** D-002 resuelta; FR-006/014 y AC-007-06/14 actualizados. La
+  cuenta negativa carece de acceso al chat; no existe un rol de solo consulta
+  del chat que tenga prohibida el alta bajo esta decisión.
+
+## PO-007-CLARIFY-007 — Q-002, responsable funcional PO
+
+- **Fuente:** respuesta del PO: «No inventes nuevos ROLES solo ponle PO».
+- **Decisión:** responsable funcional del catálogo: **PO**. No se crea un rol
+  ni un permiso nuevo del producto. Coordinator documenta el mecanismo propuesto
+  en Plan para aprobación junto con el paquete; no se habilita escritura ahora.
+
+## PO-007-CLARIFY-008 — Q-003, código y nombre únicos
+
+- **Respuesta literal:** «Si, solo que ni codigo ni nombre se pueden repetir».
+- **Decisión:** confirma campos obligatorios, recorte de espacios extremos,
+  conservación de escritura, límites reales 50/100 UTF-16, alta activa y regla
+  CI_AS. Agrega unicidad independiente de nombre, además de código, incluyendo
+  compañías inactivas. El dato válido se conserva ante colisión del otro.
+- **Impacto:** la base actual no restringe Name único; Coordinator debe incluir
+  protección e impacto en Plan/Tasks. La investigación agregada de duplicados es
+  de solo lectura; no se eliminan, fusionan ni corrigen registros automáticamente.
+
+## PO-007-CLARIFY-009 — Q-004, microcopia aprobada
+
+- **Registro:** 2026-12-07T15:45:33-06:00, America/Mexico_City.
+- **Respuesta:** «Usar los dos textos propuestos (Recomendado)».
+- **Textos exactos:** chat «Consultas y alta de compañías · Sin cambios
+  automáticos»; Compañías «Alta desde el chat». Mantener estilos existentes.
+- **Estado:** decisión visual puntual incorporada; no es aprobación global de
+  implementación. Clarify completa cuatro respuestas y continúa Plan/Tasks.
+
+## PO-007-DOC-010 — Analyze
+
+- **Fuente:** instrucción del PO «adelante con el ANALYZE» durante la preparación
+  de Tasks/matriz en este chat.
+- **Autoriza:** completar esos insumos y ejecutar revisión de consistencia
+  entre SPEC/Clarify/Plan/Tasks/contratos/pruebas y Constitution, en solo lectura.
+- **Límites:** no equivale a aprobación de desarrollo, SQL, despliegue, commit,
+  push o cierre. El dictamen se entrega en el chat conforme a la skill.
+
+## PO-007-DEV-011 — aprobación explícita del paquete y ejecución
+
+- **Registro:** 2026-12-07T16:50:58-06:00, America/Mexico_City.
+- **Fuente:** instrucción explícita del PO en este chat: «Apruebo el SPEC y adelante con el desarrollo», con mandato de ejecutar las 39 Tasks y los 24 casos de prueba, paralelizar lo independiente, exigir @Browser a Tester para pruebas WEB y publicar la tabla de seguimiento al terminar cada tarea.
+- **Autoriza:** ejecutar el alcance de specs/007-alta-compania-chat/spec.md, plan.md, tasks.md y tests/test-plan.md, incluidos preparación, migración y pruebas solo en los destinos DEV/aislados expresamente descritos por el paquete; encadenar Coordinator → Developer → Tester en este chat. El permiso vigente para iniciar y confirmar sigue siendo «tener acceso al CHAT»; no se crean roles de producto.
+- **Límites:** solo el alta de compañías; no habilita altas para las otras cuatro cajas, edición, baja, reactivación, asignación de aplicaciones/usuarios/roles/permisos, auditoría, producción, cambios de ambiente fuera del Plan, ni credenciales expuestas. Tester utilizará @Browser para cada prueba WEB. Sin autorización para commit, push o cierre de SPEC.
+- **Ejecución:** aprobación registrada; las tareas aún requieren su evidencia y acuse reales. B001 puede comenzar. B002/B004 quedan sujetos a sus preflight y dependencias verificables; B003 visual puede prepararse en paralelo. QA no inicia antes de candidata exacta y handoff L3.
+
+## PO-007-DEV-012 — cuentas sintéticas y login QA condicional
+
+- Registro: 2026-12-07T17:04:40-06:00, America/Mexico_City.
+- Fuente: instrucción explícita del PO en este chat.
+- Autoriza: usar el lector autorizado de SECRET para localizar y verificar en DEV únicamente las entradas con encabezados exactos «# Usuario ADMIN portal FARO (QA)» (A-CHAT) y «# Usuario SIN ACCEOS portal FARO (QA)» (A-SIN-CHAT). Reutilizar ambas cuentas, comprobar que autentican y validar su acceso efectivo al CHAT; no crear cuentas, roles ni permisos para sustituirlas.
+- Login condicional: intentar primero el login normal de Google. Solo si Tester acredita que Google impide ejecutar las pruebas, habilitar temporalmente un login usuario/contraseña en una instancia DEV-QA aislada, aceptando exclusivamente esas dos identidades y credenciales temporales en SECRET. Debe estar deshabilitado por defecto, ausente/inaccesible en producción, no permitir suplantación ni bypass, y la sesión debe pasar por la autorización API normal. Deshabilitarlo y verificarlo después de QA.
+- Límites/evidencia: nunca copiar secretos/tokens a chat, logs, capturas, código o handoffs. No modificar el login Google normal. No habilitar nada hasta registrar el bloqueo real de Google. El fallback no es un permiso o rol nuevo del producto.
+
+## PO-007-DEV-013 — acceso invitado de prueba local DEV-QA
+
+- **Registro:** 2026-12-07T20:22:06-06:00, America/Mexico_City.
+- **Fuente:** nueva instrucción explícita del PO en este hilo. Esta decisión sustituye únicamente la condición previa de demostrar fallo Google antes de preparar la ruta local de prueba; no valida ni cambia Google.
+- **Autoriza a Developer:** implementar una vía de autenticación de prueba para SPEC007 en una instancia DEV-QA privada y local, con solo dos identidades sintéticas diferenciadas: A-CHAT con el acceso CHAT ya vigente y A-SIN-CHAT sin CHAT. Invitado significa identidad autenticada, no anónimo. Las credenciales temporales se obtienen del almacén autorizado SECRET; no se copian a código, chat, logs o evidencia.
+- **Controles obligatorios:** identidad allowlist A-CHAT/A-SIN-CHAT; emisión de sesión con la identidad preservada; autorización server-side normal del CHAT para cada operación; no añadir roles/permisos ni conceder acceso adicional; solo datos y base sintéticos/aislados; acceso local/privado sin exposición a Internet; apagado por defecto; endpoint ausente del artefacto de producción (no basta ocultar el control); login Google normal sin cambios.
+- **QA y cierre:** entregar a Tester URL local y procedimiento saneado, comprobar por separado alta permitida y autenticación denegada al CHAT sin cambios para A-SIN-CHAT, y verificar default-off/ausencia en producción. Al finalizar, deshabilitar y demostrar indisponibilidad. El método local no se reporta como validación de Google. Si falta SECRET o aislamiento, detener el uso de credenciales y reportar el bloqueo concreto.
+- **Límites:** solo pruebas locales DEV-QA de SPEC007; no autoriza deploy, cambios en DEV compartido/producción, Internet, SQL productivo, suplantación, terceros ni credenciales expuestas.
+
+## PO-007-DEV-014 — aclaración de cuentas para DEV-QA
+
+- **Registro:** 2026-12-07T20:42:29-06:00, America/Mexico_City.
+- **Fuente:** instrucción explícita del PO en este hilo para T040.
+- **Aclaración:** reutilizar únicamente las entradas existentes de SECRET: A-CHAT (`# Usuario ADMIN portal FARO (QA)`) y A-SIN-CHAT (`# Usuario SIN ACCEOS portal FARO (QA)`). No crear cuentas ni usar cuentas personales.
+- **Límites:** esta decisión aclara las identidades y no añade permiso/rol, no cambia la autorización normal de Faro, no habilita escrituras en base DEV compartida y mantiene la exclusión de producción. Developer usa solo el lector autorizado de las dos entradas; no publica ni copia valores a chat, reportes, código o logs. Si el lector no está disponible, documenta mecanismo/permiso puntual y continúa trabajo independiente.
+
+## PO-007-DEV-015 — login invitado de A-CHAT solo en DevQA
+
+- **Registro:** 2026-12-07T20:49:41-06:00, America/Mexico_City.
+- **Fuente:** instrucción explícita del PO en este hilo; prevalece sobre la condición previa de no sustituir Google dentro de DevQA. No cambia Google de Release/producción.
+- **Autoriza a Developer:** en fuente `API_dev`, sustituir solo el paso de autenticación Google del perfil/compilación DevQA por login invitado con la sección exacta `# Usuario ADMIN portal FARO (QA)` de `.secrets/Credenciales.env`; usar por ahora solo A-CHAT. Leer únicamente esa sección, sin exponer el archivo completo ni valores. No crear cuentas.
+- **Controles:** después de autenticar, conservar los validadores vigentes de usuario, sesión y permisos; no cambiar policy/SP, no generar claims para saltarlos, no añadir roles/permisos. Login DevQA apagado por defecto, loopback y ausente del artefacto Release/producción; no desplegar durante esta tarea.
+- **Límites de prueba:** pruebas controladas sin conectar, consultar o escribir en la DB compartida. La comprobación del SP y el QA integral quedan pendientes hasta que exista un entorno autorizado. A-SIN-CHAT queda reservada para retest posterior. La afirmación del PO de que A-CHAT tiene CHAT es contexto funcional, no resultado independiente de autenticación/acceso.
+- **No valida Google:** T003 continúa independiente y pendiente.

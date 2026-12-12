@@ -1,0 +1,1305 @@
+# Reporte Tester independiente — SPEC 006
+
+## Retest focal del inventario de diez casos — TEST-006-058 — fix13 adjudicado
+
+- **Fecha/zona:** 2026-12-04, 20:18–20:19 America/Mexico_City. **Dictamen:** `FAIL` en los 10 casos para fix13; se adjudica ahora que PO proporcionó el readback Docker y Development confirmó el manifest.
+- **Alcance ejecutado:** casos 03, 10, 15, 34, 35, 49, 50, 51, 54 y 56, únicamente desde Angular `localhost:4200` vía `/api`, con Edge aislado, cuenta QA ELFARO y datos/marcadores sintéticos. Preflight propio: login Angular y Swagger HTTP 200, puertos 4200/15009 accesibles; Git `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`. No se usó SQL, fixture Verify/Load/Reset, DML, Foundry Playground, navegador personal ni datos personales.
+- **Candidata asignada:** paquete local staging recalculado por Tester: SHA `7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E`, tag solicitado `mantarraya-dev:rel-7c520f14aa64f383f0ac5490c1fa13a9057c439273a2cc75c4cb5c6571cc0c3e`. El PO reportó readback Docker `image=mantarraya-dev:mac-arm64`, `imageId=sha256:8edd51c2b9d988f43c78922642cbfa4a689ab03cdd11919fc49ae5b5eb9bb615`; Development confirmó que ese digest corresponde al manifest del último Enviar fix13 y que después sólo hubo Preparar pin5. La candidata efectiva queda identificada como fix13, manifest `sha256:8edd51c2b9d988f43c78922642cbfa4a689ab03cdd11919fc49ae5b5eb9bb615`.
+
+| Caso | Observación saneada en la ruta Angular/API | Dictamen candidato |
+|---|---|---|
+| 03 | HTTP 200 `APPLICATION_USER`, 1 item, Foundry=0; USER sintético seleccionable, click no envió, inserción no fue email-only. | FAIL |
+| 10 | `clarify`, sin dos referencias USER seleccionables; Foundry=1. | FAIL |
+| 15 | `ROLE_USER`, 1 rol, pero Foundry=1 (expected=0 para operación reconocida). | FAIL |
+| 34 | `clarify`, 0 items, Foundry=0; no entrega el usuario esperado por rol/aplicación. | FAIL |
+| 35 | `clarify`, 0 items, Foundry=0; no emite el resultado determinista vacío `ROLE_USER`. | FAIL |
+| 49 | Setup seleccionó/insertó App A sin enviar; `APPLICATION_USER` como mensaje, 0 usuarios frente a 2 esperados, Foundry=0. | FAIL |
+| 50 | Selección USER sin envío; `APPLICATION_USER`, 6 items no cotejados con App A/B sintéticas, Foundry=1 (expected=0). | FAIL |
+| 51 | Selección USER sin envío; consulta posterior HTTP 503, sin intent ni items, Foundry=0. | FAIL |
+| 54 | HTTP 200 `clarify`, sin dos referencias USER seleccionables, Foundry=1. | FAIL |
+| 56 | HTTP 200 `clarify`, sin resultado de pantallas visibles, Foundry=1. | FAIL |
+
+La salida de Docker del PO y la confirmación de Development vinculan el runtime al manifest fix13; por tanto, las observaciones se cotejan con expected y se dictaminan FAIL para fix13. No se combinan con fix12. Se conserva el JSON original del runner sin datos personales: `evidence/TESTER-Chat68-targeted-fix13-20261205.json`, SHA-256 `7ACF80CD224577BDEECE7B2E7329D72278B7559084AC03C0FC33B4B650DAC327`; adjudicación de atribución `evidence/TESTER-Chat68-targeted-fix13-adjudication-20261205.json`, SHA-256 `841CFF5872016960162877F4622306ACE98BF25093FEEF5B9B797222FCD1F411`; runner `evidence/TESTER-Chat68-targeted-fix13-20261205.mjs`, SHA-256 `A1FA500AD093472DA0DC33D8948219E768C7A0E619B9525484A7EA0F79279C67`. Próximo paso: Development diagnostica y corrige estos fallos en la prioridad del Coordinator; caso51 conserva evidencia HTTP 503 para análisis focal. La ejecución ya tiene atribución de candidata y no requiere repetir consultas para adjudicar.
+
+## Retest focal caso48, dirección rol→usuarios y Q-011 — TEST-006-057
+
+- **Fecha/zona:** 2026-12-04, 20:05 America/Mexico_City (inicio 2026-12-05T02:05:41Z). **Dictamen:** `PASS` focal en la candidata indicada; no modifica el FAIL histórico de fix12 ni acredita T056/T072/T073, reconciliación global, `QA_PASSED` o cierre.
+- **Candidata:** API Mantarraya DEV, paquete SHA-256 `7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E`; tag reportado por Development `mantarraya-dev:rel-7c520f14aa64f383f0ac5490c1fa13a9057c439273a2cc75c4cb5c6571cc0c3e`; manifest de Enviar `sha256:8edd51c2b9d988f43c78922642cbfa4a689ab03cdd11919fc49ae5b5eb9bb615` (fuente: DEV_REPORT). Tester recalculó el SHA del paquete staging y obtuvo coincidencia exacta. Angular local `localhost:4200` por `/api`; build SHA `NO_DISPONIBLE`. SQL/SP no fue consultado; se conserva SP011 SHA `EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916` sólo como referencia de DEV.
+- **Preflight propio:** puertos 4200 y 15009 accesibles; `GET /login` Angular y Swagger DEV respondieron HTTP 200. El recorrido se ejecutó con Edge headless y perfil temporal aislado, cuenta QA ELFARO leída localmente por el runner; perfil cerrado/eliminado al terminar. Estado Git raíz: rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`, árbol preexistente con cambios; Tester no cambió código de aplicación.
+- **Caso48 desde Angular:** seleccioné e inserté interactivamente App A y el rol Admin, sin solicitudes al chat por clic/inserción. La consulta rol+aplicación devolvió el usuario sintético esperado, con dirección `ROLE_USER`, 1 grupo/1 usuario y Foundry=0. La referencia USER conservó `entityType=USER` y un ID opaco; coincidió con la identidad esperada. Q-011 pasó: ficha e inserción fueron correo-only, al seleccionar no se envió solicitud y la caja USER reemplazó/insertó sin enviar. El borrador explícito de seguimiento incluyó usuario y App A, no incluyó el rol de la caja como texto; las cajas USER/APPLICATION/ROLE permanecieron visibles. Tras envío deliberado, el seguimiento devolvió `ROLE_USER`, HTTP 200, 1 ítem con el rol Admin de App A; Foundry=0 y se observó exactamente una solicitud nueva. `exactMatch=true` para el resultado sintético autorizado.
+- **Evidencia QA propia:** `evidence/TESTER-Chat68-case48-direction-20261205.json`, SHA-256 `F47D52C7B4635E1F8E8A1985BC58A5DBEAF6C549FB10ED99829E849FC46D768B`; runner focal `evidence/TESTER-Chat68-case48-direction-20261205.mjs`, SHA-256 `A2A0C940E3408C43AE0E54E87ACEFE34293A91BCD90890CA626AAEFC1DDBA099`. Evidencia persistida contiene booleanos, conteos, marcadores sintéticos y HMAC; no guarda la respuesta/correo literal ni credenciales/tokens. Se registró el indicador `rawEmailFoundInCapture=true` porque el DOM transitorio incluyó una identidad sintética; esa cadena no se persistió.
+- **Alcance restante:** sólo se retesteó caso48. Los dictámenes de otros candidatos/casos y los gates globales permanecen intactos. No se ejecutó SQL, SP, Verify, Load, Reset, DML, T056 ni T073.
+
+## Integración Foundry Q-019 en candidato r3 — TEST-006-056
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **Handoff:** Coordinator → Tester → Coordinator, mismo chat. **Dictamen:** `PASS` focalizado Q-019; SPEC006 continúa abierto.
+- **Candidato:** API `SPEC006-Q019-20261203-r3`, SHA del paquete `B902E6EF20D7A3F4E6F1D13F47667D0C4A3D17005E45EA0DA4179962B5DFB95F`, manifest de imagen `sha256:f97ffbcf7b5e3c10c5651f3d806e548150e6ba0476d7d94923fcbc8f05deff2e`. Swagger RAG HTTP 200 y chat protegido presente.
+- **Entorno/evidencia:** Angular `localhost:4200`→proxy DEV→Mantarraya r3→`MarVirtualDb_Dev`/Foundry; Edge headless con perfil temporal propio; sesión QA `ELFARO`; fixture sintético `SPEC006CHAT68QA` verificado antes/después. No Google, browser personal, respuestas con datos reales ni secretos en evidencia.
+- **Comando repetible:** `node handoffs/006-portapapeles-visual-chat/evidence/TESTER-Foundry-Q019-20261203.mjs`. Resultado `PASS_Q019_FOUNDRY_INTEGRATION`; evidencia detallada saneada `evidence/TESTER-Foundry-Q019-20261203.json`.
+- **Resultados:** (1) lista determinista de dos aplicaciones sintéticas, HTTP 200; (2) pregunta con typo `usasario`, correo sintético exacto y aplicación REVANNCHA devuelve ROLE_USER con el usuario/rol correctos; (3) `Reset`+`Verify`, repetir la misma consulta produce SHA de respuesta idéntico `F8A6531BF5492C434FA6231225F3FE791F917B1A610854DF96838AC5A8BAFA20`; (4) consulta válida sin asignación muestra texto natural de aclaración Foundry (`intent=clarify`, `presentation=clarification`) en vez del mensaje genérico. Las cuatro peticiones obtuvieron HTTP 200.
+- **Límite y seguimiento:** el cuarto caso fue aclarado por Foundry, por lo que no ejercita el escenario distinto “segunda consulta SQL devuelve cero y muestra `noMatchText`”; ese camino sí permanece cubierto por las pruebas unitarias API `DEV-Q019-SPEC006-20261203.txt`. Este PASS no sustituye el retest completo de las 68 entradas ni los cotejos funcionales ya pendientes. Tester retesta Chat68 sobre r3 a continuación; `QA_PASSED=NO`, `READY_TO_CLOSE=NO`.
+
+- **SPEC / bloque / ejecución QA:** SPEC 006 · preprueba sintética de arranque solicitada por PO · TEST-006-001 / retest TEST-006-002.
+- **Nivel:** L3.
+- **Autor / última ejecución / zona:** Tester · 2026-12-02T16:55:45-06:00 · America/Mexico_City.
+- **Autorización / HMS:** `PO-006-DEV-001`; asignación preliminar `COORD-006-004` en `EXECUTIONS.md`; alcance limitado al runner Angular sintético, antes de la puerta formal.
+- **DEV_REPORT / criterios revisados:** `DEV_REPORT.md`; matriz `specs/006-portapapeles-visual-chat/tests/test-plan.md`; runner `MarVirtualWeb/scripts/spec006-clipboard-smoke.mjs`; fixture `MarVirtualWeb/src/test-harness/spec006/main.ts`.
+- **Estado Git:** raíz `D:/Proyectos/MarVirtualPlatform`; rama `main`; HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; árbol con cambios previos. Para `D:\Proyectos\API_dev`, Git `NO_DISPONIBLE` según DEV_REPORT.
+- **Candidato de integración/API:** `NO_VERIFICABLE`; no hubo paquete/imagen/API DEV ni prueba HTTP.
+
+## Preprueba de arranque — separada de la puerta IN_QA
+
+- **Entorno/dispositivo:** proceso aislado local del Tester; Microsoft Edge headless, perfil temporal nuevo. No se usó el navegador ni una sesión del PO.
+- **Servidor:** Angular `spec006-harness` en loopback; datos sintéticos; dominios `fonts.googleapis.com` y `fonts.gstatic.com` bloqueados.
+- **Fixture/reset:** `SyntheticAccessAdminChatService` y `SyntheticAuthSessionService`; nuevas instancias de servidor/navegador/perfil al ejecutar el comando. No representa usuarios/roles ni acceso de API real.
+- **Referencias:** Figma y fuentes revisadas en SDD/DEV_REPORT; sin cotejo visual/computed en esta ejecución.
+- **Comando ejecutado desde `MarVirtualWeb/`:**
+
+```powershell
+$env:SPEC006_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-angular-smoke.json'
+node scripts/spec006-clipboard-smoke.mjs
+```
+
+- **Primer intento:** `FAIL`, exit code 1. Las nueve aserciones funcionales alcanzaron PASS (cajas vacías, lista→selección→caja, reemplazo, seis tipos, homónimos, inserción conservando borrador sin enviar, salida, recarga y logout); al borrar el perfil, Edge aún bloqueaba `es-ES-3-0.bdic` y Node terminó con `EBUSY`. Evidencia cruda `evidence/TESTER-angular-smoke.json` se conserva junto con este resultado.
+- **Hallazgo/corrección:** Development recibió el defecto, esperó el cierre del árbol Edge/Angular antes de borrar el perfil y movió la escritura del JSON después de la limpieza. No hubo cambios del Tester al código.
+- **Retest independiente 1:** `PASS`, exit code 0, 9/9 assertions y limpieza completa; evidencia `evidence/TESTER-angular-smoke-retest.json`. No se reutilizó el JSON de Development.
+- **Retest independiente 2:** tras agregar la comprobación explícita de logout y reentrada, `PASS`, exit code 0, 9/9 assertions y limpieza completa; verifica que las seis cajas están vacías tras abrir de nuevo el chat. Evidencia más reciente `evidence/TESTER-angular-smoke-retest-02.json`.
+- **Acuse CT-006-26 / IN_QA:** `BLOCKED`. No se verificó candidato inmutable con build/SHA/URL, acceso real a rol/canal, manifiesto/fixture integral ni referencias visuales. Esta preprueba anterior a READY_FOR_QA no equivale al acuse contractual.
+
+## Resultados propios y límites
+
+| Comprobación | Resultado | Evidencia / productor | Límite |
+|---|---|---|---|
+| Arranque Angular aislado y render inicial | PASS | Ejecución Tester; `evidence/TESTER-angular-smoke.json` | Workspace local, no candidato inmutable. |
+| Lista→selección→caja; reemplazo; seis cajas; homónimos | PASS | Retest independiente; `evidence/TESTER-angular-smoke-retest.json` | Datos sintéticos del harness, sin backend/autorización real. |
+| Inserción en borrador conservado sin enviar | PASS | Valor final y contador de mensajes comprobados en Edge en el retest | Sólo cursor final; no rango, límite ni fallback de cursor ausente. |
+| Limpieza al salir, recargar y cerrar sesión | PASS | Retest más reciente: navegación fuera/dentro, reload y logout seguido de nueva entrada | No prueba historial de API ni storage/request con inspección de red completa. |
+| Terminación y retiro de perfil temporal | PASS en ambos retests; FAIL en primer intento | Tres ejecuciones propias; primera `EBUSY`, dos retests exit code 0 | El arreglo fue realizado por Development y comprobado independientemente después. |
+| Comparación visual/computed | BLOCKED | No ejecutada | Falta comparar referencia autorizada/fuentes originales, móvil/escritorio y computed. |
+| API/DEV e integración real | BLOCKED | No ejecutada | Forward HTTP/API no verificado; falta candidato, cuenta/canal y datos del proveedor. |
+
+Las comprobaciones sintéticas del recorrido pedido pasan en el retest Tester más reciente; no es cobertura completa CT-006-01..25 ni preflight contractual CT-006-26. El comando de arranque fue ejecutado por Tester por su cuenta, pero no se declara `READY_FOR_QA` ni `IN_QA`: faltan candidato inmutable/build/SHA/URL, comparación visual/computed, fixtures formales e integración autenticada API/DEV. Evidencia inicial y fallo `EBUSY` permanecen conservados.
+
+## Retest TEST-006-006 — normalización de correo en la caja Usuarios
+
+**Fecha/zona:** 2026-12-02T18:03-06:00 · America/Mexico_City. **Rol:** Tester.
+
+- **Comando** (desde `MarVirtualWeb/`): `node scripts/spec006-clipboard-smoke.mjs`.
+- **Entorno:** Edge headless con perfil temporal aislado, arnés Angular sintético, sin Google Fonts ni servicios externos. Código de salida 0.
+- **Resultado:** 10/10 checks PASS. Se confirmó selección `USER` con label de correo y nombre entre paréntesis; la caja e inserción conservan sólo el correo; el mensaje original mantiene su label; insertar conserva el borrador y no envía. El smoke actualizado también recorre seis cajas, reemplazo, homónimos y limpieza al salir, recargar y cerrar sesión.
+- **Evidencia:** `evidence/TESTER-angular-smoke-user-email-box-retest.json`.
+- **Límite:** este retest del runner no ejecuta la matriz completa de CT-006-03/13, no compara computed/capturas y no constituye el acuse contractual CT-006-26 sobre un candidato inmutable con fixtures/reset formales. Se conserva `READY_FOR_QA=NO`, `IN_QA=NO`.
+- **Aclaración de entorno:** al momento de este retest, Development ya había desplegado el paquete de API a Mantarraya DEV y comprobado Swagger (DEV_REPORT DEV-006-015). Tester no ejecutó integración autenticada contra esa API ni validó un candidato Angular desplegado.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Completar candidato/manifest/cuenta/fixture y preflight contractual para QA L3 | Coordinator / Development / proveedor autorizado | Recorrido sintético ejecutado por Tester y retest del caso logout/reentrada PASS; CT-006-26 formal y CT-006-27 siguen BLOCKED; no IN_QA | Ninguna para resolver recursos ya autorizados; requerir nueva autorización si se amplía destino/cuenta/SQL/`Enviar`. |
+
+## Retest independiente posterior a PO-006-VIS-003 — TEST-006-003
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. La ejecución se hizo sobre el workspace vigente después del cambio de familia a Inter. Primer intento bajo sandbox compiló Angular, pero agotó 90 s esperando HTTP local; `Invoke-WebRequest` confirmó que los sockets estaban restringidos. No se alcanzó el flujo ni se generó evidencia de aplicación en ese intento. Se autorizó y ejecutó de nuevo con loopback local habilitado.
+
+- **Comando:** `node scripts/spec006-clipboard-smoke.mjs` desde `MarVirtualWeb/`, con `SPEC006_EVIDENCE_PATH` apuntando al JSON separado.
+- **Entorno:** servidor Angular `spec006-harness`, Edge headless/perfil temporal, datos sintéticos; `fonts.googleapis.com` y `fonts.gstatic.com` bloqueados.
+- **Resultado:** PASS, exit code 0, 9 checks. Evidencia: `evidence/TESTER-angular-smoke-fonts-retest.json`.
+- **Recorrido confirmado:** seis cajas vacías/encabezados, lista→selección→caja, lista retenida, reemplazo de aplicación, seis tipos, etiquetas/IDs homónimos, inserción en borrador conservado sin envío, limpieza al salir/reentrar, recarga y logout.
+- **Límite:** smoke funcional; no mide fuente computada/render ni coteja Figma, y no prueba cursor medio/inicio, límites, requests/metadata real, API autenticada ni candidato inmutable. No convierte CT-006-23/24 o CT-006-26 formal a PASS; `READY_FOR_QA=NO`, `IN_QA=NO`.
+
+La preprueba confirma que el arnés inicia y que el flujo sintético vigente pasa sin Google Fonts. El bloqueo de red del primer intento pertenece al sandbox; el intento final sí utilizó el loopback local requerido.
+
+## Retest final de tipografía — TEST-006-005
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. Tras fijar literalmente `font-family: 'Inter', sans-serif` según la plantilla, Tester inició de manera independiente el workspace vigente con el mismo comando y sin Google Fonts.
+
+- **Entorno/comando:** Edge headless y perfil aislado; `node scripts/spec006-clipboard-smoke.mjs` desde `MarVirtualWeb/`, loopback local habilitado y dominios Google Fonts bloqueados.
+- **Resultado:** PASS, exit code 0, 9/9 checks. Evidencia `evidence/TESTER-angular-smoke-fonts-retest-02.json`, runAt `2026-12-02T23:24:41.843Z`.
+- **Límite:** confirma arranque y flujo sintético en el workspace actual. No lee computed font/render ni compara Figma; CT-006-23/24 y CT-006-26 formal siguen pendientes. No hay `READY_FOR_QA`/`IN_QA`.
+
+## Preflight T029 y recorrido completo del candidato — TEST-006-007
+
+**Fecha/zona:** 2026-12-02T18:31-06:00 · America/Mexico_City. Asignación Coordinator vigente en el mismo chat. Tester ejecutó el candidato sin reutilizar sesión/perfil del PO y con datos sintéticos, Google Fonts bloqueado, Edge `158.0.4370.45` y servidor temporal sólo en loopback.
+
+- **Candidato/versión:** `spec006-angular-20261202-182207`, URL `http://127.0.0.1:4306/administracion-accesos`, SHA-256 del manifiesto `F88E3E4604AA77F6C48F4AE75F4593373A6ACD909BE49D105DC5E7A10C620703`; assets revalidados por CandidatePath.
+- **Preflight command:** `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-182207\candidate.json'`.
+- **Resultado propio Preflight:** PASS, exit 0, 3/3. Evidencia `evidence/retest-Preflight-20261202-183014/Preflight-evidence.json` y `summary.json`.
+- **Recorrido completo del candidato:** el mismo comando con `-Mode All` terminó PASS, exit 0, 17/17. Casos incluyen seis cajas vacías, admin/no-admin sintéticos, historial actual/legacy, lista→selección→caja, lista visible, reemplazo, seis entidades, homónimos, inserción en caret sin enviar con el borrador conservado, email USER, limpieza al salir/recargar/logout y reset. Evidencia `evidence/retest-All-20261202-183050/All-evidence.json`, `cases.csv`, capturas desktop/móvil y `visuals/computed-styles.json`.
+- **Inspección visual propia del elemento cambiado:** viewport capturado en 1440×900 y 390×844; clase nativa `badge bg-secondary`, blanco sobre `rgb(0, 211, 199)`, 10.5 px/700, radio 4.8 px. CSS declara `Inter, Arial, Helvetica, sans-serif`; CDP reporta renderer real Arial. No se acredita Inter renderizado en el entorno aislado ni una comparación visual tipográfica equivalente a la referencia; T002/CT visual permanece PARTIAL.
+- **Dictamen:** CT-006-26 PASS como preparación/acuse de arranque: hash, comando, URL, roles/reset sintéticos y flujo inicial quedaron comprobados independientemente; no es PASS de los otros 26 CT. El smoke completo PASS demuestra el recorrido sintético en candidato exacto. CT-006-27 autenticado/API sigue BLOCKED por falta de cuenta/canal/fixture QA acreditado; no se usa Swagger como sustituto.
+
+Esto permite iniciar QA independiente con lo disponible. Los casos funcionales/visuales restantes mantienen sus estados específicos y dependencias. No equivale a cierre de SPEC.
+
+## Retest independiente T034 — candidato API/UI vigente — TEST-006-008
+
+**Fecha/zona:** 2026-12-02T19:25–19:26-06:00 · America/Mexico_City. Asignación Coordinator en este chat. Tester usó perfil Edge temporal propio, sin navegador/sesión del PO y con Google Fonts bloqueado.
+
+- **API desplegada:** release e920737966a7d08a197ea0e5337729baaebe4a8783e21df31c7bf49d46eca7f4, tar SHA-256 E920737966A7D08A197EA0E5337729BAAEBE4A8783E21DF31C7BF49D46ECA7F4, manifest digest sha256:18275507032d44c9e5b4f782a90045e72fb551272745be22782a2431907c57f4; reportada por Development y corroborada por Swagger HTTP 200. Swagger es sólo disponibilidad, no dato de catálogo.
+- **Candidato Angular sintético:** spec006-angular-20261202-190550, URL http://127.0.0.1:4306/administracion-accesos, manifest SHA-256 848952BECB9833855DF470DD82811C6EEA4DF28C60AA33927E7C2CDAAB19F2A8; asset manifest validado por el runner. Edge 158.0.4370.45; fixtures/reset sintéticos; sin Google ni Mantarraya en esta ruta.
+- **Preflight propio CT-006-26:** PASS, exit 0, 3/3. Comando:
+  pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-Functional-20261202-190550\candidate.json'.
+  Evidencia: evidence/retest-Preflight-20261202-192530/Preflight-evidence.json, summary.json, cases.csv.
+- **Recorrido funcional sintético propio:** PASS, exit 0, 17/17. Mismo runner con -Mode Functional -CandidatePath al mismo candidate.json. Evidencia: evidence/retest-Functional-20261202-192619/Functional-evidence.json, cases.csv; no se capturaron pantallas en modo Functional.
+- **Comprobaciones del runner:** seis cajas vacías y encabezados; lista→selección→caja con la lista conservada; reemplazo del mismo tipo; seis entidades; dos homónimos distinguibles por label/ID; aclaración USER con ambos candidatos seleccionables; se seleccionó el correo vladyhm@hotmail.com y se insertó sin nombre ni envío; inserción conserva el borrador; limpieza al salir/reentrar, recargar y logout. La ejecución valida el harness sintético, no consulta la API real.
+- **Scope TURNNO:** no pude verificar que la petición de catálogo entregue sus roles reales. El harness no ejecuta esa búsqueda y no se proporcionó identidad/canal y fixture de QA para una consulta autenticada; CT-006-27 permanece BLOCKED. No reporto “ADMIN” ni otro rol real como resultado.
+- **Dictamen Tester:** CT-006-26 PASS para el candidato T034 vigente; las 17 aserciones son PASS del smoke sintético, no promocionan por sí solas CT-006-01..25. CT-006-27 BLOCKED por proveedor de identidad/fixture. CT visual y accesibilidad conservan su estado anterior.
+
+| Siguiente paso | Responsable | Estado / condición | Acción PO |
+|---|---|---|---|
+| Reconciliar el preflight vigente y continuar QA focalizada disponible | Coordinator | Acuse CT-006-26 actualizado; QA puede cubrir los casos sintéticos independientes. CT-006-27 sigue bloqueado. | Proveer el canal/identidad QA y fixture/reset autorizado si se requiere demostrar la consulta real del catálogo TURNNO. |
+
+## Retest Tester posterior al despliegue T035 — TEST-006-009
+
+**Fecha/zona:** 2026-12-02T20:18:32-06:00 · America/Mexico_City. Asignación en el chat vigente tras el despliegue T035. Responsable: Tester, ejecución independiente.
+
+- **Git Tester:** workspace MarVirtualPlatform, rama $branch, HEAD $head; hay cambios de trabajo previos. API_dev permanece NO_DISPONIBLE como repositorio verificable.
+- **Versión desplegada reportada por Development:** tar SHA-256 2AB53D2DEF08F35D891BC1BA8670E2A3BE709BFE297D78802EC65CFB44B2E990; manifest digest sha256:d98eb3e890674699e3b96d6faa8bafc131f46aa1b5cb6b05e8f7434b3f803256; el-2ab53d2def08f35d891bc1ba8670e2a3be709bfe297d78802ec65cfb44b2e990. La comprobación Swagger confirma campos del contrato, pero no expone el hash runtime; por ello no pude vincular independientemente la respuesta al digest del contenedor.
+- **Candidato Angular:** spec006-angular-20261202-190550, manifiesto SHA-256 848952BECB9833855DF470DD82811C6EEA4DF28C60AA33927E7C2CDAAB19F2A8, URL loopback http://127.0.0.1:4306/administracion-accesos. Asset manifest validado por runner. Edge 158.0.4370.45, perfil/proceso temporal Tester; Google Fonts bloqueado.
+- **CT-006-26 / arranque:** PASS, Preflight propio 3/3. Comando:
+  pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-Functional-20261202-190550\candidate.json'.
+  Evidencia propia vidence/retest-Preflight-20261202-201701/Preflight-evidence.json y summary.json. Confirma arranque harness/flujo inicial sintético; no integra HTTP Mantarraya.
+- **Regresión funcional Angular:** PASS 17/17, -Mode Functional sobre el mismo manifest. Evidencia propia vidence/retest-Functional-20261202-201722/Functional-evidence.json y summary.json. Confirma cajas vacías, seis entidades, lista/selección/caja, reemplazo, homónimos, borrador/cursor, inserción sin enviar y limpieza. Datos totalmente sintéticos; no ejercita cambios T035 del servidor.
+- **Disponibilidad/contrato Swagger:** comprobación propia GET http://127.0.0.1:15009/swagger/RAG-MarVirtual/swagger.json: HTTP 200, v1, selectionVersion, selectableContent, displayLabel, insertionText presentes. Esto no es consulta funcional ni prueba de registros.
+- **CT-006-28 / proyección ROLE:** BLOCKED para dictamen Tester del comportamiento T035. El fixture del candidato existente contiene un Operador genérico sin ámbito de aplicación y no ofrece ADMIN-TURNNO/rol de otra aplicación; no debo modificar código/fixture bajo rol Tester ni marcar el resultado de Development como propio. Se necesita fixture sintética representativa en candidato aprobable o un escenario HTTP QA autorizado.
+- **CT-006-29 / filtro de usuario por aplicación:** BLOCKED para QA de aplicación real. No se entregaron identidad/canal y fixture/reset autenticados para REVANNCHA/TURNNO. Los unit tests de Development no se cuentan como ejecución Tester. No envié prompts con usuario ni inspeccioné datos reales.
+- **CT-006-30 / selección exacta ADMIN-TURNNO:** BLOCKED para criterio exacto por la misma ausencia de fixture de rol con aplicación. Functional 17/17 es regresión general del portapapeles, no prueba ADMIN-TURNNO.
+- **Alcance y gate:** CT-006-26 queda PASS para el harness Angular exacto; no habilita READY_FOR_QA del end-to-end T035. Los resultados del harness y Swagger no prueban integración Angular→API ni catálogos reales. Sin QA_PASSED ni cierre.
+
+| Siguiente paso | Responsable | Estado / condición | Acción requerida |
+|---|---|---|---|
+| Añadir/entregar fixture sintética que proyecte ADMIN–TURNNO y otro rol/aplicación sin tocar datos reales | Development, bajo autorización vigente y mismo alcance | Necesario para Tester CT-28/30; no agregar fixture desde rol Tester | Development prepara y reporta candidato exacto con fixture disponible |
+| Preparar identidad/canal y fixture-reset QA para usuario con roles en REVANNCHA/TURNNO | Proveedor QA / Coordinator | Necesario para CT-29 y consulta real; sin secretos en repo/chat | PO/proveedor habilita canal/identidad y fixture/reset autorizados |
+
+READY_FOR_QA=NO para la integración T035: aunque el smoke sintético independiente está PASS, falta el fixture/escenario que permita probar el cambio propio del delta y vincularlo con la API desplegada.
+
+## Preflight independiente del candidato T035 — TEST-006-010
+
+**Fecha/zona:** 2026-12-02T20:28:13-06:00 · America/Mexico_City. Asignación vigente COORD-006-030; Tester ejecutó sus propios procesos/perfil antes de abrir IN_QA.
+
+- **Candidato Angular:** spec006-angular-20261202-202523; manifest SHA-256 1BB168A7830F7B813CA54E8442C91D577697F8700EF0435C0C1A89551222CA45; URL http://127.0.0.1:4306/administracion-accesos. El runner revalidó SHA/assets desde candidate.json.
+- **API esperada:** T035 reportada activa por DEV: tar SHA-256 2AB53D2DEF08F35D891BC1BA8670E2A3BE709BFE297D78802EC65CFB44B2E990, manifest sha256:d98eb3e890674699e3b96d6faa8bafc131f46aa1b5cb6b05e8f7434b3f803256. La Swagger de la ejecución Tester anterior respondió HTTP 200/v1 con campos T035; no expone digest runtime.
+- **Comando propio:** pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-Functional-20261202-202523\candidate.json'.
+- **Resultado:** PASS, exit 0, 3/3. Edge 158.0.4370.45; perfil temporal Tester; Google Fonts bloqueado. Evidencia propia vidence/retest-Preflight-20261202-202745/Preflight-evidence.json, summary.json.
+- **Fixture/reset:** arranque aislado y escenario sintético propio iniciado. No se usó browser/sesión PO, Google ni datos reales.
+- **Dictamen:** CT-006-26 PASS como acuse de arranque/preparación para el candidato Angular T035. No equivale a PASS de CT-28/30 ni del endpoint/API.
+- **Pendiente tras acuse:** Coordinator puede marcar READY_FOR_QA=YES e IN_QA=YES para casos independientes disponibles y asignar CT-28/30. CT-29 sigue BLOCKED sin identidad/canal y fixture-reset QA autenticados. Ninguna consulta autenticada ejecutada en este preflight.
+
+## Retest independiente de defectos T036 — TEST-006-011
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. Asignación `COORD-006-032`; ejecución propia Tester.
+
+- **Git Tester:** workspace rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; hay cambios de trabajo en curso. `D:\Proyectos\API_dev` no permitió consulta de branch/HEAD (`NO_DISPONIBLE`); esto no bloquea la prueba sintética.
+- **Candidato exacto:** `spec006-angular-20261202-205235`, `candidate.json` en `evidence/suite-All-20261202-205235/`, manifest SHA-256 `B92F2D1DD9E530FE145C463099DF1F4B4F15D57445E360E308F5397E7678EAA0`, URL `http://127.0.0.1:4306/administracion-accesos`, Edge 158.0.4370.45, perfil/proceso aislado de Tester, Google Fonts bloqueado.
+- **CT-006-26 / Preflight propio:** PASS 3/3. Comando: `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-205235\candidate.json'`. Evidencia propia: `evidence/retest-Preflight-20261202-205804/Preflight-evidence.json` y summary. Confirma URL/manifest, fixture/reset y recorrido inicial; no sustituye resultados funcionales.
+- **Angular Functional propio:** PASS 19 checks en el mismo manifest, con procesos/perfil Tester propios y sin rebuild. Evidencia: `evidence/retest-Functional-20261202-205832/Functional-evidence.json` y summary. Incluye seis cajas/lista/selección, reemplazo, homónimos, cursor/texto conservado/inserción sin enviar, reset y selección USER con label sintético `user.qa@example.test (qauser) · REVANNCHA`: caja/inserción sólo correo y mensaje visible conservado.
+- **API SPEC006 sintética propia:** PASS 17/17 mediante `dotnet run --no-restore --project D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj -- --filter SPEC006`; log `evidence/TEST-006-011-api-SPEC006.txt`. Confirma intent de usuarios de HINEBA `APPLICATION_USER/LEFT_TO_RIGHT`, catálogo de roles TURNNO `ROLE_DESCRIPTION/LEFT_TO_RIGHT`, filtros, proyección de rol y encabezado USER agrupador no seleccionable. No consulta SQL, Mantarraya activo ni datos reales.
+- **CT-006-31/32:** PASS de capa API sintética (clasificación, filtros y contrato), no prueba de catálogo real ni del endpoint DEV. La ausencia de usuario/aplicación real en DEV permanece sin comprobar.
+- **CT-006-33:** PASS en Angular harness: caja/inserción sólo correo con username y ámbito; respuesta original y referencia ID/tipo se preservan. Dato enteramente sintético.
+- **CT-006-34:** PARTIAL. La API sintética confirma encabezado sin referencia USER y rol seleccionable, pero este candidato no contiene un escenario Angular ROLE_USER agrupado para verificar visualmente que el encabezado no activa caja Usuarios. Hace falta un unitario/harness específico y candidato actualizado; responsable Development.
+- **CT-006-28/30:** PASS para el resultado sintético `ADMIN-TURNNO` en Angular harness: etiqueta visible conservada, ficha `ADMIN-TURNNO`, reemplazo sin cambio en otras cajas ni requests adicionales. No verifica el catálogo API real.
+- **CT-006-29 / integración real:** BLOCKED por falta de cuenta/canal/fixture-reset autenticados; no se consultó el catálogo real.
+- **Límites:** no QA_PASSED ni cierre. Desarrollo necesita agregar el caso Angular CT-34 y recrear candidato; Tester retestará sólo CT-34/arranque del nuevo manifiesto. El despliegue API queda separado y requiere autorización del paquete exacto.
+-
+## Retest independiente final de defectos T036 — TEST-006-012
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. Asignación `COORD-006-034`; ejecución Tester independiente.
+
+- **Entorno/Git:** rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; cambios de trabajo preexistentes. API_dev no está disponible como repositorio verificable (`NO_DISPONIBLE`). Edge `158.0.4370.45`, perfil/proceso propio, loopback aislado; Google Fonts bloqueado.
+- **Candidato exacto:** `spec006-angular-20261202-210214`; `candidate.json` en `evidence/suite-All-20261202-210214/`; manifest SHA-256 `F9D22E44A3DA7138B695CC8498D2FBCBF94573E2E3960A8A616A67475C9F3B8B`; URL `http://127.0.0.1:4306/administracion-accesos`.
+- **Preflight propio / CT-006-26:** PASS 3/3. Comando `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-210214\candidate.json'`. Evidencia `evidence/retest-Preflight-20261202-210521/`.
+- **Functional propio:** PASS 19/19 en el mismo candidato. Comando igual con `-Mode Functional`; evidencia `evidence/retest-Functional-20261202-210542/`. Confirma seis cajas, resultado conserva la lista, selección/reemplazo, homónimos, cursor/texto preservado, inserción sin envío y limpieza por salida/recarga/logout; label USER sintético `user.qa@example.test (qauser) · REVANNCHA` se agrega a caja e inserción sólo como correo.
+- **CT-006-31/32:** PASS en capa API sintética 17/17, evidencia independiente previa `evidence/TEST-006-011-api-SPEC006.txt`; verifica intención/filtro de usuarios de HINEBA y catálogo de roles TURNNO. No es consulta a API activa ni catálogo real.
+- **CT-006-33/34 y CT-28/30:** CT-33 PASS por Functional. CT-34 PASS por unitario Angular propio: `npm run test -- --watch=false`, 16/16; el encabezado USER agrupador no cambia la caja y el botón ROLE modifica sólo Roles, sin enviar; log `evidence/TEST-006-012-angular-unit.txt`. CT-28/30 PASS para fixture sintético `ADMIN-TURNNO`, sin inferir integración de catálogo.
+- **Retest visual:** `-Mode All` propio PASS 20/20 con el mismo SHA; evidencia `evidence/retest-All-20261202-210654/`, capturas desktop 1440×900 y móvil 390×844, badge-context y `visuals/computed-styles.json`. No se cambió HTML/SCSS en el delta T036. El navegador reporta Arial como fuente efectiva (`platformFonts`), con CSS declarando `Inter`; la fidelidad tipográfica permanece PARTIAL hasta validar/renderizar la fuente de plantilla. CT-006-23 conserva su estado PARTIAL previo; no es defecto funcional T036.
+- **CT-006-29 / catálogo integrado:** BLOCKED. No hay identidad/canal autorizado ni fixture-reset QA para consultar Mantarraya con catálogo real; no se usaron datos personales ni cuenta del PO. La API T036 sólo está preparada, no enviada.
+- **Dictamen:** los defectos T036 pasan en pruebas sintéticas/Angular; no se emite `QA_PASSED` ni cierre porque CT-29 real está bloqueado y queda pendiente visual de fuente. Esta ejecución no acredita el comportamiento en DEV conectado hasta activar la nueva imagen.
+
+**Handoff Tester → Coordinator:** preflight autónomo acreditado para el candidato exacto; continuar casos independientes y resolver gates/pendientes sin promover CT-29 ni visual a PASS.
+
+## Retest independiente T037 — TEST-006-013
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **Asignación:** Coordinator → Tester en el chat vigente; `CURRENT_TASK.md` registra candidato exacto y acuse. **Resultado:** PASS en todas las verificaciones sintéticas focalizadas disponibles; integración del catálogo real continúa BLOCKED.
+- **Git:** `D:/Proyectos/MarVirtualPlatform`, rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`, árbol ya modificado. `D:\Proyectos\API_dev`: `NO_DISPONIBLE` por denegación de acceso Git desde el entorno Tester; no bloquea pruebas ejecutables.
+- **API exacta de DEV:** tar SHA-256 `C2BB989FD338B618F8CE5B71BF28B66BFD92A0996F5004349834FF02981FEC28`, imagen manifest digest `sha256:ab4ed64f0678921d7b932df281aeee7e116564e834962dfcbb1d7291fbc463bb`. GET RAG Swagger por el forward local HTTP 200/v1; contratos selectables visibles. Es una comprobación de disponibilidad, no flujo de chat ni consulta de catálogo.
+- **Candidato Angular exacto:** `spec006-angular-20261202-214504`, CandidatePath `evidence/suite-All-20261202-214504/candidate.json`, manifest SHA-256 `FAB701824E269CF384F75E194C6DE04A482C20899707E656CAAA4AF968091AD3`. Microsoft Edge headless 158.0.4370.45, perfil temporal Tester, loopback `127.0.0.1:4306`, Google Fonts bloqueado, sin navegador/sesión del PO.
+- **Preflight propio:** `pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006ClipboardSuite.ps1' -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-214504\candidate.json'` — PASS 3/3; evidencia `evidence/retest-Preflight-20261202-214827/`.
+- **All propio:** mismo comando con `-Mode All -CandidatePath ...` — PASS 22/22, mismo manifiesto. Evidencia `evidence/retest-All-20261202-214928/`; JSON `All-evidence.json`, matriz `cases.csv`, capturas escritorio/móvil y `visuals/computed-styles.json`.
+- **Cobertura T037 demostrada:** `Tráeme todos los usuarios de HINEBA` presenta USERs, permite elegir uno y guarda sólo el correo; consulta con prefijo “El usuario…, ¿qué roles tiene en la aplicación EL FARO?” muestra aplicación/usuario correctos en fixture; encabezado USER y ROLE son independientemente seleccionables; la caja Roles recibe `ADMIN-ELFARO`, Usuarios conserva el correo; otras cajas, respuesta y borrador permanecen; ambos clicks no envían consultas. También pasan seis cajas iniciales, reemplazo, homónimos, inserción al cursor, retención del texto sin envío y limpieza por salida/recarga/logout. Sólo fixture sintético Angular.
+- **API sintética propia:** `dotnet run --no-build --project Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj` — las pruebas SPEC006 pertinentes pasan: resolver de listado/roles (incluido correo exacto + canonización `EL FARO`→`ELFARO`), referencias seleccionables por tipo, y USER heading/ROLE item independientes. Suite completa termina con 16 fallos ajenos a SPEC006 porque esta copia no trae rutas de otros SPEC/repositorios (`D:\Proyectos\specs\...`, `D:\Proyectos\API\...`, raíz Hineba, etc.). Log íntegro `evidence/TESTER-T037-api-suite.txt`; suite completa NO PASS.
+- **Visual:** el delta T037 no modifica HTML/SCSS ni tokens; All guardó capturas 1440×900 y 390×844 y computeds. Badge observado usa la clase existente `badge bg-secondary`; texto blanco, background `rgb(0, 211, 199)`, fuente efectiva Arial por plataforma aunque CSS declara `Inter`. Este delta no cambia ese estilo; se preserva el límite de no inventar variantes.
+- **Pendiente/bloqueo:** no se realizó chat funcional contra API DEV/catalog SQL real; no hay identidad/canal ni fixture/reset QA sintéticos autorizados para esa consulta. CT-29 permanece BLOCKED y ninguna evidencia sintética se presenta como resultado de catálogo real. Suite API con 16 fallos de paths externos necesita paquete de checkout completo para ser verde.
+- **Dictamen:** `PARTIAL` para T037/DEV integrado; los recorridos sintéticos T037 pasan y el arranque independiente está acreditado. No `QA_PASSED`, no `READY_TO_CLOSE`, no cierre. Conservar CT-29 y los 16 errores externos como pendientes separados.
+
+**Handoff Tester → Coordinator:** Preflight y All propios en manifiesto T037 exacto; cobertura sintética focalizada PASS, integración real permanece BLOCKED, suite API completa no-PASS por rutas externas ausentes.
+
+## Retest independiente T038–T040 y revisión Chat68 — TEST-006-014
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. **Handoff:** Coordinator → Tester → Coordinator, mismo chat. **Dictamen:** PARTIAL; no READY_FOR_QA integrado, no QA_PASSED ni cierre.
+- **Candidato Angular:** `spec006-angular-20261202-224130`, CandidatePath `evidence/suite-All-20261202-224130/candidate.json`, manifest SHA-256 `604DC4E6A5E423BE0A7CE7F416BF63C4AE6BE5996F3ECA1C9CD53C286459A50C`; Edge headless 158.0.4370.45, perfil independiente temporal, Google Fonts bloqueado.
+- **Preflight propio:** `Invoke-Spec006ClipboardSuite.ps1 -Mode Preflight -CandidatePath 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-224130\candidate.json'` — PASS 3/3; evidencia `evidence/retest-Preflight-20261202-224224/`.
+- **All propio:** mismo CandidatePath con `-Mode All` — PASS 22/22; `evidence/retest-All-20261202-224236/All-evidence.json`, `cases.csv`, capturas desktop/mobile y computed styles. El recorrido sintético de las seis cajas, selección, reemplazo, homónimos, inserción que conserva borrador y no envía, y limpieza por salida/recarga/logout pudo arrancarse y ejecutarse por Tester. No envía consultas a Mantarraya ni verifica contenido de chat.
+- **API local sintética:** T038–T040 final 23/23 y LocalDB efímera 40/40; regresiones SPEC005 43/43 y SPEC004 7/7. El primer intento LocalDB conservado tuvo 39/40 porque el resolver genérico capturaba “Roles” antes de seguir el contexto. Development cambió el orden para ejecutar primero `TryFollowUp`; la regresión reejecutada pasa con Roles/Aplicaciones/Dispositivos y el catálogo Roles sin contexto. Evidencias de primer intento/retest: `evidence/chat68-localdb-spec005-current-source-20261202-retry2.txt` y `evidence/T038-T040-followup-fix-localdb.txt`.
+- **Matriz 68:** `evidence/CHAT68_MATRIX_20261202.md` conserva IDs y preguntas exactas, precondiciones, resultado esperado/observado, capa, fixtures, comandos, candidato y referencia. La batería íntegra de prompts no se declara PASS: la mayoría sigue PARTIAL/BLOCKED; el retest B fue del harness sintético general y no envió cada consulta textual.
+- **Retiro de flujo:** búsqueda estática de código actual API/Angular/pruebas en `evidence/retired-flow-source-audit-20261202.txt` dio cero coincidencias para códigos/frases retirados. Es sólo auditoría estática; los tres equivalentes del Explorador no se ejecutaron en Angular.
+- **Bloqueo C:** `Test-NetConnection 127.0.0.1 -Port 11433` resultó `False`; no hubo autenticación/canal de QA ni reset de datos de integración. No se consultaron cuentas personales reales. Responsable de resolver: administrador/proveedor del ambiente QA; entregar túnel vigente, identidad de QA y fixture sintético reiniciable autorizado.
+- **Límite candidato API:** el tar actual `evidence/SPEC006-T038-T040-20261202-r4.tar.gz`, SHA-256 `79DC2239775CB3D3293E09EF699E1B7B924C448659BCF82585E8C8122E941864`, se creó y revisó, pero no se preparó ni envió. Los intentos A197 y r3 son paquetes anteriores y no representan el source actual.
+- Tester acredita el arranque del candidato Angular sintético exacto, pero no de una combinación Angular/API DEV/SQL QA. Mantener `READY_FOR_QA=NO`, `IN_QA=NO`, `QA_PASSED=NO`; CT de integración siguen BLOCKED y los que tienen evidencia de capas parciales permanecen PARTIAL.
+
+**Handoff Tester → Coordinator:** Preflight 3/3 y All 22/22 PASS en Angular sintético aislado; API/SQL integrada y ejecución exacta de las 68 preguntas no acreditadas; matriz mantiene estados reales.
+
+## Retest independiente T041 — TEST-006-015
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. Cambio de rol Coordinator → Tester → Coordinator en este chat.
+- **Comando de build:** desde `D:\Proyectos\API_dev`, `dotnet build --no-restore Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj` — PASS, 0 errores; seis avisos NU1902/NU1903 preexistentes. Log `evidence/TESTER-T041-build.txt`.
+- **Comando de test:** `dotnet run --no-build --no-restore --project 'Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj' -- --spec005-local 'D:\Proyectos\API_dev'` — Tester recreó fixture LocalDB aleatorio desechable, PASS 41, FAIL 0, exit 0. `FaroSpec005_<guid>` se borra en finally; no consulta DEV ni datos reales. Log íntegro `evidence/TESTER-T041-LocalDB.txt`.
+- **CT-49:** PASS en capa A sintética: “Todas” conserva `APPLICATION_USER`, app `SPEC005PQA_APP_A`, devuelve las dos membresías esperadas y no incrementa llamadas Foundry.
+- **CT-50:** PASS en capa A sintética: sin contexto “Todas” solicita aclaración sin Foundry; tras expirar contexto, “Roles” pide nueva selección, no presenta resultados previos ni cae al catálogo global.
+- Esta verificación es una ejecución Tester distinta de Development, pero en el mismo host/repositorio API_dev; la base de datos se recreó para el run. No equivale a integración Angular→Mantarraya→SQL DEV. La API fuente aún no está desplegada y el puerto de DEV no responde.
+- **Dictamen:** PASS CT-49/50 sólo para A/LocalDB sintética; PARTIAL para T041 integrado. El arranque UI independiente TEST-006-014 sigue PASS 3/3 y All 22/22 en el manifiesto `604DC4E6A5E423BE0A7CE7F416BF63C4AE6BE5996F3ECA1C9CD53C286459A50C`; no ejecuta API.
+
+**Handoff Tester → Coordinator:** T041 A/LocalDB sintética PASS independiente; QA integrado C BLOCKED por API no desplegada, túnel/cuenta/fixture.
+
+## Retest independiente final T041 — TEST-006-016
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City. Tester repitió la verificación después del hardening de la respuesta incompleta a “Todas” sin contexto.
+- **Build Tester:** `dotnet build --no-restore Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj` — PASS, 0 errores; warnings de librerías/nullable preexistentes. Evidencia `evidence/TESTER-T041-r2-build.txt`.
+- **Ejecución Tester:** `dotnet run --no-build --no-restore --project 'Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj' -- --spec005-local 'D:\Proyectos\API_dev'` — PASS 41, FAIL 0, exit 0. Nueva LocalDB aleatoria, fixture sintético creado/reiniciado/destruido; `evidence/TESTER-T041-r2-LocalDB.txt`.
+- **CT-49:** PASS A sintético; “Todas” conserva aplicación y relación y no llama al clasificador.
+- **CT-50:** PASS A sintético; sin contexto aclara; la respuesta incompleta “Roles” mantiene aclaración; con contexto expirado, “Roles” solicita nueva selección sin devolver resultados previos ni catálogo global.
+- Independiente del proceso Development, en el mismo host API_dev; no es integración C ni valida la lista exacta de 68 consultas. Tester no usó catálogo real, Google ni navegador del PO.
+- **Dictamen final:** CT-49/50 PASS en capa A; T041 integrado PARTIAL hasta despliegue autorizado y ejecución C. No QA_PASSED/cierre.
+
+**Handoff Tester → Coordinator:** Build + LocalDB 41/41 PASS sobre el último source; capa C aún BLOCKED.
+
+## Retest independiente Chat68 y cotejo visual — TEST-006-017
+
+- **Fecha/zona:** 2026-12-02 · America/Mexico_City (ejecuciones 23:32–23:38-06). **Handoff:** Coordinator → Tester → Coordinator, mismo chat. **Dictamen global:** PARTIAL; no QA integrado ni cierre.
+- **Git:** `D:\Proyectos\MarVirtualPlatform`, rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; árbol preexistente modificado. No commit/push.
+- **B — preflight autónomo:** candidato `spec006-angular-20261202-224130`, URL loopback `http://127.0.0.1:4306/administracion-accesos`, Edge 158.0.4370.45, manifest SHA-256 `604DC4E6A5E423BE0A7CE7F416BF63C4AE6BE5996F3ECA1C9CD53C286459A50C`, perfil aislado y Google Fonts bloqueado. `Invoke-Spec006ClipboardSuite.ps1 -Mode Preflight -CandidatePath '<candidate.json>'` — PASS 3/3, exit 0; evidencia `retest-Preflight-20261202-233804/` y `TESTER-Chat68-Preflight-20261203.txt`.
+- **B — All:** mismo runner/candidato con `-Mode All` — PASS 22/22, exit 0. Verifica seis cajas vacías, relación/lista→selección→caja, selección tipada, reemplazo, homónimos, inserción que conserva borrador sin enviar y limpieza por salida, recarga y logout. Fixture reiniciable; no backend/API ni preguntas Chat68 por conversación. Evidencia `retest-All-20261202-233222/{All-evidence.json,cases.csv,visuals/}` y `TESTER-Chat68-rerun-20261203.txt`. Primer intento sin elevación no levantó loopback 4306; repetí el mismo runner con permiso local de red y pasó. No se usó navegador/sesión PO.
+- **A — LocalDB sintética:** `dotnet run --no-build --no-restore --project 'D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj' -- --spec005-local 'D:\Proyectos\API_dev'` — 41 PASS, 0 FAIL, exit 0; se recrea fixture aleatorio desechable. Log `TESTER-Chat68-LocalDB-20261203.txt`.
+- **A — resolvers/presentación:** mismo proyecto con `-- --filter SPEC006` — 23 PASS, exit 0. Log `TESTER-Chat68-SPEC006-20261203.txt`. Cubre los seis listados genéricos a nivel intent (entradas 27–32), rol+aplicación estructurados y los patrones de consulta por correo. El filtro conserva explícitamente frases específicas fuera del resolver genérico. No comprueba resultados C ni fixture real de esas 68 entradas.
+- **Visual CT-006-23:** Tester comparó la imagen del candidato en escritorio/móvil y los valores computed con Figma 1:40 / Badge `25:1096`, la decisión de precedencia Q-003 y el archivo de plantilla `Plantilla/angular/src/assets/scss/components/_badge.scss`. **FAIL** por padding: esperado 4×7.2 px, observado 3.675×6.825 px. Fondo, texto, tamaño, peso y radio sí coinciden. CSS declara Inter; CDP lista Arial como fuente renderizada con Google bloqueado y no hay Inter local revisada: apariencia tipográfica queda PARTIAL. Informe y evidencia: `evidence/TESTER-Chat68-visual-diff-20261202.md`.
+- **C — preflight de integración DEV:** sondeos TCP sin autenticación desde este entorno dieron `127.0.0.1:4200`, `127.0.0.1:15009` y `127.0.0.1:11433` cerrados. No se intentó iniciar sesión, consultar SQL ni usar datos personales. Sin canal/cuenta QA y reset sintético; no se pudo abrir Angular→Mantarraya→SQL. El anexo identifica responsables y requisitos mínimos; evidencia en `TESTER-Chat68-visual-diff-20261202.md`.
+- **Chat68:** matriz actualizada con cobertura de cada capa. Estados globales continúan 0 PASS / 44 PARTIAL / 24 BLOCKED; C=68 BLOCKED. No se elevaron preguntas por pruebas de parser/harness cuando no se ejecutó la conversación exacta ni la relación completa.
+- **Gates:** `READY_FOR_QA=NO`, `IN_QA=NO`, `QA_PASSED=NO`, `READY_TO_CLOSE=NO`. CT-006-23 falla; integración C bloqueada; r6 aún no está desplegado (SHA exacto pendiente de aprobación PO).
+
+**Handoff Tester → Coordinator:** entregar DEF-006-009 a Development para corrección del padding nativo y retest CT-23; pedir al administrador/proveedor QA forward vigente, identidad de prueba por canal autorizado y fixture sintético reiniciable. Mantener fuente Inter bloqueada hasta localizar recurso local aprobado/decisión PO. No cerrar SPEC006.
+
+## Retest independiente del Badge y Chat68 — TEST-006-018
+
+- Fecha/zona: 2026-12-02 · America/Mexico_City (corridas 23:45-06). Handoff: Coordinator → Tester → Coordinator, mismo chat. Dictamen: CT-23 PARTIAL tras retest de padding; Chat68 global PARTIAL; no QA integrado ni cierre.
+- Candidato Angular exacto: spec006-angular-20261202-234318; evidence/suite-All-20261202-234318/candidate.json; manifest SHA-256 DA67FAADCB517C621A80912B3F7A64E4F027FE70745CCA5652F383985ED9CD1A; Edge 158.0.4370.45; URL http://127.0.0.1:4306/administracion-accesos; perfil aislado, Google Fonts bloqueado.
+- Preflight propio: pwsh -NoProfile -File D:/Proyectos/MarVirtualPlatform/specs/006-portapapeles-visual-chat/tests/Invoke-Spec006ClipboardSuite.ps1 -Mode Preflight -CandidatePath D:/Proyectos/MarVirtualPlatform/handoffs/006-portapapeles-visual-chat/evidence/suite-All-20261202-234318/candidate.json — PASS 3/3, exit 0; evidence/retest-Preflight-20261202-234507/ y TESTER-Chat68-Badge-Preflight-20261203.txt.
+- All propio: mismo runner/candidato con -Mode All — PASS 22/22, exit 0; evidence/retest-All-20261202-234527/ y TESTER-Chat68-Badge-All-20261203.txt. Confirma recorrido sintético con fixtures reiniciables; no envía las 68 preguntas a Mantarraya.
+- Retest CT-006-23 / DEF-006-009: Tester cotejó capturas desktop/mobile y computed con Q-003 y PreClinic Angular _badge.scss. Fondo rgb(0,211,199), texto blanco, 10.5 px/700/línea 10.5, radio 4.8 px, padding 4px 7.2px, vertical-align middle, alto 18.5 px: conforme con la plantilla. Corrección de padding/alineación confirmada en candidato local; TEST-006-017 FAIL conservado como historial.
+- Límite visual: font-family CSS incluye Inter, pero CDP lista Arial como fuente renderizada con Google bloqueado; la plantilla no tiene Inter local revisada. Por eso la apariencia Inter y algunos estados/foco quedan PARTIAL; no descargué ni sustituí fuentes.
+- Preflight C revalidado: TCP 127.0.0.1:4200, 127.0.0.1:15009 y 127.0.0.1:11433 cerrados. No usé sesión personal, identidad real, SQL ni datos reales. Responsable de conectividad/cuenta/fixture: administrador/proveedor QA; requisito mínimo: forward API, cuenta de prueba por canal aprobado y fixture sintético reiniciable. Enviar r6 sigue esperando SHA exacto aprobado.
+- Chat68: las evidencias A/B se documentan en la matriz. Global sigue 0 PASS / 44 PARTIAL / 24 BLOCKED; A 22/23/23, B 2/36/30, C 0/0/68. No se promovieron preguntas con sólo evidencia de parser o del harness.
+- Gates: READY_FOR_QA=NO, IN_QA=NO, QA_PASSED=NO, READY_TO_CLOSE=NO; CT-006-23 PARTIAL, C BLOCKED. SPEC006 permanece abierto.
+
+Handoff Tester → Coordinator: DEF-006-009 corregido y retestado PASS en candidato Angular local; sostener CT-23 PARTIAL por fuente/estados pendientes. No hay preflight de integración DEV; mantener responsables y requisitos indicados. No cerrar SPEC006.
+
+## Retest de disponibilidad DEV r6 — TEST-006-019
+
+**Fecha/zona:** 2026-12-03 · America/Mexico_City. **Handoff:** Coordinator → Tester → Coordinator en el chat vigente. **Clasificación:** PARTIAL de disponibilidad; CT-006-27 funcional permanece BLOCKED.
+
+- **Candidato esperado:** release r6, tar SHA-256 `7C8C67AD5C74EA7A8BF05D6DB40CBCF048ED203A10FF4881845E85F7F73D8B65`; imagen de Enviar manifest `sha256:b63fa74939011aa8c529aa9cb93cd8b08719d32653ec5c4595006cac972f0441`. Development reporta desplegado por runbook a mantarraya-dev `.188` y validado con Swagger; evidencia `DEV_REPORT.md` DEV-006-034 y `evidence/DEV-r6-Enviar-20261203.txt`.
+- **Comprobación Tester propia:** `Mantarraya-Dev.ps1 -Accion Estado -MacIP 192.168.3.188` respondió Swagger sano. GET `http://127.0.0.1:15009/swagger/RAG-MarVirtual/swagger.json` = HTTP 200, título `RAG-MarVirtual`, versión `v1`, ruta `/api/RAG-MarVirtual/chat` presente. Evidencia: `evidence/TESTER-r6-DEV-smoke-20261203.txt`.
+- **Control de acceso, sin datos:** POST sintético `{}` sin token a `/api/RAG-MarVirtual/chat` devuelve HTTP 401. No se envió pregunta, token, ni filtro y no se ejecutó consulta de catálogo/SQL. Esto confirma rechazo anónimo, no funcionamiento autenticado.
+- **Bloqueo del recorrido Angular:** el listener `localhost:4200` no está activo en esta sesión. El candidato Angular sintético independiente del reporte TEST-006-018 permanece accesible en harness `4306`, Preflight 3/3 y All 22/22 PASS; no se conectó al API DEV ni equivale a CT-27. Falta cliente Angular servido por `4200`, identidad de QA/canal autorizado y fixture de catálogo sintético reiniciable en DEV. Sin esos requisitos no se ejecutaron los cuatro flujos concretos de CT-27 ni las 68 conversaciones.
+- **Dictamen:** release/Swagger accesibles; interacción API anónima correctamente rechazada; CT-006-27 y C de las 68 entradas siguen BLOCKED para la función integrada. Responsable: administrador/proveedor QA para iniciar/entregar cliente y canal de prueba con identidad sintética; proveedor de datos para fixture/reset. Development mantiene servicio desplegado. Sin SQL, credenciales, sesiones personales, Google ni producción.
+
+No promover `READY_FOR_QA`, `QA_PASSED` ni cierre. La capa A/B previa y los resultados visuales de TEST-006-018 se mantienen sin cambios.
+
+### Actualización del preflight postdespliegue — TEST-006-020
+
+TCP a `127.0.0.1:11433` está abierto, pero no se ejecutó autenticación SQL ni lectura. SSMS estaba abierto y `Get-Secret` no estaba disponible. El listener Angular `127.0.0.1:4200` sigue cerrado. Evidencia de sólo metadata `evidence/DEV-r6-preflight-safe-checks-20261203.txt`; el endpoint Swagger/401 de TEST-006-019 continúa vigente. Responsable del preflight: Development cuando el administrador/usuario cierre SSMS y habilite el almacén de secretos autorizado. Responsable de CT-27: administrador/proveedor QA para Angular, identidad sintética y fixture/reset. Dictamen funcional sigue BLOCKED.
+
+## Retest de activación por teclado — TEST-006-021
+
+Tester inició Edge headless con perfil temporal y sirvió el código fuente actual mediante `npm run ng -- serve --configuration spec006-harness`; Google Fonts quedó bloqueado. La comprobación usa el harness sintético de workspace, no el directorio de artefactos estáticos del CandidatePath. El manifest `DA67FAADCB517C621A80912B3F7A64E4F027FE70745CCA5652F383985ED9CD1A` se conserva como referencia visual previa, no como artefacto servido por este test. La referencia de aplicación expone `role=button`, `tabindex=0`; Enter seleccionó `HINEBA` y Espacio reemplazó por `HINEBAAPP`. El contador de solicitudes permaneció igual durante ambas activaciones (1 tras la primera consulta sintética; 2 tras la segunda); no se envió ninguna consulta adicional. Resultado PASS de las comprobaciones ejecutadas; evidencia reproducible `evidence/TESTER-Chat68-keyboard-smoke.mjs` (SHA-256 `1D15872962BEC8C7ED54773F7CEC3B0FAD8372CA508E0D78172F0873807A0D5D`) y JSON `evidence/TESTER-Chat68-keyboard-20261203.json`.
+
+**Límite:** no se recorrió el orden de tabulación real, no se completó el cotejo del nombre accesible ni se verificó visualmente el indicador de foco. CT-006-24 sube de BLOCKED a PARTIAL, sin PASS. El runner presentó un intento inicial bloqueado por permiso de loopback y un cierre EBUSY del perfil temporal; se repitió y quedó PASS en ejecución aislada. No se consultó DEV ni SQL.
+
+
+### Revalidación Angular/proxy — TEST-006-022
+
+El usuario informó disponible `localhost:4200`. Tester confirmó GET `http://localhost:4200/administracion-accesos` HTTP 200. El listener acepta `::1:4200`; `127.0.0.1:4200` no responde, por lo que la URL válida es `localhost`. POST vacío sin token a `http://localhost:4200/api/RAG-MarVirtual/chat` devolvió 401; la ruta proxy alcanza el endpoint protegido del API. Swagger RAG directo por `127.0.0.1:15009` permanece HTTP 200. No se envió pregunta, no se usaron credenciales, no se consultó SQL.
+
+El insumo Angular/proxy queda verificado. CT-006-27 y las 68 preguntas siguen BLOCKED para resultado funcional: falta identidad QA autorizada y fixture de catálogo sintético reiniciable. Responsable: administrador/proveedor QA y proveedor de datos. Evidencia: `evidence/TESTER-angular-proxy-20261203.txt`. No subir `READY_FOR_QA` ni cerrar.
+
+## Retest independiente de regresiones de consultas — TEST-006-023
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **Handoff:** Development → Tester → Coordinator, mismo chat. **Dictamen:** PASS sólo para capa sintética local; C integrado sigue BLOCKED y suite API amplia no pasa por faltantes externos.
+- **Fuente verificada:** `D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagMarVirtualController.cs`, SHA-256 `7162F4C25FA7A99DD7F74B2B2231EAF4EAA9AB495438AE28EC188D1A08FFE54D`. Es una revisión local posterior al r6 activo (`EC93A4716A604A34CFACC10E8D4DF012C38B34874F799B458CFA187584C5F9D0`); no representa el código actualmente desplegado en DEV.
+- **Regresión SPEC006:** `dotnet run --no-build --no-restore --project 'D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj' -- --filter SPEC006` — **23/23 PASS**, exit 0. Evidencia propia íntegra `evidence/TESTER-regression-SPEC006-20261203.txt`. Incluye: lista HINEBA con la coletilla «y a qué tienen acceso» conserva `APPLICATION_USER/RIGHT_TO_LEFT` y el filtro HINEBA; «Busca al usuario de Carlos Delgado» conserva el nombre como sujeto sin interceptar una lista; roles de `vladyhm@gmail.com` en REVANNCHA conserva email y aplicación exactos; «qué roles tiene TURNNO» sigue en el catálogo de roles; listados genéricos de seis entidades, filtros por rol/aplicación, homónimos, presentación/selección, permisos y contexto permanecen cubiertos por la suite.
+- **Regresión con fixture reiniciable:** `dotnet run --no-build --no-restore --project 'D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj' -- --spec005-local 'D:\Proyectos\API_dev'` — **41/41 PASS**, exit 0. Evidencia propia `evidence/TESTER-regression-LocalDB-20261203.txt`. El ejecutor crea y elimina una LocalDB aleatoria con datos sintéticos; incluye ambas direcciones de las seis relaciones, homónimos, usuario exacto, roles por aplicación, seguimientos y autorización/contexto. No usó SQL DEV ni datos personales.
+- **Suite API amplia:** `dotnet run --no-build --no-restore --project 'D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj'` — **16 pruebas FAIL**, exit 1, todas por contratos/scripts/árboles de otros SPEC o repositorios ausentes del entorno (`D:\Proyectos\specs\...`, `D:\Proyectos\Database\...`, `D:\Proyectos\API\...`, raíz HINEBA). Las comprobaciones SPEC004/005/006 mostradas en esa corrida pasan. Evidencia íntegra `evidence/TESTER-API-suite-amplia-20261203.txt`. Estos fallos de entorno no se atribuyen a las consultas de Faro, pero la suite completa no se puede declarar PASS.
+- **Límite de capa:** estas comprobaciones validan el parser, intención, filtro, proyección y recorridos contra fixtures sintéticos; no enviaron las tres preguntas a la API DEV autenticada ni demostraron las 68 conversaciones end-to-end. El paquete r6 está desplegado, pero no contiene la revisión de fuente SHA `7162…`; el nuevo source no se activó ni se consultó con identidad real. La autorización previa de envío no identifica esta nueva revisión/paquete.
+- **Pendientes/gates:** conservar CT-006-27 y las consultas Chat68 como PARTIAL/BLOCKED hasta prueba por Tester contra candidato exacto, Angular→API y fixture QA sintético reiniciable. Responsable: Development debe preparar candidato con SHA exacto; Coordinator solicitará autorización PO para `Enviar` si el candidato se propone a DEV. Administrador/proveedor QA debe habilitar identidad sintética y reset para integración. No `READY_FOR_QA`, `QA_PASSED` ni cierre.
+
+Snapshot previo a este addendum: `snapshots/TEST-006-023-before-20261203/TEST_REPORT.md`.
+
+## Preflight propio de login y arranque QA en DEV — TEST-006-024
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City (11:08). Asignación de Coordinator en el mismo chat; ejecución Tester en perfil de Edge aislado.
+- **Comando:** `node handoffs/006-portapapeles-visual-chat/evidence/TESTER-ChatQA-auth-preflight.mjs` desde la raíz del workspace. Exit 0; resultado `PASS_AUTH_STARTUP_ONLY`.
+- **Destino:** Angular `http://localhost:4200` y proxy `/api` configurado hacia DEV `127.0.0.1:15009`; no se abrió ninguna URL de producción. Edge `158.0.4370.45`, perfil temporal nuevo.
+- **Resultado observado:** `/api/auth/login` HTTP 200; ruta protegida `/administracion-accesos` quedó abierta con el campo del chat visible; `/api/auth/refresh` y `/api/auth/my-screens` HTTP 200; `/api/auth/logout` HTTP 200. El chat inició con cero mensajes y cero botones seleccionados. No se envió pregunta al chat.
+- **Secreto/sesión:** se leyó la entrada autorizada de Secrets en memoria. No se guardaron credenciales ni tokens en evidencia. Se cerró sesión por el endpoint existente, se borró `sessionStorage` y se eliminó el perfil Edge temporal. Se conservó la identidad y sus roles existentes; no se usó la cuenta de la captura, sesión del PO o Google login.
+- **Evidencia:** `evidence/TESTER-ChatQA-auth-preflight-20261203.json` (sólo URL/status, versión Edge y checks; sin PII ni tokens) y runner propio `evidence/TESTER-ChatQA-auth-preflight.mjs`.
+- **Dictamen acotado:** PASS para inicio de sesión y autorización de la ruta Faro en DEV (CT-006-52). CT-006-51 queda PARTIAL porque su criterio integrado también requiere una consulta sintética y repetible; no se envió ninguna sin fixture aislado. Los 68 casos de Chat68 continúan C=BLOCKED. No es `READY_FOR_QA`, `QA_PASSED` ni cierre.
+- **Bloqueo vigente:** falta una DB/origen sintético aislado con comando `Load/Reset/Verify`, enlazado a la instancia API candidata. Responsable: custodio SQL/datos y custodio API/DEV; Development prepara y documenta el bootstrap/fixture. La DB DEV compartida no se consultó.
+
+Snapshot previo: `snapshots/TEST-006-024-before-20261203/`.
+
+## Preparación del smoke de repetibilidad — TEST-006-025 — 2026-12-03
+
+- Tester preparó `evidence/TESTER-ChatQA-reset-smoke.mjs`; `node --check` PASS. Abre Edge headless con perfil aislado, inicia sesión desde Secret en memoria, envía «Dame las aplicaciones de SPEC006CHAT68QA_COMPANY» por Angular→proxy DEV, ejecuta `Reset` y `Verify`, repite la consulta, compara respuestas y cierra sesión. Evidencia sólo guarda status, hashes e indicadores sintéticos.
+- **No ejecutado:** Development `Load` fue detenido por el guard al detectar SSMS abierto, antes de `sqlcmd`. La base no tiene todavía el fixture verificado; no se envió pregunta al chat. CT-51 PARTIAL; CT-53 y C=68 BLOCKED.
+- Requisito mínimo: el usuario local cierra SSMS sin detener el túnel; Development corre `Load` + `Verify`; Tester ejecuta el comando anterior. Si coincide, continúa con los 68.
+
+## Retest integrado T044 y regresión de rol FARO_ADMIN-ELFARO — TEST-006-026
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **Asignación:** Coordinator → Tester → Coordinator, mismo chat. **Destino:** Angular `http://localhost:4200` → proxy DEV → API T044 / `MarVirtualDb_Dev`; Edge headless, perfil temporal aislado; cuenta QA de Secrets, sin guardar token/credenciales.
+- **Preflight propio:** Login HTTP 200; logout HTTP 200. Fixture antes y después: Reset y Verify PASS. Resumen sintético verificado por Development: DB `MarVirtualDb_Dev`, principal `marvirtual_dev`; el runner no escribe secretos en la evidencia.
+- **Corrección solicitada y retest:** R1 «¿A qué pantallas tiene acceso con el rol SPEC006CHAT68QA_ADMIN-ELFARO?» y R2 «El rol SPEC006CHAT68QA_ADMIN-ELFARO a qué pantallas tiene acceso?» devolvieron HTTP 200, intención `SCREEN_ROLE`, `results`, una pantalla sintética enlazada, referencia seleccionable presente; ambos PASS. Son los equivalentes sintéticos de las dos frases reportadas sobre `FARO_ADMIN-ELFARO`.
+- **Recorrido de portapapeles R3:** respuesta con resultado de rol; clic sobre resultado seleccionó el tipo estructurado ROLE; la caja mostró `SPEC006CHAT68QA_ADMIN-ELFARO`. El segundo clic sobre la ficha insertó ese valor en `¿A qué pantallas tiene acceso con el rol ?`, conservando prefijo y `?`. El contador de requests no aumentó con ninguno de los dos clics. Sólo el envío explícito produjo la consulta `SCREEN_ROLE` y la pantalla sintética esperada. R3 PASS.
+- **Chat68:** la corrida completa previa T044 observó 68/68 casos con HTTP 200 y sin errores de transporte; ver `evidence/TESTER-Chat68-DEV-T044-final2-20261203.json`. El artefacto final de este retest `evidence/TESTER-Chat68-DEV-T044-final11-20261203.json` preserva esos 68 registros, vuelve a ejecutar Reset/Verify y añade R1/R2/R3. Resultado total `EXECUTED_REQUIRES_EXPECTED_RESULT_REVIEW`: aún se requiere cotejar el expected result de todos los casos; no se declara 68/68 PASS funcional.
+- **Comando reproducible:** `node handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-DEV-20261203.mjs`. Requiere `localhost:4200`, Edge en la ruta configurada, Secrets local con las entradas QA y DB development, y el túnel DEV disponible. Para repetir sólo R1–R3, definir `SPEC006_EVIDENCE_PATH` a un JSON existente de Chat68 y `SPEC006_RERUN_CASES=''` antes del comando. No se utiliza Google, navegador personal ni datos de personas reales en esta suite.
+- **Corrección del harness:** la regresión R3 ejecuta y verifica por separado los dos clics establecidos por el flujo: resultado → caja; ficha de caja → borrador. La demora Angular se espera antes de leer y enviar. Los intentos exploratorios anteriores `final3`–`final8` se conservan; `final9` es el resultado vigente y PASS para R1–R3.
+- **Dictamen:** CT-006-54 PASS integrado focalizado; preflight de arranque cumplido para este retest. `READY_FOR_QA=YES`, `IN_QA=YES` para el retest T044/Chat68 disponible. `QA_PASSED=NO`, `READY_TO_CLOSE=NO`: falta revisión funcional esperada para los 68 y permanecen los pendientes/cotejos generales de SPEC006. Sin cambio de SQL, SP, permisos o producción.
+
+**Evidencia vigente:** `evidence/TESTER-Chat68-DEV-T044-final11-20261203.json`; ejecución completa conservada: `evidence/TESTER-Chat68-DEV-T044-final2-20261203.json`.
+
+## Smoke de repetibilidad Angular→API T044 — TEST-006-027
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **Ejecutor:** Tester, Edge headless y perfil temporal aislado. **Destino:** `localhost:4200` → proxy DEV → API T044 / `MarVirtualDb_Dev`.
+- **Comando:** `node handoffs/006-portapapeles-visual-chat/evidence/TESTER-ChatQA-reset-smoke.mjs`.
+- **Consulta:** `Dame las aplicaciones de SPEC006CHAT68QA_COMPANY`.
+- **Resultado:** login/logout HTTP 200; consulta 1 HTTP 200 (`COMPANY_APPLICATION`, dos aplicaciones sintéticas); Reset exit 0; Verify exit 0; consulta idéntica 2 HTTP 200 con misma intención, encabezado, recuento y SHA-256 de la respuesta. `responsesMatch=true`; perfil temporal limpiado y credenciales/tokens no persistidos. Dictamen `PASS_QUERY_RESET_REPEAT`.
+- **Evidencia:** `evidence/TESTER-ChatQA-reset-smoke-20261203.json`; respuestas iguales SHA-256 `9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F`. Incluye metadata de base y principal del fixture, sin secretos.
+- **Dictamen acotado:** CT-006-53 PASS para consulta→Reset→Verify→misma consulta repetible. Combinado con CT-006-54 PASS (R1/R2/R3) cumple el smoke de integración solicitado. La matriz Chat68 conserva 68/68 respuestas HTTP 200, pero no se promueve a PASS funcional global hasta cotejar expected result por caso. `QA_PASSED=NO`; SPEC006 permanece abierto.
+
+## Cotejo de contenido Chat68 contra el modelo e-R y DB DEV — TEST-006-028
+
+**Fecha/zona:** 2026-12-03 · America/Mexico_City. **Fuente:** corrida Tester T044 autenticada desde Angular (`TESTER-Chat68-DEV-T044-final11-20261203.json`) y `MarVirtualDb_Dev`. **Estado:** contenido parcialmente revisado; 68/68 HTTP 200 no equivale a contenido correcto.
+
+- Ejecuté `Invoke-Spec006DevFixture.ps1 -Action Verify`: `VERIFY_PASS` en `MarVirtualDb_Dev` con principal `marvirtual_dev`; verificación limitada a conteos del prefijo fixture, no cambió datos. SSMS estaba cerrado.
+- Ejecuté SELECT agregados de solo lectura. Resultado: 5 compañías activas, 10 aplicaciones activas, 27 pantallas activas, 23 roles activos, 72 usuarios activos/no bloqueados/no eliminados, 15 usuarios activos HINEBA, 4 vínculos de apps para la compañía GeneralCompanies HINEBA, 6 apps distintas en relaciones CompanyApplications, 97 registros de dispositivos activos. Para fixture: dos homónimos con membresía HINEBA y cero roles; User01 tiene un dispositivo y User04 ninguno. No se copiaron valores personales, tokens ni filas a los reportes.
+- Auditoría por pregunta: **2 PASS acotados (35, 60), 6 FAIL (27, 28, 33, 39, 42, 55), 60 PARTIAL**. La evidencia de corrida no persiste texto ni filas renderizadas, sólo hashes/conteos/clase; los PARTIAL requieren retest con cotejo relacional saneado. El desglose de 68 IDs, observado, contraste de DB y limitación está en `evidence/TESTER-Chat68-content-review-20261203.md`.
+- FAIL: los listados genéricos de compañías/apps devuelven 4/6 por usar CompanyApplications cuando se esperan los catálogos activos 5/10; “pantallas de HINEBA” pregunta aclaración pese a que la relación App→Screen selecciona HINEBA y DB cuenta 4; “roles de Homonimo en HINEBA” da vacío pese a dos candidatos y debe desambiguar. DEF-006-012..014.
+- Los conteos de usuarios HINEBA (15), pantallas (27), roles (23), usuarios elegibles (72), dispositivos (97), membresías en APP_A (2), relación HINEBA Company→Apps (4), asignaciones sin rol en HINEBA (0) y dispositivos sintéticos (User01=1, User04=0) concuerdan donde la corrida permite comparar el conteo. Esto no valida el contenido exacto de cada etiqueta.
+- Casos 04, 40, 41, 43, 44, 46, 48 y 62 (y seguimientos 58–64) no prueban con fidelidad la selección de badges: el runner escribió la etiqueta como mensaje normal en vez de hacer clic en el resultado estructurado e insertarlo. Mantener PARTIAL y repetir con el gesto real de la interfaz.
+- **Duda al PO — caso 65:** qué significa “a qué tienen acceso”: membresía a HINEBA, roles o pantallas visibles. Pregunta de aclaración enviada; mantener PARTIAL hasta su respuesta.
+
+**Dictamen:** no aprobar fidelidad funcional de Chat68 todavía. `QA_PASSED=NO`; SPEC006 permanece abierto. Development debe corregir DEF-006-012..014 y Tester retesta los defectos más las secuencias de badges con comparación saneada contra SQL. No se cambió SQL/SP, datos, permisos ni producción.
+
+## Regresión independiente de Q-020 mientras T052 está bloqueada — TEST-006-029
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **Asignación:** Coordinator → Tester en el chat vigente. **Alcance:** casos sintéticos que no requieren el agente real `faro-control-accesos` v4. Ninguna de estas pruebas acredita T052 ni la integración angular del agente.
+- **Catálogo directo SPEC006:** `DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet run --no-build --no-restore --project 'D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj' -- --spec006-catalog` — **14/14 PASS**. Incluye auth/scope, modos de query, seguridad de entrada, contrato/facets, seis tipos de entidad, listados genéricos deterministas, homónimos, metadatos seleccionables, filtro de campos sensibles y compatibilidad/historial serializado. Log propio `evidence/TESTER-Q020-independent-catalog-20261203.txt`, SHA-256 `27755A495911719FD84883DD593AFEB6E10B8AAC25E6E26F49C0C94299C5623A`.
+- **Regresión SPEC006 completa:** mismo comando con `--filter SPEC006` — **25/25 PASS**. Es harness local sintético; incluye un test que usa un proveedor Foundry simulado, por lo que se conserva como regresión de contrato y no como prueba independiente del agente real. Log `evidence/TESTER-Q020-independent-SPEC006-20261203.txt`, SHA-256 `DC0D10540DA9663DC1060250899D6778613054A89B04F668461E8593B12B9E39`.
+- **Fixture LocalDB aislado:** comando con `--spec005-local 'D:\Proyectos\API_dev'` — **50/50 PASS**. La LocalDB es efímera/sintética y no es `MarVirtualDb_Dev`; el conjunto incluye pruebas históricas con proveedor/modelo simulado, sin invocación del agente real. Log `evidence/TESTER-Q020-independent-LocalDB-20261203.txt`, SHA-256 `124D5B8704853D3DD3FA4EAA7DFBB522456AC58788DCFC3BB2927F3E441AB4AA`.
+- **Reintentos de entorno:** bajo sandbox los primeros intentos fueron bloqueados antes de evaluar las pruebas (socket localhost denegado; LocalDB no pudo crear instancia automática). La repetición fuera de sandbox con el permiso de ejecución aprobado pasó; el historial de fallo ambiental no se cuenta como fallo de producto.
+- **Límites:** no hubo llamada a Foundry, al API DEV, Angular, `MarVirtualDb_Dev` ni a datos reales. No se verificó la identidad/runtime ni el permiso del agent endpoint. T052 continúa bloqueada por separado; T053–T056 no quedan habilitadas por estos resultados. Chat68 aún requiere el cotejo por contenido ya descrito en TEST-006-028 y las correcciones/retets pendientes.
+- **Dictamen Tester:** PASS acotado para las tres suites sintéticas ejecutadas; sin cambio al estado de T052, al contenido global Chat68 ni a los gates `QA_PASSED=NO`, `READY_TO_CLOSE=NO`. SPEC006 sigue abierto.
+
+Snapshot previo al addendum: `snapshots/TEST_REPORT-v007.md`.
+
+## Preparación independiente T056 — Q-020 / CT-006-57
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **Estado:** `PREPARADO_NO_EJECUTADO`; no es un dictamen de integración. Se esperará el handoff explícito del Coordinator después de T055 PASS.
+- **Runner:** `evidence/TESTER-Q020-DEV-20261203.mjs`. `node --check` pasó. El runner requiere `SPEC006_T055_READY=YES` y un SHA-256 de 64 caracteres de T055 antes de navegar o ejecutar fixture. Usa Angular/proxy, cuenta QA local autorizada en memoria, perfil temporal aislado y fixture sintético existente; no imprime el secreto ni persiste tokens. El comando condicionado y las ramas están en `evidence/TESTER-Q020-T056-preparacion-20261203.md`.
+- **Fixture:** script revisado `specs/006-portapapeles-visual-chat/tests/Invoke-Spec006DevFixture.ps1`; el runner sólo llamará `Verify`/`Reset` sobre el prefijo `SPEC006CHAT68QA` de `MarVirtualDb_Dev`, con la entrada local `DB development`. En esta preparación no se ejecutó SQL, Reset, Verify, login QA ni consulta a DEV.
+- **Cobertura prevista:** catálogo determinista debe reportar header `X-Faro-Agent-Calls=0`; reformulación real con el usuario sintético Carlos y REVANNCHA debe reportar `1` y los marcadores esperados; regresión determinista debe reportar `0`. Aclaración/fuera-de-alcance sólo se cotejan si la v4 real produce esas ramas. Error/JSON inválido y principal autenticado no autorizado dependen de evidencia backend T054; no se simulan desde el navegador.
+- **Límites explícitos:** el header cuenta sólo solicitudes HTTP al agente, no SP. La solicitud v4 de T052/T054 y el digest desplegado de T055 se acreditan por separado; no se inferirá versión interna de Azure desde el header ni se afirmará que el SHA declarado identifica por sí solo la imagen atendiendo el tráfico.
+- **Precondición pendiente:** no se recibió el paquete/handoff T055 con build y suites, SHA/image digest activos, smoke v4 y rollback manual. Coordinator indicó no iniciar integración hasta su entrega. Por tanto CT-006-57 permanece pendiente, sin `READY_FOR_QA`, `QA_PASSED` ni cierre atribuido por esta preparación.
+
+Snapshot previo al addendum: `snapshots/TEST_REPORT-v008.md`.
+
+## QA parcial de consultas deterministas Q-020 — TEST-006-030
+
+- **Fecha/zona:** 2026-12-03 18:05 · America/Mexico_City. **Asignación:** Coordinator autorizó investigación parcial en r3, sin esperar aprobación T055 completa; restringida a consultas deterministas que no llaman al agente. **Estado global Q-020:** parcial; T055/CT-57 siguen pendientes.
+- **Candidato:** r3, SHA-256 `6FEB3CA47326D540359A3284C73C526127D63D1775A4425F5DFA3D7EB8809CD1`, manifest reportado por Coordinator `ea73e0d9552aabb91b610d44bb004bc8ef29a5f0f0391fd9286b0533dfa8cfca`. Atribución de imagen activa reportada por Coordinator; Tester no pudo comprobar digest de la imagen que atendió el tráfico. El smoke de agente asociado falló con timeout antes de Responses, no es parte de esta corrida.
+- **Comando reproducible:** `$env:SPEC006_T056_MODE='DIRECT_ONLY_INVESTIGATION'; $env:SPEC006_CANDIDATE='6FEB3CA47326D540359A3284C73C526127D63D1775A4425F5DFA3D7EB8809CD1'; $env:SPEC006_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Q020-T056-direct-<fecha-hora>.json'; node 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Q020-DEV-20261203.mjs'`. Exit 2 representa la marca deliberada `PASS_LIMITED_DIRECT_ONLY`; no es un error de los casos ni PASS de suite completa.
+- **Resultado Tester:** 3/3 casos directos PASS. (1) catálogo sintético `COMPANY_APPLICATION`, Apps A/B visibles, header `X-Faro-Agent-Calls=0`; respuesta SHA-256 `9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F`. (2) roles de Carlos en REVANNCHA: `ROLE_USER`, marcadores sintéticos de usuario/rol/aplicación presentes, header 0; SHA-256 `F8A6531BF5492C434FA6231225F3FE791F917B1A610854DF96838AC5A8BAFA20`. (3) roles de Carlos en HINEBA: intención válida `ROLE_USER`, mensaje vacío esperado ya que el fixture no le asigna HINEBA, header 0; SHA-256 `3C994072DDAC0385D87DC703D4FD0F9CB2A23EEDDA38F705BE3CF1BBA5075EA3`.
+- **Autenticación/fixture:** entrada QA ELFARO autorizada tomada del almacén local en memoria. Verify/Reset/Verify por cada caso y restauración final pasaron con `MarVirtualDb_Dev`; Angular login 200, Swagger y ruta RAG 200, logout 200, perfil temporal Edge eliminado. No se mostraron credenciales ni se persistieron tokens. Evidencia completa `evidence/TESTER-Q020-T056-direct-20261203-retry.json`.
+- **Fallo ambiental previo:** primer intento se detuvo antes de login por restricción sandbox de socket SQL local; evidencia `evidence/TESTER-Q020-T056-direct-20261203.json`. Se repitió una sola vez con permiso de red local, sin cambio en casos ni datos reales.
+- **Límites/dictamen:** los tres directos no invocaron Foundry; header 0 confirma sólo el contador HTTP del agente según la instrumentación candidata, no conteo de SP. Sin versionado interno observado ni comprobación independiente de digest activo. No se ejecutaron la reformulación real, aclaración, fuera-de-alcance, fallo del proveedor ni seguridad de operador; dependen del resultado del agente real o de T054. T055 sigue bloqueada por smoke de agente timeout; no marcar `READY_FOR_QA`, `QA_PASSED` ni cierre por este parcial.
+- **Runner actualizado:** `evidence/TESTER-Q020-DEV-20261203.mjs` requiere el modo explícito `DIRECT_ONLY_INVESTIGATION` y SHA r3 exacto para esta investigación, y etiqueta el resultado `PASS_LIMITED_DIRECT_ONLY`. Modo completo mantiene el guard de handoff T055.
+
+Snapshot previo al addendum: `snapshots/TEST_REPORT-v010.md`.
+
+## Investigación focal Angular r4 — TEST-006-031
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **Asignación:** Coordinator autorizó sólo un caso directo y el respaldo por error ortográfico contra r4, sin atribuir `READY_FOR_QA` a T055.
+- **Candidato declarado:** r4 SHA `FF4030A759564A76036DAF5E46E8DD28BE46F93C7FE1BF1809F72C354380E02A`, manifest reportado por Coordinator `02c2cb3c30b58f8994927bab2217ca790580cbee3b72313d3daba80b016469fe`; no es verificación independiente del digest de imagen que atendió tráfico.
+- **Caso directo independiente:** catálogo sintético por Angular 200, `COMPANY_APPLICATION`, Apps A/B esperadas y header `X-Faro-Agent-Calls=0`. Login QA, Swagger y ruta de chat respondieron 200. Evidencia parcial `evidence/TESTER-Q020-T056-r4-focused-20261203.json`.
+- **Caso de respaldo:** consulta con typo `usasario` empezó; la primera corrida quedó bloqueada por el harness al esperar una burbuja del assistant. Evidencia registra ese bloqueo, no una respuesta de API del agente. Corregí la sincronización para observar el response HTTP y el header de identidad sólo si coincide `AADSTS` + seis dígitos. El único reintento justificado terminó por `FATAL ERROR: ... JavaScript heap out of memory`, exit 134, antes de escribir evidencia. `NODE_OPTIONS` está sin establecer; no se hicieron más intentos.
+- **Dictamen Tester:** el directo observado es PASS. El respaldo sigue `BLOCKED_NO_INDEPENDENT_HTTP_EVIDENCE`; no se atribuye PASS/FAIL del producto usando sólo el timeout de burbuja, ni se extrapola el smoke ejecutado por Coordinator como evidencia Tester. Coordinator conserva su propio `DEV-Q020-r4-smoke.json`, con `503` / `FOUNDRY_IDENTITY_UNAVAILABLE` y header `AADSTS700016`; sugiere problema de tenant/client ID, pero no acredita la corrida independiente.
+- **Seguridad/alcance:** no se inyectaron credenciales Entra/Azure; no se mostraron valores secretos ni respuestas completas. No se probó ninguna otra rama. T055 sigue bloqueada; este informe no promociona QA global.
+
+Snapshot previo al addendum: `snapshots/TEST_REPORT-v011.md`.
+
+
+
+## Preparación independiente de Q021 / T061 — TEST-006-032
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City. **Estado:** PREPARADO, NO EJECUTADO. T061 sigue BLOCKED hasta handoff T060 con candidato y fixture Q021; no atribuyo READY_FOR_QA.
+- **Historial de prompts:** el reporte/evidencia histórico no contiene siete frases literales independientes para Aplicaciones. Por instrucción de Coordinator, queda preparado el set reproducible de la matriz Q021/PO: “Tráeme las aplicaciones”, “Traime las aplicaciones”, “Dame las aplicaciones”, “Dime las aplicaciones”, “Pásame las aplicaciones”, “Muéstrame las aplicaciones” y “Enséñame las aplicaciones”. Se preparó además una frase para Compañías, Pantallas, Roles, Usuarios y Dispositivos.
+- **Matriz:** 17 formas × 6 entidades = 102 combinaciones canónicas, ampliadas por alias a 187 casos; 18 variaciones de mayúsculas/acentos/preguntas; 3 negativos gated (`permisos`, `appx`, `usuariosfoo`). Archivo `evidence/TESTER-Q021-pattern-matrix-20261204.json`.
+- **Runner:** `evidence/TESTER-Q021-DEV-20261204.mjs`; `node --check` pasó para runner y generador. Handoff documentado en `evidence/TESTER-Q021-T061-preparacion-20261204.md`. El runner mantiene el guard de candidato/fixture, hace Load→Verify y Reset→Verify para casos aislados, conserva el seguimiento relacional en la conversación, usa Edge headless con perfil propio y evidencia saneada con HMAC por ejecución. No guarda consultas completas, filas ni datos personales.
+- **Cobertura prevista:** siete variaciones de Aplicaciones contra baseline; una por cada otra entidad; TPRefacciones/MarV02 y aplicación huérfana; badge sin filtro oculto; relación empresa HINEBA→apps, relación inversa app HINEBA→compañías; seguimiento; Foundry=0. El runner fue alineado con la base de fixture y con la dirección inversa documentada.
+- **Validación propia realizada:** revisión de la matriz Q-021, script fixture y selectores Angular; checks de sintaxis y estructura de los artefactos Tester. No inicié Angular, login QA, fixture/SQL, llamadas API DEV ni Foundry.
+- **Bloqueo y desbloqueo:** falta que Coordinator/Development entregue T060 `READY_FOR_QA`, SHA y versión candidata, ruta accesible del fixture Q021, marcador sintético de aplicación huérfana y contrato esperado para ambas relaciones. Tras ese handoff, Tester comprobará la versión declarada, iniciará su Angular/Edge aislado y ejecutará la suite.
+
+**Dictamen:** preparación completa; QA de T061 no iniciada. No se cambia ningún gate general de SPEC006 ni se declara PASS de producto.
+
+Snapshot previo a este addendum: `snapshots/TEST_REPORT-v013.md`.
+
+## Preflight autónomo de arranque Q021 / T061 — TEST-006-033
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City (evidencia generada 2026-12-04T02:19Z). **Resultado:** PASS de preflight solamente; T061 no iniciado.
+- **Comando Angular:** desde `D:\Proyectos\MarVirtualPlatform\MarVirtualWeb`, `npm run start -- --configuration development --host localhost --port 4200`. La compilación terminó y el servidor quedó escuchando; `/login` devolvió HTTP 200 y HTML `app-root`.
+- **Verificación de navegador aislado:** Edge `158.0.4370.45`, headless, perfil temporal nuevo `spec006-q021-preflight-*`. DOM mostró `main.login-page`, `Centro de seguridad` e `Inicia sesión`; captura guardada en `evidence/TESTER-Q021-T061-login-entry-20261204.png` (SHA-256 `44C9B653F5591F2E09C0B33C68BE70B7C98F66C08416DBCAEBC61896E95D0D9D`). Perfil temporal eliminado al terminar. No se usó el navegador personal ni se inició sesión.
+- **Evidencia estructurada:** `evidence/TESTER-Q021-T061-preflight-20261204.json`; runner de preflight `evidence/TESTER-Q021-T061-preflight-edge-20261204.mjs`. `renderedLoginEntry=true`, `httpStatus=200`, `profileCleaned=true`; `apiCalled=false`, `fixtureExecuted=false`, `foundryCalled=false`.
+- **Incidencia del entorno de ejecución:** el primer HTTP local desde sandbox fue bloqueado por permisos de socket. Se ejecutó el mismo arranque/verificación con permiso local elevado; luego Edge headless por CDP confirmó el render. El intento inicial de `--dump-dom` de Edge no fue evidencia concluyente y su perfil aislado se cerró/limpió. No es fallo de producto.
+- **Dictamen Tester:** CT-006-26 / arranque autónomo del candidato aún no acreditado porque falta iniciar el candidato exacto T060 en Angular; este PASS acredita sólo que la configuración de desarrollo actual compila, inicia en 4200 y carga la página de entrada en el perfil aislado. No ejecuté fixture, login QA ni casos de T061. El servidor queda arriba para el handoff; esperar gate explícito de Coordinator antes de suite.
+
+Snapshot previo a este addendum: `snapshots/TEST_REPORT-v014.md`.
+
+## QA focalizada Q021 / T061 en Angular DEV — TEST-006-034
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City (corrida iniciada 2026-12-04T02:20Z). **Asignación:** Coordinator concedió `READY_FOR_QA=YES`, `IN_QA` para Q021. **Candidato declarado:** `443DD82849F458EFFED0A5D69530042B208943BAC15422022A12D8FEB443DEC0`; la corrida registra que Tester no verificó independientemente el digest de imagen activa.
+- **Comando:** variables `SPEC006_Q021_T061_READY=YES`, `SPEC006_Q021_CANDIDATE_SHA=443DD82849F458EFFED0A5D69530042B208943BAC15422022A12D8FEB443DEC0`, `SPEC006_Q021_FIXTURE_SCRIPT=D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006DevFixture.ps1`, `SPEC006_Q021_ORPHAN_APP_MARKER=SPEC006CHAT68QA_APP_ORPHAN`, `SPEC006_Q021_EVIDENCE_PATH=...\evidence\TESTER-Q021-run-20261204.json`; ejecutado `node --max-old-space-size=256 --max-semi-space-size=4 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Q021-DEV-20261204.mjs'`.
+- **Preparación y limpieza:** Angular login 200; Swagger 200 y ruta RAG presente; login/logout QA 200. Fixture `Load`/`Verify` inicial PASS, 14 resets de caso registrados; `Reset`/`Verify` final PASS. Edge headless con perfil temporal aislado y saneado; ningún secreto persistido. No se ejecutó Q020 ni Chat68.
+
+| Caso | Observación Tester | Dictamen |
+|---|---|---|
+| 5 listados de Compañías, Pantallas, Roles, Usuarios y Dispositivos | HTTP 200, tipo de entidad esperado, presentación results, contador Foundry 0. | PASS acotado |
+| Relación A: aplicaciones de HINEBA empresa | HTTP 200, COMPANY_APPLICATION, 4 referencias APPLICATION, contador 0. | PASS acotado |
+| Relación B: compañías de aplicación HINEBA | HTTP 200, una referencia COMPANY, marcador de HINEBA presente, contador 0. | PASS acotado |
+| Seguimiento “aplicaciones” después de Relación A | Misma intención y conteo de 4, pero HMAC efímero del conjunto estructurado distinto al resultado anterior. | FAIL de equivalencia/conservación del catálogo contextual |
+| Siete formas para Aplicaciones | Todas HTTP 200, COMPANY_APPLICATION, 11 referencias APPLICATION y contador 0; no se mantuvo el HMAC del conjunto estructurado entre formas. | FAIL de equivalencia de catálogo (7/7) |
+| Aplicación huérfana | El listado global devolvió 11 referencias. El marcador de código `SPEC006CHAT68QA_APP_ORPHAN` no apareció en `displayLabel`/`insertionText`; no se confirma por ese marcador que la ficha individual esperada estuviera en el resultado. | BLOCKED por limitación del criterio de observación; no PASS |
+| Badge seleccionada sin filtro oculto | El runner busca ficha por el marcador de código, no la encontró y no pudo completar el segundo envío con badge. | BLOCKED por harness/verificación; no atribuido como defecto de producto |
+
+- **Resultado agregado del runner:** `FAIL_T061_FOCUSED`, 17 entradas de caso en evidencia; 8 respuestas PASS acotadas, las siete variaciones de Aplicaciones no equivalentes, seguimiento no equivalente; caso del marcador orphan y segundo paso badge sin demostración. Resultado y detalle por caso en `evidence/TESTER-Q021-run-20261204.json`, SHA-256 `117A8520469075CBAE1408814DAEEE51ED31B66807B87F194519D77AFC758930`. Evidencia conserva status/intención/tipo/conteos/booleanos/HMAC aleatorio por corrida; no guarda prompts exactos, filas, etiquetas, IDs, datos personales, tokens ni secretos.
+- **Límites:** los HMAC por corrida cambian entre solicitudes y sólo permiten comparación interna de esta ejecución; no permiten cotejo entre corridas. Header cero mide llamadas al agente y no SP. La corrida no verificó de forma independiente que el digest de imagen corresponda al candidato declarado. El HMAC desigual es una falla del criterio de equivalencia observado; las causas internas no se deducen de la evidencia saneada.
+
+**Dictamen Tester:** T061 no pasa completo. No se repitieron casos. Solicito que Development investigue primero la discrepancia de catálogo/HMAC entre las siete formas y el seguimiento contextual, y que Coordinator/Development definan el selector/marker observable para probar la app huérfana y badge sin filtro. Después de corregir runner/producto según corresponda, pedir un nuevo handoff de retest limitado a los casos fallidos y bloqueados. `QA_PASSED=NO`, `READY_TO_CLOSE=NO`; no cerrar SPEC006.
+
+Snapshot previo a este addendum: `snapshots/TEST_REPORT-v015.md`.
+
+## Nota append-only al TEST-006-034 — precisión del HMAC inicial
+
+La ejecución TEST-006-034 se conserva como FAIL histórico. Al inspeccionar su evidencia por caso, APP-03 (`Dame las aplicaciones`) es su propio baseline y `catalogEquivalentToBaseline=true`; por tanto no fueron siete formas diferentes, sino seis frases diferentes al baseline. El HMAC de esa corrida incluía `entityId` aleatorios por respuesta; esa diferencia no es evidencia retroactiva de catálogo distinto ni hallazgo de producto. El marker del primer runner buscaba el código interno, que no aparece necesariamente en el label visible. El retest focal que sigue sustituye esa comparación por el multiconjunto visible `[entityType, displayLabel, insertionText]`, sin ID ni deduplicación.
+
+## Retest focal corregido Q021 / T061 — TEST-006-035
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City (corrida 2026-12-04 UTC). **Handoff:** mismo candidato T060 SHA declarado `443DD82849F458EFFED0A5D69530042B208943BAC15422022A12D8FEB443DEC0`; no se verificó independientemente el digest de imagen. Se ejecutó sólo el subconjunto indicado por Coordinator; Q020 y Chat68 no fueron ejecutados.
+- **Ajuste propiedad Tester:** runner de T061 ahora compara, como multiconjunto ordenado y preservando duplicados, sólo `entityType`, `displayLabel` e `insertionText`; IDs opacos se excluyen del HMAC. En la misma página mantiene las referencias estructuradas en memoria para comparar el ID del item elegido con su referencia de respuesta y con el ID del badge. Evidencia persiste únicamente booleanos y HMAC efímero por corrida, nunca los IDs.
+- **Comando:** env `SPEC006_Q021_T061_READY=YES`, `SPEC006_Q021_T061_FOCUSED_RETEST=YES`, SHA T060 `443DD82849F458EFFED0A5D69530042B208943BAC15422022A12D8FEB443DEC0`, script `Invoke-Spec006DevFixture.ps1`, marker fixture `SPEC006CHAT68QA_APP_ORPHAN`, salida `evidence/TESTER-Q021-retest-20261204.json`; ejecutado `node --max-old-space-size=256 --max-semi-space-size=4 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Q021-DEV-20261204.mjs'`.
+- **Resultado:** 9/11 checks PASS: siete frases de Aplicaciones (11 referencias cada una, mismo intent/tipo y multiconjunto visible equivalente), Relación A y su seguimiento contextual (mismo intent, recuento 4 y multiconjunto visible equivalente); 0 llamadas Foundry en estas respuestas. El marcador visible exacto `SPEC006CHAT68QA App Orphan` fue encontrado en la respuesta y su ID opaco coincidió con una referencia estructurada de esa misma respuesta.
+- **Fallo/pendiente focal:** después de activar el item, el mismo `evaluate()` consultó inmediatamente el badge; todavía no estaba renderizado: `badgePresent=false`, `badgeOpaqueIdMatchesResponse=false`. Por ello el check de selección quedó FAIL y el listado global con badge seleccionado fue BLOCKED/no enviado. No se afirma defecto de producto hasta distinguir sincronización del harness de la respuesta visual.
+- **Reset y limpieza:** Load/Verify inicial y Reset/Verify final PASS; login/logout 200; perfil Edge temporal aislado eliminado; sin cambios directos de API/Angular/SQL. Evidencia `evidence/TESTER-Q021-retest-20261204.json`, SHA-256 `DCF65BD95DF3DB93CB9B340BA5AFA93D87EDEEEC79EFEB114C5F0E108399751D`.
+
+**Dictamen Tester:** PASS focal para las siete formas y seguimiento contextual únicamente; T061 no pasa completo. Se necesita ajustar la sincronización del runner para esperar el cambio de badge antes de leerlo y repetir sólo selección, ID en badge y listado global con selección. No se repite esta ejecución sin el ajuste. `QA_PASSED=NO`, `READY_TO_CLOSE=NO`; no cerrar SPEC006.
+
+Snapshot previo a este addendum: `snapshots/TEST_REPORT-v016.md`.
+
+### Aclaración del resultado del retest focal — TEST-006-035
+
+Los subchecks de la respuesta huérfana sí pasaron: apareció el label visible exacto `SPEC006CHAT68QA App Orphan`, y el `entityId` opaco de ese elemento coincidió en memoria con una referencia estructurada de la misma respuesta. El subcheck que falló fue que el badge no estaba disponible al leerlo inmediatamente después del clic; no se comprobó transferencia de ID al badge. El listado global posterior con el badge seleccionado no se envió. Así, las siete formas Apps, Relación A, follow-up y presencia/identidad estructurada de la app huérfana pasan focalmente; selección/badge continúa pendiente. El estado del runner permanece `FAIL_T061_FOCUSED` y T061 no pasa completo.
+
+
+## Retest independiente badge → consulta global seleccionada — TEST-006-036
+
+- **Fecha/zona:** 2026-12-03 · America/Mexico_City (corrida 2026-12-04 UTC). **Autorización:** Coordinator `READY_FOR_RETEST`, alcance exclusivo badge y consulta global; mismo candidato T060 declarado `443DD82849F458EFFED0A5D69530042B208943BAC15422022A12D8FEB443DEC0`. Tester no verificó por separado el digest de imagen activa.
+- **Cambio de harness únicamente:** el clic se ejecuta una sola vez en una evaluación CDP. El arnés espera en llamadas CDP separadas a que se renderice la caja APPLICATION y comprueba en memoria que el `entityId` opaco del badge es el de la referencia visible de esa respuesta. Ni el ID ni el label se escriben en la evidencia; sólo booleanos.
+- **Comando:** `SPEC006_Q021_T061_READY=YES`, `SPEC006_Q021_T061_FOCUSED_RETEST=YES`, `SPEC006_Q021_T061_BADGE_ONLY_RETEST=YES`, SHA/fixture/marker aprobados y salida `evidence/TESTER-Q021-badge-retest-20261204.json`; `node --max-old-space-size=256 --max-semi-space-size=4 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Q021-DEV-20261204.mjs'`.
+- **Resultado:** `PASS_T061_FOCUSED`, exactamente dos aserciones. (1) Label de app huérfana visible, referencia identificada en la respuesta de origen, clic emitido una vez; el badge apareció tras el polling y su ID coincidió con la referencia de esa respuesta. (2) Con badge aún seleccionado, consulta global respondió HTTP 200 con 11 refs APPLICATION; multiconjunto visible `[entityType, displayLabel, insertionText]` igual al seed; sin campos de filtro en request y `X-Faro-Agent-Calls=0`.
+- **Fixture/sesión:** Load/Verify inicial y Reset/Verify final PASS; login/logout 200; perfil temporal Edge aislado eliminado. No cambios a Angular/API/SQL; no Q020 ni Chat68.
+- **Evidencia:** `evidence/TESTER-Q021-badge-retest-20261204.json`, SHA-256 `B428405C7ED9B466DC50B7F7191F011659CD0EEB7B2D08916F48CFF916DE2A3C`.
+
+**Dictamen:** PASS focal de badge huérfano→caja y listado global sin filtro oculto. Esto resuelve sólo la rama que quedó pendiente en TEST-006-035; no convierte `FAIL_T061_FOCUSED` anterior en PASS retroactivo ni acredita los 187 patrones, negativos, todos los CT, QA global o cierre de SPEC006. Mantener `QA_PASSED=NO`, `READY_TO_CLOSE=NO` hasta cubrir los demás casos aprobados.
+
+Snapshot previo a este addendum: `snapshots/TEST_REPORT-v018.md`.
+
+## Dictamen consolidado de aceptación Q021/T061 — TEST-006-037
+
+**Dictamen independiente Tester: `PASS_Q021_T061_ACCEPTANCE`.** Este dictamen aplica sólo a los criterios T061/Q021 detallados abajo y al candidato DEV declarado por Coordinator en el handoff T060. No es `QA_PASSED` de SPEC006 ni cierre global.
+
+| Criterio T061/Q021 | Evidencia Tester | Resultado |
+|---|---|---|
+| Arranque autónomo Angular en perfil propio | TEST-006-033: desarrollo arrancó en `localhost:4200`; `/login` HTTP200 y DOM login cargado en Edge headless con perfil temporal eliminado. | PASS |
+| Listados de Compañías, Pantallas, Roles, Usuarios y Dispositivos | TEST-006-034, casos `Q021-T061-COMPANY`, `SCREEN`, `ROLE`, `USER`, `DEVICE`: HTTP200, tipo esperado, resultados no vacíos, cero Foundry. Compañías incluye TPRefacciones Refa; el handoff T060 acredita que la compañía activa MarV02 no tiene vínculos CompanyApplications. | PASS focal |
+| Relación inversa aplicación→compañías | TEST-006-034 `Q021-T061-RELATION-B`: consulta explícita para aplicación HINEBA devolvió la compañía HINEBA esperada (1 referencia COMPANY, HTTP200, contador0). | PASS focal |
+| Siete formas de Aplicaciones con catálogo equivalente | TEST-006-035 `Q021-T061-APP-01..07`: 11 referencias APPLICATION por forma, mismo multiconjunto visible `[entityType, displayLabel, insertionText]` que el baseline, conservando duplicados y excluyendo IDs aleatorios; HTTP200 y contador0. | PASS focal |
+| Relación compañía→aplicaciones y seguimiento contextual | TEST-006-035: Relación A y plural “aplicaciones” posterior conservan intent, recuento 4 y multiconjunto visible; HTTP200 y contador0. | PASS focal |
+| Aplicación activa huérfana | TEST-006-035: label exacto `SPEC006CHAT68QA App Orphan` visible y referencia vinculada al ID opaco de esa respuesta. TEST-006-036 confirma además el mismo ID en badge. | PASS |
+| Selección de badge y consulta global sin filtro oculto | TEST-006-036: clic único y polling CDP separado; badge APPLICATION aparece con label e ID de la referencia. Consulta global siguiente HTTP200, 11 APPLICATION, mismo catálogo visible que el seed, sin campos de filtro en request y contador0. | PASS |
+| Datos sintéticos repetibles | TEST-006-034/035/036: Load/Verify inicial y Reset/Verify final terminaron PASS en cada ejecución; login/logout200 y perfiles aislados limpiados. | PASS |
+
+El registro no encontró un archivo histórico con los siete textos literales originales. Las siete formas de Aplicaciones ejecutadas son el set reproducible de Q021 indicado por Coordinator/PO: Tráeme, Traime, Dame, Dime, Pásame, Muéstrame y Enséñame las aplicaciones. TEST-006-034 y TEST-006-035 conservan íntegros sus estados agregados históricos `FAIL_T061_FOCUSED`; este consolidado explica los subchecks que sí pasaron y el último bloqueador resuelto en TEST-006-036, sin reescribir esos resultados.
+
+**Límites del dictamen:** la matriz completa de 187 casos y los tres negativos se generaron/prepararon, pero no se ejecutaron en Angular; T061 no requería recorrer las 187 variaciones en Angular. Esta aceptación tampoco acredita regresiones de todos los CT de SPEC006, homónimos, todas las ramas Foundry, prueba de SP, fidelidad visual global, QA_PASSED de SPEC006 ni cierre. El SHA/imagen candidata se toma del handoff T060; Tester no inspeccionó independientemente el digest OCI activo. El contador observado corresponde sólo a llamadas Foundry, no a llamadas SP.
+
+**Estado:** `PASS_Q021_T061_ACCEPTANCE`; `QA_PASSED=NO`, `READY_TO_CLOSE=NO` para SPEC006. No se declara el resto de la suite completo.
+
+Snapshot previo a este addendum: `snapshots/TEST_REPORT-v019.md`.
+
+## Dictamen independiente Tester — Q022 / T066 matriz integrada DEV — TEST-006-038
+
+**Fecha/zona:** 2026-12-03 · America/Mexico_City. **Resultado focal:** `PASS_Q022_T066_ACCEPTANCE`. El candidato probado fue `SPEC006-Q022-20261203-r5`, SHA-256 `47E3BDE243B405EA5C5C2D8BE8DFA80D19073C66C0BEF9A405BA1D9F24FC6CEF`.
+
+| Capa / aceptación | Evidencia ejecutada por Tester | Resultado |
+|---|---|---|
+| Fuente activa del candidato | Comparación independiente de 126 archivos contra el manifiesto; `PASS_ACTIVE_SOURCE_MATCH`, 126/126. Evidencias `evidence/TESTER-Q022-r5-active-source-20261203.json` y `evidence/TESTER-Q022-r5-active-source-20261203.tar.gz`. | PASS |
+| Angular DEV y sesión QA | Edge headless con perfil temporal aislado propio; login y logout HTTP 200. Sin navegador personal ni credenciales/tokens guardados en evidencia. | PASS |
+| Listados globales | 17 formas × 6 entidades = 102/102: Compañías, Aplicaciones, Pantallas, Roles, Usuarios y Dispositivos. Evidencia `evidence/TESTER-Q022-r5-final-global-{company,application,screen,role,user,device}-20261203.json`. | PASS |
+| Relaciones dirigidas | 17 variantes × 13 operaciones autorizadas = 221/221, manteniendo operación y dirección explícita. Evidencias `evidence/TESTER-Q022-r5-final-rel-01-...-20261203.json` a `...-13-...`. | PASS |
+| Filtros, selección previa, ambigüedad y negativos focales | 13/13; incluye listado global sin filtro heredado con ficha seleccionada, precedencia del filtro explícito, homónimo/aclaración, ancla ausente y relación no soportada. `evidence/TESTER-Q022-r5-focused-final-20261203.json`. | PASS |
+| Enrutamiento | 0 casos con llamadas no-cero a Foundry; respuestas de las consultas de matriz HTTP 200. | PASS |
+| Smoke independiente de entorno | 19/19 y login/logout 200 en `evidence/DEV-Q022-smoke-r5.json`; se considera sólo smoke y no sustituye la matriz Tester. | PASS acotado |
+
+**Resultado agregado:** `evidence/TESTER-Q022-r5-summary-20261203.json` registra 102/102 listados, 221/221 relaciones, 13/13 focales, Foundry=0 y cero fallos finales. Los fallos anteriores de r4 y harness se conservan como historia y están marcados como sustituidos por la ejecución r5; no se reescribieron. No hubo escrituras SQL ni carga/reset de fixture: la matriz fue de lectura con datos sintéticos ya disponibles. No se modificaron Angular, diseño, login, permisos, SQL, producción ni infraestructura durante QA.
+
+**Dictamen Tester:** Q022/T066 pasa sus criterios integrados en DEV para el candidato y cobertura descritos. Este dictamen no equivale a `QA_PASSED` de SPEC006: Q020, Chat68, los CT restantes y otros pendientes continúan fuera de este alcance. No cerrar SPEC006.
+
+| Siguiente paso | Responsable | Estado |
+|---|---|---|
+| Incorporar el dictamen focal Q022/T066 al estado del SPEC, manteniendo abiertos los demás criterios obligatorios. | Coordinator | Completado en `CURRENT_TASK.md` y `EXECUTIONS.md` |
+| Continuar la cobertura SPEC006 restante y emitir su propio dictamen por caso/capa. | Coordinator / Tester | Abierto; SPEC006 no cerrado |
+
+Snapshot previo a este addendum: `snapshots/TEST_REPORT-v019.md`.
+
+## Q023 T073 — QA independiente Angular DEV — TEST-006-039
+
+- **Fecha/zona:** 2026-12-04 · America/Mexico_City. **Rol:** Tester independiente; handoff por el mismo chat. **Dictamen T073:** `FAIL` (un criterio de desambiguación no cumplido). El SPEC006 sigue abierto.
+- **Candidato declarado por Development:** fix03, paquete SHA-256 `8923178E71A80A12E33FE1B5634CD225DDB4D7AC2B275B37D6D293F4A7CEC64D`; imagen `mantarraya-dev:rel-8923178e71a80a12e33fe1b5634cd225ddb4d7ac2b275b37d6d293f4a7cec64d`, digest `sha256:4d30c8acff054610b70f21401e647e17c2606ae273af23f6b066a632bea5d1af`. La fuente de esta identidad es el handoff Development; la UI no expone Docker/image digest para cotejo independiente. Angular observado: `localhost:4200` → `/api` → `127.0.0.1:15009`.
+- **Preflight Tester:** Edge headless y perfil temporal propio; Google Fonts bloqueado; login y logout de cuenta QA ELFARO 200; ruta Angular `/login` 200, `/api/Auth/my-screens` anónimo 401, Swagger y Swagger RAG 200; vista chat autenticada disponible. Evidencia `evidence/TESTER-Q023-T073-preflight-20261204.json`.
+- **Núcleo T073:** 30 sentidos × 2 formulaciones = 60 envíos independientes desde Angular en chats nuevos; 60/60 PASS en resultado visible/intent/marker o explicación, mismo HMAC de respuesta por cada par, `X-Faro-Agent-Calls=0`, sin claves de filtro oculto en el request. Login/logout 200; perfil aislado eliminado. Verify fixture sintética antes/después PASS; sin Load/Reset/DML. Evidencias `evidence/TESTER-Q023-T073-Angular-retest2-20261204.json`, `evidence/TESTER-Q023-T073-fixture-before-20261204.txt`, `evidence/TESTER-Q023-T073-fixture-after-20261204.txt`.
+- **Follow-ups/regresiones:** Q023-FUP-01 2/2 formulaciones PASS, conserva la advertencia de no inferir pertenencia empresarial; Q023-FUP-02 ambas secuencias aclaración→apps PASS y no afirma pertenencia; el filtro explícito APP_B prevalece sobre el contexto sembrado con APP_A. Evidencia `evidence/TESTER-Q023-T073-supplemental-retest-20261204.json`.
+- **Fallo reproducible:** `Q023-ROLE-HOMONYM-NO-APP`: rol `SPEC006CHAT68QA_ADMIN` compartido por dos aplicaciones y sin filtro. Angular/API HTTP 200, intent `clarify`, Foundry 0; el texto de la aclaración no identifica «aplicación» ni indica cuál dato falta. No satisface la regla de pedir sólo la aplicación necesaria para desambiguar. Responsable de corrección: Development. No se modificó producto durante QA.
+- **Observación de portapapeles que bloquea la aceptación global:** los 38 resultados de datos observados mostraron marcadores sintéticos en texto, pero el contrato no incluyó referencias tipadas con ID opaco (`structuredReferenceCountObserved=0`); por eso esta ejecución no pudo demostrar clic→caja desde respuestas relacionales Q023. No se fuerza como aserción de la matriz de relaciones, pero el flujo de portapapeles de SPEC006 requiere evaluación/corrección y retest independiente antes de cierre. Responsable: Development; debe conservar identidad estructurada de las entidades sin exponer IDs internos en el texto.
+- **Incidentes de arnés conservados:** la ejecución inicial 22/60 se debió a exigir referencias estructuradas como condición de la matriz Q023; evidencia `TESTER-Q023-T073-Angular-run01-instrumentation-20261204.json`. El primer retest global agotó timeout en el primer caso; la consulta aislada de control pasó y el retest completo posterior pasó 60/60; sus archivos se conservan por separado. No se cuentan como fallos de catálogo.
+- **Comando reproducible del núcleo:** `$env:SPEC006_T073_EVIDENCE_PATH='handoffs/006-portapapeles-visual-chat/evidence/TESTER-Q023-T073-Angular-retest2-20261204.json'; node 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Q023-T073-Angular-20261204.mjs'` (en este equipo se ejecutó con permiso de loopback habilitado). Para suplementos: definir `SPEC006_T073_EXTRAS_ONLY=1` y una ruta de evidencia nueva; runner y credencial QA se mantienen locales, no contiene credenciales.
+
+| Siguiente paso | Responsable | Estado / condición | Evidencia o acción |
+|---|---|---|---|
+| Corregir la aclaración de rol homónimo cuando falte aplicación | Development | FAIL T073; no ampliar permisos ni cambiar datos | Resolver el filtro de aplicación en consulta sin app y conservar la aclaración determinista; agregar regresión específica y publicar sólo en DEV bajo el flujo vigente |
+| Restaurar metadata estructurada tipada/ID opaco a los resultados relacionales para el flujo de portapapeles | Development | Observación bloqueante de aceptación SPEC006; requiere análisis de contrato API/SP y retest | No deducir IDs desde texto ni exponer IDs internos; añadir prueba API/Angular de resultado→selección→caja |
+| Retestar el núcleo T073 y suplementos contra la candidata corregida | Tester | Pendiente de nuevo `READY_FOR_QA` y acuse de candidata | Repetir 60; homónimo; selección estructurada desde respuesta relacional; fixture Verify antes/después |
+| Revaluar `QA_PASSED`/`READY_TO_CLOSE` y preparar recomendación, sin cerrar | Coordinator | `QA_PASSED=NO`, `READY_TO_CLOSE=NO` | Mantener SPEC006 abierto; el cierre formal sólo por orden expresa del PO |
+
+### Addendum final T073 — suplementos y dictamen consolidado — 2026-12-04
+
+El primer registro suplementario de 8/9 queda supersedido por `evidence/TESTER-Q023-T073-supplemental-final-20261204.json`: **9/10 PASS**. Se verificó FUP-01 con 2 grupos exactamente (App A y App B) y advertencia visible; FUP-02 con dos secuencias aclaración→aplicaciones sin afirmar pertenencia; rol sintético HINEBA sin asignaciones con respuesta sin filas; y precedencia explícita APP_B sobre contexto APP_A. `Q023-ROLE-HOMONYM-NO-APP` permanece **FAIL**: HTTP 200/intent `clarify`/Foundry 0, pero el texto no nombra aplicación ni solicita ese filtro. Por ello T073 = FAIL; no es un fallo transitorio del arnés.
+
+Verify final read-only PASS, archivo `evidence/TESTER-Q023-T073-fixture-after-20261204.txt`. Evidencia final previa y post fixture no tuvo DML. El único siguiente paso de producto es Development: corregir la aclaración homónima y evaluar referencias tipadas/IDs opacos en resultados de relación; después se requiere una nueva candidata y retest Tester independiente.
+
+### Retest independiente T073 — fix04 — TEST-006-040 — 2026-12-04
+
+**Candidata:** `SPEC006-Q023-T073-20261204-fix04.tar.gz`, SHA-256 `90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA`. Tester calculó el SHA del paquete local y obtuvo el mismo valor declarado por Development. Ejecución desde Edge headless con perfil temporal aislado; Angular `localhost:4200` y proxy `/api` hacia Mantarraya DEV; preflight propio: Swagger/route presentes HTTP 200, Angular `/login` HTTP 200, recurso protegido anónimo HTTP 401 y login/logout QA HTTP 200. Google Fonts bloqueado; perfil aislado eliminado; sin guardar credencial, token, prompt, respuesta, fila ni IDs SQL.
+
+| Comprobación | Dictamen | Evidencia |
+|---|---|---|
+| T073 matriz de 30 direcciones (19 con datos y 11 explicaciones), dos formulaciones cada una | **PASS, 60/60**. Resultados/intent/marker y equivalencia de pares verificados en Angular; Foundry=0. | `evidence/TESTER-Q023-T073-Angular-fix04-20261204.json` |
+| Suplementos de filtros explícitos, seguimiento, homónimos, rol sin usuarios y límites de pertenencia | **PASS, 10/10**. | `evidence/TESTER-Q023-T073-supplemental-fix04-20261204.json` |
+| Respuesta relacional→caja para las seis entidades, sustitución en Roles y conservación de texto al insertar sin enviar | **PASS, 8/8**. Los seis resultados conservaron la respuesta; cada click actualizó solo su caja y no generó petición de chat. La sustitución conservó las otras cinco cajas; la inserción conservó prefijo y sufijo sin enviar. | `evidence/TESTER-Q023-T073-clipboard-fix04-rerun-20261204.json` |
+| Paquete y operación de QA | **PASS**. SHA comparado independientemente; 0 escrituras SQL, Load/Reset/DML; Development reporta Verify PASS y las verificaciones del fixture de Tester anteriores/posteriores de la misma jornada coinciden. | Preflight citado arriba; `evidence/TESTER-Q023-T073-fixture-before-20261204.txt`, `...fixture-after-20261204.txt`, `evidence/DEV-Q023-T072-fixture-verify-final-20261204.txt` |
+
+**Dictamen Tester:** `T073=PASS` para Q023 en fix04. El primer intento de selección dejó un falso negativo agregado porque el finalizador genérico del runner lo evaluó como matriz de 60 casos, aunque sus ocho aserciones ya eran PASS. Tester corrigió su propio runner, conservó el JSON original `evidence/TESTER-Q023-T073-clipboard-fix04-20261204.json` y repitió la prueba: `PASS_Q023_T073_CLIPBOARD_FLOW`, 8/8. La primera comprobación de preflight tuvo `fetch_failed` bajo el contexto de red restringido; se conserva como `evidence/TESTER-Q023-T073-preflight-fix04-blocked-20261204.json`; reejecutada desde el contexto autorizado dio PASS. Estas incidencias no alteraron el producto ni sustituyen el retest PASS.
+
+**Trazabilidad:** QA independiente del candidato exacto; el dictamen anterior `TEST-006-039`/fix03 FAIL se mantiene como historial y queda supersedido solo por este retest para Q023/T073. Este pase no declara aprobado ni cerrado todo SPEC006. No se evaluaron aquí Q020, los demás criterios obligatorios ni el gate global de cierre.
+
+### Cotejo caso por caso de Chat68 T044 — TEST-006-041 — 2026-12-04
+
+**Alcance:** se revisaron los 68 registros ya existentes de T044 y su expected de la matriz e-R usando la evidencia SQL read-only/fixture histórica documentada. No se repitieron consultas ni se alteraron datos. El archivo T044 contiene 68/68 HTTP 200, pero guarda hash y métricas de respuesta, no el texto/filas devueltos; por eso solo se PASS cuando la expectativa vacía está respaldada por el fixture, y los valores no verificables quedan PARTIAL. Los 13 seguimientos montados como mensajes ordinarios, en vez de seleccionar e insertar el resultado previo, se marcaron BLOCKED por setup no equivalente.
+
+**Resultado por T044:** 2 PASS (35, 60); 47 PARTIAL (01–03, 05–26, 29–32, 34, 36–38, 45, 47, 49–54, 56–57, 65–68); 6 FAIL (27, 28, 33, 39, 42, 55); 13 BLOCKED (04, 40, 41, 43, 44, 46, 48, 58, 59, 61–64). La tabla individual, conteos estructurados y fundamento por ID están en `evidence/TESTER-Chat68-content-review-T044-case-results-20261204.md`; registro procesable sin valores personales en `.json` junto a ella.
+
+**Fallos demostrados en T044 frente al modelo/datos:** 27 y 39 omitieron una compañía activa (5 esperadas/4 mostradas); 28 y 33 omitieron aplicaciones sin vínculo de compañía (10 activas/6 mostradas); 42 aclaró una aplicación que la consulta identificaba como HINEBA (4 pantallas activas frente a 10 opciones de aclaración); 55 devolvió vacío pese a dos homónimos activos y cero asignaciones de rol, cuando correspondía aclarar qué usuario. PASS 35/60 son vacíos válidos en el fixture: rol HINEBA sin usuarios asignados y usuario sintético sin dispositivos.
+
+**Requisito para aceptación vigente:** T044 es histórico y distinto de fix04 (`90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA`); no se trasladan sus PASS/FAIL a la candidata actual. Para que Chat68 contribuya al cierre se necesita una nueva ejecución de los 68 casos en fix04 con fixture compatible, salida estructurada saneada que permita cotejar valores exactos contra DB y setup UI real para los 13 bloqueados. Esta asignación no hizo ese replay ni cambia los dictámenes previos.
+## Retest funcional Chat68 en fix04 — TEST-006-042
+
+**Fecha/zona:** 2026-12-04 · America/Mexico_City. **Rol:** Tester. **Candidato:** ix04, paquete SHA-256 $(@{startedAt=12/04/2026 17:46:08; timezone=America/Mexico_City; baseUrl=http://localhost:4200; target=Angular→API Mantarraya DEV fix04→MarVirtualDb_Dev; candidatePackageSha256=90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA; tester=Edge headless, perfil temporal aislado; casesExpected=68; fixturePrefix=SPEC006CHAT68QA; dataMutation=none; Verify read-only before/after; resumedFrom=TESTER-Chat68-fix04-20261204.json; resumedCaseCount=68; candidatePackageSha256Observed=90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA; fixtureVerifyBefore=; loginStatuses=System.Object[]; caseResults=System.Object[]; completedCases=68; casesWithHttp200=55; transportErrors=System.Object[]; fixtureVerifyAfter=; result=RUN_PARTIAL_OR_FAILED; logoutStatuses=System.Object[]; cleanedIsolatedProfile=True; credentialsAndTokensPersisted=False; testerDispositionSummary=System.Collections.Specialized.OrderedDictionary; interactiveFollowups=System.Collections.Specialized.OrderedDictionary; runResult=PARTIAL_FAIL_CONTENT_REVIEW; finishedAt=2026-12-04T17:50:37.2944741Z}.candidatePackageSha256Observed). **Destino:** Angular DEV → proxy/API Mantarraya DEV → MarVirtualDb_Dev. **Resultado:** $summary; no equivale a aceptación de SPEC006.
+
+### Ejecución y límites
+
+- Runner: vidence/TESTER-Chat68-fix04-20261204.mjs; evidencia saneada por caso: vidence/TESTER-Chat68-fix04-20261204.json; matriz base: vidence/CHAT68_MATRIX_20261203.md.
+- Comando de arranque: 
+ode 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-fix04-20261204.mjs'.
+- SHA observado del paquete coincide con el esperado. Login/logout QA: HTTP 200. Verify del fixture pasó antes y después; sólo lectura. No se ejecutaron Load, Reset, DML, cambios de API, permisos ni producción.
+- Hay 68 registros de caso; 55 HTTP 200 y 13 HTTP 503. Se reintentaron los transportes fallidos; permanecieron 503. Dos seguimientos de homónimos no produjeron referencias USER estructuradas seleccionables. Uno de los setups (caso 62) no correspondió a la aclaración indicada en la matriz, por lo que se conserva BLOCKED.
+- En los 13 seguimientos se usó Angular para hacer clic en resultado y caja cuando hubo ficha disponible. El click del resultado/caja no generó petición de chat. Diez seguimientos completaron selección e inserción con setup conforme; casos 63/64 no tenían referencia seleccionable; caso 62 tuvo setup inválido.
+- Por privacidad, no se guardaron correos ni nombres de usuarios reales, ni cuerpos completos. Las salidas de fixture se redujeron a marcadores sintéticos y las demás referencias a HMAC/counts. Los HMAC usan claves efímeras por ejecución y no permiten comparar corridas distintas. Las filas exactas de la mayoría de los casos permanecen PARTIAL por esa limitación de captura.
+- X-Faro-Agent-Calls: 54 respuestas registraron 0 y 14 registraron 1. En particular 40/41 resolvieron la relación pero llamaron al agente, así que quedan PARTIAL bajo el flujo determinista esperado.
+- Reproducción de fixture (no ejecutada como parte de la suite para no alterarlo): pwsh -NoProfile -File 'D:\Proyectos\MarVirtualPlatform\specs\006-portapapeles-visual-chat\tests\Invoke-Spec006DevFixture.ps1' -Action Verify.
+
+### Estado por caso
+
+| Caso | Estado | HTTP | Intent | Presentación | Elementos | Foundry | Cotejo / bloqueo |
+|---:|---|---:|---|---|---:|---:|---|
+| 01 | PARTIAL | 200 | clarify | clarification | 2 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 02 | PARTIAL | 200 | clarify | clarification | 2 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 03 | PARTIAL | 200 | APPLICATION_USER | results | 1 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 04 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 05 | PARTIAL | 200 | APPLICATION_SCREEN | results | 8 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 06 | PARTIAL | 200 | APPLICATION_SCREEN | results | 8 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 07 | PARTIAL | 200 | APPLICATION_SCREEN | results | 2 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 08 | PARTIAL | 200 | clarify | clarification | 0 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 09 | PARTIAL | 200 | clarify | clarification | 2 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 10 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 11 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 12 | PARTIAL | 200 | ROLE_USER | results | 1 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 13 | PARTIAL | 200 | ROLE_USER | results | 1 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 14 | PARTIAL | 200 | ROLE_USER | results | 1 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 15 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 16 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 17 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 18 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 19 | PARTIAL | 200 | COMPANY_APPLICATION | results | 4 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 20 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 21 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 22 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 23 | FAIL | 200 | SCREEN_ROLE | message | 0 | 0 | La consulta de pantalla responde message vacío, sin la relación esperada. |
+| 24 | FAIL | 200 | SCREEN_ROLE | message | 0 | 0 | El filtro explícito de pantalla y aplicación no produce el resultado esperado. |
+| 25 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 26 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 27 | PARTIAL | 200 | COMPANY_APPLICATION | results | 5 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 28 | PARTIAL | 200 | COMPANY_APPLICATION | results | 11 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 29 | PARTIAL | 200 | APPLICATION_SCREEN | results | 27 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 30 | PARTIAL | 200 | ROLE_DESCRIPTION | results | 23 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 31 | PARTIAL | 200 | APPLICATION_USER | results | 72 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 32 | PARTIAL | 200 | USER_DEVICE | results | 97 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 33 | PARTIAL | 200 | COMPANY_APPLICATION | results | 11 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 34 | PARTIAL | 200 | clarify | clarification | 0 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 35 | PARTIAL | 200 | clarify | clarification | 0 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 36 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 37 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 38 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 39 | PARTIAL | 200 | COMPANY_APPLICATION | results | 5 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 40 | PARTIAL | 200 | COMPANY_APPLICATION | results | 2 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 41 | PARTIAL | 200 | COMPANY_APPLICATION | results | 2 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 42 | FAIL | 200 | clarify | clarification | 0 | 1 | Pide aclaración aunque HINEBA está explícita como aplicación en el caso. |
+| 43 | FAIL | 200 | clarify | clarification | 0 | 1 | El seguimiento con pantalla seleccionada no resuelve la aplicación. |
+| 44 | PASS | 200 | SCREEN_ROLE | results | 1 | 0 | Relación sintética screen→role cotejada: selección/inserción de pantalla, una referencia de rol esperada y Foundry=0. |
+| 45 | PARTIAL | 200 | SCREEN_ROLE | results | 6 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 46 | FAIL | 200 | APPLICATION_SCREEN | results | 1 | 0 | Devuelve APPLICATION_SCREEN; el caso espera screen→role con rol y aplicación. |
+| 47 | FAIL | 200 | SCREEN_ROLE | message | 0 | 0 | No devuelve pantallas para el rol compuesto seleccionado. |
+| 48 | PARTIAL | 200 | APPLICATION_USER | results | 2 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 49 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 50 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 51 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 52 | PARTIAL | 200 | clarify | clarification | 0 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 53 | PARTIAL | 200 | clarify | clarification | 2 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 54 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 55 | FAIL | 200 | ROLE_USER | message | 0 | 0 | La consulta con homónimo queda en mensaje vacío en lugar de resolver/desambiguar. |
+| 56 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 57 | FAIL | 200 | clarify | clarification | 0 | 1 | Pide aclaración en vez de listar usuarios de la aplicación indicada. |
+| 58 | FAIL | 200 | APPLICATION_ROLE | results | 1 | 0 | Devuelve APPLICATION_ROLE y no acredita el filtro del usuario seleccionado. |
+| 59 | PARTIAL | 200 | COMPANY_APPLICATION | results | 2 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 60 | PARTIAL | 200 | USER_DEVICE | results | 97 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 61 | FAIL | 200 | COMPANY_APPLICATION | message | 0 | 0 | El seguimiento «Todas» tras relación company→apps produjo message vacío, no el listado sintético esperado. |
+| 62 | BLOCKED | 200 | COMPANY_APPLICATION | results | 4 | 0 | El setup del arnés inició con listado general y no con la aclaración pendiente definida por la matriz; la interacción no representa el caso esperado. |
+| 63 | FAIL | 200 | clarify | clarification | 0 | 0 | La aclaración no entrega referencias USER seleccionables; no puede continuar el follow-up. |
+| 64 | FAIL | 200 | clarify | clarification | 0 | 0 | La aclaración no entrega referencias USER seleccionables; no puede continuar el follow-up. |
+| 65 | FAIL | 503 | — | — | 0 | 0 | HTTP no exitoso; respuesta de API 503 en todos los intentos observados. |
+| 66 | PARTIAL | 200 | clarify | clarification | 0 | 1 | HTTP 200 e intent/result observados, pero se llamó a Foundry y no quedaron filas exactas suficientes para el cotejo. |
+| 67 | PARTIAL | 200 | APPLICATION_USER | results | 1 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+| 68 | PARTIAL | 200 | out_of_scope | message | 0 | 0 | HTTP/intent/tipo/conteos están registrados; faltan valores completos saneados de salida para cotejar filas, filtros y dirección con e-R/DB. |
+### Dictamen y siguiente propietario
+
+T072/T073 de Q023 permanecen como están registrados; este retest separado de Chat68 **no pasa**: PASS 1 / PARTIAL 41 / FAIL 25 / BLOCKED 1. Development debe corregir los errores de direccionamiento/selección y revisar los 503 de Mantarraya DEV. Después Tester necesita una nueva candidata fijada por SHA y debe repetir el cotejo completo, capturando los valores sintéticos estructurados suficientes para comparación exacta. Coordinator conserva SPEC006 abierto y actualizará sus gates cuando Tester entregue un PASS.
+
+## Retest focal de los 13 errores SQL 503 tras SP 011 — TEST-006-043
+
+**Fecha/zona:** 2026-12-04 · America/Mexico_City. **Candidato:** API fix04 SHA-256 `90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA` con SP 011 aplicado en `MarVirtualDb_Dev`. **Dictamen:** `8 PASS / 5 PARTIAL / 0 FAIL / 0 BLOCKED` para los 13 casos focales; no equivale a cierre de Chat68.
+
+Tester ejecutó desde Angular DEV, con Edge headless y perfil temporal, la selección de 13 IDs. Todos devolvieron HTTP 200, el intent esperado y `X-Faro-Agent-Calls=0`. Login/logout fueron 200; `Verify` de sólo lectura PASS antes/después; el SHA del paquete observado por Tester coincidió con el registrado. No hubo Load/Reset, DML ni consultas SQL fuera del Verify aprobado; no se escribieron datos personales en evidencia.
+
+| Dictamen | Casos |
+|---|---|
+| PASS | 11, 16, 17, 25, 26, 36, 37, 38 |
+| PARTIAL | 18, 20, 21, 22, 65 |
+| FAIL / BLOCKED | Ninguno en esta ejecución focal |
+
+Los casos PARTIAL conservan correctamente el filtro y conteo y muestran las referencias sintéticas esperadas; los casos 18/65 contienen además 12 filas de usuarios no sintéticos que no se conservaron ni compararon una por una. En 20–22 no había baseline seguro del catálogo completo de roles para cotejar todos los nombres/descripciones. El detalle caso por caso, alcance, comando y límites está en `evidence/TESTER-Chat68-SP011-20261204.md`; evidencia saneada: `evidence/TESTER-Chat68-SP011-final-20261204.json`.
+
+Este retest reemplaza sólo el estado focal previo de estos 13 IDs respecto al error 503. El resultado agregado histórico de TEST-006-042 corresponde a su ejecución anterior y no fue recalculado; el resto de Chat68 queda fuera de esta asignación.
+
+## Retest focal de contenido 18/20/21/22/65 — TEST-006-044
+
+**Fecha/zona:** 2026-12-04 · America/Mexico_City. **Ejecución propia:** Tester independiente, Edge headless con perfil temporal aislado. **Git verificado:** rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`. **Candidata observada:** Mantarraya DEV fix04, SHA-256 de paquete `90F09AC12CCD76074D67A67D0E3817D8C621207707424E75B59F3EE6BDB0B6DA`, SP 011 en `MarVirtualDb_Dev`.
+
+Tester ejecutó sólo los cinco casos focales desde Angular `http://localhost:4200` → proxy `/api` → Mantarraya DEV. El preflight verificó SHA del paquete y el fixture sintético mediante Verify read-only antes y después. Login y logout QA fueron HTTP 200. No se ejecutaron Load/Reset ni DML de fixture. Las cinco respuestas fueron HTTP 200, intent esperado y `X-Faro-Agent-Calls=0`.
+
+| Caso | Relación / ámbito | Conteo esperado | Conteo Angular | exactMatch | Dictamen focal |
+|---|---|---:|---:|---|---|
+| 18 | APPLICATION_USER, HINEBA | 15 | 15 | true | PASS |
+| 20 | ROLE_DESCRIPTION, HINEBA | 3 | 3 | true | PASS |
+| 21 | ROLE_DESCRIPTION, TURNNO | 4 | 4 | true | PASS |
+| 22 | ROLE_DESCRIPTION, TURNNO | 4 | 4 | true | PASS |
+| 65 | APPLICATION_USER, HINEBA | 15 | 15 | true | PASS |
+
+El cotejo compara identidades/nombres visibles contra el SP en memoria; en usuarios acepta cualquiera de los dos órdenes de presentación del par UserName/Name, y en roles coteja el catálogo de nombres y el conteo, no el texto de sus descripciones. La evidencia registra solo conteos, booleanos, intent, HTTP y Foundry; no contiene nombres, correos, teléfonos ni hashes del contenido. El runner limitado a cinco IDs termina con `RUN_PARTIAL_OR_FAILED` por diseño de su agregado de 68 casos; no representa un fallo de los cinco casos focales. Evidencia: `evidence/TESTER-Chat68-focused-readonly-20261204.json`; herramienta/guía: `tools/Compare-Chat68FocusedReadOnly.ps1` y `evidence/DEV-Chat68-readonly-comparer-20261204.md`.
+
+**Límite de persistencia:** la comparación y la evidencia Tester no guardan valores personales. Las consultas Angular, sin embargo, transitaron el comportamiento normal del chat; la API conserva los turnos en el historial según su contrato vigente. No se intentó borrar el historial con DML ni se ejecutó una operación de limpieza. Este retest no cambia la prueba de retención propia de CT base.
+
+**Dictamen de esta asignación:** 5 PASS focales / 0 PARTIAL / 0 FAIL / 0 BLOCKED. Supersede sólo los cinco PARTIAL de TEST-006-043 en la candidata fix04; no recalcula los otros casos ni el agregado histórico de 68. La siguiente fila sigue siendo la reconciliación/cotejo del resto de Chat68 por Coordinator → Tester; SPEC006 permanece abierto.
+
+| Siguiente paso | Responsable | Estado / condición |
+|---|---|---|
+| Reconciliar el estado focal de los cinco casos en `CURRENT_TASK.md` y autorizar la continuación del siguiente bloque Chat68 | Coordinator | Pendiente; revisar este dictamen y conservar los demás estados sin cambios |
+| Continuar el cotejo funcional de los demás casos Chat68 | Coordinator → Tester | Pendiente tras actualizar la fila focal; no se ejecutó en esta asignación |
+
+## Retest focal Chat68 fix05 — TEST-006-045
+
+**Fecha/zona:** 2026-12-04 · America/Mexico_City. **Ejecución propia Tester:** Edge headless con perfil temporal aislado; Angular local `http://localhost:4200` con el proxy `/api` a Mantarraya DEV. Git: rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d` (el árbol ya tenía modificaciones ajenas a esta tarea; no se alteraron). Candidata local verificada: fix05 SHA-256 `EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80`; el runbook Enviar reportó Swagger validado para ese SHA y Estado confirmó disponibilidad Swagger.
+
+**Preflight:** Angular `/login` HTTP 200, login QA ELFARO HTTP 200 y logout HTTP 200. API respondió por el proxy. Edge usó perfil temporal aislado; no se usó la sesión personal ni el navegador del PO. La app Angular local estaba detenida al inicio, se inició para esta ejecución; no se modificaron archivos de producto. Sin SQL, DML, Load o Reset desde Tester. El runner propio aisló la credencial en memoria y eliminó el perfil al terminar.
+
+**Ejecución:** se enviaron los 12 casos asignados (23,24,42,43,46,47,55,57,58,61,63,64) contra la API real. Todos tuvieron HTTP 200 y `X-Faro-Agent-Calls=0`. Para 43,46,58,61,63,64 se realizó setup interactivo en el mismo chat: los clicks de selección/inserción no generaron request. Casos 63/64 se repitieron con el setup de homónimos definido por la matriz; el caso 63 quedó bloqueado por incompatibilidad entre el email esperado y las dos identidades del fixture. Se dejó una nota exacta por caso:
+
+| Caso | Dictamen | Evidencia/cotejo saneado |
+|---:|---|---|
+| 23 | PASS | SCREEN_ROLE; 6 referencias ROLE sintéticas, Foundry=0; coincide con seis ámbitos del fixture |
+| 24 | PASS | SCREEN_ROLE con filtro HINEBA; una relación sintética esperada, Foundry=0 |
+| 42 | BLOCKED | APPLICATION_SCREEN, 4 resultados; la respuesta mezcla pantallas HINEBA no atribuibles al fixture y se excluye el cotejo con datos reales |
+| 43 | PASS | Selección e inserción de SCREEN; cero request en click; devuelve la APPLICATION sintética esperada |
+| 46 | PASS | Selección e inserción de ROLE y APPLICATION; cero request en clicks; devuelve la SCREEN del ámbito seleccionado |
+| 47 | PASS | SCREEN_ROLE en TURNNO; rol y pantalla sintéticos esperados, una relación |
+| 55 | FAIL | ROLE_USER produjo «sin registros» en vez de aclarar el homónimo sintético habilitado en HINEBA |
+| 57 | PASS | APPLICATION_USER para app sintética A; dos usuarios sintéticos esperados |
+| 58 | PASS | Seguimiento USER + APPLICATION seleccionados; un ROLE esperado para ese par |
+| 61 | PASS | COMPANY seleccionada; «Todas» mantuvo el ámbito y devolvió las dos aplicaciones esperadas |
+| 63 | BLOCKED | Aclaración mostró USER01/USER02, pero el email de la entrada no corresponde a esas opciones según el fixture; no se eligió un usuario distinto por inferencia |
+| 64 | PASS | Selección USER01 por username completo; cero roles concordante con el fixture; click sin request |
+
+**Dictamen:** 9 PASS / 1 FAIL / 0 PARTIAL / 2 BLOCKED. Los 12 resultados HTTP fueron 200; eso no reemplaza el cotejo funcional. El caso 42 no se promueve porque el resultado involucra catálogo fuera del fixture sintético. El caso 63 necesita que Coordinator resuelva el dato de identidad esperado o actualice la precondición autorizada; no es una atribución de defecto de implementación. Caso 55 conserva FAIL para Development. Los estados históricos de la matriz Chat68 no se borran; sólo este retest focal queda registrado en la candidata fix05.
+
+**Evidencia:** `evidence/TESTER-Chat68-fix05-retest-20261204.json` (consolidado, datos personales no retenidos); corridas originales `evidence/TESTER-Chat68-fix05-focus-20261204.json` y `evidence/TESTER-Chat68-fix05-homonyms-20261204.json`; runner aislado `evidence/TESTER-Chat68-fix05-focus-20261204.mjs` y variante de homónimos `evidence/TESTER-Chat68-fix05-homonyms-20261204.mjs`. La comparación de conteos/identidades visibles del chat se mantuvo en memoria; no se almacenó texto crudo de respuestas ni filas personales.
+
+| Siguiente paso | Responsable | Estado / condición |
+|---|---|---|
+| Corregir la desambiguación de roles por homónimo en HINEBA (caso 55) | Development | FAIL; conservar hasta nueva ejecución y cotejo Tester |
+| Resolver la correspondencia de identidad/precondición del caso 63 | Coordinator | BLOCKED por desajuste matriz ↔ fixture; definir dato sintético exacto antes de repetir |
+| Proporcionar fixture sintético HINEBA aislado o referencia esperada que no mezcle catálogo real para repetir el caso 42 | Coordinator | BLOCKED; no consultar ni persistir datos no sintéticos |
+| Continuar Chat68 sólo con los resultados y casos independientes aprobados | Coordinator | SPEC006 sigue abierto; no declarar cierre |
+
+## Retest focal Chat68 caso 55 fix07 — TEST-006-046
+
+**Fecha/zona:** 2026-12-04 · America/Mexico_City. **Responsable:** Tester. **Alcance:** exclusivamente caso 55; solicitud sintética «¿Qué roles tiene Homonimo en HINEBA?» según la matriz vigente. No se ejecutaron casos 42/63 ni otros gates.
+
+**Preflight propio:** el paquete local fix07 se verificó con SHA-256 `F61A681EB98CF2C9461B3BAE96834FFFDD79D089A3112F5EA48E8D037598BC9C`. Development documenta el `Enviar` a DEV con ese SHA/tag y Swagger validado; el runbook `Estado` volvió a confirmar que Swagger responde por la Mac del túnel. Angular local `/login` respondió HTTP 200. El inicio/cierre de sesión QA ELFARO devolvió HTTP 200; Edge headless usó perfil temporal aislado, eliminado al terminar. No se usó la sesión del navegador del PO. La prueba no ejecutó SQL, DML, Load ni Reset.
+
+**Resultado observado:** la petición de Angular atravesó el proxy hacia Mantarraya DEV y recibió HTTP 200, pero el intento fue `ROLE_USER`, la presentación fue `message`, `clarificationRequired=false`, sin referencias estructuradas (`0`) y el detector de respuesta marcó contenido vacío/genérico. `X-Faro-Agent-Calls=0`. Por tanto la aclaración de homónimos esperada no apareció y no hubo botones/referencias USER para seleccionar. Las comprobaciones de selección e inserción quedaron no satisfechas; no se generó un request adicional desde clics. El HTTP 200 no se considera PASS.
+
+| Caso | Dictamen Tester | Evidencia saneada |
+|---:|---|---|
+| 55 | **FAIL** | API 200; intent `ROLE_USER`; presentación `message`; aclaración `false`; referencias USER `0`; Foundry `0`; login/logout QA 200. |
+
+Evidencia reproducible: `evidence/TESTER-Chat68-case55-fix07-20261204.mjs` (SHA-256 `9665EDDA81986D5E79E56110C701A976162ABE960A96BF411994BD592D605F62`); resultado: `evidence/TESTER-Chat68-case55-fix07-20261204.json` (SHA-256 `2C6E2D5213F7564708A2FD50D38EFE4086A9E8E74E1B6E92DF02393B25D757F8`). El resultado conserva solo estados, conteos, tipos y SHA de candidata; no guarda credenciales, tokens, nombres/correos no sintéticos ni filas personales. Preflight de disponibilidad: salida del runbook `Mantarraya-Dev.ps1 -Accion Estado` (Swagger responde). El SHA activo se toma del registro de despliegue de Development; el runbook de Estado no expone por sí mismo un digest OCI independiente.
+
+**Siguiente paso:** Development debe diagnosticar por qué la consulta explícita de usuario homónimo en HINEBA no entra en la rama de aclaración fix07 y corregirla con regresión focal. Mantener el caso 55 en FAIL hasta nuevo retest independiente. Los casos 42 y 63 permanecen BLOCKED y fuera de esta asignación; SPEC006 no queda listo para cierre.
+## Retest focal Chat68 caso 55 fix08 — TEST-006-047
+
+- **Fecha/zona:** 2026-12-04 · America/Mexico_City. **Responsable:** Tester. **Alcance:** sólo caso 55, retest del homónimo sintético en HINEBA contra fix08. No se ejecutaron suite global, casos 42/63, SQL, DML, Load ni Reset.
+- **Candidato:** paquete `SPEC006-Chat68-case55-fix08-20261204.tar.gz`, SHA esperado y observado `4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041`; tag runbook `mantarraya-dev:rel-4eee0ab7b7828bd90a9e5ae39d045528190f02057e9569d6d20c8b1ef7d04041`. Development reporta `Enviar` validado por Swagger y `Estado` confirma Swagger responde.
+- **Preflight propio:** Angular local `http://localhost:4200/login` HTTP 200; Swagger DEV `http://127.0.0.1:15009/swagger/index.html` HTTP 200; runner usó `proxy.mantarraya-dev.json` (`/api`→`127.0.0.1:15009`). Edge headless con perfil temporal propio; login/logout QA ELFARO HTTP 200 en los tres intentos. No se usó la sesión personal del PO ni Google. El paquete observado por el runner coincide con fix08.
+- **Ejecución:** se envió tres veces la consulta sintética `¿Qué roles tiene Homonimo en HINEBA?` desde Angular, con el mismo runner/candidato y sin mutar datos. Intentos: 22:26:58–22:27:10Z, 22:27:40–22:27:51Z y 22:28:50–22:29:01Z. En cada intento la respuesta del chat fue HTTP 503, `X-Faro-Agent-Calls=0`, intent/presentación ausentes, cero referencias estructuradas USER y sin respuesta renderizada. Swagger permaneció HTTP 200. No hubo botones que permitieran validar selección/inserción; no se emitió un envío adicional por clic. No se obtuvo ID de correlación.
+
+| Caso | Esperado | Observado | Dictamen |
+|---:|---|---|---|
+| 55 | Aclaración de homónimos y dos referencias USER seleccionables; selección/inserción sin envío automático | 3/3 consultas Angular→API HTTP 503; cero referencias y respuesta visible; Foundry=0 | **FAIL** |
+
+- **Bloqueo/diagnóstico pendiente:** el transporte Angular y Swagger responden y la sesión QA autentica; el endpoint de chat contestó 503 tres veces. Esta prueba no identifica la excepción del servidor. Responsable siguiente: Development debe correlacionar los logs de `mantarraya-dev` en las ventanas UTC indicadas y corregir si corresponde; Tester conserva FAIL hasta nuevo retest.
+- **Evidencia propia:** runner `evidence/TESTER-Chat68-case55-fix08-20261204.mjs`; resultados por intento `evidence/TESTER-Chat68-case55-fix08-20261204.json`, `...retry2...json`, `...retry3...json`; resumen saneado `evidence/TESTER-Chat68-case55-fix08-summary-20261204.json`. Sin correo, token, filas SQL ni contenido personal en la evidencia.
+
+**Dictamen Tester:** caso 55 `FAIL` en fix08. No se demuestra el expected; el caso no se promueve aunque Swagger y login pasen. Casos 42/63 y el estado global de SPEC006 no se alteran.
+
+| Siguiente paso | Responsable | Estado / condición |
+|---|---|---|
+| Diagnosticar HTTP 503 del caso 55 en los logs de Mantarraya DEV y corregir la causa concreta | Developer | FAIL; usar ventanas UTC 22:27–22:29 del 2026-12-04; no hay ID de correlación Tester |
+| Repetir sólo el caso 55 en Angular tras corrección/candidato nuevo | Tester | Pendiente; conservar FAIL hasta aclaración con dos referencias USER y selección/inserción sin autoenvío |
+| Reconciliar CURRENT_TASK y gates | Coordinator | Pendiente del siguiente resultado técnico/QA |
+
+## Preflight y casos base independientes fix08 — TEST-006-048
+
+# Tester — preflight y casos base independientes, fix08
+
+**Fecha/zona:** 2026-12-04 · America/Mexico_City. **Git:** `D:/Proyectos/MarVirtualPlatform`, rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; árbol ya contenía cambios previos y no fue modificado por esta ejecución fuera de TEST_REPORT/QA_COVERAGE/evidence. **API candidata:** fix08, SHA-256 del paquete verificado por el runner `4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041`. **SQL/SP:** SP011 en DEV se toma del SHA reportado en handoff `EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916`; Tester no leyó SQL en esta ejecución. **Angular:** `localhost:4200` respondió y el proxy configurado apunta a `127.0.0.1:15009`; no hay build/manifest Angular fijado, por lo que la candidata cliente no queda identificada por SHA. **Ejecución:** Edge headless perfil temporal; login/logout de cuenta QA ELFARO HTTP 200; perfil eliminado; no se usó navegador personal/Google. Sin SQL directo, fixture Verify, DML, Load o Reset.
+
+## Preflight
+
+| Comprobación | Resultado |
+|---|---|
+| `http://localhost:4200/login` | HTTP 200; puerto 4200 accesible |
+| `http://127.0.0.1:15009/swagger/index.html` | HTTP 200; puerto 15009 accesible |
+| SQL tunnel 11433 | TCP accesible; Tester no abrió conexión ni consultó SQL |
+| API paquete fix08 | SHA esperado y observado coinciden en runner |
+| Angular candidata | Sin SHA/manifest observados; servicio activo desde localhost, exact build no verificable |
+| Git/HEAD | `main`, `469a8b19274cc729180b4f3e11f6936b812d645d` |
+
+## Dictámenes
+
+| Caso/CT | Expected | Observado en Angular/fix08 | Dictamen Tester |
+|---|---|---|---|
+| CT smoke de portapapeles — 21 checks | Cajas y encabezados vacíos; seis tipos; selección/reemplazo/homónimos; inserción al cursor sin enviar; historial, limpieza al salir/reload/logout | Harness Angular sintético aislado, no Mantarraya, no Google ni perfil del navegador; `PASS 21 SPEC006 startup checks`; el servidor temporal se detuvo al finalizar. Evidencia JSON conserva los checks. | PASS sólo para el smoke sintético; los CT formales permanecen PARTIAL/BLOCKED según cobertura y no se promueven globalmente. |
+| 42 | Pantallas activas de HINEBA; incluye marcador fixture `SPEC006CHAT68QA_SCREEN`; el conjunto completo debe igualar el catálogo activo autorizado | HTTP 200, `APPLICATION_SCREEN/results`, 4 items, 1 grupo, marker fixture presente, Foundry=0; login/logout200. Runner conservó sólo HMAC y metadatos, no valores comparables; fixture Verify omitido. | PARTIAL; no exactMatch del conjunto completo. |
+| 57 | Usuarios habilitados en `SPEC006CHAT68QA_APP_A`; sólo las membresías sintéticas del fixture | HTTP 200, `APPLICATION_USER/results`, 2 items/2 referencias, todas marcadas como referencias del fixture, Foundry=0; login/logout200. Evidencia no conserva identidad exacta de cada etiqueta (HMAC) y no hizo Verify. | PARTIAL; no exactMatch identificable por usuario. |
+| 40 | Aplicaciones de la compañía sintética seleccionada, `COMPANY_APPLICATION` | El setup `COMPANY_APPLICATION` devolvió 2 items/1 app fixture y permitió seleccionar/inserir compañía sin request. La consulta siguiente respondió HTTP 200 `APPLICATION_USER/message`, 0 items, Foundry=1. | FAIL funcional: intent/dirección incorrectos, no lista aplicaciones y ruta catalogable llamó Foundry. |
+| 41 | Compañías de la aplicación sintética seleccionada, `COMPANY_APPLICATION`, Foundry=0 | Setup de app sintética y selección/inserción sin request; consulta devuelve `COMPANY_APPLICATION/results`, 2 items, 3 referencias y Foundry=1. | FAIL Q022: dirección responde, pero Foundry debía ser 0. Valores exactos no persistidos. |
+| 43 | Aplicación de pantalla sintética seleccionada, `APPLICATION_SCREEN` | HTTP 200, intent correcto/results, 1 item, 2 referencias, marker fixture presente, Foundry=0; selección/inserción sin request. HMAC impide cotejo exacto de etiquetas. | PARTIAL. |
+| 44 | Roles de pantalla sintética seleccionada, `SCREEN_ROLE` | HTTP 200, intent correcto/results, 1 item, 2 referencias, marker fixture presente, Foundry=0; selección/inserción sin request. HMAC impide cotejo exacto. | PARTIAL. |
+| 46 | Pantallas del rol en aplicación seleccionada, `SCREEN_ROLE` | HTTP 200, intent correcto/results, 1 item, 2 refs, marker fixture presente, Foundry=0; selección/inserción sin request. HMAC impide cotejo exacto de los dos filtros/etiquetas. | PARTIAL. |
+| 48 | Usuarios del rol en aplicación seleccionada, `ROLE_USER` conforme a fixture/matriz | HTTP 200, `APPLICATION_USER/results` (intent difiere de expected), 2 items, 3 refs, marker fixture presente, Foundry=0; UI setup seleccionó aplicación y rol sin enviar. | FAIL funcional: intent/dirección no coincide con expected. |
+
+Los casos55 y63 se excluyeron como ordenado. Los demás casos independientes sin expected sintético verificable (incluidos catálogos globales que podrían devolver cuentas/datos reales) no se ejecutaron: **requisito:** baseline de expected sintético exacto y acotado; **responsable:** Coordinator/Development (fixtures autorizados) y Tester al recibirlos; **acción:** proporcionar un fixture ya presente/verificado y expected por valores que se pueda cotejar sin lectura directa de SQL ni exposición personal. No se ejecutó T073 ni reconciliación global/T056.
+
+## Comandos y evidencias
+
+Consulta de casos ejecutada mediante el runner propio existente, con `SPEC006_RERUN_CASES` acotado por caso y evidencia nueva; el runner obtiene la cuenta QA del archivo local autorizado sólo en memoria, nunca imprime ni serializa credenciales/tokens:
+
+```powershell
+$env:SPEC006_RERUN_CASES='42'
+$env:SPEC006_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-case42-fix08-20261204.json'
+node 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-case55-fix08-20261204.mjs'
+$env:SPEC006_RERUN_CASES='57'
+$env:SPEC006_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-case57-fix08-20261204.json'
+node 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-case55-fix08-20261204.mjs'
+Remove-Item Env:\SPEC006_RERUN_CASES,Env:\SPEC006_EVIDENCE_PATH -ErrorAction SilentlyContinue
+```
+
+```powershell
+$env:SPEC006_RERUN_CASES='40,41,43,44,46,48'
+$env:SPEC006_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-base-relations-fix08-20261204.json'
+node 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-case55-fix08-20261204.mjs'
+Remove-Item Env:\SPEC006_RERUN_CASES,Env:\SPEC006_EVIDENCE_PATH -ErrorAction SilentlyContinue
+```
+
+El primer comando se separó por archivo de salida en la ejecución real. La salida terminal `CASE55_FAIL` es una etiqueta fija del runner focal de caso55 y **no indica que se haya vuelto a ejecutar caso55** en estas corridas; cada ID ejecutado quedó en `caseResults`. Runner omite explícitamente SQL/Verify/Load/Reset/DML.
+
+Smoke sintético:
+
+```powershell
+node 'D:\Proyectos\MarVirtualPlatform\MarVirtualWeb\scripts\spec006-clipboard-smoke.mjs'
+```
+
+Resultado `PASS 21 SPEC006 startup checks`; evidencia fuente temporal copiada a `TESTER-Chat68-clipboard-smoke-20261204.json`, SHA-256 `73FB74EEEC6BDDEA5FC8621C9929C29BA86F5263E9F9042EEF8A176AF3BE1191`.
+
+Evidencia por consulta: `TESTER-Chat68-case42-fix08-20261204.json` SHA-256 `BAD0010ACFB5A7ED17349CA307620DDEB971BB761CC09B74C99CBF35DFDC2528`; `TESTER-Chat68-case57-fix08-20261204.json` SHA-256 `980B055DDC1A72CFE82CE9A77E3081940E381F8E564686755EA2D74D8BA2C8FD`; relaciones `TESTER-Chat68-base-relations-fix08-20261204.json` SHA-256 `691C3503BAC9BF47882547E2BF83916B182C11231AED3E2BFCCAC8E81565BF84`. Evidencias conservan HTTP, intents, conteos, Foundry y HMAC/etiquetas sintéticas; no datos personales ni credenciales.
+
+**Resultado de esta asignación:** 3 FAIL funcionales (40, 41 y 48), 5 PARTIAL (42, 43, 44, 46 y 57), smoke aislado 21/21 PASS. No equivale a QA global ni T056. Los casos55/63 permanecen pendientes de sus dependencias y dictámenes existentes.
+
+
+## Retest focal Chat68 caso 55 fix09 — TEST-006-049
+
+# Tester — retest focal caso 55 en fix09
+
+**Ejecución:** 2026-12-04 17:15 America/Mexico_City (2026-12-04 23:15 UTC). **Dictamen focal:** PASS para caso55 en fix09; esto no modifica TEST-006-047 histórico ni acredita T072/T056/T073 o cierre global.
+
+## Candidata y preflight propio
+
+- Angular: `http://localhost:4200`; API por proxy `/api` al Mantarraya DEV del túnel existente.
+- Preflight propio: TCP Angular 4200 disponible, `/login` HTTP 200; API 15009 disponible, Swagger HTTP 200; `Mantarraya-Dev.ps1 -Accion Estado` informó `Swagger responde en la Mac`.
+- Pin de API: paquete `SPEC006-Q023-case55-fix09-20261204.tar.gz`; SHA esperado y recalculado localmente `A7AD21BF332A7F4D86C8DA180DDBB9F4682E8179629947EC698DEAD8C2FACEE5`, coincide con la candidata desplegada que Development registró en `evidence/DEV-SPEC006-case55-T055-fix09-20261204.md`. El runner comprueba igualdad del SHA antes de iniciar el caso. `Estado` verifica disponibilidad Swagger, no expone digest runtime independiente; versión esperada se atribuye al registro de despliegue de Development.
+- SQL: SP011, SHA de definición registrada `EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916` (referencia del estado Coordinator; este retest no conectó directamente a SQL).
+- Angular no tiene SHA/manifest de build fijado; se registra `NO_DISPONIBLE`. La prueba sí recorrió la instancia Angular local y su proxy.
+- Git para el workspace: rama `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; cambios previos del workspace permanecen y no se modificaron.
+
+## Caso y resultado
+
+Se ejecutó solo el caso55 desde Angular DEV con Edge headless, perfil aislado temporal y cuenta QA tomada del almacén local autorizado en memoria. La consulta de homónimos sintéticos de HINEBA devolvió HTTP 200, `intent=clarify`, `presentationKind=clarification`, `clarificationRequired=true`, dos referencias estructuradas tipo USER (USER01 y USER02), `X-Faro-Agent-Calls=0` y respuesta visible en el chat.
+
+Se verificó que ambas referencias tienen IDs opacos distintos y son accesibles por teclado. Se hizo clic en USER01 y después USER02 en pasos separados: cada selección llenó la caja USER y no generó solicitud adicional al chat. Al seleccionar la segunda, la caja quedó con USER02 y dejó de mostrar USER01 (reemplazo de un elemento por caja). El contador quedó en exactamente una solicitud de chat, correspondiente a la consulta inicial. La captura no contiene correos reales ni datos personales; ambos marcadores son sintéticos. Login/logout HTTP 200; perfil temporal limpiado y credenciales/tokens no persistidos. Sin SQL directo, Load/Reset, DML, cambios de fixture, T073, T056 ni otros casos.
+
+**Resultado caso55 fix09: PASS focal.** Los tres intentos HTTP 503 de TEST-006-047/fix08 siguen documentados como FAIL histórico de esa candidata y no se reescriben. La evidencia de Development no se cuenta como ejecución Tester.
+
+## Reproducción y evidencia
+
+Comando (PowerShell, Node 24):
+
+```powershell
+node --check 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-case55-fix09-20261204.mjs'
+$env:SPEC006_RERUN_CASES='55'
+$env:SPEC006_EVIDENCE_PATH=(Join-Path (Get-Location) 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-case55-fix09-20261204.json')
+node 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-case55-fix09-20261204.mjs'
+Remove-Item Env:SPEC006_RERUN_CASES,Env:SPEC006_EVIDENCE_PATH -ErrorAction SilentlyContinue
+```
+
+Salida: `CASE_55_OBSERVED_200_clarify`, `CASE55_PASS`. El resultado estructurado está en `evidence/TESTER-Chat68-case55-fix09-20261204.json` (SHA-256 `79E72BA4776DB22BD718B80A0F621D56C3401F425963D6A8E72F2DCB053A13AF`); runner Tester `evidence/TESTER-Chat68-case55-fix09-20261204.mjs` (SHA-256 `E5731027D8E4CDA66C6A1ED2B15F29243BFB2465D715D03A78CA5DBC0055113B`).
+
+## Revisión Q-011 caso 55 fix09 — TEST-006-050
+
+## Revisión de requisito Q-011 de correo-only — TEST-006-050 (2026-12-04 17:19 America/Mexico_City)
+
+Esta revisión focal complementa y **corrige el dictamen global de TEST-006-049** sin borrar ese historial. Q-011 de `specs/006-portapapeles-visual-chat/clarify.md` exige que la ficha y la inserción de USER muestren sólo el correo. Repetí la interacción en Angular DEV sobre fix09 y comparé en memoria el texto de cada ficha y el sufijo insertado con los correos sintéticos esperados; la evidencia sólo conserva booleanos, sin guardar el texto.
+
+| Opción | Ficha contiene sólo correo | Inserción coincide exactamente con correo | Indicador de username en inserción | Sin solicitud adicional |
+|---|---:|---:|---:|---:|
+| USER01 | false | false (`matchEmailOnly=false`) | true | true |
+| USER02 | false | false (`matchEmailOnly=false`) | true | true |
+
+Las referencias estructuradas también dieron `structuredDisplayEmailOnly=false` y `structuredInsertionEmailOnly=false`. El flujo de aclaración, dos opciones USER distintas, clic independiente, reemplazo de caja y no-envío conserva **PASS** como subresultado. El requisito correo-only falla para ambas opciones; por ello el **dictamen focal global actual del caso55 en fix09 es FAIL**, aunque TEST-006-049 hubiera pasado los criterios anteriores de aclaración/selección/no-envío.
+
+Evidencia de segunda ejecución: `evidence/TESTER-Chat68-case55-fix09-q011-20261204.json` (SHA-256 `42B48670E7C570823EE835AF1F862EB5265DA4A3F84777840529C493C1FD3304`). Runner de revisión: `evidence/TESTER-Chat68-case55-fix09-q011-20261204.mjs` (SHA-256 `CA8A1234AB4FCFD09FF8A54A285CD1B9E808DD537BF7F0157FC3E804A3A33FE1`). Salida observada `CASE_55_OBSERVED_200_clarify`; informe estructurado retiene `clarificationAndSelectionStatus=PASS`, `q011DisplayInsertionStatus=FAIL`, `overallFocalStatus=FAIL`. No se cambió código ni candidata; no se probaron otras filas ni gates T073/T056.
+
+
+## Retest focal Chat68 caso 55 fix10 y Q-011 — TEST-006-051
+
+**Fecha/zona:** 2026-12-05 · America/Mexico_City. **Dictamen focal overall:** PASS para el caso55 sobre fix10. TEST-006-050 conserva el FAIL histórico de fix09 por correo-only; no se reescribe.
+
+### Preflight y candidata
+
+- Desde el entorno Tester: Angular `localhost:4200` y API DEV `127.0.0.1:15009` accesibles; `/login` y Swagger HTTP 200; el `Estado` del runbook informa Swagger disponible.
+- Paquete `D:\Proyectos\API_dev\staging\SPEC006-Chat68-fix10-20261204.tar.gz`: SHA-256 recalculado `CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E`; coincide con el candidato fix10 y el tag/manifest de despliegue registrados en `DEV_REPORT.md` y `evidence/DEV-SPEC006-fix10-8144-T055-20261205.md` (tag `mantarraya-dev:rel-ca427cd47f698cdaff360218edbad2834a26fba910dac3516525a29d9e2c2e1`, manifest `sha256:673d8998dd881a2503b79dbeeb6f7aae25b5d3ea1d232344416dce7b29f0f0e1`). `Estado` sólo acredita disponibilidad; la asociación de runtime con fix10 se atribuye al registro de Development y se confirma funcionalmente por proxy.
+- Angular build SHA/manifest: `NO_DISPONIBLE`. Flujo observado: Angular → `/api` → Mantarraya DEV. SQL/SP no se consultó directamente; SP011 SHA registrada en CURRENT_TASK como `EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916`.
+
+### Evidencia propia
+
+Una consulta sintética de homónimos visible devolvió HTTP 200, `intent=clarify`, dos referencias USER distintas, `Foundry=0`. Conforme a Q-011, ficha y valor de caja comparados en memoria con las dos direcciones sintéticas esperadas: `cardEmailOnly=true` y `matchEmailOnly=true` para USER01 y USER02; las referencias estructuradas de display e inserción también fueron email-only. No se conserva el texto comparado ni PII. Cada clic seleccionó sin solicitud adicional; una sola caja USER quedó con la segunda selección y reemplazó la primera. Total en esa interacción: una solicitud de chat, sólo la consulta inicial.
+
+Para confirmar el seguimiento de cada identidad, abrí una conversación nueva por opción, pedí aclaración, seleccioné la referencia y compuse el seguimiento desde el correo insertado. Antes de Enviar el texto compuesto coincidía exactamente con el correo seleccionado (sólo se conserva el booleano); seleccionar no generó solicitud. Cada seguimiento respondió HTTP 200, `intent=ROLE_USER`, `Foundry=0`, vacío esperado en HINEBA según fixture (USER01/USER02 no tienen roles allí); la interacción tuvo 2 solicitudes de chat: aclaración y envío explícito del seguimiento. Ambas identidades se probaron por separado.
+
+**Subresultados:** aclaración visible PASS; dos botones USER y teclado PASS; ficha/inserción correo-only Q-011 PASS; inserción sin envío PASS; reemplazo PASS; seguimiento exacto por identidad seleccionada PASS. **Overall caso55 fix10: PASS focal.** No T056/T073 ni otros casos en esta ejecución; no SQL, DML, Load/Reset ni cambios de fixture.
+
+### Evidencia y reproducción
+
+- Runner: `evidence/TESTER-Chat68-case55-fix10-q011-20261205.mjs` (SHA-256 `17D380E53EE35F1B36E28212091C54CCF4C487BD6F4AF80F4B47F8897EF736A2`).
+- Resultado saneado: `evidence/TESTER-Chat68-case55-fix10-q011-20261205.json` (SHA-256 `B1972C6B37AE556022EB2A9815CD996B0FA0E4C710799ED4EC86AE0934018E1F`). Sólo guarda booleanos, tipos, estados, conteos/HMAC y SHA de candidata; no conserva correo, tokens o datos personales.
+- Salida: `CASE_55_OBSERVED_200_clarify`, `CASE55_PASS`. `TEST-006-050` (fix09) queda inalterado como historia fallida.
+
+**Adjudicación de aserciones del runner:** la evidencia de envío `TESTER-Chat68-case55-fix10-q011-20261205.json` se conserva. Cualquier checker que exija ver el marcador interno USER01/USER02 en la referencia visible contradice Q-011, que obliga a mostrar sólo correo; identidad se coteja mediante comparación booleana del correo sintético esperado. Cualquier checker que exija una referencia USER después del seguimiento `ROLE_USER` también es incorrecto para este fixture: USER01/USER02 no tienen roles HINEBA, así que cero resultados/vacío es lo esperado. El seguimiento sí acredita identidad porque el borrador coincidente con el correo de la opción seleccionada fue enviado y el API devolvió `ROLE_USER`, vacío esperado y Foundry=0. La adjudicación saneada con estas decisiones es `evidence/TESTER-Chat68-case55-fix10-q011-adjudication-20261205.json`, SHA-256 `C9EC463ADD99A22BFBE48705178D0D4BC383CF55AA19A0C479201A2E38E0F559`.
+
+## Q022 relaciones seleccionadas en Angular DEV, API fix10 — TEST-006-052
+
+**Ejecución:** 2026-12-05, preflight Tester propio y navegación Angular local por proxy DEV. Candidata API atribuida por el registro de despliegue y archivo staging recalculado por Tester: fix10 SHA `CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E`. Angular build SHA/manifest `NO_DISPONIBLE`; SQL/SP no fue consultado directamente. No se usaron SQL, Verify, Load, Reset, DML ni cambios de fixture.
+
+| Caso | Expected sintético | Observado | Foundry | Dictamen |
+|---|---|---|---:|---|
+| 40 | Aplicaciones A y B de compañía sintética; conservar selección explícita; caja no envía | 2 apps esperadas, filtros de compañía conservados, HTTP 200, `COMPANY_APPLICATION`; selección e inserción no generaron solicitud | 0 | PASS |
+| 41 | Compañía sintética y compañía activa ya existente vinculadas a App A; conservar dirección App→compañías | 2 compañías esperadas, HTTP 200, `COMPANY_APPLICATION`; selección e inserción no generaron solicitud | 0 | PASS |
+| 48 | Un usuario sintético activo tiene rol Admin en App A; ambos filtros se conservan | `ROLE_USER` HTTP 200 y filtros rol+App A correctos, pero 0 usuarios frente a expected 1 | 0 | **FAIL** |
+
+El caso48 es fallo funcional, no de transporte: el fixture esperado contiene un vínculo sintético usuario→rol en App A, y el catálogo devolvió vacío. Mantenerlo FAIL para Development. No se reemplaza por PASS a causa de HTTP 200. Evidencia original de interacción: `evidence/TESTER-Chat68-relations-fix10-20261205.json`, SHA-256 `6767E6B605EC23FA8AEBED774DFCF1DAF47F7C0B4B2DBEBC1FCBADD95819D039`; adjudicación saneada con expected/observed y booleanos: `evidence/TESTER-Chat68-relations-fix10-adjudication-20261205.json`, SHA-256 `2093689FC45EE75024BD52866F9EE47CB9BA466B49429125630CA420FA738CE0`. Runner reproducible: `evidence/TESTER-Chat68-relations-fix10-20261205.mjs`, SHA-256 `63677E00B49EFF3855E9A01BD7471D88CAEA4E8EFE7C2694579A141F03AB7A1F`. La evidencia conserva sólo marcadores sintéticos, conteos, booleanos y HMAC; sin valores personales.
+
+**Estado:** QA focal Q022 de estos tres casos incompleto por caso48. No equivale a retest Chat68 global, T056, T073 ni cierre de SPEC006.
+
+## Chat68 independientes y seguimientos en fix10 — TEST-006-053
+
+**Fecha/zona:** 2026-12-04 18:24–18:29 · America/Mexico_City (2026-12-05 00:24–00:29 UTC). API DEV: fix10 SHA `CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E`, cotejado con el paquete staging y registro de despliegue. Angular build SHA: `NO_DISPONIBLE`. Ejecución propia con Edge aislado→Angular `/api`→Mantarraya DEV. No se hizo SQL, Verify, Load, Reset, DML ni cambio de fixture.
+
+| Caso | Expected | Observado | Foundry | Dictamen |
+|---|---|---|---:|---|
+| 42 | Pantallas activas HINEBA; incluye marcador sintético mínimo aprobado | 4 pantallas visibles; marcador esperado presente | 0 | PARTIAL: expected no fija el conjunto completo para comprobar `exactMatch` de todo el catálogo |
+| 43 | Aplicación propietaria de pantalla sintética App A | 1 App A; la selección/inserción conserva la ficha sin request | 0 | PASS exactMatch |
+| 44 | Rol Admin concedido en pantalla sintética App A | 1 rol de App A esperado; filtro screen preservado; selección sin request | 0 | PASS exactMatch |
+| 46 | Pantalla del rol Admin limitado a App A | 1 pantalla esperada; rol y aplicación explícita en borrador | 0 | PASS exactMatch |
+| 57 | Usuarios habilitados en App A: USER01 y USER04 sintéticos | 2 referencias con los dos marcadores de identidad esperados | 0 | PASS exactMatch |
+| 63 | Seleccionar USER01 desde aclaración de roles en HINEBA; insertar correo y continuar | Dos opciones; USER01 seleccionado; correo-only/no-send; `ROLE_USER` HINEBA vacío, como espera el fixture | 0 | PASS exactMatch |
+| 64 | Seleccionar USER02 desde la misma aclaración y continuar | Dos opciones; USER02 distinto; correo-only/no-send; `ROLE_USER` HINEBA vacío, como espera el fixture | 0 | PASS exactMatch |
+
+Para 63/64 se conserva separado el intento de Tester con la variante «el usuario <correo>»: el agente aclaró (`Foundry=1`). Esa formulación no fue la forma aprobada y no se cuenta en el dictamen. El intento inicial de caso64 sin contexto explícito de aplicación dio HTTP 502 y también queda excluido. El retest válido usó `¿Qué roles tiene <correo> en HINEBA?`; en ambos casos el valor insertado se cotejó en memoria con el correo esperado, el click no envió, el borrador mantuvo la identidad y HINEBA, y la petición posterior devolvió `ROLE_USER`, cero filas y Foundry=0.
+
+Q023 establece `SCREEN_ROLE` para ambos sentidos (casos44 y46); el checker inicial era demasiado rígido respecto al nombre de la intención/etiqueta. 57 se cotejó por los dos marcadores de usuarios sintéticos esperados; no se probó selección desde ese resultado.
+
+Evidencia: `evidence/TESTER-Chat68-followup-independent-fix10-20261205.json` (original; 815AB380456E7B7D1FF51751C99FEB066721501A5A10A57CCBFFBE0C77150BD0), `evidence/TESTER-Chat68-followup-independent-fix10-retest3-63-64-20261205.json` (FCD2B99BB81372FA0A6B98DFFB6BCF7001DA3FA6E1D025D5CE589CC6EA0ECF12), `evidence/TESTER-Chat68-followup-independent-fix10-retest-44-46-57-20261205.json` (DE388E913A1EA961DDE6ECB8938DA4352E88982D85B9067FB2EC895B9E8A578B), `evidence/TESTER-Chat68-followup-independent-fix10-retest-46b-20261205.json` (55B4CA0B72624C9AB2B3ADAEF5B6EEA391238D002F8AE72760B9E00E5A98DBE0), `evidence/TESTER-Chat68-independent-cases-fix10-adjudication-20261205.json` (240E298A20FA1EF5B9CBC637FCCA0849FAE4723CF11E8241EC30D1FA72B19395). Runner `evidence/TESTER-Chat68-followup-independent-fix10-20261205.mjs`, SHA-256 `63F82F68194F5C1CAC4BF50CB239786652CEB3593B5EFBAF5A64B276F66286BB`. Evidencia guarda marcadores sintéticos, conteos, booleanos y HMAC; no PII, tokens ni credenciales.
+
+**Dictamen del bloque:** 6 PASS focal y caso42 PARTIAL por falta de expected-set completo. No representa suite completa de 68, T056, T073 ni cierre.
+
+## Q020 T056 integración independiente en Angular/API DEV fix10 — TEST-006-054
+
+**Candidata API:** fix10, SHA-256 `CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E`, atribuida por el handoff de despliegue y el paquete previamente recalculado por Tester. Angular `localhost:4200`; build SHA/manifest `NO_DISPONIBLE`. SQL/SP SHA-256 `EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916` según el handoff vigente, sin consulta directa independiente. La ejecución usó Edge aislado, login QA y fixture sintético: Verify inicial y final, Reset/Verify entre escenarios; Swagger/chat, login y logout HTTP 200. No almacené respuestas crudas, PII, credenciales ni tokens. `X-Faro-Agent-Calls` contó las llamadas; la versión exacta del agente y el conteo de SP no se observaron desde el navegador.
+
+| Escenario | Expected / evidencia funcional | Foundry | Dictamen |
+|---|---|---:|---|
+| Directo catalogado | `COMPANY_APPLICATION`, marcador sintético de aplicaciones visible | 0 | PASS |
+| Reformulación real con resultado SQL | Se esperaba retry aceptado y resultado catalogado; el agente respondió aclaración | 1 | FAIL |
+| Aclaración real del agente | Aclaración visible en Angular | 1 | PASS |
+| Fuera de alcance | Mensaje visible en Angular | 1 | PASS |
+| Regresión determinista de roles | `ROLE_USER`, marcadores sintéticos esperados | 0 | PASS |
+| Consulta determinista válida sin filas | `ROLE_USER`, mensaje de vacío esperado | 0 | PASS |
+| Retry aún fuera del catálogo / mensaje preservado | No se obtuvo salida natural v4 que demostrara esta rama | — | BLOCKED |
+| Error de transporte / JSON inválido y aviso controlado | No se provocó con el agente v4 inmutable; no se usaron mocks como integración | — | BLOCKED |
+| Operador no autorizado frente a propuesta catalogable | No había cuenta QA existente autenticada en ELFARO y denegada para esta operación; no se crearon cuentas ni cambiaron permisos | — | BLOCKED |
+
+La consulta sintética de reformulación realizó una llamada; la respuesta `clarify` no satisfizo el expected de reintentar en catálogo y presentar datos del SP. No se reclasifica por HTTP 200. El smoke de Development T055 es evidencia separada y no sustituye esta prueba independiente de la consulta en Angular.
+
+**Resultado T056:** `PARTIAL`; conserva un FAIL funcional y tres ramas no ejercitadas. No se acredita T056 PASS, `QA_PASSED` ni `READY_TO_CLOSE`. No se ejecutó T073 ni se mezclan resultados de fix11/fix12.
+
+Evidencia saneada: `evidence/TESTER-Q020-T056-fix10-20261205.json`, SHA-256 `ABCC2D548049B56B146DC5827CDA891DE3AC412E0BC5A6184178DEADDC88522D`; adjudicación: `evidence/TESTER-Q020-T056-fix10-adjudication-20261205.json`. Un intento focal posterior quedó bloqueado antes de llamar a la API porque su preflight exigía otro SHA; no es un resultado funcional: `evidence/TESTER-Q020-T056-fix10-retry2-20261205.json`. Runner: `evidence/TESTER-Q020-T056-fix10-20261205.mjs`.
+
+### Higiene de perfil Edge aislado T056 — TEST-006-054
+
+El runner creó un perfil único bajo `%TEMP%` con el prefijo `spec006-q020-tester-`; el destino revisado fue una sola carpeta de esa ejecución, separado del perfil personal. La ruta absoluta resolvió al mismo directorio previamente observado y se confirmó que ya no tenía procesos Edge asociados. La eliminación con `Remove-Item -LiteralPath <directorio exacto> -Recurse -Force` fue rechazada por la política de ejecución antes de iniciar PowerShell; no se borró ninguna ruta. No se probó otra ruta. Estado de limpieza: **BLOCKED**. Mitigación confirmada: procesos de Edge del perfil aislado cerrados; queda pendiente retirar la carpeta temporal por un canal que permita la operación. No se leyeron ni reportaron cookies, tokens o secretos.
+
+Actualización de higiene coordinada: un segundo intento local de eliminar el perfil también fue rechazado por política antes de ejecutar PowerShell; la remoción sigue sin realizarse y no se probó otra ruta. La carpeta exacta sigue presente, es única y no tiene procesos Edge asociados. Requisito de cierre: intervención local del PO para borrar manualmente únicamente `C:\Users\vlady\AppData\Local\Temp\spec006-q020-tester-pGG2Hk`, o habilitar un canal local autorizado que permita `Remove-Item -LiteralPath` para ese destino exacto. No se inspeccionó el contenido.
+
+## Retest focal Chat68/Q-011 y casos base — fix12, TEST-006-055 (2026-12-04 America/Mexico_City)
+
+### Candidata y preflight Tester
+
+- API Mantarraya DEV atribuida a fix12: paquete `D:\Proyectos\API_dev\staging\SPEC006-case48-fix12-20261205.tar.gz`; SHA-256 recalculado por Tester `A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF`, coincidente con la candidata asignada. Tag reportado por Development: `mantarraya-dev:rel-a6008831bc186c3974e3ac57a00649128fa5f70364b85fa895f4106c59d2e0cf`; manifest reportado: `sha256:65bff66b551a726e516f18bbe8916319251567becaac308786ace41fe22c6523`.
+- Ruta probada desde Angular local `localhost:4200` por proxy `/api` hacia Mantarraya DEV. Login/logout QA HTTP 200. Angular build SHA/manifest: `NO_DISPONIBLE`. SP SQL señalado por el handoff: SP011 SHA `EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916`; Tester no se conectó a SQL.
+- Ejecución con Edge headless y perfil temporal aislado. No se usó sesión personal ni se modificaron datos; no SQL, Verify, Load, Reset o DML. Los artefactos conservan marcadores sintéticos, booleanos, conteos, HMAC y SHA; no conservan correos, identificadores internos, tokens ni secretos.
+
+### Dictamen por caso en la candidata fix12
+
+| Caso | Expected/resultado observado | HTTP / Foundry | Dictamen |
+|---|---|---:|---|
+| 40 | Dos aplicaciones esperadas de compañía sintética; dirección y filtro conservados; seleccionar e insertar no envía | 200 / 0 | PASS |
+| 41 | Dos compañías esperadas para aplicación sintética; dirección aplicación→compañías conservada; selección no envía | 200 / 0 | PASS |
+| 42 | Consulta exacta de pantallas para HINEBA; `APPLICATION_SCREEN`, un grupo, 4 items; marcador sintético esperado presente | 200 / 0 | PARTIAL; expected-set completo no fijado |
+| 43 | Pantalla→aplicación; App A esperada | 200 / 0 | PASS exactMatch |
+| 44 | Pantalla→rol; Admin de App A esperado | 200 / 0 | PASS exactMatch |
+| 46 | Rol Admin + App A explícitos→pantalla; ambos filtros conservados | 200 / 0 | PASS exactMatch |
+| 48 | Relación base rol + App A devuelve el usuario sintético esperado; Q-011 USER04 de tipo USER, ID estructurado, ficha e inserción sólo correo; clic no envía. Al enviar seguimiento compuesto sólo con usuario/email y App A, la caja ROLE seguía seleccionada pero su texto no estaba en el input; el API respondió `APPLICATION_ROLE`, no `ROLE_USER` | Base 200 / 0; seguimiento 200 / 0 | **FAIL** del subcriterio seguimiento/dirección; selección Q-011 y relación base PASS |
+| 55 | Homónimos: dos referencias USER seleccionables; ID distinto por opción; ficha e inserción correo-only; cada clic no envía; reemplazo y dos seguimientos por identidad exacta dan ROLE_USER vacío esperado en HINEBA | 200 / 0 | PASS focal Q-011 |
+| 57 | Usuarios asociados a App A; dos referencias USER de los marcadores esperados | 200 / 0 | PASS exactMatch |
+| 63 | Selección explícita USER01 desde aclaración de homónimos; inserción email-only/no-send; seguimiento HINEBA sin roles, vacío esperado | 200 / 0 | PASS exactMatch |
+| 64 | Selección explícita USER02 distinta de USER01; inserción email-only/no-send; seguimiento HINEBA sin roles, vacío esperado | 200 / 0 | PASS exactMatch |
+
+Caso48 se ejecutó con borrador inspeccionado en memoria: contiene correo seleccionado y App A, sin texto del rol; cajas presentes USER/APPLICATION/ROLE. Se confirma el resultado del envío explícito: intent `APPLICATION_ROLE`, Foundry=0. No se atribuye causalidad a la caja ROLE; el hecho registrado es que la intención/dirección devuelta no coincide con el seguimiento esperado pese a que la caja no fue insertada al input. Se reporta FAIL funcional, no HTTP. El primer intento de rerun 48 no observó request; se conserva aparte, sustituido por el rerun que sí obtuvo respuesta del chat y dictamen anterior.
+
+Caso42 queda PARTIAL, no PASS: la comprobación mínima de marcador se cumplió, pero no se cotejó el set completo del listado. No se consultó SQL para obtener baseline. No ejecutar caso42 contra la variante de consulta con códigos ni afirmar equivalencia total.
+
+### Evidencia y comandos de reproducción
+
+| Alcance | Evidencia (SHA-256) | Runner / candidato |
+|---|---|---|
+| 55 + Q-011 | `evidence/TESTER-Chat68-case55-fix12-q011-20261205.json` — `68F8B25D0A68ECFDE958BD535BB284B681B7BE59A65401B18F5D8655124AF02E` | `evidence/TESTER-Chat68-case55-fix12-q011-20261205.mjs` — `FE38B958BBB3D2F44D2BE300BA3FCED2D989AB0D865389552A5ABBF18F2AB424` |
+| 40/41/48 base | `evidence/TESTER-Chat68-relations-fix12-20261205.json` — `FDC0A5FCB064BD759DF90C97972719694A4DBBBFF6871B8ADF2C61942DEBBB57` | runner used for this evidence: `evidence/TESTER-Chat68-relations-fix12-20261205.mjs`, SHA `0B799BFB9ECDE62755FC7AB4159B7CD892B72B93F993545CB797B31506E4B5E0` |
+| 48 Q-011 seguimiento verificado | `evidence/TESTER-Chat68-case48-fix12-q011-followup-20261205.json` — `B74AFCE6152A8210517856617336295CB15C0007BC2DD56966C4053FA239ACEE` | mismo runner de relaciones; candidata fix12 exacta |
+| 42/43/44/46/57/63/64 (dictamen independiente inicial) | `evidence/TESTER-Chat68-independent-fix12-20261205.json` — `65AF1F057A25134CE56E81F06956E3D90084BDA6892B4A7E5385D63268D8C927` | `evidence/TESTER-Chat68-followup-independent-fix12-20261205.mjs` — `7D3BCA67BCF318D55B913CB7C2CE97ADF1342D2FAE4822AB312DEA311C3E4D94` |
+| 42 marcador mínimo | `evidence/TESTER-Chat68-case42-fix12-minimal-20261205.json` — `1ADD928E1F99A65F10E33F3669D1E3E895EF45DBC2151F76CA6EF9C82385E4CB` | mismo runner independiente; exactMatch general no acreditado |
+| 57 adjudicado | `evidence/TESTER-Chat68-case57-fix12-adjudicated-20261205.json` — `EB9AE52CAB0F825AF64893DC844CFCB83FD3B107A9E804CB9236D617F4E52B5D` | mismo runner; exactMatch true contra USER01 + VLADY |
+
+Para reproducir las ejecuciones focales en PowerShell, con Node 24 y el mismo acceso QA ya configurado localmente:
+
+```powershell
+$env:SPEC006_RERUN_CASES='48'
+$env:SPEC006_EVIDENCE_PATH=(Join-Path (Get-Location) 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-case48-fix12-q011-followup-20261205.json')
+node 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-relations-fix12-20261205.mjs'
+Remove-Item Env:SPEC006_RERUN_CASES,Env:SPEC006_EVIDENCE_PATH -ErrorAction SilentlyContinue
+
+$env:SPEC006_RERUN_CASES='57'
+$env:SPEC006_EVIDENCE_PATH=(Join-Path (Get-Location) 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-case57-fix12-adjudicated-20261205.json')
+node 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-followup-independent-fix12-20261205.mjs'
+Remove-Item Env:SPEC006_RERUN_CASES,Env:SPEC006_EVIDENCE_PATH -ErrorAction SilentlyContinue
+
+$env:SPEC006_RERUN_CASES='42'
+$env:SPEC006_EVIDENCE_PATH=(Join-Path (Get-Location) 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-case42-fix12-minimal-20261205.json')
+node 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Chat68-followup-independent-fix12-20261205.mjs'
+Remove-Item Env:SPEC006_RERUN_CASES,Env:SPEC006_EVIDENCE_PATH -ErrorAction SilentlyContinue
+```
+
+El runner de relaciones se ajustó después del JSON base para registrar la separación input/cajas y enviar el borrador explícito por el formulario; ese runner focal quedó con SHA-256 `27780C6F3FE0EA6DABFD0A05DCA8D77617489FC175F862B09D51808D2C260D93` y produjo el rerun caso48 citado. Los hashes de runner anteriores se asocian a sus propias ejecuciones. El caso57 se adjudica con su rerun aislado; no se sobrescribe el JSON inicial cuyo matcher anterior estaba desactualizado.
+
+**Límite:** esta ejecución focal no es reconciliación Chat68 de 68 casos ni T056/T073 ni cierre de SPEC006. Caso48 FAIL y caso42 PARTIAL siguen pendientes; los resultados no habilitan `QA_PASSED` ni `READY_TO_CLOSE`.
+
+## Cobertura independiente adicional Chat68 en fix12 — adjudicación del inventario, 2026-12-04 America/Mexico_City
+
+### Candidata y preflight
+
+- API DEV: paquete SHA-256 `A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF` (fix12). SQL: SP011 SHA reportado `EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916`. Angular build SHA: `NO_DISPONIBLE`; la ruta probada fue Angular local `localhost:4200` y `/api` hacia Mantarraya DEV. Login/logout QA HTTP 200; ejecución con Edge aislado. No se consultó SQL ni se ejecutó Verify/Load/Reset/DML ni se cambió fixture.
+- Se preservaron las capturas originales. La primera salida del runner contenía aserciones obsoletas: interpretaba un grupo con cinco roles como agrupación errónea, y omitía IDs opacos en las opciones homónimas. Las repeticiones/adjudicación actual corrigen esos cotejos sin sobrescribir los JSON históricos.
+- Evidencia principal de dictamen: `evidence/TESTER-Chat68-independent-pending-fix12-adjudication-20261205.json`, SHA-256 `323C250D1507ADB45FBA43E9E988D312CDB02E4A016F0B4876031E5E294ABC12`. Total inventario focal: 27 casos/resultados, 16 PASS, 10 FAIL, 1 BLOCKED. No acredita T056/T073, QA global ni cierre.
+
+### Casos base cotejados
+
+| Caso | Dictamen fix12 | Evidencia funcional |
+|---|---|---|
+| 01, 02 | PASS | Dos opciones USER sintéticas distintas, correo-only, IDs opacos distintos y Foundry=0. |
+| 03 | FAIL | USER sintético de Carlos visible/seleccionable y click no envía, pero la inserción agrega nombre y username, no solo correo (Q-011). |
+| 08 | PASS | Falta usuario; pide aclaración, cero filas y Foundry=0. |
+| 09 | PASS | Homónimo al pedir aplicaciones; dos referencias USER correo-only, IDs distintos y Foundry=0. |
+| 10 | FAIL | Variante equivalente no presenta opciones; Foundry=1. |
+| 11 | PASS | Cinco roles esperados en App A, App B, ELFARO, REVANNCHA y TURNNO; excluye HINEBA; Foundry=0. Un grupo de presentación contiene cinco items. |
+| 12, 13 | PASS | Un rol de ELFARO para cada formulación; filtro explícito preservado; Foundry=0. |
+| 14 | PASS | Un rol de REVANNCHA, sin mezclar otras aplicaciones; Foundry=0. |
+| 15 | FAIL | Correo y TURNNO explícitos, pero responde aclaración vacía y Foundry=1 en vez de `ROLE_USER`. |
+| 25, 26 | PASS | Teléfono y correo sintéticos devueltos por separado; no mezclan el otro dato; Foundry=0. |
+| 34 | FAIL | Rol ELFARO explícito; respuesta de aclaración vacía en vez del usuario sintético esperado; Foundry=0. |
+| 35 | FAIL | Rol y HINEBA explícitos; responde aclaración y no la respuesta determinista vacía esperada; Foundry=0. |
+| 36–38 | PASS | Las tres variantes devuelven cinco roles por aplicación y excluyen HINEBA; Foundry=0. |
+| 47 | PASS | Una pantalla sintética esperada del rol TURNNO; Foundry=0. |
+| 53 | PASS | Aclaración de homónimo con dos opciones USER seleccionables, IDs distintos y correo-only; Foundry=0. |
+| 54 | FAIL | Variante equivalente no presenta opciones y llama Foundry una vez. |
+| 56 | FAIL | Usuario y REVANNCHA explícitos; no devuelve la pantalla esperada, presenta aclaración vacía y llama Foundry. |
+
+Caso03 repitió el click sobre la referencia estructurada; el textbox recibió un valor no email-only. Evidencia saneada por booleans/HMAC y sin persistir el correo: `evidence/TESTER-Chat68-role-search-fix12-20261205.json`, SHA-256 `CB0243D9BAF22F4557F3E50ADC077017A194FADD9D810D08E360DE8D6C2E2AF4`.
+
+### Casos 42 y 49–52
+
+| Caso | Dictamen | Expected y resultado |
+|---|---|---|
+| 42 | PASS exactMatch | Pregunta canónica `¿Qué pantallas tiene HINEBA?`: `APPLICATION_SCREEN`, 4/4 labels exactos, marcador presente, Foundry=0. Código esperado↔label se obtuvo del baseline read-only T067 de Development. SHA de evidencia Tester `61BDEF006B0EB3B0E4B7AF0CD672EC61659DE3B6EDC22D708FB45ADD7773735C`; SHA esperado y mapeo `EF0424FD0B943CE0EC8024E678B86E3CE79BB4D2AA73DDDFF6F37EFEA7AAFF56`. El resultado API fix16 de Development no se usó. |
+| 49 | FAIL | Aplicación App A seleccionada e insertada en el borrador sin enviar; pregunta de usuarios devolvió `APPLICATION_USER` pero 0 items frente a los 2 usuarios sintéticos esperados, Foundry=0. Evidencia SHA `47D2C41C63B22BDB2B9EF41725C5E9221CA9C8B75E2C3FA12D5283B2374231D3`. |
+| 50 | FAIL | Usuario USER01 seleccionado e insertado email-only, click sin envío; al enviar membresías de aplicaciones devolvió aclaración sin filas y Foundry=1. |
+| 51 | FAIL | Usuario USER01 seleccionado e insertado email-only, click sin envío; listado de dispositivos devolvió HTTP 503, sin datos y Foundry=0. Ventana de ejecución UTC 2026-12-05 01:46:04–01:46:26; no se capturó ID de correlación. Se requiere Developer para identificar causa del 503 con logs DEV saneados en esa ventana y corregir con regresión focal antes de retest. |
+| 52 | BLOCKED | Q023-05/FR-060/SC-039 definen DEVICE→USER sin identificador de registro aprobado como explicación local: «Faro no tiene un identificador aprobado para localizar al usuario a partir del registro de un dispositivo. Puedo mostrarte los registros de un usuario específico.» Expected: SP=0, Foundry=0; no se debe implementar ni consultar una relación inversa. La ejecución interactiva sigue bloqueada únicamente porque el setup de caso51 aún no ofrece una referencia DEVICE sintética segura seleccionable en Angular. No se obtuvo ficha ni se envió el seguimiento; no se afirma que el expected haya pasado o fallado. Próximo paso: Development resuelve caso51 para producir la referencia DEVICE sintética prevista; después Tester ejecuta caso52 seleccionando/insertando la ficha y coteja la explicación local, SP=0 y Foundry=0. Adjudicación documental sin nueva ejecución: `evidence/TESTER-Chat68-case52-expected-adjudication-20261205.json`. |
+
+Evidencia por ventana de casos 50–52: `evidence/TESTER-Chat68-device-followups-fix12-retest2-20261205.json`, SHA-256 `BB8FA7A0157404DC132E10D2B84D0B208D9BFE6C8C61A7D7333C8EB7A74957FC`. La adjudicación documental del expected y bloqueo de setup de caso52 está en `evidence/TESTER-Chat68-case52-expected-adjudication-20261205.json`; no representa una nueva ejecución. Evidencia del listado App A/caso49: archivo indicado arriba. Candidato API fix12 en todos los casos; sin mezclar resultados de otras SHAs.
+
+### Inventario restante: requisito, responsable y siguiente acción
+
+| Casos no ejecutados | Dependencia/requisito exacto | Responsable y siguiente acción |
+|---|---|---|
+| 04 | Depende de corregir la inserción no email-only hallada en 03; el seguimiento aún no acredita el texto esperado. | Developer corrige Q-011 en 03 con regresión; Tester retesta 03 y luego ejecuta 04. |
+| 05–07 | Los catálogos de pantallas de REVANNCHA/Revancha y ELFARO mezclan pantallas existentes con fixtures; no hay expected-set sintético aprobado por aplicación para cotejo sin leer catálogo no sintético. | Coordinator/Development fijan fuente y expected labels/codes seguros o un snapshot sintético; luego Tester ejecuta exactos. |
+| 16–17 | El fixture no contiene un rol sintético `User` con la descripción esperada; no se puede inferir homónimo ni description de otro rol. | Development propone fixture/expected sintético conforme a SDD; Coordinator confirma expectativa; Tester consulta después de Verify autorizado. |
+| 18–21, 27–33, 39, 65 | Listados globales de usuarios/aplicaciones/roles/compañías podrían devolver registros de catálogo compartido ajenos al fixture. La restricción de esta ejecución fue sólo datos sintéticos; 65 además involucra usuarios de HINEBA. | PO/Coordinator y Development deben proporcionar una fuente aislada sintética o un modo de consulta que devuelva sólo el fixture y expected-set verificable. Tester no inspecciona ni registra personas/datos reales. |
+| 22 | La frase no determina si pide roles definidos de TURNNO o roles asignados; expected de matriz requiere decisión de intención. | Coordinator resuelve expected/intent; después Developer prepara regresión si cambia y Tester ejecuta. |
+| 23–24, 45 | No existe baseline sintético exacto del vínculo rol↔pantalla para las pantallas nombradas ni conjunto esperado en esta candidata. | Development entrega expected-set de relación read-only (códigos/counts) y Coordinator confirma filtro/dirección; Tester retesta. |
+| 04/49–51, 58–62 | Las variantes con pronombres/seguimientos requieren conversación setup aprobada e interacción real. 58 depende del seguimiento usuario/rol del caso48; 60 depende de USER_DEVICE del caso51. No se equipararon consultas ordinarias a fichas insertadas. | Developer resuelve los fallos 03/48/50/51; Coordinator especifica la secuencia esperada de 59/61/62; Tester corre los seguimientos restantes después de sus dependencias. |
+| 52 | Expected de Q023-05/FR-060/SC-039: explicación local para DEVICE→USER sin ID de registro aprobado; SP=0 y Foundry=0. Bloqueado sólo porque caso51 no entrega una referencia DEVICE sintética segura seleccionable para el setup Angular. | Development corrige/valida caso51 para producir la referencia sintética prevista; luego Tester ejecuta la interacción de caso52 y coteja explicación/SP=0/Foundry=0. No implementar la ruta inversa ni crear fixture/dispositivo. |
+| 66–68 | Flujo histórico retirado, sin datos sintéticos/expected vigente para reintroducirlo; no se ejecutó una ruta equivalente en esta asignación. | Coordinator confirma el expected de no-regresión desde Explorer vigente; Tester sólo ejecuta si la matriz vigente mantiene ese gate, sin reinstalar flujo retirado. |
+
+No se avanzaron T056, T073, suite global, SQL, fixture ni cierre. La tabla anterior mantiene los casos omitidos como dependencia/pendiente, no PASS. `QA_PASSED=NO`; `READY_TO_CLOSE=NO`.
+
+### Evidencias
+
+- Inventario/adjudicación: `evidence/TESTER-Chat68-independent-pending-fix12-adjudication-20261205.json` (SHA-256 `323C250D1507ADB45FBA43E9E988D312CDB02E4A016F0B4876031E5E294ABC12`).
+- Capturas iniciales preservadas: `evidence/TESTER-Chat68-independent-pending-fix12-20261205.json` (SHA `943D35CDA6CE8B9DEB046EB3C0B9DE214F52FAC75351C2E44633D85C16C0507E`); retests IDs/roles en `TESTER-Chat68-identity-followup-fix12-20261205.json` y `TESTER-Chat68-role-search-fix12-20261205.json`.
+- Runner propio de Tester (sin cambios a aplicación): `evidence/TESTER-Chat68-independent-pending-fix12-20261205.mjs`, SHA-256 final `7C3CBC3BB36EC7DE3257C075BFE448B02CCB1A2ECB12A0BB089029BA2A1E9DC0`.
+
+
+
+
+
+## Preparación Tester — Q023/T072–T073 y Chat68 casos 51–52 — 2026-12-05
+
+**Dictamen actual: PREPARADO / QA NO INICIADA.** Development reportó que pin5 fue desplegado temporalmente, falló el smoke y está revirtiendo DEV a fix13/pin4. Hasta recibir confirmación del rollback y leer el SHA/imageId activos, la candidata observada es `NO_VERIFICABLE`; no ejecuté consultas ni atribuí resultados históricos a pin4. La ventana pin5 queda excluida del cotejo fix13.
+
+Revisé el runner Angular de T073 `evidence/TESTER-Q023-T073-Angular-20261204.mjs`: fija la SHA antigua fix03 `8923178E71A80A12E33FE1B5634CD225DDB4D7AC2B275B37D6D293F4A7CEC64D` y realiza `Verify` read-only antes/después (sin Load/Reset/DML). No puede producir evidencia de la candidata actual sin un guard actualizado tras confirmar identidad; por ahora no se ejecutó. El oráculo de 30 sentidos, dos formulaciones, filtros, homónimos, follow-ups, global/contexto y límites está en `specs/006-portapapeles-visual-chat/q023-relation-matrix.md` y los criterios T073 en `specs/006-portapapeles-visual-chat/tasks.md`.
+
+Caso51 queda `NOT_RUN` hasta confirmar pin4: se cotejará únicamente `USER_DEVICE` desde Angular con identidad sintética; no se expondrán `DeviceRegistrations.Id`, `InstallationId` ni `PushToken`. Caso52 continúa `BLOCKED` hasta que el 51 produzca una referencia DEVICE sintética seleccionable; su expected de Q023-24 es explicación local, sin búsqueda inversa, SP=0 y Foundry=0. No se ejecutó SQL, fixture, Load, Reset, DML ni consulta de chat.
+
+Evidencia de preparación: `evidence/TESTER-Q023-T072-T073-preparation-rollback-20261205.json`. Este registro no declara T072/T073 ni Chat68 PASS, no acredita versión runtime ni sustituye la verificación independiente posterior.
+
+**Ajuste de gate (instrucción Coordinator, 2026-12-05):** aun después de confirmar rollback pin4, el caso51 no se ejecuta hasta que Development aporte la causa de los logs de la falla y una candidata corregida identificable. El caso52 sigue dependiendo además de que 51 genere una referencia DEVICE sintética seleccionable. T072/T073 independientes pueden retomarse después del acuse de rollback pin4 y preflight Tester propio.
+
+## Retest independiente Q023/T073 no dispositivo y Chat68 focal — TEST-006-059 — fix13/pin4
+
+**Fecha/zona:** 2026-12-05 · America/Mexico_City. **Dictamen:** T073 `PARTIAL`; 56/60 formulaciones base no dispositivo pasan tras adjudicar Q023-11 con la regla aprobada Q-011, el suplemento pasa 10/10; cuatro formulaciones de dispositivos quedan retenidas. Chat68 focal 43, 44, 46 y 57 pasa 4/4. Esto no es QA global SPEC006 ni cierre.
+
+**Candidata/versionado:** Development documenta rollback manual a fix13/pin4. Tester re-hashó el tar local de rollback `0C78631EA01DCE769407F426F4E0A85454B6C785DDC21ACBA0CF61FDBFCD1459`; su código corresponde a SHA `7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E`; rollback registra image ID `sha256:b4f22335dc1b999eeb1ac83a82236d907bbb1d162d2ea8d8f84286283b433c9e`. Fuentes de runtime: DEV_REPORT rollback y `evidence/DEV-Q020-T056-post-rollback-diagnosis-20261205.json`. El preflight Tester verifica Angular/Swagger/ruta; no ejecuta Docker inspect independiente. Angular build SHA `NO_DISPONIBLE`.
+
+**Preflight propio:** `GET http://localhost:4200/login` 200; Swagger DEV JSON 200; login/logout de la cuenta QA ELFARO 200; Edge headless con perfil temporal propio, perfil limpiado. No navegador personal ni Google. No SQL, consulta directa, Verify, Load, Reset, DML ni cambios a API/Angular/fixture.
+
+**Q023/T073 base:** se enviaron desde Angular 28 direcciones no relacionadas con dispositivo, dos formulaciones cada una (56/56 HTTP 200). El cotejo revisó intención, marcador/explicación visible, filtro, referencias estructuradas, `X-Faro-Agent-Calls=0` y equivalencia HMAC entre formulaciones. La captura inicial tenía 54/56 aserciones PASS; ambas formas de Q023-11 fallaron sólo porque el harness esperaba el nombre «Vlady QA…», aunque `clarify.md` Q-011 exige que ficha e inserción USER sean únicamente correo. No cambié producto ni SDD. Repetí Q023-11 focal con expected Q-011: `ROLE_USER`, filtro App A y rol esperado, una referencia USER, visualización e inserción email-only `true`, Foundry=0; no se persistió ni reportó el correo literal. Así se adjudican los 56/56 checks no dispositivo como PASS, con 28/28 pares equivalentes. Se preservan JSON original y FAIL instrumental para trazabilidad. El contador agregado del runner original muestra `casePairs=30` por su longitud estática; el conteo independiente de IDs capturados es 28 y queda explicado en la evidencia de adjudicación.
+
+Se retuvieron cuatro formulaciones: Q023-13 `USER_DEVICE` (dos formas) junto con Chat68 caso51; Q023-24 `DEVICE_USER` (dos formas) junto con caso52. No se envió ninguna de esas consultas. El Coordinator mantiene caso51 `BLOCKED` por `SIN_COINCIDENCIAS`; existe un HTTP 503 fix13 previo conservado como histórico, pero no se atribuye una nueva observación. Caso52 espera la referencia DEVICE sintética seleccionable del 51.
+
+**T073 suplemento:** 10/10 PASS, incluidos alternativa compañía→usuarios habilitados, seguimiento de aplicaciones, rol homónimo sin app, rol sin asignaciones y precedencia de filtro explícito; Foundry=0. **Dictamen T073 sigue PARTIAL** por las cuatro formulaciones retenidas; no se transforma en PASS total.
+
+**Chat68 fuera de 51/52:** desde Angular DEV, 43 aplicación de pantalla en seguimiento, 44 roles de pantalla y 46 pantallas del rol+app; los tres resultados relacionales exactos y la selección en caja/sin autoenvío pasaron. Caso57 devuelve exactamente los dos usuarios sintéticos previstos para la aplicación, sin otros. Los cuatro: HTTP 200, contenido exacto en el harness en memoria, Foundry=0. Caso42 no se ejecutó porque falta expected-set completo aprobado; 63/64 dependen de una aclaración de homónimos que no está demostrada actualmente. T056 continúa sin QA: pin5 smoke FAIL, pendiente candidato corregido y smoke API PASS. Caso51/52 no se ejecutaron.
+
+**Evidencia y comandos:** la evidencia de consolidación es `evidence/TESTER-Q023-T073-fix13-adjudication-20261205.json` (SHA-256 `63FEB5FA068C809BF4BC6F9345EB91F297D70463F6621DBCF82AA7F515583926`). Subresultados: preflight `TESTER-Q023-T073-fix13-preflight-20261205.json` (87A51180C1B6292739818AA92CAFC4C58C3F8848F9856A7564652CDBA9EAAABF); base no-dispositivo `TESTER-Q023-T073-fix13-nondevice-20261205.json` (35C49A1BBD35B3856280040A17C5ECA4A6FCB24FE1517D753138FE9C03C8B8B5); retest Q-011 `TESTER-Q023-11-email-only-fix13-20261205.json` (5DA722339C2B59F27F9C18672353B407047870065DDBA874478EEF1D096179B0); suplemento `TESTER-Q023-T073-fix13-supplemental-20261205.json` (E84C142B17F48DC3EBC72BECAB9817AC873AC0B260E037FFAD6F62E46C6CE907); Chat68 `TESTER-Chat68-fix13-independent-relations-20261205.json` (1B9EF349E09F120294E9C48AB7CB918D623BB37BEAEB97BB445E034EB421398C). Runner T073 candidato: `evidence/TESTER-Q023-T073-fix13-independent-20261205.mjs`; runner Q-011 focal: `evidence/TESTER-Q023-11-email-only-fix13-20261205.mjs`; Chat68 focal: `evidence/TESTER-Chat68-fix13-independent-relations-20261205.mjs`.
+
+Reproducción por PowerShell desde la raíz, sin imprimir secretos:
+
+```powershell
+$env:SPEC006_T073_TARGET_CASES='Q023-01,Q023-02,Q023-03,Q023-04,Q023-05,Q023-06,Q023-07,Q023-08,Q023-09,Q023-10,Q023-11,Q023-12,Q023-14,Q023-15,Q023-16,Q023-17,Q023-18,Q023-19,Q023-20,Q023-21,Q023-22,Q023-23,Q023-25,Q023-26,Q023-27,Q023-28,Q023-29,Q023-30'
+$env:SPEC006_T073_EVIDENCE_PATH='handoffs/006-portapapeles-visual-chat/evidence/TESTER-Q023-T073-fix13-nondevice-20261205.json'
+node --max-old-space-size=256 --max-semi-space-size=4 'handoffs/006-portapapeles-visual-chat/evidence/TESTER-Q023-T073-fix13-independent-20261205.mjs'
+```
+
+El runner suplementario se ejecutó con `$env:SPEC006_T073_EXTRAS_ONLY='1'`; Q023-11 con `$env:SPEC006_T073_TARGET_CASES='Q023-11'`; Chat68 con `$env:SPEC006_RERUN_CASES='43,44,46,57'`. Cada corrida usa evidencia distinta y no modifica datos.
+
+| Pendiente | Responsable | Estado / siguiente acción |
+|---|---|---|
+| T073 Q023-13/24 (cuatro formulaciones de dispositivo) | Development + Tester | BLOCKED/HELD; caso51 sigue SIN_COINCIDENCIAS y caso52 espera referencia DEVICE seleccionable. Retomar sólo al cumplir gates. |
+| Chat68 caso51 | Development | BLOCKED por SIN_COINCIDENCIAS según Coordinator; aportar causa y candidata corregida. No ejecutado en este pase. |
+| Chat68 caso52 | Tester | BLOCKED hasta que el 51 produzca referencia DEVICE seleccionable. |
+| Chat68 caso42 | Coordinator | Definir expected-set completo de pantallas sin exponer filas personales; no ejecutar hasta entonces. |
+| Chat68 casos63/64 | Development / Tester | Dependen de aclaración homónima USER seleccionable; retomar tras fix. |
+| T056 | Development / Tester | No iniciar QA hasta smoke API PASS de candidata corregida. |
+
+`QA_PASSED=NO`, `READY_TO_CLOSE=NO`; no se promovieron estados globales ni PASS históricos.
+
+### TEST-006-059 — Adenda Chat68 de contexto en fix13/pin4 — 2026-12-05
+
+Para continuar los casos disponibles sin repetir fallos ya atribuidos, ejecuté en Angular los casos 40 y 41 (contexto Company→Applications y Application→Companies). Ambos devolvieron la relación sintética exacta, conservaron el borrador con la entidad seleccionada y el seguimiento, no enviaron solicitudes al seleccionar/insertar, HTTP 200 y Foundry=0. El mismo candidato y reglas de seguridad de TEST-006-059 aplican. Evidencia `evidence/TESTER-Chat68-fix13-context-relations-20261205.json` SHA-256 `40206602CDBD4D3496F6652221FD0A6B8CFFC06656D3337D8C6BEFF171935605`; runner `evidence/TESTER-Chat68-fix13-independent-relations-20261205.mjs` SHA-256 `712C37FBB585FA1EE50C8C242CAE11696DF38D86A2C598DB305828FCA7CDCA2E` (el runner seleccionó sólo 40/41 para esta evidencia). Casos Chat68 independientes PASS en esta candidata: 40, 41, 43, 44, 46 y 57 (6 focales). No se ejecutó caso51/52 ni se tocó SQL/fixture.
+
+Resumen actualizado sin alterar la evidencia anterior: `evidence/TESTER-Q023-T073-fix13-adjudication-20261205-r2.json` SHA-256 `CB26088448938213A8962518775EF5634D940A888318FD9B66AAC7FDE57CB6C7`. Los límites de T073, Chat68 global, T056 y SPEC006 permanecen como indica TEST-006-059.
+
+
+### Suspensión temporal de nuevas consultas — T056 en DEV — 2026-12-05
+
+Development informó que una candidata T056 booleana se ejecuta temporalmente en Mantarraya DEV y después se hará rollback a fix13/pin4. Por instrucción de Coordinator, no envié nuevas consultas Angular durante esa ventana para no mezclar versiones. La siguiente lista preparada para retomar sobre pin4 (sin repetir 40/41/43/44/46/57) es Chat68 casos 11, 12, 13, 14, 36, 37, 38 y 47: todos tienen expectativa sintética conocida/relación independiente de dispositivos; 42 sigue sin expected-set completo; 51/52, 63/64 quedan retenidos por sus gates. Antes de continuar se exige confirmación Development de rollback completado y versión pin4 activa.
+
+### TEST-006-060 — T056 y casos Chat68 independientes en fix20/pin5 — 2026-12-05
+
+**Candidata:** `fix20/pin5`, paquete DEV SHA-256 `7F820D6C8FEE39DAB55E15484F60DCC0AAB8B45CEBCF91747DF6B899C5DC3A3D`; el paquete local `D:\Proyectos\API_dev\staging\SPEC006-T056-fix20-20261205.tar.gz` se rehashó y coincidió. Tag/manifest y envío proceden del DEV_REPORT. El digest que atendió cada petición no se expone por Angular; la identidad activa se atribuye al handoff de Development, no a verificación runtime independiente. Preflight Tester propio: Angular `/login` 200, Swagger/chat 200, QA login/logout 200, Edge aislado y perfil limpiado.
+
+**T056 desde Angular:** catálogo conocido respondió `COMPANY_APPLICATION/results`, un grupo, dos aplicaciones sintéticas y `X-Faro-Agent-Calls=0`: **PASS**. La consulta typo de roles respondió HTTP 200 `ROLE_USER/results`, una llamada Foundry, `X-Faro-Catalog-Retry=ACCEPTED`, un grupo/ítem/referencia ROLE, marcador REVANNCHA y ningún marcador de otra app del fixture. **T056 queda PARTIAL** porque el DTO/presentación y la burbuja no muestran ni incluyen el USER/correo sintético; no puedo acreditar independientemente el filtro de correo. No infiero un defecto de filtro sólo por falta de eco del correo. El retest sólo mejoró la captura en memoria; por ejecución hubo una llamada al agente. Pin v5 y número de SP no se observaron por petición desde el browser.
+
+**Chat68 independiente:** casos 11, 12, 13, 14, 36, 37 y 38: 13/14 formulaciones PASS. Caso 14, formulación 2, es FAIL: el resultado/rol de REVANNCHA fue correcto y su HMAC de contenido coincide con formulación 1, pero Foundry fue llamado una vez cuando se esperaba cero. Caso 42: expected exacto de T067, cuatro pantallas, `APPLICATION_SCREEN`, HTTP 200, Foundry=0 y `exactMatch=true`: PASS focal.
+
+**Corrección de metadatos preservando evidencia:** el JSON raw del runner de roles conserva `candidateSha256DeclaredByDevelopment` correcto para fix20, pero por claves duplicadas heredadas sus campos `candidateVersionLabel`/`candidatePackageSha256` reflejan fix13. No se reescribió ni repitió la evidencia; la discrepancia y atribución están en `evidence/TESTER-Chat68-fix20-role-cases-adjudication-20261205.json`. El runner copiado se corrigió para futuras ejecuciones.
+
+**Evidencia:** T056 `evidence/TESTER-Q020-T056-fix20-angular-20261205.json` SHA `0C1BBE4F5B76009676B029D80D196B8DCC8A034CFC05A8A00C2865990E6CEE67`; retest typo `evidence/TESTER-Q020-T056-fix20-angular-typo-retest-20261205.json` SHA `96606D7426E60231AD30431DADCAF808B1CB2D591022644CA617D632F41AE480`; adjudicación `evidence/TESTER-Q020-T056-fix20-adjudication-20261205.json`. Roles raw `evidence/TESTER-Chat68-fix20-role-cases-20261205.json` SHA `6F789EEDA889542A233212C673BA76288BD244F076BAC4D9D9F9B0A015D6A035`; caso42 `evidence/TESTER-Chat68-case42-fix20-run01-20261205.json` SHA `7FEDC66FB11E37009A0B63213B53CB3B5E1942CF15DF5DF8AB908A1B280DACBE`.
+
+No se ejecutó SQL, Verify, Load, Reset ni DML; no se persistieron respuestas, credenciales, tokens o PII. Los estados de 51/52, 63/64 y otras filas no cubiertas no cambian. Esto no es QA global Chat68, T056 completo, `QA_PASSED` ni cierre. `QA_PASSED=NO`; `READY_TO_CLOSE=NO`.
+
+**Comandos de reproducción desde PowerShell en la raíz** (usa evidencia con nombre único para conservar los resultados existentes):
+
+```powershell
+$env:SPEC006_T056_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Q020-T056-fix20-angular-20261205.json'
+node --max-old-space-size=256 --max-semi-space-size=4 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Q020-T056-fix20-angular-20261205.mjs'
+
+$env:SPEC006_T073_TARGET_CASES='CHAT68-11,CHAT68-12,CHAT68-13,CHAT68-14,CHAT68-36,CHAT68-37,CHAT68-38'
+$env:SPEC006_T073_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-fix20-role-cases-20261205.json'
+node --max-old-space-size=256 --max-semi-space-size=4 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-fix20-role-cases-20261205.mjs'
+
+$env:SPEC006_RERUN_CASES='42'
+$env:SPEC006_EVIDENCE_PATH='D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-case42-fix20-run01-20261205.json'
+node --max-old-space-size=256 --max-semi-space-size=4 'D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\TESTER-Chat68-case42-fix20-20261205.mjs'
+```
+
+#### Adenda TEST-006-060 — Chat68 caso 47 — fix20/pin5
+
+Caso 47 PASS focal: desde Angular, la relación `SCREEN_ROLE` devolvió exactamente una pantalla sintética de TURNNO y una referencia ROLE sintética TURNNO; HTTP 200 y Foundry=0. El paquete local rehashado coincidió con la SHA de fix20 indicada arriba. No SQL/fixture/Verify/Load/Reset/DML. Evidencia `evidence/TESTER-Chat68-case47-fix20-run01-20261205.json`, SHA-256 `AD6DCEC9B4FB07BD82611D8C29BC4D7CA8CF784686C3AC38A237003A92896EB6`; runner `evidence/TESTER-Chat68-case47-fix20-20261205.mjs`, SHA-256 `EFDC4D80D69069F25D41FA408E98B5600B7DA2F7D0D0FA424969C762FB151B88`. Esto no promueve el conjunto global ni cambia `QA_PASSED=NO` / `READY_TO_CLOSE=NO`.
+
+#### T056 final triage — API DTO frente a burbuja de Angular — 2026-12-05
+
+Tester ejecutó una sola consulta sintética T056 desde Angular contra fix20. El arnés inspeccionó la copia JSON del response dentro del interceptor antes de devolverlo al componente; la copia y el body nunca se escribieron. Después cotejó la burbuja renderizada. Resultado: `apiHasUserEmailReference=false`, `apiUserReferenceCount=1`, `uiShowsExpectedUserEmail=false`, `foundryCalls=1`, `catalogRetry=ACCEPTED`, `resultGroups=1`, `resultItems=1`, `revannchaMarker=true`, `unrelatedAppMarker=false`; HTTP 200, `ROLE_USER/results`. Por tanto, hay una referencia USER en la respuesta, pero no contiene el correo sintético esperado en sus campos de ficha/inserción, y la burbuja tampoco presenta ese correo. Este resultado distingue ausencia en el API de un probe UI incompleto. **T056 conserva PARTIAL**: Foundry reintenta y el resultado está acotado a REVANNCHA, pero el filtro de correo no queda acreditado en contenido verificable. Sin segunda consulta, SQL/DML/Load/Reset/Verify; no se guardó correo, pregunta ni body. Evidencia booleana `evidence/TESTER-Q020-T056-fix20-final-triage-20261205.json`, SHA-256 `D3D5B6496CC6D07CB3A2187C09AAB0FA4FFA091645F38E40259BD0DA6882B620`.
+
+### TEST-006-061 — T056 fix21: referencia USER, ficha, inserción y no envío — 2026-12-05
+
+**Dictamen focal: PASS.** Preflight independiente: Angular `/login` HTTP 200; Swagger DEV y ruta de chat HTTP 200; QA ELFARO login/logout 200/200; navegador Edge con perfil aislado, eliminado al terminar. La candidata se atribuye al handoff de Development: paquete SHA-256 `2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115`, manifest OCI `sha256:64d7ab7192aee358d29a81cbeb2f0f7f908b0377b627a5fe1951c7353f96fca0`; smoke API revisado `PASS_SMOKE_ONLY`. El runtime no expone por respuesta el digest; no se afirma una medición independiente del digest por Angular.
+
+Una consulta sintética por Angular produjo HTTP 200, `ROLE_USER/results`, una llamada a Foundry, retry `ACCEPTED`, un grupo y un resultado dentro de REVANNCHA, sin marcador de otra aplicación. La referencia USER estructurada se conservó como USER con ID idéntico entre DTO, elemento seleccionable y ficha; `DisplayLabel` e `InsertionText` fueron sólo el correo sintético esperado. Tras pulsar la referencia, la ficha Usuarios mostró sólo ese correo. Al pulsar la ficha, el borrador recibió exactamente el correo, la burbuja visible permaneció idéntica y el contador de consultas al chat siguió en 1: la selección/inserción no envió una nueva consulta.
+
+Evidencia saneada: `evidence/TESTER-Q020-T056-fix21-angular-20261205.json`, SHA-256 `D4F9A94A153A03DD4E0076ED0FAC498C0B402A4FDA81F079F52AE8DC448A2A50`; runner reproducible `evidence/TESTER-Q020-T056-fix21-angular-20261205.mjs`, SHA-256 `7C1F4031A679A000692B367552DEB14C13D38B5773359007F94EDC98F35B47AE`. Smoke Development revisado `evidence/DEV-Q020-T056-fix21-api-smoke-20261205.json`, SHA-256 `D9B7DA30E6983F9BD795BE4498D0A94C295F8757822E00BB36BCF12302BC0BD2`. No se persistieron correo, ID, prompt, body ni respuesta; no se ejecutó SQL, fixture, Load/Reset/Verify o DML.
+
+El pase acredita únicamente este recorrido focal T056 en fix21. No promueve Chat68 completo, T055, T056 global ni SPEC006; `QA_PASSED=NO`, `READY_TO_CLOSE=NO`. Se transfiere el dictamen a Coordinator para reconciliar el estado.
+
+### TEST-006-062 — Chat68 roles cases 11, 12, 13, 36, 37 y 38 — fix21 — 2026-12-05
+
+**Dictamen del bloque: PARTIAL por límite del arnés; 12/12 subcasos individuales PASS.** Se ejecutaron en Angular DEV seis pares de formulaciones (12 consultas) de los casos 11, 12, 13, 36, 37 y 38. Todas fueron HTTP 200 `ROLE_USER`, Foundry=0, con expected funcional cumplido y equivalencia entre formulaciones de cada par. Los casos generales devolvieron los cinco roles agrupados por las aplicaciones sintéticas esperadas (App A, App B, ELFARO, REVANNCHA y TURNNO; sin HINEBA); 12/13 devolvieron el rol sintético esperado en ELFARO. El caso14 se excluyó para no mezclarlo con el trigger REVANNCHA que está bajo triage de T056/fix22.
+
+Preflight propio: Angular `/login` 200, Swagger y ruta chat 200, ruta protegida anónima 401, QA login/logout 200/200, Edge aislado limpiado. Candidata atribuida al rollback/deployment handoff de Coordinator/Development: fix21/pin5 paquete SHA-256 `2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115`, manifest `sha256:64d7ab7192aee358d29a81cbeb2f0f7f908b0377b627a5fe1951c7353f96fca0`. El browser verifica Angular/API; la respuesta no expone el digest OCI por petición.
+
+**Límite:** el runner generó `matrix.casePairs=7` y `angularSubmissions=14` usando la tabla completa aunque el filtro explícito ejecutó sólo seis pares y doce envíos. El JSON raw enumera las doce ejecuciones; la adjudicación separada consigna los conteos reales y mantiene el bloque PARTIAL hasta corregir el contador del arnés. No se modificó el raw ni se repitieron consultas.
+
+Evidencia raw `evidence/TESTER-Chat68-role-phrasing-fix21-20261205.json`, SHA-256 `F5D3E3C93E22454BA9FAB84B5B703CBA41F2C2DB25CABE9CA6203604D11A5514`; adjudicación booleana `evidence/TESTER-Chat68-role-phrasing-fix21-adjudication-20261205.json`, SHA-256 `848C596A7C54C068A0AD2C290C26EF3FCCF0E5B83BDA39FFC7B8A162E568CEFB`; runner `evidence/TESTER-Chat68-role-phrasing-fix21-20261205.mjs`, SHA-256 `20067FDEB6E7C25501BC0ADA7F8529D2B64EFDE899AECC37ECD5F1B91A8FF1CA`. Se guardaron estados, conteos y hashes; no textos de respuestas, prompt, correo o IDs. Sin SQL/fixture/Load/Reset/Verify/DML.
+
+### TEST-006-063 — Chat68 relaciones contextualizadas 43, 44 y 46 — fix21 — 2026-12-05
+
+**Dictamen focal: PASS.** Preflight Angular `/login` y Swagger/ruta chat 200; QA login/logout 200/200; perfil Edge aislado limpiado. Candidata fix21/pin5 API paquete SHA-256 `2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115`, manifest según handoff `sha256:64d7ab7192aee358d29a81cbeb2f0f7f908b0377b627a5fe1951c7353f96fca0`. Fuente: rollback/deployment handoff de Coordinator/Development y smoke fix21; no se atribuye observación independiente del digest OCI desde Angular.
+
+| Caso | Cotejo funcional | Integración |
+|---|---|---|
+| 43 | Seleccioné la pantalla sintética y pregunté por su aplicación; `APPLICATION_SCREEN`, una aplicación App A exacta y borrador compuesto exacto. | Setup + final HTTP 200; Foundry=0; dos selecciones/inserciones sin envío. |
+| 44 | Seleccioné la pantalla sintética y pregunté por sus roles; `SCREEN_ROLE`, un rol App A exacto y borrador exacto. | Setup + final HTTP 200; Foundry=0; dos selecciones/inserciones sin envío. |
+| 46 | Seleccioné aplicación y rol; pregunté qué pantallas concede; `SCREEN_ROLE`, una pantalla App A exacta y filtros/draft exactos. | Dos setups + final HTTP 200; Foundry=0; cuatro selecciones/inserciones sin envío. |
+
+Se observaron siete solicitudes de chat entre setups y resultados; todos los setups y resultados tuvieron Foundry=0. Seleccionar e insertar no originó requests adicionales. Evidencia raw `evidence/TESTER-Chat68-context-relations-fix21-20261205.json`, SHA-256 `E945AE791DB159704ECC069F4DA6BB8D9AD0F2E836475D18324764866D8C5D36`; adjudicación `evidence/TESTER-Chat68-context-relations-fix21-adjudication-20261205.json`, SHA-256 `3041053203A584FBC12AC6723499309F906F3C0002BD494AFE9CE17BAA42C03A`; runner `evidence/TESTER-Chat68-context-relations-fix21-20261205.mjs`, SHA-256 `2E82BBAF4E52B8C7393381C86C0C60CDD7A3BA4D072E2D6D5B7942F25D0F6364`. No respuestas/PII reales persistidas; no SQL, fixture, Load/Reset/Verify o DML.
+
+Estos son dictámenes focales de fix21, no QA global de Chat68/T056/SPEC006. Casos 14, 51/52, T056 global y T073 quedan fuera de este pase; no se cambian sus estados ni `QA_PASSED=NO` / `READY_TO_CLOSE=NO`.

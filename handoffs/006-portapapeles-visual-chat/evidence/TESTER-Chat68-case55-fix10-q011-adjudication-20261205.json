@@ -1,0 +1,45 @@
+{
+  "test": "TEST-006-051 adjudicacion caso55 fix10",
+  "fechaUtc": "2026-12-05T00:20:24.661Z",
+  "candidataSha256": "CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E",
+  "dictamenOverall": "PASS",
+  "subresultados": {
+    "aclaracion": "PASS",
+    "dosRefsUserSeleccionables": "PASS",
+    "fichaEInsercionEmailOnly": "PASS",
+    "clickSinEnvio": "PASS",
+    "reemplazoCaja": "PASS",
+    "seguimientoIdentidadExacta": "PASS"
+  },
+  "seguimientos": [
+    {
+      "intent": "ROLE_USER",
+      "http": 200,
+      "foundry": "0",
+      "textoCompuestoExacto": true,
+      "sinSolicitudAntesDeEnviar": true,
+      "respuestaVaciaEsperada": true,
+      "requestsTrasEnviar": 2
+    },
+    {
+      "intent": "ROLE_USER",
+      "http": 200,
+      "foundry": "0",
+      "textoCompuestoExacto": true,
+      "sinSolicitudAntesDeEnviar": true,
+      "respuestaVaciaEsperada": true,
+      "requestsTrasEnviar": 2
+    }
+  ],
+  "asercionesRevisadas": {
+    "marcadorInternoVisible": "NO_ES_CRITERIO",
+    "motivo": "Q-011 exige correo-only en ficha/inserción; el marcador interno no debe aparecer en el texto visible.",
+    "unaReferenciaDespuesDeConsultaDeRoles": "NO_ES_CRITERIO",
+    "motivo2": "El fixture no asigna roles HINEBA a USER01/USER02; la consulta exacta responde ROLE_USER vacío, por lo que exigir una referencia de usuario en esa respuesta contradice el resultado esperado."
+  },
+  "datosGuardados": "Solo booleanos/tipos/contadores/HMAC; no texto de correo, credenciales ni PII",
+  "fuenteJson": "evidence/TESTER-Chat68-case55-fix10-q011-20261205.json",
+  "fuenteJsonSha": "B1972C6B37AE556022EB2A9815CD996B0FA0E4C710799ED4EC86AE0934018E1F",
+  "fuenteRunner": "evidence/TESTER-Chat68-case55-fix10-q011-20261205.mjs",
+  "fuenteRunnerSha": "17D380E53EE35F1B36E28212091C54CCF4C487BD6F4AF80F4B47F8897EF736A2"
+}

@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-05T21:52:02.792Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 cases48-49; MarVirtualDb_Dev",
+  "candidateVersion": "fix27 (reported by Development)",
+  "candidatePackageSha256": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+  "candidateTag": "mantarraya-dev:rel-b2d985ec5958decef68a2e2709146f5424ba83eb515fed58ab12da3084191d6d",
+  "candidateIndependentlyVerified": false,
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "49"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "result": "BLOCKED_OR_FAILED",
+  "failure": "initializing: EXPECTED_EMAIL_FIXTURE_MISSING",
+  "finishedAt": "2026-12-05T21:52:02.810Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "caseResults": []
+}

@@ -1,0 +1,122 @@
+{
+  "spec": "008",
+  "task": "T013 independent local UI checks",
+  "layer": "local Angular UI only; not integration/candidate PASS",
+  "case": "AC-008-20 normal Info state and visible entity strip (partial visual precheck)",
+  "alias": "A-CHAT",
+  "screenshots": [
+    "desktop-entities.png",
+    "desktop-chat-header.png",
+    "mobile-entities.png",
+    "mobile-chat-header.png"
+  ],
+  "viewCaptureConfirmCounts": {
+    "view": 0,
+    "capture": 0,
+    "confirm": 0
+  },
+  "businessWrites": false,
+  "observations": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "alertCount": 1,
+      "alertData": {
+        "role": "alert",
+        "classes": [
+          "alert",
+          "alert-info",
+          "mb-0",
+          "px-3",
+          "py-2"
+        ],
+        "text": "Consultas y alta de compañías · Sin cambios automáticos",
+        "color": "rgb(40, 109, 201)",
+        "backgroundColor": "rgb(224, 236, 252)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "rect": {
+          "x": 999,
+          "y": 356,
+          "width": 394,
+          "height": 39
+        }
+      },
+      "alertMatchesInfo": true,
+      "entityCount": 1,
+      "entityData": {
+        "visible": true,
+        "width": 1318,
+        "height": 186,
+        "labelsPresent": [
+          "Compañías",
+          "Aplicaciones",
+          "Pantallas",
+          "Roles",
+          "Usuarios",
+          "Dispositivos"
+        ]
+      },
+      "entityStripVisible": true,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "alertCount": 1,
+      "alertData": {
+        "role": "alert",
+        "classes": [
+          "alert",
+          "alert-info",
+          "mb-0",
+          "px-3",
+          "py-2"
+        ],
+        "text": "Consultas y alta de compañías · Sin cambios automáticos",
+        "color": "rgb(40, 109, 201)",
+        "backgroundColor": "rgb(224, 236, 252)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "rect": {
+          "x": 33,
+          "y": 772,
+          "width": 324,
+          "height": 60
+        }
+      },
+      "alertMatchesInfo": true,
+      "entityCount": 1,
+      "entityData": {
+        "visible": true,
+        "width": 366,
+        "height": 176,
+        "labelsPresent": [
+          "Compañías",
+          "Aplicaciones",
+          "Pantallas",
+          "Roles",
+          "Usuarios",
+          "Dispositivos"
+        ]
+      },
+      "entityStripVisible": true,
+      "horizontalOverflow": false
+    }
+  ],
+  "loginStatus": 200,
+  "myScreensStatus": 200,
+  "historyStatus": 200,
+  "authorization": "HISTORY_ALLOWED",
+  "routePath": "/administracion-accesos",
+  "browserVersion": "159.0.8154.6",
+  "runtimeFingerprintAvailable": true,
+  "businessCallsObserved": [],
+  "result": "PASS_LOCAL_UI_ONLY"
+}

@@ -1,0 +1,219 @@
+{
+  "CandidateSha256": "12FBC2197396CE78E69A91DA767C95B88745981FA8649133075079F8642307C4",
+  "Layer": "QA login → Angular proxy → Mantarraya DEV → SQL DEV",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Cases": [
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "global-companies",
+      "ExpectedIntent": "COMPANY_APPLICATION",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "20CAC543CA886545A33D984EAC54E9DCFD8141ECFF6CD7667D0C71D590879D4D",
+      "AgentCalls": "0",
+      "Intent": "COMPANY_APPLICATION",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "global-applications",
+      "ExpectedIntent": "COMPANY_APPLICATION",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "C249C22B394C97CB07C2FCA255D297B2E2730AF10DDC75CAA8CC3ACB7E8F4F04",
+      "AgentCalls": "0",
+      "Intent": "COMPANY_APPLICATION",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "global-screens",
+      "ExpectedIntent": "APPLICATION_SCREEN",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "2805743C70B42FADBC38F570E92193FAE2D2627B34B02C64F4824B129816E5A1",
+      "AgentCalls": "0",
+      "Intent": "APPLICATION_SCREEN",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "global-roles",
+      "ExpectedIntent": "ROLE_DESCRIPTION",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "F8ACE5E75EAA973E011F22C184C4ADD0E08603A1285E1487424DD6BC63205895",
+      "AgentCalls": "0",
+      "Intent": "ROLE_DESCRIPTION",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "global-users",
+      "ExpectedIntent": "APPLICATION_USER",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "8B9F54873FBACCAFCC740C3CBA7B013713B63E6A5781FEB7E0A5E3FFE0B26430",
+      "AgentCalls": "0",
+      "Intent": "APPLICATION_USER",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "global-devices",
+      "ExpectedIntent": "USER_DEVICE",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "9166E2D9B0C6D5DF6C2F0DFBA9B40529C3B15562CB20484CD0C43767556C8046",
+      "AgentCalls": "0",
+      "Intent": "USER_DEVICE",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "company-to-applications",
+      "ExpectedIntent": "COMPANY_APPLICATION",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F",
+      "AgentCalls": "0",
+      "Intent": "COMPANY_APPLICATION",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "application-to-companies",
+      "ExpectedIntent": "COMPANY_APPLICATION",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "868F8CEAAEC94406F3B9D8B2D6E9A7A7462B9D15C1F792515D33CAB3CDB7D921",
+      "AgentCalls": "0",
+      "Intent": "COMPANY_APPLICATION",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "application-to-screens",
+      "ExpectedIntent": "APPLICATION_SCREEN",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "6117AEE3938E274561102C078252E15161A641488275CAB8EE6677999717531D",
+      "AgentCalls": "0",
+      "Intent": "APPLICATION_SCREEN",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "screen-to-applications-filtered",
+      "ExpectedIntent": "APPLICATION_SCREEN",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "318004052897CA7D80A8826AE151211522B0CC3C70F03C71B2BFB24D8C2A83EB",
+      "AgentCalls": "0",
+      "Intent": "APPLICATION_SCREEN",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": false,
+      "Case": "screen-to-roles",
+      "ExpectedIntent": "SCREEN_ROLE",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "13F0AADF795C00BBD8D054D290CB6FAA9BA3FF4024B8D9AD5EB9FC5904189EE8",
+      "AgentCalls": "0",
+      "Intent": "clarify",
+      "Result": "FAIL"
+    },
+    {
+      "ExpectedMarkerVisible": false,
+      "Case": "role-to-screens",
+      "ExpectedIntent": "SCREEN_ROLE",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "9E5A033100F345FF59F95125F77CE450CDE99CCFEC911A9FBD2AA045E65CFD4C",
+      "AgentCalls": "0",
+      "Intent": "clarify",
+      "Result": "FAIL"
+    },
+    {
+      "ExpectedMarkerVisible": false,
+      "Case": "role-to-users",
+      "ExpectedIntent": "ROLE_USER",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "9E5A033100F345FF59F95125F77CE450CDE99CCFEC911A9FBD2AA045E65CFD4C",
+      "AgentCalls": "0",
+      "Intent": "clarify",
+      "Result": "FAIL"
+    },
+    {
+      "ExpectedMarkerVisible": false,
+      "Case": "user-to-roles",
+      "ExpectedIntent": "ROLE_USER",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "DC5EC1EFB2A681FEF8F3DAA5057F431B7FE1EFF4BF472D1085140B37F22E62E9",
+      "AgentCalls": "0",
+      "Intent": "clarify",
+      "Result": "FAIL"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "application-to-users",
+      "ExpectedIntent": "APPLICATION_USER",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "09E20A49F3FD8D883BBD5A91E04E34712FC17C7E5E784D9C2356BE310ECFCE4F",
+      "AgentCalls": "0",
+      "Intent": "APPLICATION_USER",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "user-to-applications",
+      "ExpectedIntent": "APPLICATION_USER",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "B34B181418F50ED9511D413027FFEFCB69061749325FC77D3FDD0DA45DE3C616",
+      "AgentCalls": "0",
+      "Intent": "APPLICATION_USER",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "user-to-devices",
+      "ExpectedIntent": "USER_DEVICE",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "A10E0B59A417EEE63A4DB98EB16B117300716052C1DE96857CF8F4146B637771",
+      "AgentCalls": "0",
+      "Intent": "USER_DEVICE",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "device-to-users",
+      "ExpectedIntent": "USER_DEVICE",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "8F6CB9654AA890BCAD1F3434774B2460EE7BB385F73638A7F680ED00D67E84C9",
+      "AgentCalls": "0",
+      "Intent": "USER_DEVICE",
+      "Result": "PASS"
+    },
+    {
+      "ExpectedMarkerVisible": true,
+      "Case": "user-to-visible-screens",
+      "ExpectedIntent": "USER_VISIBLE_SCREENS",
+      "ExpectedAgentCalls": "0",
+      "Status": 200,
+      "AnswerSha256": "C4AEF432FE52DC64D1E424F0F0754377AF857A50D4ED0EB7A68CBBF28849D141",
+      "AgentCalls": "0",
+      "Intent": "USER_VISIBLE_SCREENS",
+      "Result": "PASS"
+    }
+  ],
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-04T03:59:56.7582699+00:00"
+}

@@ -1,0 +1,89 @@
+# HMS vigente — SPEC 007 Alta de compañía desde Faro
+
+- **Evento vigente:** SDD-007-004, 2026-12-07T16:01:12-06:00, America/Mexico_City: Clarify completado y Plan/Tasks/matriz preparados; Analyze solicitado por el PO en este chat. DRAFT → DRAFT; responsable Coordinator. Eventos previos conservados en snapshots.
+- **SPEC:** `specs/007-alta-compania-chat/spec.md`.
+- **Nivel:** L3, por autorización de escritura, datos persistentes y unicidad transaccional.
+- **Origen → destino:** Coordinator → PO para revisión de borrador; Developer/Tester participaron solo en investigación estática.
+- **Estado:** `DRAFT`. Preparación de TRIBU 07 → especificación documental; no READY_FOR_DEV ni asignación de implementación/QA.
+- **Autorización vigente:** `AUTHORIZATIONS.md`, decisiones originales y Q-001..004; PO-007-DOC-005 autoriza Clarify/Plan/Tasks y PO-007-DOC-010 autoriza Analyze. Solo documentación/investigación de lectura; sin aprobación global para implementar/migrar/desplegar. Solo el «+» de Compañías tiene acción; las consultas/referencias existentes se conservan.
+- **Candidato/bloque:** no definidos; no build, paquete, imagen o fixture 007.
+- **Actividad vigente:** Clarify cerrado (4/4 respuestas), Plan/research/modelo/contratos/quickstart redactados, 39 Tasks en cinco bloques y matriz de24 AC completa. Analyze se ejecuta a continuación en modo solo lectura; su dictamen se entrega en el chat, sin inferir aprobación ni resultado QA.
+- **Evento SDD-007-005:** 2026-12-07T16:06:00-06:00, America/Mexico_City, Coordinator, DRAFT → DRAFT. Primera lectura de Analyze detectó I-001 HIGH; corrección documental fuera del análisis separa AC05-UI/AC05-API sin cambiar alcance. [Evidencia de corrección](evidence/COORD-remediacion-I001-20261207.md). Segunda pasada de Analyze a continuación, sin escrituras; no implementación.
+- **Git observado:** `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; cambios previos conservados. API Git NO_DISPONIBLE según incorporación.
+- **Selector:** `.specify/feature.json` selecciona ahora 007; no implica aprobación. Selector previo conservado en `snapshots/FEATURE_SELECTION-v001.json`. SPECIFY_* no presentes al iniciar herramientas.
+- **Snapshots previos de esta aclaración:** `snapshots/SPEC-v002.md`, `snapshots/AUTHORIZATIONS-v001.md` y `snapshots/CURRENT_TASK-v003.md`. Se conservan los snapshots anteriores, el índice `handoffs/snapshots/PROJECT_STATUS-v009.md` y la preparación `handoffs/007-preparacion/snapshots/CURRENT_TASK-v002.md`.
+
+## Entrega documental
+
+- SPEC con cuatro historias, FR-001..028, SC-001..008, diagrama Mermaid,
+  conversación, catálogo, permiso, aceptación AC-007-01..24 y decisiones.
+- `specs/007-alta-compania-chat/references/elementos-visuales.md`: fuentes
+  exactas PreClinic, corrección a iconos verdes de Usuarios y brecha de cascada.
+- `specs/007-alta-compania-chat/references/catalogo-permiso-escritura.md`:
+  hechos estáticos y límites de la autoridad de escritura.
+- Dos imágenes originales del PO conservadas en `references/` de la SPEC.
+- Plan y artefactos en `specs/007-alta-compania-chat/`: `plan.md`, `research.md`,
+  `data-model.md`, `contracts/company-registration-v1.md`, `quickstart.md`,
+  `tasks.md` y `tests/test-plan.md`. Cuatro decisiones resueltas; código/nombre
+  únicos, responsable PO y misma autorización vigente del CHAT.
+- [Metadata e impacto reales de Developer](evidence/DEV-metadata-plan-20261207.md):
+  preflight independiente y agregados sin duplicados, sin DDL/DML. Capacidad
+  técnica de ALTER no equivale a autorización de migración.
+- `specs/007-alta-compania-chat/checklists/requirements.md`: calidad documental
+  revisada; decisiones/preparación pendientes sin convertirlas en cumplimiento.
+- [Revisión documental ejecutada](evidence/COORD-revision-documental-20261207.md):
+  conteos, enlaces, fences, selector y originales conservados. Sin resultado funcional.
+
+## Asignaciones realizadas y acuse
+
+| Actividad | Entrega / productor | Acuse y alcance |
+|---|---|---|
+| INVEST-007-DEV: catálogo, permiso y escritura | `collaboration.followup_task` a `developer_tribu07`; respuesta recibida a las 15:05:18 America/Mexico_City | Developer entregó evidencia estática de GeneralCompanies, permiso de consulta y ausencia de mecanismo de alta acreditado; sin SQL, secretos ni cambios |
+| INVEST-007-VIS: originales y testabilidad | `collaboration.followup_task` a `tester_tribu07`; respuesta recibida en este chat | Tester localizó Outline Success/Primary, glifo Plus, cascada y regresiones; preparación documental, no TEST_REPORT ni PASS funcional |
+| Corrección visual posterior | Instrucción y respuesta de ubicación del PO; revisión de Coordinator y acuse estático final de Tester a las 15:18 America/Mexico_City | Cinco recuadros como Usuarios, '+' verde debajo dentro; Dispositivos conservado. Utilidades existentes localizadas; PREP-VIS-007 sigue pendiente, sin dictamen funcional |
+
+## Bloqueos y siguiente acción
+
+| ID | Qué se acreditó / falta | Responsable | Acción concreta |
+|---|---|---|---|
+| D-001 | RESUELTA Q-002: responsable PO, sin roles nuevos; mecanismo/destino propuestos en Plan/contrato | Coordinator | Conservar decisión en revisión y futura aprobación del paquete |
+| D-002 | RESUELTA Q-001: mismo acceso vigente al CHAT en Plan/contrato/pruebas | Coordinator | Conservar autorización compartida, sin permiso adicional |
+| D-003 | RESUELTA Q-003: límites, claves canónicas e impacto definidos en Plan/Tasks | Coordinator | Mantener preflight de migración sin corrección automática de datos |
+| D-004 | RESUELTA Q-004: dos textos exactos incorporados en Tasks/AC-007-01 | Coordinator | Conservar estilos y excepción visual puntual |
+| PREP-VIS-007 | Fuentes/diseño definidos; render/Inter/ajuste/foco no verificados aún | Developer | T002/T014/T017 antes de sus consumidores; no afirmar conformidad visual por lectura |
+| PREP-DAT-007 | Contrato/SP propuestos; faltan implementación, permisos completos/SET de escritores, fixture/reset/fallos y candidata | Developer | T003..010/T023/T025/T027..031 con bloque aprobado; conservar BLOCKED en casos dependientes |
+
+La falta de autoridad impide habilitar escritura; no impidió completar el
+borrador. No se aplicó SQL ni se alteró la implementación. No se generaron
+DEV_REPORT/TEST_REPORT para atribuirles pruebas que no se ejecutaron.
+
+## Siguiente paso
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Ejecutar Analyze del paquete y comunicar hallazgos | Coordinator | Solicitado; documentos y matriz disponibles; solo lectura | No |
+| Revisar dictamen y paquete para aprobación | PO (Vladimir) | Pendiente del resultado de Analyze; D-001..004 ya resueltas | Sí: revisar/decidir sobre el paquete concreto, sin aprobación inferida |
+| Implementar y preparar candidato | Developer | Pendiente de SDD y bloque aprobados | No |
+| Ejecutar preflight/QA independiente | Tester | Pendiente de entrega DEV verificable y HMS L3 | No |
+
+## Evento SDD-007-006 — aprobación registrada e inicio de B001
+
+- **Fecha/zona:** 2026-12-07T16:50:58-06:00, America/Mexico_City.
+- **HMS:** APPROVED → IN_PROGRESS para la ejecución del paquete aprobado. La aprobación explícita del PO ya consta en AUTHORIZATIONS.md como PO-007-DEV-011; no se infiere de Analyze ni de la revisión delegada FARO07-REV-20261207-01. El resultado Analyze y la corrección I-001 permanecen como evidencia histórica del chat y evidence/COORD-remediacion-I001-20261207.md.
+- **Bloque vigente:** B-007-001, preparación común. Se asigna a Developer T001/T003/T004; la preparación visual T002 se hace en paralelo, sin afirmar conformidad funcional. B003 no depende de B002. El consumidor backend queda bloqueado por T001/T004 hasta cumplir preflight, y las pruebas Tester por candidata exacta, fixture, cuentas y acuse T032.
+- **Conteo conciliado:** 39 Tasks (T001–T039) sin marcar como ejecutadas; 24 casos AC-007-01..24 sin QA funcional. El AC-007-05 conserva los subcasos UI y API y se cierra solo con ambos.
+- **Regla de evidencia:** mantener Git/HEAD y archivos preexistentes; registrar por productor. No hay autorización de commit/push. No iniciar QA WEB fuera de @Browser.
+- **Historial:** los bloques DRAFT anteriores describen el estado anterior a esta aprobación y no se eliminan. Esta sección y la tabla vigente prevalecen desde este evento.
+
+## Tabla vigente de seguimiento — actualización SDD-007-006
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T001 — traer/cotejar fuente API Mac y registrar manifiesto | Developer | EN_CURSO tras PO-007-DEV-011; antes de cualquier cambio API | Ejecutar runbook Traer a carpeta separada, verificar mapeos y baseline SPEC006 por SHA/caso; conservar API_dev |
+| T003 — cuentas sintéticas y guardas de fixture | Developer | PENDIENTE en paralelo; depende de canal privado disponible | Acreditar A-CHAT/A-SIN-CHAT y manifiesto/reset acotado sin usar sesión del PO; registrar bloqueo concreto si el canal no está disponible |
+| T004 — preflight SQL completo | Developer | PENDIENTE; lectura previa parcial no acredita SET, escritores ni permisos de esquema | Verificar identidad marvirtual_dev, permisos/SET de consumidores, FKs y colisiones; sin elevar usuario ni migrar en esta tarea |
+| T002 — baseline visual de cinco cajas | Developer | PENDIENTE, paralelizable con T001/T003/T004 | Medir fuentes/computed y estados contra referencias/preparar evidencia; bloquear solo las piezas no verificables |
+| Conciliación ANALYZE/I-001 | Coordinator | COMPLETADA; 2 pasadas y corrección I-001 registrada; acuse FARO07-REV-20261207-01 conciliado | Conservar referencia recuperable al dictamen ya entregado; no repetir Analyze por este handoff |
+| T032 y QA AC-007-01..24 | Tester | BLOQUEADO hasta candidata/handoff exactos; 0 casos funcionales ejecutados; WEB siempre @Browser | Preparar el canal @Browser y plan de evidencia; iniciar ejecución solo tras T031 y acuse IN_QA |
+| Commit/push o cierre SPEC | PO | NO_AUTORIZADO | No ejecutar sin instrucción explícita posterior |
+

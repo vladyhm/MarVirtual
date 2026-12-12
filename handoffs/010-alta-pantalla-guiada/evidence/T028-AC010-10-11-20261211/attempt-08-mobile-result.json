@@ -1,0 +1,121 @@
+{
+  "case": "T028 / AC-010-10/11",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "phases": [
+    "OPEN_PENDING",
+    "CANCELLED"
+  ],
+  "messages": [
+    {
+      "event": "OPEN_INITIAL_PROMPT",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollTop": 71,
+      "scrollHeight": 186,
+      "clientHeight": 115,
+      "hasOverflow": true,
+      "atBottom": true,
+      "lastMessage": "¿En qué aplicación?",
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "chatRect": {
+        "top": 665,
+        "bottom": 780
+      },
+      "composerRect": {
+        "top": 793,
+        "bottom": 831
+      },
+      "visibleText": "Asistente MarVirtualAI\nAlta de pantalla en curso · La pantalla no se registra hasta que confirmes el resumen\n\nDa de alta una pantalla\n\n¿En qué aplicación?"
+    },
+    {
+      "event": "APPLICATION_SEARCH_REPLY",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollTop": 71,
+      "scrollHeight": 186,
+      "clientHeight": 115,
+      "hasOverflow": true,
+      "atBottom": true,
+      "lastMessage": "¿En qué aplicación?",
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "chatRect": {
+        "top": 665,
+        "bottom": 780
+      },
+      "composerRect": {
+        "top": 793,
+        "bottom": 831
+      },
+      "visibleText": "Asistente MarVirtualAI\nAlta de pantalla en curso · La pantalla no se registra hasta que confirmes el resumen\n\nDa de alta una pantalla\n\n¿En qué aplicación?"
+    }
+  ],
+  "screenshots": [
+    "mobile-OPEN_INITIAL_PROMPT-390x844.png",
+    "mobile-APPLICATION_SEARCH_REPLY-390x844.png"
+  ],
+  "checks": {
+    "unicode": "PASS_FOCAL",
+    "autoscroll": "PASS_FOCAL",
+    "composer": "PASS_FOCAL",
+    "cancel": "PASS_FOCAL",
+    "postcheck": "PASS_FOCAL"
+  },
+  "cleanup": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "failure": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'HINEBA (HINEBA)', exact: true }) to be visible\u001b[22m\n",
+  "currentStage": "WAIT_APPLICATION_OPTION",
+  "failureStage": "WAIT_APPLICATION_OPTION",
+  "failureCode": "UNCLASSIFIED_ERROR",
+  "httpStatuses": {
+    "open": 200,
+    "applicationSearch": 200
+  },
+  "searchNetwork": {
+    "requestCount": 1,
+    "responseStatuses": [
+      200
+    ],
+    "failureCodes": []
+  },
+  "ids": {
+    "creationRequestId": "8d25d885-…-2f65b5a41d11",
+    "operationId": "d7c43b56-…-62a437891229",
+    "conversationId": "7e357fc1-…-e4dd8ba7e5e1",
+    "viewId": "69718c5f-…-e057a8bf96a9"
+  },
+  "postcheckPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "postcheck": {
+    "operationCount": 1,
+    "status": "CANCELLED",
+    "currentStep": "APPLICATION",
+    "resultScreenId": null,
+    "screenCount": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  },
+  "outcome": "PARTIAL"
+}

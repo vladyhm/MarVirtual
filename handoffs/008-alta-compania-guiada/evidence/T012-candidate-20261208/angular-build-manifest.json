@@ -1,0 +1,31 @@
+{
+  "command": "npm run build",
+  "output": "MarVirtualWeb/dist/marvirtual-faro/browser",
+  "fileCount": 6,
+  "files": [
+    {
+      "path": "chunk-4MU5DGSM.js",
+      "sha256": "25067B3930CDCA0E9376428C32C52103AAE1ED4118F1A96C380F9C59D09BEA52"
+    },
+    {
+      "path": "chunk-QNCGTZRC.js",
+      "sha256": "9CF8F14D65E96BBF564A3772E449E0271593A26C89824B08AB1653930EC9FDCC"
+    },
+    {
+      "path": "chunk-TL6WMBA5.js",
+      "sha256": "80C328161A91CEFECB7EBEDFBB354A35AE32A569E0541EA1070A35FBDBF45B2E"
+    },
+    {
+      "path": "index.html",
+      "sha256": "84CD04386707E7218309700C2695683208479CDF1EDC4045B9C03B441C090682"
+    },
+    {
+      "path": "main-X7OFG4TC.js",
+      "sha256": "118412D3A4AB510452BEAAD5A8EEBB966496835E8EFD47BF88BBDB3443CAA99A"
+    },
+    {
+      "path": "styles-ZM567Y3F.css",
+      "sha256": "3241A2B61CBEA539057153B917D58B45F6AD9A3568A725E68BF5FBD56CC2BF43"
+    }
+  ]
+}

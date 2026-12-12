@@ -1,0 +1,17 @@
+{
+  "timestampUtc": "2026-12-05T18:53:40.5823867+00:00",
+  "candidateRuntime": "fix23 unchanged",
+  "harness": "Kestrel loopback; in-memory AuthenticationHandler; no TestServer/WebApplicationFactory dependency",
+  "principal": "authenticated synthetic ELFARO OPERATOR; no FARO_ADMIN",
+  "httpStatus": 403,
+  "repositoryCalls": 0,
+  "classifierCalls": 0,
+  "sql": "not connected",
+  "result": "PASS",
+  "testFileSha256": "B94B76FCFE7FB1D96FCA0686EA1DAD05AF3B87DDD157E6DE4C7B5D9BE81C1842",
+  "runnerSha256": "56CB3FD025E23C8F8DCD94B14DD41CECB1FD7698F9FADBEADDCC6371F7995988",
+  "controllerSha256": "2472DE6711F16C2BAA1559381F3FBC55650EEDD6869F2342D5A0360F4AFE341F",
+  "testLogSha256": "28449BEDAEC71E659F9C22BF2B52DAE7C5D463E125B7EF70DAE8DD098AEFE797",
+  "buildLogSha256": "6A4EAB03A7D3993CE2A9F5ADC6CFF9E4BD9C236B15BB6A439CDD404D3FA0A8C2",
+  "testOutput": "SPEC006_HTTP_AUTHZ status=403 repositoryCalls=0 principal=synthetic-non-admin sql=none"
+}

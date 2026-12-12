@@ -1,0 +1,41 @@
+{
+  "producer": "Developer frontend",
+  "defect": "UI-007-001",
+  "date": "2026-12-08T05:00:34.635Z",
+  "timezone": "America/Mexico_City",
+  "result": "Correction source/build; browser retest pending Tester",
+  "source": {
+    "path": "MarVirtualWeb/src/assets/template/tabler-icons.css",
+    "beforeSha256": "D4EDE6C9FFF6BDDDD54ACCA8B92A282E5B65A219AA401279445467374FBB9CE5",
+    "afterSha256": "586A0101A0B1F1C44D6272B9EA18B12AC04328563E73F2283E740E148EF0D7E8",
+    "originalDefinition": "Plantilla/angular/src/assets/icons/tabler-icons/tabler-icons.css",
+    "originalCssSha256": "3B6F04E11C652EB3644387F5C4C87FBB3D3F08751257B202A219EB62CF66258D",
+    "originalLines": "18036-18038",
+    "codepoint": "U+EB0B",
+    "addedSelectors": [
+      ".ti-plus:before"
+    ],
+    "modifiedExistingSelectors": [],
+    "originalRuleEquivalent": true
+  },
+  "font": {
+    "path": "MarVirtualWeb/src/assets/template/fonts/tabler-icons.woff2",
+    "sha256": "C9DF3377CC2F7B2196C57A240FF01BAD34D7039ABBAF7380FCFB21F6D7D8EEE7",
+    "unchangedFromR4": true,
+    "render": "Not observed by Developer; FontTools unavailable; IAB retest required"
+  },
+  "candidate": {
+    "directory": "DEV-ui/T014-flow-20261207-r5",
+    "main": "48885745038A6C6D80CE07308E1207A01D343E55BB1524E5AF594E5DF4B78326",
+    "styles": "D83A5F1C5EC1E0E8017FCAEBE39E75D5B435A613634C6A8DF7B93AB257D6AF58",
+    "index": "E97739E2D33A73C86FE402F70CFE9FE08F48C7F026BF43852E03FDEAB5B0F64D",
+    "tsUnchangedFromR4": true
+  },
+  "limits": [
+    "No UI accepted by Developer",
+    "No actual credentials or API/SQL accessed",
+    "Old r4 AC01 FAIL is not overwritten",
+    "No dimensions/color/behavior changes",
+    "No font file replacement"
+  ]
+}

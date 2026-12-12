@@ -1,0 +1,10 @@
+{
+  "stage": "auth",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [],
+  "checks": {}
+}

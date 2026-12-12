@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-08T08:41:26.710464-06:00",
+  "task": "SPEC007 T041 / PO-007-DEV-023",
+  "state": "ISOLATED_TESTED_NOT_APPLIED",
+  "isolatedRoot": "D:\\Proyectos\\MarVirtualQA\\SPEC007-T041-20261208\\MarVirtualWeb",
+  "servedRoot": "D:\\Proyectos\\MarVirtualPlatform\\MarVirtualWeb",
+  "files": [
+    {
+      "path": "MarVirtualWeb/angular.json",
+      "candidateSha256": "8E3D66469A39AB6B4C03C5D02E81F497EDD65AF680F636B0A5BB0AE8F665A7CB",
+      "baseSha256": "62A3E9D359D9A8C036BFD5F73A25C45AD6AF06A7B79484257A2E584AA92696B9",
+      "baseExists": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/app.config.ts",
+      "candidateSha256": "52AF3C953D6EAA5057B3DEEA3A02B79576FF06AB4543CF7D1C8C50D329B2AF0C",
+      "baseSha256": "289487BBC842B206200A3DFF4C22CA13F0F03D20C39F0F6ED3C1B54B9B76B48E",
+      "baseExists": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/app.config.production.ts",
+      "candidateSha256": "289487BBC842B206200A3DFF4C22CA13F0F03D20C39F0F6ED3C1B54B9B76B48E",
+      "baseSha256": null,
+      "baseExists": false
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/login/pages/login-page.ts",
+      "candidateSha256": "55B6BD5783C2F5957277F86073DF90E22AC9BE1B0531C04A5FB3580A8CE7FCAF",
+      "baseSha256": "D51A95946F7CE0C3F8E8344AF936B7979C122F6828D31CF27C0B9C09FBA1785A",
+      "baseExists": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/login/pages/login-page.html",
+      "candidateSha256": "2AAF32147B2852F5757A4D80413BD99F58BF1B176F0A6E19B2E0BF2D3FD44F9F",
+      "baseSha256": "365DAFCF2FDE0429816415154E5D9518FDD898031A8EE1F71C57FC2CE2FDBCAB",
+      "baseExists": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/login/pages/login-page.spec.ts",
+      "candidateSha256": "09C40785CE4C91510A9464B58EE5055B3291475CB397163D57B4B6472F8801EC",
+      "baseSha256": null,
+      "baseExists": false
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/login/services/dev-login-session.service.ts",
+      "candidateSha256": "2792D81A012DE789734DCC1CB5949B6A68B77451695DCFC37F21860B8C17EFA6",
+      "baseSha256": "19F9FD65B8E5220E3FDB02CCD1A6219B6B72ECF48879C3153128C42B360191B2",
+      "baseExists": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/login/services/dev-login-deadline.interceptor.ts",
+      "candidateSha256": "B646E9102911AC76A667E9429875F62A355BD4E498631267AF779DCA6C5E273E",
+      "baseSha256": null,
+      "baseExists": false
+    }
+  ],
+  "protectedSources": [
+    {
+      "path": "MarVirtualWeb/src/app/core/auth/auth-session.service.ts",
+      "originalSha256": "5D94F152F2E55E0CE1865F163562C8DCC40FE8795070D4261E57F7065FED883D",
+      "candidateSha256": "5D94F152F2E55E0CE1865F163562C8DCC40FE8795070D4261E57F7065FED883D",
+      "equal": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/core/auth/auth-token.interceptor.ts",
+      "originalSha256": "7891545018634E76BE76703FB86EEA64E7B5B8FADD33A9D78802F20795BC5C9F",
+      "candidateSha256": "7891545018634E76BE76703FB86EEA64E7B5B8FADD33A9D78802F20795BC5C9F",
+      "equal": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/core/guards/faro-access.guard.ts",
+      "originalSha256": "29A95057EB494BB025124E019EBD875D7394AA5C9D5CDF0C7F3E62AC1AC9BBA9",
+      "candidateSha256": "29A95057EB494BB025124E019EBD875D7394AA5C9D5CDF0C7F3E62AC1AC9BBA9",
+      "equal": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/app.routes.production.ts",
+      "originalSha256": "AE088BE9F444DC94AFE0AE43E7ABF810CB3817FCD3C143DD3A12C341AA401F9F",
+      "candidateSha256": "AE088BE9F444DC94AFE0AE43E7ABF810CB3817FCD3C143DD3A12C341AA401F9F",
+      "equal": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/login/pages/login-page.production.ts",
+      "originalSha256": "33EF8082343D234AC6FDD89B9AA8F374693AEAF8C6BD237A704EA7DF7F781FDE",
+      "candidateSha256": "33EF8082343D234AC6FDD89B9AA8F374693AEAF8C6BD237A704EA7DF7F781FDE",
+      "equal": true
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/login/pages/login-page.production.html",
+      "originalSha256": "21399963D28429A21B43BA2605FE4D79400C23DD19F7811EEE90AD95A76FDE79",
+      "candidateSha256": "21399963D28429A21B43BA2605FE4D79400C23DD19F7811EEE90AD95A76FDE79",
+      "equal": true
+    }
+  ],
+  "servedSourceChecks": [
+    {
+      "path": "angular.json",
+      "sha256": "62A3E9D359D9A8C036BFD5F73A25C45AD6AF06A7B79484257A2E584AA92696B9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/app.config.ts",
+      "sha256": "289487BBC842B206200A3DFF4C22CA13F0F03D20C39F0F6ED3C1B54B9B76B48E",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/app.routes.production.ts",
+      "sha256": "AE088BE9F444DC94AFE0AE43E7ABF810CB3817FCD3C143DD3A12C341AA401F9F",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/core/auth/auth-session.service.ts",
+      "sha256": "5D94F152F2E55E0CE1865F163562C8DCC40FE8795070D4261E57F7065FED883D",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/core/auth/auth-token.interceptor.ts",
+      "sha256": "7891545018634E76BE76703FB86EEA64E7B5B8FADD33A9D78802F20795BC5C9F",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/core/guards/faro-access.guard.ts",
+      "sha256": "29A95057EB494BB025124E019EBD875D7394AA5C9D5CDF0C7F3E62AC1AC9BBA9",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/features/login/pages/login-page.ts",
+      "sha256": "D51A95946F7CE0C3F8E8344AF936B7979C122F6828D31CF27C0B9C09FBA1785A",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/features/login/pages/login-page.html",
+      "sha256": "365DAFCF2FDE0429816415154E5D9518FDD898031A8EE1F71C57FC2CE2FDBCAB",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/features/login/pages/login-page.production.ts",
+      "sha256": "33EF8082343D234AC6FDD89B9AA8F374693AEAF8C6BD237A704EA7DF7F781FDE",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/features/login/pages/login-page.production.html",
+      "sha256": "21399963D28429A21B43BA2605FE4D79400C23DD19F7811EEE90AD95A76FDE79",
+      "unchanged": true
+    },
+    {
+      "path": "src/app/features/login/services/dev-login-session.service.ts",
+      "sha256": "19F9FD65B8E5220E3FDB02CCD1A6219B6B72ECF48879C3153128C42B360191B2",
+      "unchanged": true
+    }
+  ],
+  "servedSourceUnchanged": true,
+  "releaseByteIdentical": true,
+  "releaseFiles": 22,
+  "productionDeadlineMarkerFiles": [],
+  "tests": {
+    "login": "13/13 PASS",
+    "companyRegistrationFlow": "21/21 PASS"
+  },
+  "builds": {
+    "development": 0,
+    "production": 0
+  },
+  "networkCalls": 0,
+  "browserCalls": 0,
+  "secretReads": 0,
+  "productPatchApplied": false,
+  "requiredGate": "Coordinator review; do not alter protected4200 sessions or cause HMR. Apply only after explicit technical release, or serve isolated candidate on a separate approved loopback port."
+}

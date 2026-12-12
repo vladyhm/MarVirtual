@@ -1,0 +1,40 @@
+{
+  "testId": "TEST-006-137",
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "candidate": {
+    "packageSha256": "8F2D79E2CB4DCA3AA8A658467F65C12F715E67D42BF7E6694C988AB4DE16499D",
+    "manifestSha256": "f810adff7f2e642b83e5f084705c16051f1758cbb6392ecc7beb593cada32013"
+  },
+  "preflight": {
+    "url": "http://localhost:4200/administracion-accesos",
+    "faroDevRoute": true,
+    "composerVisible": true,
+    "newChatButtonCount": 0,
+    "newChatLinkCount": 0,
+    "qaIdentityVisibleInHeader": false,
+    "blankConversationVerified": false,
+    "priorTranscriptInspected": false,
+    "devtoolsOrStorageInspected": false,
+    "credentialsUsed": false
+  },
+  "execution": {
+    "chatRequests": 0,
+    "preparationSent": false,
+    "followupSent": false,
+    "httpStatus": "NOT_OBSERVED",
+    "foundryCalls": "NOT_OBSERVED"
+  },
+  "verdict": "BLOCKED",
+  "blocker": "El tab corresponde a Faro DEV y muestra composer, pero no ofrece control visible para iniciar chat nuevo; no se verificó identidad de sesión QA ni estado vacío sin leer transcripciones.",
+  "resumeWhen": "Sesión QA autorizada identificable y conversación nueva vacía disponible mediante un control visible; después ejecutar solo la preparación y, si pasa, el seguimiento del caso04.",
+  "priorResultsPreserved": [
+    "TEST-006-134",
+    "TEST-006-136",
+    "TEST-006-130",
+    "TEST-006-131",
+    "TEST-006-132",
+    "TEST-006-133",
+    "PASS caso03"
+  ]
+}

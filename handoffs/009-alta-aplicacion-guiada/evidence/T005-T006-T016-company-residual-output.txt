@@ -1,0 +1,27 @@
+Fixture|CompanyRequest|DraftCode
+-------|--------------|---------
+OWNED_FIXTURE_IDS|2CC2B508-930C-4C9B-80DF-ADF8157F8000|S9C2049FBEFCA0446A9BCCFFC069BA879DE
+ConversationId|ViewId|OperationId|Revision|State|Code|Name|CodeErrorCode|NameErrorCode|ExpiresAtUtc|CompanyId|ResultCode|ResultName|Replayed|IsCurrent
+--------------|------|-----------|--------|-----|----|----|-------------|-------------|------------|---------|----------|----------|--------|---------
+E07D433E-F36B-1410-89C5-007ABD9C3A9B|F3243D2F-71FF-449E-BA4D-50AFAF762097|5ACB39B2-5C39-4E49-9723-962A661BF822|1|CAPTURING|NULL|SPEC009 synthetic company 08B00650-0F13-4E4D-92F8-6AC8BE03B59E|FIELD_REQUIRED|NULL|2026-12-02 00:00:00.0000000|NULL|NULL|NULL|0|1
+ConversationId|ViewId|OperationId|Revision|State|Code|Name|CodeErrorCode|NameErrorCode|ExpiresAtUtc|CompanyId|ResultCode|ResultName|Replayed|IsCurrent
+--------------|------|-----------|--------|-----|----|----|-------------|-------------|------------|---------|----------|----------|--------|---------
+E07D433E-F36B-1410-89C5-007ABD9C3A9B|F3243D2F-71FF-449E-BA4D-50AFAF762097|5ACB39B2-5C39-4E49-9723-962A661BF822|2|READY|S9C2049FBEFCA0446A9BCCFFC069BA879DE|SPEC009 synthetic company 08B00650-0F13-4E4D-92F8-6AC8BE03B59E|NULL|NULL|2026-12-02 00:00:00.0000000|NULL|NULL|NULL|0|1
+ConversationId|ViewId|OperationId|Revision|State|Code|Name|CodeErrorCode|NameErrorCode|ExpiresAtUtc|CompanyId|ResultCode|ResultName|Replayed|IsCurrent
+--------------|------|-----------|--------|-----|----|----|-------------|-------------|------------|---------|----------|----------|--------|---------
+E07D433E-F36B-1410-89C5-007ABD9C3A9B|F3243D2F-71FF-449E-BA4D-50AFAF762097|5ACB39B2-5C39-4E49-9723-962A661BF822|2|READY|S9C2049FBEFCA0446A9BCCFFC069BA879DE|SPEC009 synthetic company 08B00650-0F13-4E4D-92F8-6AC8BE03B59E|NULL|NULL|2026-12-02 00:00:00.0000000|NULL|NULL|NULL|0|1
+ConversationId|ViewId|OperationId|Revision|State|Code|Name|CodeErrorCode|NameErrorCode|ExpiresAtUtc|CompanyId|ResultCode|ResultName|Replayed|IsCurrent
+--------------|------|-----------|--------|-----|----|----|-------------|-------------|------------|---------|----------|----------|--------|---------
+E07D433E-F36B-1410-89C5-007ABD9C3A9B|F3243D2F-71FF-449E-BA4D-50AFAF762097|5ACB39B2-5C39-4E49-9723-962A661BF822|2|EXPIRED|S9C2049FBEFCA0446A9BCCFFC069BA879DE|SPEC009 synthetic company 08B00650-0F13-4E4D-92F8-6AC8BE03B59E|NULL|NULL|2026-12-02 00:00:00.0000000|NULL|NULL|NULL|0|1
+Fixture|CompanyOpenCancelRequest
+-------|------------------------
+OWNED_FIXTURE_IDS|98D3E218-EF1C-46DA-9A15-5F7865B38325
+Fixture|PreselectedConversation|PreselectedNonce|PreselectedCancel
+-------|-----------------------|----------------|-----------------
+OWNED_FIXTURE_IDS|18BFC010-6C2D-41E6-BC1C-7507EE0D7BB0|2018E103-0805-4612-A11B-15716EBAE1CE|FC8124A2-BF72-4C0C-A827-7A2B3E2EDA08
+ConversationId|ViewId|OperationId|Revision|State|Name|Code|ResultApplicationId|NameErrorCode|CodeErrorCode|IsCurrent|Replayed
+--------------|------|-----------|--------|-----|----|----|-------------------|-------------|-------------|---------|--------
+18BFC010-6C2D-41E6-BC1C-7507EE0D7BB0|308D04FD-CC3D-4658-92D6-C34023E62F0F|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|1|0
+Company_ExactBoundary_BlockAndTransaction|Company_OpenReplay|Company_ExpiryPreservesHistory|Company_CancelOpenExpired|Preselected_CancelPreservedAndReset|CaptureTransactionLeaked|SaveTransactionLeaked
+-----------------------------------------|------------------|------------------------------|-------------------------|-----------------------------------|------------------------|---------------------
+PASS|PASS|PASS|PASS|PASS|0|0

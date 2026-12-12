@@ -1,0 +1,20 @@
+{
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "refreshStatus": 200,
+  "cancelRequestCount": 1,
+  "cancelHttp": 200,
+  "cancelState": "CANCELLED_AND_DELETED",
+  "cancelCode": null,
+  "sqlCleanup": "PASS",
+  "cleanupCounts": {
+    "lifecycle": 1,
+    "cancelled": 1,
+    "tombstone": 1,
+    "conversations": 0,
+    "messages": 0,
+    "views": 0,
+    "operations": 0
+  },
+  "stage": "CANCEL_POST_OBSERVED"
+}

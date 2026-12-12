@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "task": "T024 duplicate code: capture then one Save attempt",
+  "observedAt": "2026-12-09T20:37:31.457Z",
+  "environment": "Faro Angular localhost:4200 + Mantarraya DEV",
+  "candidateAttribution": "observed in DEV; exact image identity not verified",
+  "authorization": "PO-008-033",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": null
+  },
+  "syntheticInput": {
+    "name": "QA T024 Faro 25A25F4553C5",
+    "duplicateCode": "QA80C50BC55C1"
+  },
+  "operations": [
+    {
+      "operation": "plus-command",
+      "status": 200,
+      "exactCommandPostCount": 1
+    },
+    {
+      "operation": "view",
+      "status": 200
+    },
+    {
+      "operation": "capture-name",
+      "status": 200
+    },
+    {
+      "operation": "capture-code-duplicate",
+      "status": 200
+    }
+  ],
+  "ui": {
+    "afterCapture": {
+      "summaryVisible": true,
+      "saveVisible": true,
+      "saveEnabled": true,
+      "registrationActive": true,
+      "nameAccepted": true,
+      "codeAccepted": true
+    }
+  },
+  "effects": {
+    "companySuccessMessage": false,
+    "companyRowsReadDirectly": false,
+    "companyRowCountDeltaVerified": false,
+    "relationshipRowsReadDirectly": false,
+    "relationshipWriteRequests": 0
+  },
+  "stopReason": null,
+  "cleanup": "runLocalQaCase closes only this QA context in finally"
+}

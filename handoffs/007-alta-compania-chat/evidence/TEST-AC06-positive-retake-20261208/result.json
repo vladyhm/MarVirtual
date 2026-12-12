@@ -1,0 +1,31 @@
+{
+  "candidateUrl": "http://localhost:4200",
+  "developerCandidateSourceSha": "3A67C329BE06FF6E264262B684E15B0BABFA8CA90CB8D04B56E328D50DC8F88E",
+  "company": {
+    "code": "TST07_DE54A57545F14FA0B4A7B565A9DA690B",
+    "name": "QA SPEC007 RETEST 20261208 4EAC5DAAB2E0405BBA850148EC06F26E"
+  },
+  "loginStatus": 200,
+  "stages": {
+    "plusPrepared": false,
+    "commandHttp": null,
+    "captureHttp": null,
+    "viewHttp": null,
+    "summaryMatched": false,
+    "confirmHttp": null,
+    "successVisible": false
+  },
+  "operationId": null,
+  "angularResourceCount": 27,
+  "mainJsSha": "5ABAB1F0026E1518CCBDF0A45FF9E8A3752E6D4D4FAAA0C0B739CA8ABEE51323",
+  "sourceShaMatch": "MATCH",
+  "apiRuntimeDigest": "NO_DISPONIBLE",
+  "requestStatusEvents": [],
+  "cleanup": {
+    "contextClearStatus": 204,
+    "logoutStatus": 200,
+    "browserClosed": true
+  },
+  "stageError": "PLUS_COMMAND_NOT_PREPARED",
+  "finalStatus": "INCOMPLETE_NO_RETRY"
+}

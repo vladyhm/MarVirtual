@@ -1,0 +1,35 @@
+{
+  "spec":"SPEC006",
+  "task":"TEST-006-118",
+  "date":"2026-12-06",
+  "timezone":"America/Mexico_City",
+  "candidate":"fix36",
+  "candidatePackageSha256":"AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateManifestSha256":"ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "scope":"Focal retest/adjudication cases 03,55,57,59,61 and supplemental 56; isolated Edge profile; synthetic data only; no SQL/DML/Load/Reset/Verify or fixture/product changes",
+  "preflight":"PASS: Angular login 200, Swagger 200, anonymous proxy 401, QA login/logout 200; package SHA independently confirmed",
+  "cases":[
+    {"caseId":"03","verdict":"PARTIAL","evidence":"TESTER-Chat68-fix36-five-partials-focal-20261206.json","answerMatchesDedicatedParagraph":true,"foundryCalls":0,"note":"The dedicated-answer check now passes. Newly run custom selection flags conflict with previously accepted selection evidence; no validated standard-selector run resolved the discrepancy, so retain PARTIAL."},
+    {"caseId":"55","verdict":"PARTIAL","evidence":["TESTER-Chat68-case55-fix36-email-only-focal-20261206.json","TESTER-Chat68-case55-fix36-standard-selector-20261206.json"],"intent":"clarify","userReferenceCount":2,"expectedEmailsLinkedToDistinctOpaqueIds":true,"foundryCalls":0,"selectionNoSend":true,"selectionEmailOnlyAndIdPreservation":false,"standardSelectorRun":"BLOCKED: browser evaluation ReferenceError beforeSelections is not defined","note":"Corrected expected email association USER01/USER02 is proven at API-reference level. Focal UI flags report card/insertion email-only and ID preservation false, but the validated standard-selector confirmation was blocked; keep PARTIAL and require a focused validated selector observation before final verdict."},
+    {"caseId":"57","verdict":"PARTIAL","evidence":"TESTER-Chat68-fix36-five-partials-focal-20261206.json","answerMatchesDedicatedParagraph":true,"expectedUserReferences":2,"foundryCalls":0,"note":"Dedicated-answer check passes. Newly run custom selection booleans conflict with the accepted prior selection evidence; do not attribute a product failure without a validated selector observation."},
+    {"caseId":"59","verdict":"PASS","evidence":"TESTER-Chat68-fix36-five-partials-focal-20261206.json","relationshipIntent":"COMPANY_APPLICATION","expectedApplicationSet":true,"selectedCompanyFilterPreserved":true,"followupSameConversation":true,"followupAddedExactlyOneRequest":true,"foundryCalls":0,"note":"Follow-up and relation return the approved App A/App B set. The raw comparator's cross-query application-ID equality was over-strict and is not an acceptance criterion; company selection/filter association and exact expected application set are true."},
+    {"caseId":"61","verdict":"PASS","evidence":"TESTER-Chat68-fix36-five-partials-focal-20261206.json","relationshipIntent":"COMPANY_APPLICATION","expectedApplicationSet":true,"selectedCompanyFilterPreserved":true,"followupSameConversation":true,"followupAddedExactlyOneRequest":true,"foundryCalls":0,"note":"Follow-up returns the approved App A/App B set; same over-strict cross-query application-ID comparator is excluded. Company context/filter and expected set pass."},
+    {"caseId":"56","verdict":"PASS","evidence":"TESTER-Chat68-case55-56-fix36-focal-20261206.json","intent":"USER_VISIBLE_SCREENS","expectedScreenTitle":true,"screenCount":1,"screenReferenceTyped":true,"revannchaFilterPreserved":true,"selectionNoSend":true,"foundryCalls":0,"note":"All explicitly approved focal acceptance observations pass. Additional selection email/ID booleans were not part of this case's expected and are not used to change its result."}
+  ],
+  "sourceEvidenceSha256":{
+    "TESTER-Chat68-fix36-five-partials-focal-20261206.json":"D6873C676A6B472CF8D636A33084C3A4B18F184F19697CA1E647B7F40C6A84DB",
+    "TESTER-Chat68-case55-fix36-email-only-focal-20261206.json":"B03CA4BDE11192715CD2446F298A5E1F3BF7C23BB85A5E5F6D070BA83859F73B",
+    "TESTER-Chat68-case55-56-fix36-focal-20261206.json":"92F1E000A0E2EE4AADE1924DA52BDE0C23B80C65F0AFE9F0F6DDBC34941C5AB5",
+    "TESTER-Chat68-case55-fix36-standard-selector-20261206.json":"A763A28D625363C0B2E60408287974D07676B1EB7CCE0A85EC0754D0AEE8CD49"
+  },
+  "runnerSha256":{
+    "TESTER-Chat68-fix36-five-partials-focal-20261206.mjs":"2AB2CA799717DB089D1809A2B6D77FB7FE96F827AC7DBF66DD897EA4466D618D",
+    "TESTER-Chat68-case55-fix36-email-only-focal-20261206.mjs":"19E415AA1924FBB6EA6BFCBADD6465E4CCE6986A346FED88D6D9C33592BDB0CB",
+    "TESTER-Chat68-case55-56-fix36-focal-20261206.mjs":"F661DBAFAB83F4EE1819DB4D768AE206A1D96511362232A7FDE082500BA1B4F2",
+    "TESTER-Chat68-case55-fix36-standard-selector-20261206.mjs":"E329E1570F5939761B04C062469A3432FBFF6AC2604A2CB4B2529CF7F23F407B"
+  },
+  "privacy":"No emails, names, UUIDs, raw questions, responses, tokens or credentials persisted in this adjudication; evidence stores booleans, counts, HMACs and operational metadata only.",
+  "qaGlobal":"NO",
+  "readyToClose":"NO"
+}
+

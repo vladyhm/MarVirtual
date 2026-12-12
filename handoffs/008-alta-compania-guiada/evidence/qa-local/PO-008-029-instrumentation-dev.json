@@ -1,0 +1,43 @@
+{
+  "authorization": "PO-008-029",
+  "date": "2026-12-09",
+  "scope": "temporary T012 capture diagnostics in Mantarraya DEV; no functional view/capture call",
+  "instrumentation": {
+    "route": "POST /api/RAG-MarVirtual/company-registration/v1/capture",
+    "conversationScope": "fixed synthetic T012 ConversationId only",
+    "fields": ["CorrelationId", "HasName", "HasCode", "NameNullOrEmpty"],
+    "valuesOrBodiesLogged": false,
+    "apiResponseChanged": false
+  },
+  "redactionVerification": {
+    "command": "dotnet run --project Mantarraya.Auth.Api.Tests.csproj --no-restore -- --spec008-company-capture-contract D:\\Proyectos\\API_dev",
+    "result": "PASS 36/36; offline canary checks; no SQL/API calls"
+  },
+  "activeMacSnapshot": {
+    "path": "D:\\Proyectos\\API_dev\\comparaciones\\20261209-t012-instrumentation-baseline\\Mantarraya-Mac-20261209-t012-instrumentation.tar.gz",
+    "sha256": "05B49787093C3E4CD6CAC2E1DF6506EFB0B9A2B462EB3BE3391AB1E43818A89F",
+    "comparison": "Controller before instrumentation matched active snapshot; Utilerias and AlphaInventory matched; no other API source differences beyond the diagnostic files and excluded local publish profiles"
+  },
+  "package": {
+    "path": "D:\\Proyectos\\API_dev\\comparaciones\\20261209-t012-instrumentation-baseline\\spec008-t012-instrumentation.tar.gz",
+    "sha256": "E16AC5F98B6F8A228ECD9B792820D7F961DEF5652EA2EEDA6712E8B8CCBF5EF3",
+    "tag": "mantarraya-dev:rel-e16ac5f98b6f8a228ecd9b792820d7f961def5652ea2eeda6712e8b8ccbf5ef3",
+    "prepare": {
+      "result": "PASS; API service unchanged",
+      "manifestList": "sha256:73556b869d0182970e1ba1fba3d5c2a57d94de87bd807f3d202457f270a43e64",
+      "platformManifest": "sha256:d1450c6fc76dff3e135e589937aaf9f0c553c0b82beadd48f24c493c342166ed",
+      "config": "sha256:6f2f6a63e98c517675f417d123fa6fd1307c7e8f06c5d142c2cab008963ae42c",
+      "attestation": "sha256:e8cfb9e7d83db492e9da1005f692efa20b878d90ecb8e2ffe4a98bcdd4f385c"
+    },
+    "send": {
+      "result": "DEV service recreated and started; Swagger validated",
+      "manifestList": "sha256:6980ef0d8e57dc4d8466a2c7ecbc5035e3091c2db30428e55297528642d9159a",
+      "platformManifest": "sha256:d1450c6fc76dff3e135e589937aaf9f0c553c0b82beadd48f24c493c342166ed",
+      "config": "sha256:6f2f6a63e98c517675f417d123fa6fd1307c7e8f06c5d142c2cab008963ae42c",
+      "attestation": "sha256:f0c95d29087034c1df47511fcc278baabcc5c2ad84c8e2c24d78ed3e31e6fd99"
+    }
+  },
+  "runtimeIdentity": "observed deployment/tag and Swagger only; Docker .Image not independently inspected or asserted",
+  "functionalApiCalls": { "view": 0, "capture": 0, "confirm": 0 },
+  "retirement": "Remove fixed diagnostic guard, logger call and T012CaptureDiagnostic model after separately authorized capture, then prepare/deploy normal DEV package; not removed now"
+}

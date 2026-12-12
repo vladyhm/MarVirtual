@@ -1,0 +1,35 @@
+{
+  "spec": "SPEC006",
+  "block": "Chat68",
+  "caseId": "14",
+  "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "target": "Mantarraya DEV API normal; synthetic account/query; read-only chat calls",
+  "startedUtc": "2026-12-06T08:20:06.5842847+00:00",
+  "swaggerStatus": 200,
+  "loginStatus": 200,
+  "cases": [
+    {
+      "formulation": "F1",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "roleReferenceCount": 1,
+      "roleReferenceSetSha256": "CCD7FCCB8D776A57E3EEB68AD82C7E3A51FA6289BD14F71DD7C9C44BA71338CC",
+      "answerSha256": "855EABBE6322684BE23C30B97E38F7D0FD1A20BDB7418C17FFFC595E3D464285",
+      "result": "PASS_API"
+    },
+    {
+      "formulation": "F2",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "roleReferenceCount": 1,
+      "roleReferenceSetSha256": "CCD7FCCB8D776A57E3EEB68AD82C7E3A51FA6289BD14F71DD7C9C44BA71338CC",
+      "answerSha256": "855EABBE6322684BE23C30B97E38F7D0FD1A20BDB7418C17FFFC595E3D464285",
+      "result": "PASS_API"
+    }
+  ],
+  "logoutStatus": 200,
+  "outcome": "PASS_API_SMOKE",
+  "finishedUtc": "2026-12-06T08:20:07.2557350+00:00"
+}

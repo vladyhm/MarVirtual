@@ -1,0 +1,82 @@
+{
+  "SchemaVersion": 1,
+  "CapturedAt": "2026-12-08T02:52:38.2520717-06:00",
+  "Change": "QUERY006",
+  "BeforeController": "26935CA21CA9C70FC2FA45097CB21642C2D7DD7F683EF31D52DD66F200694635",
+  "RuntimeDelta": "SCREEN_ROLE LTR identity key includes application scope; clarification asks application; labels expose only that public scope",
+  "Files": [
+    {
+      "Path": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "SHA256": "3A484E896291987863C23D71FAE1D6237C4685AD7E4DD4BE3F47F403ACC93B0C"
+    },
+    {
+      "Path": "Mantarraya.Auth.Api.Tests/Spec007ScreenIdentityTests.cs",
+      "SHA256": "F4D2EC2F68581467913D16324D1A12E89C5604396C20E6B277614AA93834A5E0"
+    },
+    {
+      "Path": "Mantarraya.Auth.Api.Tests/Spec006SelectablePresentationTests.cs",
+      "SHA256": "C4C7411D1ECD0926E94C0A828D0F27B13E8E2633B7F8438A85594C4F99DCEA07"
+    },
+    {
+      "Path": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+      "SHA256": "A99ED5679A2FC9133D977573B20C56F06A86BFD8DA6B8CB4B7A731650FF84134"
+    },
+    {
+      "Path": "Mantarraya.Auth.Api/Program.cs",
+      "SHA256": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424"
+    }
+  ],
+  "Evidence": [
+    {
+      "Path": "green-build.log",
+      "SHA256": "08C67F5012F6BA98BDE661F549D378017DFEAB020D6BFB9FA60A1B1FC71F4FB7"
+    },
+    {
+      "Path": "green-spec006.log",
+      "SHA256": "8394E64939DE16917841EA25F982D530505256AAE8D9A461A148C485D1C25A7A"
+    },
+    {
+      "Path": "green-spec007.log",
+      "SHA256": "26314F43A06F10889760A94DA9560171727D89AFD7C80DDBE1DFA9F011776512"
+    },
+    {
+      "Path": "RagMarVirtualController.cs.before",
+      "SHA256": "26935CA21CA9C70FC2FA45097CB21642C2D7DD7F683EF31D52DD66F200694635"
+    },
+    {
+      "Path": "red-build.log",
+      "SHA256": "A4A1F40EDD791E8BAC30C4E7742FEAFEF399C0B0A948F740F67B2991B02CC3B8"
+    },
+    {
+      "Path": "red-tests.log",
+      "SHA256": "31A7986AAC5DDE1775219AC9036B793A73AC84CA1FF66ECB36215D398F6101CF"
+    },
+    {
+      "Path": "runtime.diff",
+      "SHA256": "F54A6718CC711AFBC65A0A7F153B3CDCF35025BC1AC0D483B5FA14C46D6F2478"
+    },
+    {
+      "Path": "Spec006SelectablePresentationTests.cs.before",
+      "SHA256": "91E31CDF9EE4898D0CA9A0AE60EA59FF5361C10967BEEAEBFC0514C0FA0FD3D7"
+    },
+    {
+      "Path": "Spec007ScreenIdentityTests.cs.before",
+      "SHA256": "9BF913BDA3692C39D9AE3CA8D7F07F5029827817F4E2001B77D4846EC92011E8"
+    },
+    {
+      "Path": "test-source-resource.json",
+      "SHA256": "4570B78A72C7802649D21C9995A4BF0C4BE9C904060E7B4757CD3F3C8295D08B"
+    }
+  ],
+  "Results": {
+    "Spec007": "15/15 PASS",
+    "ReleaseBuild": "0 errors, 68 warnings",
+    "Red": "1 FAIL, 1 PASS",
+    "Spec006": "91/91 PASS"
+  },
+  "SecretAccess": false,
+  "LiveApiCalled": false,
+  "SqlCalled": false,
+  "BrowserUsed": false,
+  "Deployed": false
+}

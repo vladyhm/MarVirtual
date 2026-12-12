@@ -1,0 +1,11 @@
+{
+  "case": "AC-009-25",
+  "flowKind": "APPLICATION_REGISTRATION",
+  "creationRequestId": "514b2f9f-9dd1-4656-a986-9433469b40a9",
+  "cancelRequestId": "182d486e-46bc-4cc1-8b1a-b65310e76974",
+  "conversationId": "6f7e433e-f36b-1410-89c5-007abd9c3a9b",
+  "guidedFlowId": null,
+  "viewId": null,
+  "operationId": null,
+  "createdAt": "2026-12-10T20:48:19.898Z"
+}

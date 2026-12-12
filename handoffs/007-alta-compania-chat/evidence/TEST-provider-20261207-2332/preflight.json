@@ -1,0 +1,58 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:27:12.9454652-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Scope": "E-ISO LocalDB y testhost HTTP loopback; sin WEB/SECRET/DEV compartido",
+  "Handoff": "SDD-007-058 y asignación Coordinator en este chat",
+  "Status": "PRE_IN_QA_FOCAL_PROVIDER",
+  "GitBranch": "main",
+  "GitHead": "469a8b19274cc729180b4f3e11f6936b812d645d",
+  "ApiGit": "NO_DISPONIBLE",
+  "Sdk": "11.0.100",
+  "SqlLocalDb": "17.0.1155.3",
+  "IsLocalDb": 1,
+  "SpecificSourceHashes": [
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api.Tests/Spec007FinalProviderTests.cs",
+      "Sha256": "0F8C6695FAEA5DE8DE53EC2559711D7A95E12BD0861C55FA3E670CB5B8AB72CF"
+    },
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api.Tests/Spec007RollbackOwnershipTests.cs",
+      "Sha256": "BB878415A22E6453F10FB8A8C718CB2C93F5F75D6C0F81B6F0BFF2021DCBB346"
+    },
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api.Tests/Program.cs",
+      "Sha256": "5CD5E7CEF039D97F756C7CF4B81AD1179EB0BABCA77F275CA435E31B1EAD1C46"
+    },
+    {
+      "Path": "../API_dev/DataBase/RAG-MarVirtual/SPEC007/001_CompanyRegistration.sql",
+      "Sha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA"
+    },
+    {
+      "Path": "../API_dev/DataBase/RAG-MarVirtual/SPEC007/002_CompanyRegistrationRollback.sql",
+      "Sha256": "6D1F631C5DB6DAB1375237EA1AEF499B0482968F5B58AE669C5B007C047DBDB7"
+    },
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualCompanyRegistration.cs",
+      "Sha256": "5AC7A0A9328AE8AC8ABE8E412A725053F6D41688B0F25F7B47EDD99A0ABC3439"
+    },
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api/Data/RagMarVirtualRepository.cs",
+      "Sha256": "225AC2EFD360B61E6A83440DD9AFBE02D981D8A4893E9FB135F156DE56BB5B6D"
+    },
+    {
+      "Path": "../API_dev/Mantarraya.Auth.Api/Services/RagMarVirtualAccessPolicy.cs",
+      "Sha256": "E97554B846158D48D89425267974A63491C4190CBC9E6F172BF69EBE0773767B"
+    }
+  ],
+  "Checks": {
+    "NoCredentials": true,
+    "References": "No aplican visuales a esta capa; WEB pendiente",
+    "ResetExactDatabaseMarkerReviewed": true,
+    "SyntheticAuthenticationInTestAssemblyOnly": true,
+    "CandidateAccessible": true,
+    "NoExternalConnection": true
+  },
+  "RawRunnerProducerLabel": "Developer hardcoded en runner; salidas originales preservadas; ejecución de esta carpeta por Tester"
+}

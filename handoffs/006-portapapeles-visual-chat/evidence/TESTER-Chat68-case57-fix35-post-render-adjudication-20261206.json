@@ -1,0 +1,34 @@
+{
+  "test": "TEST-006-103",
+  "candidate": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "testerExecution": {
+    "path": "evidence/TESTER-Chat68-fix35-cases27-39-57-20261206.json",
+    "sha256": "D7DFB48F0C551D971E2C3617C1A0E3282DDDA4B0E2CC7AFA607DA865D10E9389"
+  },
+  "developerDiagnosis": {
+    "path": "evidence/DEV-Chat68-case57-fix35-render-diagnosis-20261206.json",
+    "sha256": "9BE9539CA71D6E755CC2F529601BC515E53B5C6D9F09A11085B8CB63F5F946C5",
+    "productDefectConfirmed": false,
+    "localRegression": "PASS"
+  },
+  "adjudication": {
+    "previousFullBubbleComparison": false,
+    "comparisonValid": false,
+    "reason": "Se comparó RagChatResponse.answer contra innerText de toda la burbuja, que incluye referencias seleccionables.",
+    "apiAnswerMatchesDedicatedAnswerParagraph": null,
+    "firstParagraphComparisonCaptured": false,
+    "separateFirstParagraphHmacCaptured": false,
+    "apiUserReferencesEmailOnly": true,
+    "twoDistinctOpaqueIds": true,
+    "cardsEmailOnly": true,
+    "insertionsEmailOnly": true,
+    "idsPreserved": true,
+    "noSend": true,
+    "noExtraChatRequests": true,
+    "foundryZero": true,
+    "status": "PARTIAL",
+    "missingEvidence": "Una sola comprobación booleana in-memory que compare answer con el párrafo/bloque dedicado de respuesta de Angular, excluyendo las referencias seleccionables."
+  },
+  "newQueryExecuted": false
+}

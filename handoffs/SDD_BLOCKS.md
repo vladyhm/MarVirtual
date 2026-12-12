@@ -112,6 +112,18 @@ El Coordinator construye y revisa un grafo dirigido **proveedor → consumidor**
 
 Un ciclo o dependencia material sin proveedor verificable bloquea la preparación para Development. El Coordinator reorganiza bloques, contratos o componentes y actualiza las dependencias en los artefactos SDD aplicables; si ello cambia alcance funcional, contrato aprobado o destino, solicita decisión del Product Owner antes de actualizarlo. No se inventan dependencias ni se inicia Development con un bloqueo conocido oculto.
 
+Para bloques que modifican la API unificada, incluir como proveedores y
+condiciones de salida: comparación entre `D:\Proyectos\API_dev` y la referencia
+activa de Mac traída a carpeta separada; mapeo validado al paquete Docker;
+regresiones HINEBA/Faro; candidato `Preparar`; y `Enviar` sólo si el bloque
+aprobado autoriza desplegar. El handoff Development→QA identifica el commit o
+SHA-256 y el paquete, si aplica, con la evidencia de entrega disponible. Para
+ejecutar QA se usa la [ruta estándar Web en DEV](WORKFLOW.md#ruta-estándar-de-desarrollo-y-qa-web-en-dev)
+sin pedir acceso a Docker, inspección ni recibo de imagen. Registrar lo observado
+en DEV y atribuirlo a la candidata exacta solo cuando la evidencia de entrega
+lo acredite. Sin verificación funcional no se acepta integración ni se
+recomienda cierre por el solo hecho de compilar.
+
 ### Decisiones funcionales materiales
 
 Clarify identifica las decisiones; Plan las concreta y Analyze confirma que están cerradas para cada bloque. Por cada escenario relevante, mantener esta matriz compacta:
@@ -126,6 +138,8 @@ Una decisión `PENDIENTE` sobre resultados comerciales, datos persistidos, contr
 ## Handoffs y ciclo por bloque
 
 SPEC, Plan y Tasks aprobados autorizan automáticamente el trabajo, correcciones, regresiones, retests y QA definidos en sus bloques, únicamente dentro de alcance, destino, límites y vigencia documentados. No se pide autorización nueva por ID de ejecución. Si la aprobación declara un periodo, se respeta; si no fija vencimiento, es vigente hasta revocación, cierre o cambio de alcance. Registrar referencia de aprobación en `CURRENT_TASK.md`.
+
+La preparación rutinaria de datos sintéticos es tarea del equipo, no del PO. Developer o Tester puede crear y reponer sus propios datos de prueba en el entorno aprobado sin autorización por registro, y documenta referencia, propósito y reposición o limpieza en el handoff o en su reporte. Aplicar los límites de [Autorización](WORKFLOW.md#autorización); no ampliar el alcance del caso ni reutilizar datos reales.
 
 1. Coordinator prepara un bloque conforme al nivel: L1 a `READY_FOR_DEV` con alcance y criterios breves; L2/L3 con tasks, aceptación, destino, riesgos, evidencia y puertas de dependencias/decisiones resueltas.
 2. Development ejecuta las tareas dependientes, completa preflight/smoke proporcionales y entrega un reporte consolidado. L1 puede proponer `DEV_VERIFIED`; L2/L3 proponen `READY_FOR_QA` sólo con evidencia técnica suficiente. Bloqueos materiales permanecen documentados.
@@ -166,6 +180,34 @@ La cobertura registra cada caso con ID, requisito, resultado (`PASS`, `FAIL`, `P
 Reportes concisos: resumen, tasks/criterios cubiertos, cambios o pruebas ejecutadas con resultado real, defectos/bloqueos, índice de evidencia y siguiente paso. El historial conserva reportes previos y resultados por caso; no hace falta copiar narrativa completa de cada subtarea al reporte vigente.
 
 ### Preflight técnico y smoke de integración (salida Development)
+
+#### Puerta de fidelidad visual para toda implementación o modificación
+
+Aplica a cualquier cambio de interfaz, incluidas correcciones y cambios de
+comportamiento que no soliciten rediseño. Se hereda de Constitution y se
+verifica junto con las puertas del bloque:
+
+- **Coordinator:** antes de `READY_FOR_DEV`, registra la captura aprobada y el
+  archivo/clase/token/variante exactos por elemento afectado. Declara «sin
+  cambio visual» o enlaza la aprobación específica del PO con elemento y cambio.
+  No despacha referencias pendientes; bloquea sólo las piezas dependientes.
+- **Development:** antes de `DEV_VERIFIED`/`READY_FOR_QA`, compara referencia e
+  implementación en escritorio y móvil con navegador, ventana y estado iguales.
+  Adjunta recortes del elemento afectado, conserva la referencia y registra
+  color esperado/observado desde `Computed → color` y `::placeholder`,
+  tipografía y variantes de botones/íconos. Una diferencia no autorizada es
+  `FAIL` y se corrige antes de PASS.
+- **Tester L2/L3:** repite esa comprobación independientemente. Diferencia no
+  autorizada es `FAIL`; falta de comparación/evidencia es `BLOCKED`, nunca
+  `PASS`. **L1:** Development aporta la misma evidencia sin invocar Tester.
+- No se muestran pantallas demo completas ni se sustituyen piezas por otras
+  parecidas. Si una variante exacta falta o es ambigua, el PO ve sólo la pieza y
+  las alternativas disponibles en PreClinic Angular. La aprobación queda
+  limitada a esa pieza.
+
+#### Matriz ejecutable y preparación de Tester
+
+Las puertas y los requisitos de preparación se rigen por [Preparación verificable antes de QA](WORKFLOW.md#preparación-verificable-antes-de-qa). El detalle que sigue define el smoke técnico del bloque, sin sustituir la verificación independiente de Tester.
 
 Antes de proponer `READY_FOR_QA`, Development ejecuta y registra las verificaciones aplicables al alcance y riesgo del bloque: build, pruebas unitarias e integración disponibles, dependencias técnicas, compatibilidad entre modelos/DTO y contratos, configuración y conectividad del destino autorizado, idempotencia/rollback, aislamiento de fixtures y ausencia de defectos críticos conocidos.
 
@@ -240,3 +282,19 @@ Ejemplo solo documental; no crea alcance, aprobación ni tareas de una SPEC real
 ## Capacidad real de coordinación
 
 Los archivos y reportes pueden preparar handoffs y registrar transferencias verificables. No se afirma que Codex despachó, recibió o reanudó otro agente/chat sin evidencia de la herramienta y del acuse correspondiente. Las instrucciones de este proceso no configuran watchers, triggers ni agentes autónomos persistentes. Si la plataforma no proporciona esa coordinación real autorizada, Coordinator presenta la transferencia como pendiente/manual o asistida; los mensajes externos a chats requieren la autorización humana aplicable. La automatización documental no implica ejecución automática de código ni SQL.
+## Validación de testabilidad y preflight (obligatoria)
+
+Aplicar la [regla de la Constitution](../.specify/memory/constitution.md#puerta-transversal-de-pruebas-ejecutables-y-preflight-independiente) mediante [Preparación verificable antes de QA](WORKFLOW.md#preparación-verificable-antes-de-qa). La plantilla local de Analyze comprueba consistencia documental; no reemplaza la matriz de ejecución ni el estado operativo.
+
+Aplicar también [Diagnóstico en DEV y continuidad por caso](WORKFLOW.md#diagnóstico-en-dev-y-continuidad-por-caso):
+acreditar la recuperación de la evidencia mínima antes de activar un diagnóstico
+temporal en DEV y separar los casos bloqueados de los independientes, sin cambiar
+la puerta formal ni los criterios obligatorios.
+
+### Piloto de suite autónoma de chat
+
+Para SPEC 005, aplicar la puerta de [suite funcional autónoma](WORKFLOW.md#suite-funcional-autónoma-para-pruebas-de-chat).
+En la matriz, identificar la capa y el comando de cada caso. Separar la prueba
+del componente Angular con respuestas controladas, el backend con SQL aislado
+y el login real con Google. Registrar la preparación, ejecución técnica y
+repetición independiente como evidencias diferentes.

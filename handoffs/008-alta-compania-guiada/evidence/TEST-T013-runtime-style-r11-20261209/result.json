@@ -1,0 +1,21 @@
+{
+  "task": "T013 read-only computed styles/focus on existing PO-008-027 synthetic conversation",
+  "observedAt": "2026-12-09",
+  "environment": "Faro Angular localhost:4200; own QA context",
+  "targetConversation": "PO-008-027 existing synthetic conversation; exact ID retained in source evidence, not repeated in this report",
+  "authentication": "AUTHENTICATED helper callback; HTTP status values were not serialized before failure",
+  "stage": "reloading app shell to read conversation list before selecting existing synthetic conversation",
+  "error": "page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"",
+  "expectedEndpoint": "POST /api/RAG-MarVirtual/conversations/list",
+  "result": "BLOCKED before target selection or conversation open",
+  "operations": {
+    "chat": 0,
+    "conversationOpen": 0,
+    "registrationView": 0,
+    "capture": 0,
+    "confirm": 0,
+    "reject": 0
+  },
+  "cleanup": "runLocalQaCase finally closed own browser context",
+  "note": "Did not retry the list request, select/open a conversation, create a conversation, or read conversation contents."
+}

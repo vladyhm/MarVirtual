@@ -1,0 +1,84 @@
+{
+  "task": "T013 cancel with Name accepted and Code pending; then normal read-only query",
+  "observedAt": "2026-12-09T18:48:12.097Z",
+  "environment": "Faro Angular localhost:4200 + Mantarraya DEV",
+  "candidateAttribution": "observado en DEV; imagen exacta no verificada",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "syntheticName": "REDACTED_SYNTHETIC",
+  "operations": [
+    {
+      "operation": "plus-command",
+      "chatStatus": 200,
+      "viewStatus": 200,
+      "exactCommandPosts": 1
+    },
+    {
+      "operation": "capture-name",
+      "status": 200
+    },
+    {
+      "operation": "cancel-code-pending",
+      "status": 200
+    },
+    {
+      "operation": "normal-query-after-cancel",
+      "status": 200,
+      "exactCanonicalQuery": true
+    }
+  ],
+  "checks": {
+    "initialChatEmpty": true,
+    "nameStep": {
+      "timeline": [
+        true,
+        false
+      ],
+      "successAlert": true,
+      "dangerAlert": false,
+      "chatScroll": {
+        "scrollTop": 0,
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "atBottom": true
+      },
+      "entitiesVisible": true
+    },
+    "mobile": {
+      "viewportWidth": 390,
+      "pageScrollWidth": 390,
+      "chatScroll": {
+        "scrollTop": 0,
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "atBottom": true
+      },
+      "timelineCenters": [
+        194,
+        72
+      ]
+    },
+    "afterCancel": {
+      "registrationClosed": true,
+      "historyVisible": true,
+      "infoAlert": true,
+      "entitiesVisible": true
+    },
+    "noConfirmInCancel": true,
+    "queryAfterCancel": {
+      "responseMessages": 4,
+      "registrationClosed": true,
+      "infoAlert": true
+    },
+    "confirmRequests": 0,
+    "captureRequests": 1,
+    "rejectStatuses": [
+      200
+    ]
+  },
+  "cleanup": "runLocalQaCase finally closes own context",
+  "stopReason": "SCENARIO_COMPLETED"
+}

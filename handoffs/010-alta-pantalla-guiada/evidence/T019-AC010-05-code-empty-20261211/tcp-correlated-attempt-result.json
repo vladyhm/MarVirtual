@@ -1,0 +1,19 @@
+{
+  "case": "T019 correlated login/listener diagnostic",
+  "date": "2026-12-11 America/Mexico_City",
+  "startCommand": "npm --prefix MarVirtualWeb start",
+  "startExitCode": 1,
+  "startOutput": "Error: Port 4200 is already in use. Use '--port' to specify a different port.",
+  "angularReady": false,
+  "officialPreflightOrGet": "NOT_RUN: Angular did not start and the unknown listener was not contacted",
+  "observer": {
+    "scope": "local TCP endpoint port 4200 only",
+    "netstatObservedAt": "2026-12-11T15:45:20.2576411-06:00",
+    "netstatResult": "NO_MATCHING_TCP_ENDPOINT",
+    "getNetTcpConnection": "MethodInvocationException; no state result"
+  },
+  "tcpHandshake": "NOT_OBSERVED",
+  "cleanup": "No process started by this attempt remained to stop",
+  "businessApiOrSql": false,
+  "retry": false
+}

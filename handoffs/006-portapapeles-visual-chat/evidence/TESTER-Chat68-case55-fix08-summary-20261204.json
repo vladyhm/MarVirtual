@@ -1,0 +1,63 @@
+{
+  "testId": "TEST-006-047",
+  "dateZone": "2026-12-04 · America/Mexico_City",
+  "candidatePackageSha256": "4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041",
+  "baseUrl": "http://localhost:4200",
+  "route": "/administracion-accesos",
+  "proxy": "proxy.mantarraya-dev.json → http://127.0.0.1:15009",
+  "browser": "Edge headless, perfil temporal aislado",
+  "preflight": {
+    "angularLoginPageHttp": 200,
+    "devSwaggerHttp": 200,
+    "qaLoginHttpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "qaLogoutHttpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "candidateShaObserved": "4EEE0AB7B7828BD90A9E5AE39D045528190F02057E9569D6D20C8B1EF7D04041"
+  },
+  "query": "¿Qué roles tiene Homonimo en HINEBA?",
+  "attempts": [
+    {
+      "evidence": "TESTER-Chat68-case55-fix08-20261204.json",
+      "startedAtUtc": "2026-12-04T22:26:58.684Z",
+      "finishedAtUtc": "2026-12-04T22:27:10.41Z",
+      "httpStatus": 503,
+      "foundryCalls": "0",
+      "structuredReferences": 0,
+      "responseVisible": false,
+      "contentStatus": "FAIL"
+    },
+    {
+      "evidence": "TESTER-Chat68-case55-fix08-retry2-20261204.json",
+      "startedAtUtc": "2026-12-04T22:27:40.003Z",
+      "finishedAtUtc": "2026-12-04T22:27:51.398Z",
+      "httpStatus": 503,
+      "foundryCalls": "0",
+      "structuredReferences": 0,
+      "responseVisible": false,
+      "contentStatus": "FAIL"
+    },
+    {
+      "evidence": "TESTER-Chat68-case55-fix08-retry3-20261204.json",
+      "startedAtUtc": "2026-12-04T22:28:50.315Z",
+      "finishedAtUtc": "2026-12-04T22:29:01.632Z",
+      "httpStatus": 503,
+      "foundryCalls": "0",
+      "structuredReferences": 0,
+      "responseVisible": false,
+      "contentStatus": "FAIL"
+    }
+  ],
+  "expected": "Aclaración de homónimos con dos referencias USER sintéticas seleccionables; seleccionar e insertar ambas sin envío automático.",
+  "result": "FAIL",
+  "observed": "Tres respuestas HTTP 503 del chat; X-Faro-Agent-Calls=0; intent y presentación ausentes; cero referencias USER; no se renderizó respuesta; selección/inserción no disponible.",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "personalDataPersisted": false,
+  "correlationId": "NO_DISPONIBLE"
+}

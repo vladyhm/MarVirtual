@@ -1,0 +1,13 @@
+{
+  "RecordedAt": "2026-12-08T00:42:50.8806871-06:00",
+  "TimeZone": "America/Mexico_City",
+  "SourceSha256": "2E84BAF37DE3A0B085B47D4784F21DC5F3FB5FBDED32407FA067F4FB987A4A09",
+  "ParseErrors": 0,
+  "SyntheticSelfTest": "PASS",
+  "MissingFlowGuard": "PASS",
+  "MissingFlowExitCode": 1,
+  "SecretRead": false,
+  "SqlOpened": false,
+  "ApiCalled": false,
+  "PreparationOnly": true
+}

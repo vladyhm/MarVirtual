@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPEC008 T003 — comparación local</title>
+  <script>
+    const isOriginal = new URLSearchParams(location.search).get('variant') === 'original';
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = isOriginal
+      ? 'file:///D:/Proyectos/MarVirtualPlatform/Plantilla/angular/src/assets/css/bootstrap.min.css'
+      : 'file:///D:/Proyectos/MarVirtualPlatform/MarVirtualWeb/dist/marvirtual-faro/browser/styles-ZM567Y3F.css';
+    document.head.append(style);
+    if (isOriginal) {
+      const icons = document.createElement('link');
+      icons.rel = 'stylesheet';
+      icons.href = 'file:///D:/Proyectos/MarVirtualPlatform/Plantilla/angular/node_modules/@fortawesome/fontawesome-free/css/all.min.css';
+      document.head.append(icons);
+      const template = document.createElement('link');
+      template.rel = 'stylesheet';
+      template.href = 'file:///D:/Proyectos/MarVirtualPlatform/Plantilla/angular/src/assets/css/style.css';
+      document.head.append(template);
+    }
+  </script>
+  <style>
+    :root { color-scheme: light; font-family: Inter, Arial, sans-serif; }
+    body { margin: 0; padding: 22px; background: #f5f6f8; color: #0a1b39; }
+    main { max-width: 900px; margin: 0 auto; }
+    .sample-card { background: white; border: 1px solid #e7e8eb; border-radius: 5px; padding: 20px; }
+    .sample-label { margin: 0 0 14px; font: 600 12px Arial,sans-serif; color: #6c7688; text-transform: uppercase; }
+    .sample-alert { margin-bottom: 12px; }
+    .sample-timeline { margin: 16px 0 22px; }
+    .sample-timeline .border-circle { min-height: 66px; }
+    .sample-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sample-controls { margin-top: 20px; display: flex; gap: 8px; }
+    pre { margin-top: 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; color: #485568; }
+    body[data-screenshot="true"] pre { display: none; }
+    @media (max-width: 560px) { body { padding: 12px; } .sample-card { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main id="sample"></main>
+  <script>
+    const original = isOriginal;
+    if (new URLSearchParams(location.search).get('screenshot') === '1') document.body.dataset.screenshot = 'true';
+    const wrapperClass = original ? '' : 'company-registration-visual-surface';
+    const timelineClass = original ? 'sample-timeline' : 'sample-timeline company-guided-capture';
+    const successStep = original
+      ? '<div class="border-start ps-4 py-4 border-circle position-relative"><strong>Nombre capturado</strong><p class="mb-0">Logística del Norte</p></div>'
+      : '<div class="border-start ps-4 py-4 border-circle position-relative company-step-complete"><strong>Nombre capturado</strong><p class="mb-0">Logística del Norte</p></div>';
+    document.querySelector('#sample').innerHTML = `
+      <section class="sample-card ${wrapperClass}" aria-label="${original ? 'PreClinic original' : 'Angular Faro'}">
+        <p class="sample-label">${original ? 'PreClinic original' : 'Angular Faro — fuente local'}</p>
+        <div class="alert alert-info border border-info sample-alert" role="status">Consultas y alta de compañías.</div>
+        <div class="alert alert-success border border-success sample-alert" role="status">Alta de compañía en curso.</div>
+        <div class="${timelineClass}">
+          ${successStep}
+          <div class="border-start ps-4 py-4 border-circle position-relative"><strong>Código pendiente</strong><p class="mb-0">Se solicitará a continuación.</p></div>
+        </div>
+        <div class="sample-buttons">
+          <button id="accept" type="button" class="btn btn-outline-success">Aceptar alta</button>
+          <button id="reject" type="button" class="btn btn-outline-primary">Rechazar alta</button>
+        </div>
+        <div class="sample-controls">
+          <button id="disabled" type="button" class="btn btn-outline-success" disabled>Aceptar (deshabilitado)</button>
+        </div>
+        <pre id="metrics">Calculando estilos locales…</pre>
+      </section>`;
+
+    function styleOf(element) {
+      const css = getComputedStyle(element);
+      const pseudo = getComputedStyle(element, '::before');
+      return {
+        tag: element.tagName.toLowerCase(), className: element.className,
+        fontFamily: css.fontFamily, fontSize: css.fontSize, lineHeight: css.lineHeight,
+        color: css.color, backgroundColor: css.backgroundColor,
+        borderColor: css.borderColor, borderWidth: css.borderWidth,
+        outlineStyle: css.outlineStyle, outlineWidth: css.outlineWidth,
+        boxShadow: css.boxShadow,
+        before: { content: pseudo.content, color: pseudo.color, borderColor: pseudo.borderColor,
+          width: pseudo.width, height: pseudo.height, left: pseudo.left, backgroundColor: pseudo.backgroundColor },
+      };
+    }
+    async function capture() {
+      await document.fonts.ready;
+      const accept = document.querySelector('#accept');
+      const reject = document.querySelector('#reject');
+      const timeline = document.querySelector('.border-circle');
+      document.querySelector('#disabled').disabled = true;
+      document.querySelector('#metrics').textContent = JSON.stringify({
+        viewport: { width: innerWidth, height: innerHeight },
+        variant: original ? 'PreClinic original' : 'Angular Faro local',
+        alerts: [...document.querySelectorAll('.alert')].map(styleOf),
+        timeline: styleOf(timeline),
+        accept: styleOf(accept), reject: styleOf(reject), disabled: styleOf(document.querySelector('#disabled')),
+      }, null, 2);
+      document.body.dataset.ready = 'true';
+    }
+    capture();
+  </script>
+</body>
+</html>

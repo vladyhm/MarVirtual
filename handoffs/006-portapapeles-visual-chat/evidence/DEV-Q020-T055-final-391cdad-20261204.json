@@ -1,0 +1,62 @@
+{
+  "StartedUtc": "2026-12-04T23:50:56.2607700+00:00",
+  "CandidateSha256": "391CDAD144B7ABA2206047A514A4BF61662241E2012FFC919290E7C511A55AA0",
+  "Layer": "Proxy Angular → API DEV → SQL/Foundry reales",
+  "Cases": [
+    {
+      "Case": "direct-company-apps",
+      "Status": 503,
+      "EmptyExpectedSatisfied": true,
+      "ErrorCode": "ACCESS_DATA_UNAVAILABLE",
+      "FailureClass": null,
+      "Result": "FAIL",
+      "SemanticExpectedSatisfied": true,
+      "IdentityError": "",
+      "CatalogRetry": "",
+      "AnswerSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "Intent": null,
+      "AgentCalls": "0",
+      "ExpectedAgentCalls": "0",
+      "AgentAction": "",
+      "SyntheticMarkerFound": false
+    },
+    {
+      "Case": "direct-empty-no-agent",
+      "Status": 503,
+      "EmptyExpectedSatisfied": false,
+      "ErrorCode": "ACCESS_DATA_UNAVAILABLE",
+      "FailureClass": null,
+      "Result": "FAIL",
+      "SemanticExpectedSatisfied": true,
+      "IdentityError": "",
+      "CatalogRetry": "",
+      "AnswerSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "Intent": null,
+      "AgentCalls": "0",
+      "ExpectedAgentCalls": "0",
+      "AgentAction": "",
+      "SyntheticMarkerFound": true
+    },
+    {
+      "Case": "unresolved-agent",
+      "Status": 503,
+      "EmptyExpectedSatisfied": true,
+      "ErrorCode": "ACCESS_DATA_UNAVAILABLE",
+      "FailureClass": null,
+      "Result": "FAIL",
+      "SemanticExpectedSatisfied": false,
+      "IdentityError": "",
+      "CatalogRetry": "ACCEPTED",
+      "AnswerSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "Intent": null,
+      "AgentCalls": "1",
+      "ExpectedAgentCalls": "1",
+      "AgentAction": "reintentar",
+      "SyntheticMarkerFound": true
+    }
+  ],
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-04T23:51:00.1594193+00:00"
+}

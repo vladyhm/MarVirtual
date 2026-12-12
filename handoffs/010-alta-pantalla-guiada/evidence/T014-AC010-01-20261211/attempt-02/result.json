@@ -1,0 +1,22 @@
+{
+  "case": "T014/AC-010-01",
+  "fixture": {
+    "code": "QA010_BDACFC9B03D64A38BEB35E36D1B2FCCE",
+    "route": "/__qa/spec010/t014/bdacfc9b03d64a38beb35e36d1b2fcce",
+    "title": "Pantalla Ñandú T014",
+    "sortOrder": 73
+  },
+  "application": "HINEBA",
+  "phases": [
+    "SQL_PREFLIGHT_PASS"
+  ],
+  "stepStates": [],
+  "endpoints": [],
+  "screenshots": [],
+  "retainedByPo": true,
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": "NOT_RUN",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "outcome": "PARTIAL",
+  "failure": "SYNTHETIC_BASELINE_FAILED"
+}

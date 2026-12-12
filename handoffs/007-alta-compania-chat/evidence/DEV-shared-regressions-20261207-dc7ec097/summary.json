@@ -1,0 +1,144 @@
+{
+  "Spec": "007",
+  "Task": "T027",
+  "Producer": "Developer",
+  "RecordedAt": "2026-12-07T23:00:34.2554711-06:00",
+  "TimeZone": "America/Mexico_City",
+  "InitialRuns": [
+    {
+      "Filter": "SPEC004 RAG-MarVirtual",
+      "StartedAt": "2026-12-07T22:57:25.6942225-06:00",
+      "FinishedAt": "2026-12-07T22:57:27.1722519-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 2,
+      "Fail": 0,
+      "Failures": []
+    },
+    {
+      "Filter": "SPEC005",
+      "StartedAt": "2026-12-07T22:57:25.6508188-06:00",
+      "FinishedAt": "2026-12-07T22:57:37.8910192-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 34,
+      "Fail": 0,
+      "Failures": []
+    },
+    {
+      "Filter": "SPEC006",
+      "StartedAt": "2026-12-07T22:57:25.7565838-06:00",
+      "FinishedAt": "2026-12-07T22:57:36.1110336-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 91,
+      "Fail": 0,
+      "Failures": []
+    },
+    {
+      "Filter": "Multiapp",
+      "StartedAt": "2026-12-07T22:57:25.746117-06:00",
+      "FinishedAt": "2026-12-07T22:57:29.5762275-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 5,
+      "Fail": 0,
+      "Failures": []
+    },
+    {
+      "Filter": "Login overlaps",
+      "StartedAt": "2026-12-07T22:57:25.690193-06:00",
+      "FinishedAt": "2026-12-07T22:57:27.1571159-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 1,
+      "Fail": 0,
+      "Failures": []
+    },
+    {
+      "Filter": "Inventory API",
+      "StartedAt": "2026-12-07T22:57:25.65849-06:00",
+      "FinishedAt": "2026-12-07T22:57:27.1906143-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 10,
+      "Fail": 0,
+      "Failures": []
+    },
+    {
+      "Filter": "SPEC018",
+      "StartedAt": "2026-12-07T22:57:25.7659059-06:00",
+      "FinishedAt": "2026-12-07T22:57:29.4275356-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 1,
+      "Pass": 7,
+      "Fail": 4,
+      "Failures": [
+        "FAIL SPEC018 SQL schema contains only Alpha staging objects and required precision: Could not locate the HINEBA repository root.",
+        "FAIL SPEC018 SQL procedures enforce transaction, idempotency, and 100-row batches: Could not locate the HINEBA repository root.",
+        "FAIL SPEC018 SQL README declares the safe execution order and boundaries: Could not locate the HINEBA repository root.",
+        "FAIL SPEC018 B2 repository uses one transaction, 100-row TVP batches, and safe errors: Could not find a part of the path 'D:\\Proyectos\\API\\Mantarraya.Auth.Api\\Data\\RagAlphaInventoryRepository.cs'."
+      ]
+    },
+    {
+      "Filter": "API Swagger",
+      "StartedAt": "2026-12-07T22:57:25.8041055-06:00",
+      "FinishedAt": "2026-12-07T22:57:28.9725076-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 1,
+      "Fail": 0,
+      "Failures": []
+    }
+  ],
+  "FocusedRetests": [
+    {
+      "Filter": "SPEC018 SQL",
+      "WorkingDirectory": "D:/Proyectos/Hineba",
+      "StartedAt": "2026-12-07T22:58:29.723005-06:00",
+      "FinishedAt": "2026-12-07T22:58:30.5836994-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 3,
+      "Fail": 0,
+      "Failures": []
+    },
+    {
+      "Filter": "SPEC018 SQL",
+      "WorkingDirectory": "D:/Proyectos/MarVirtualPlatform",
+      "StartedAt": "2026-12-07T22:59:44.9604646-06:00",
+      "FinishedAt": "2026-12-07T22:59:46.0523585-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 3,
+      "Fail": 0,
+      "Failures": []
+    },
+    {
+      "Filter": "SPEC018 B2 repository",
+      "WorkingDirectory": "D:/Proyectos/MarVirtualPlatform",
+      "StartedAt": "2026-12-07T22:59:44.9603728-06:00",
+      "FinishedAt": "2026-12-07T22:59:46.0522256-06:00",
+      "TimeZone": "America/Mexico_City",
+      "ExitCode": 0,
+      "Pass": 1,
+      "Fail": 0,
+      "Failures": []
+    }
+  ],
+  "DistinctTests": 155,
+  "CurrentPassedByInitialAndFocusedEvidence": 155,
+  "InitialFailed": 4,
+  "CurrentUnresolvedFailures": 0,
+  "ApiAssemblyUnchanged": true,
+  "ApiAssemblySha256": "247B188E046283284839692CF2114B3DE0D042E9D77EE1F0164560C8E7537E2A",
+  "ProgramUnchanged": true,
+  "TestOnlyChanges": {
+    "AlphaInventorySqlContractTests": "4C7F606EDE80C3292C48B9406692095FB68695793C6224A30C0455415E94FF37",
+    "AlphaInventoryEndpointTests": "2E2B37D17595CC05456E02A8C6F72FB1F426AE23B6F64EF382E3132BC74CF883"
+  },
+  "NoSecretOrDevSql": true,
+  "NoLiveFoundry": true,
+  "NoProductChange": true,
+  "NoSpec007SuiteRepeat": true
+}

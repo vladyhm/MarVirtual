@@ -1,0 +1,73 @@
+{
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "HISTORY_ALLOWED",
+    "loginStatus": 200,
+    "historyStatus": 200
+  },
+  "openRequestCount": 1,
+  "initial": {
+    "status": 200,
+    "conversationId": "6f7e433e-f36b-1410-89c5-007abd9c3a9b",
+    "guidedFlowId": null,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "state": "OPEN",
+    "activeStep": null,
+    "revision": null,
+    "commandId": null,
+    "questionId": null,
+    "panelViewId": null,
+    "panelOperationId": null,
+    "panelState": null,
+    "panelRevision": null
+  },
+  "initialContractComplete": false,
+  "initialPanelVisible": false,
+  "initialQuestionVisibleOnce": false,
+  "captureStatus": null,
+  "captureActiveStep": null,
+  "replay": null,
+  "replaySameConversationAndFlow": false,
+  "replayCurrentState": false,
+  "replaySameCommandAndQuestion": false,
+  "commandVisibleOnceAfterReplay": false,
+  "questionVisibleOnceAfterReplay": false,
+  "cancelStatus": null,
+  "cancelState": null,
+  "panelClosedAfterCancel": false,
+  "cleanupSql": "NOT_RUN_CANCEL_NOT_VERIFIED",
+  "errorStage": "SCENARIO_EXCEPTION",
+  "safeError": "TIMEOUT",
+  "apiEvents": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/context/clear",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ]
+}

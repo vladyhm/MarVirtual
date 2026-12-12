@@ -1,0 +1,4 @@
+Recuperación de una conversación existente (2026-12-10 America/Mexico_City).
+Preflight Web oficial: FORM_HTTP=200 FORM_VISIBLE=true.
+Preflight SQL autenticado: SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev.
+Se usó la sesión propia A-CHAT mediante runLocalQaCase. No se abrió temporal, ni hubo captura/Guardar/Confirm.

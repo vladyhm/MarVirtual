@@ -22,6 +22,31 @@
 .login-help { margin: min(16px, 1.5svh) 0 0; color: #6c7688; font-size: clamp(10px, 1.219svh, 13px); font-weight: 400; line-height: 1.538; text-align: center; }
 .copyright { margin: min(24px, 2.25svh) 0 0; color: #0a1b39; font-size: clamp(11px, 1.314svh, 14px); font-weight: 400; line-height: 1.429; text-align: center; }
 
+.login-form-content { width: 100%; }
+.form-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.access-label, .version-label { margin: 0; color: #00658d; font-size: 11px; font-weight: 650; letter-spacing: .7px; line-height: 16px; }
+.version-label { color: #6d7684; font-weight: 500; letter-spacing: .2px; }
+.login-form-content h1 { margin: 0; color: #1d2b44; font-size: 32px; font-weight: 700; letter-spacing: -.7px; line-height: 1.25; }
+.introduction { margin: 12px 0 32px; color: #6c7786; font-size: 14px; line-height: 1.65; }
+.visual-fields { display: flex; flex-direction: column; gap: 24px; }
+.field-group { display: flex; flex-direction: column; gap: 8px; }
+.field-label { color: #26344b; font-size: 13px; font-weight: 600; line-height: 20px; }
+.password-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.password-label-row > span { color: #00658d; font-size: 12px; font-weight: 600; line-height: 18px; }
+.input-visual { min-height: 52px; padding: 0 16px; display: flex; align-items: center; gap: 12px; border: 1px solid #dfe7f2; border-radius: 8px; background: #eff4ff; }
+.input-visual img { flex: 0 0 auto; }
+.input-visual input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #1d2b44; font: 13px Inter,"Segoe UI",sans-serif; }
+.input-visual input::placeholder { color: #647084; }
+.eye-icon { margin-left: auto; }
+.eye-button { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+.eye-button:focus-visible,.submit-button:focus-visible,.input-visual input:focus-visible { outline: 3px solid #41befd; outline-offset: 2px; }
+.submit-button { width: 100%; min-height: 52px; margin-top: 20px; padding: 0 18px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 8px; color: #fff; background: #00658d; font-size: 14px; font-weight: 650; cursor: pointer; }
+.submit-button img { margin-left: 0; }
+.support-note { margin-top: 26px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; border: 1px solid #e6ebf2; border-radius: 8px; background: #f8fafc; }
+.support-note > img { flex: 0 0 auto; margin-top: 2px; }
+.support-note p { margin: 0; color: #687384; font-size: 11px; line-height: 1.65; }
+.submit-button:disabled { opacity: .65; cursor: wait; }
+
 @media (min-width: 761px) and (max-width: 1000px) {
   .brand-panel { --brand-copy-top: clamp(120px, 22svh, 168px); }
   .brand-copy { top: var(--brand-copy-top); left: clamp(24px, 11.6vw, 116px); }
@@ -51,4 +76,12 @@
   .login-card { padding: 12px; }
   .login-card .card-body { padding: 16px 8px; }
   .login-title p { white-space: normal; }
+}
+
+@media (max-width: 560px) {
+  .login-form-content h1 { font-size: 28px; }
+  .introduction { margin-bottom: 26px; }
+  .visual-fields { gap: 20px; }
+  .submit-button { margin-top: 18px; }
+  .support-note { padding: 12px; }
 }

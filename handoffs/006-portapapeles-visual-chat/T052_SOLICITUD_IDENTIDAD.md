@@ -1,0 +1,30 @@
+# Habilitación mínima para T052
+
+Fecha: 2026-12-03 · America/Mexico_City. Responsable técnico de seguimiento: Coordinator/Development en este chat. Resultado real comunicado por el PO: `IDENTITY_UNAVAILABLE`, credencial y HTTP nulos; el diagnóstico arrancó dentro de `mantarraya-dev` pero no obtuvo token ni llamó a Foundry. Ejecución: 2026-12-03T17:25:40.6164261-06:00. Evidencia: `evidence/T052-Mac-20261203-172540.json`.
+
+## Decisión y autorización
+
+La instrucción vigente del PO autoriza comprobar primero una identidad de aplicación DEV dedicada existente y, si no existe una reutilizable, habilitar la propuesta `mantarraya-dev-faro-agent`, su credencial por el canal seguro DEV y solo permiso de invocación del agente. Esta solicitud amplía la preparación de identidad respecto de Q-020 que antes presuponía identidad existente. No se requiere otra aprobación de producto para repetir esa decisión. No se ha ejecutado ningún cambio administrativo en Entra, Azure, Compose, contenedor o secretos. No se deduce que la app no exista en el directorio: el resultado solo acredita que el runtime no pudo obtener token.
+
+## Quién puede habilitarlo
+
+- Identidad existente: su propietario de aplicación con facultad de administrar credenciales o un operador con `Cloud Application Administrator` / `Application Administrator` (o permiso equivalente) en el tenant correcto. Puede confirmar si la identidad está dedicada a este backend DEV, su uso autorizado, credencial vigente y configuración accesible desde el contenedor.
+- Nueva identidad si no hay una reutilizable: persona habilitada para registrar aplicaciones y crear el service principal en ese tenant; `Cloud Application Administrator` o `Application Administrator` pueden administrar esa app. No se solicita asignar esos roles al runtime.
+- Asignación de invocación: operador con `Microsoft.Authorization/roleAssignments/write` en el scope del agente, por ejemplo `Role Based Access Control Administrator`, `User Access Administrator` o `Owner` con alcance y condiciones aplicables. La facultad de registrar una app no implica poder asignar Azure RBAC.
+- Configuración runtime: responsable técnico Mantarraya DEV (Coordinator/Development) prepara los cambios declarativos; el operador local autorizado de la Mac aplica la credencial por canal seguro. El único operador local identificado por ejecución es el PO, cuenta `snivper` en `Mac-mini-de-Vladimir`. **No está acreditado que esa cuenta o Vladimir tengan privilegios administrativos Entra/Azure.** No hay otro nombre humano verificable en el SDD ni en las búsquedas realizadas; no se inventa un administrador.
+- Este chat no dispone de conector Entra/ARM ni sesión de aplicación administrativa con la que consultar/crear apps o asignaciones. No se usará la sesión personal del PO como identidad del contenedor. La operación administrativa debe realizarla un operador autorizado; la ejecución del runtime seguirá siendo app-only.
+
+## Recurso y cambio exacto
+
+1. En el tenant que contiene el proyecto Foundry, buscar una app/service principal DEV dedicada reutilizable. Si no existe una adecuada, crear `mantarraya-dev-faro-agent` como aplicación de un solo tenant con service principal. Registrar solo identificadores administrativos necesarios por canal apropiado; ningún secreto en chat/reportes.
+2. Establecer una credencial runtime de esa app por el canal seguro de DEV. Preferir certificado o federación ya soportada; si el canal aprobado solo soporta secretos de cliente, requiere credencial con caducidad y rotación por dicho canal. El runtime usará `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` y la referencia al certificado/federación o secreto según el mecanismo elegido. No añadir permisos Microsoft Graph, SQL ni de administración del agente. No reutilizar identidades de otros productos.
+3. Recurso destino confirmado por el PO: cuenta Foundry `marvi-mno3bsdf-eastus2`, proyecto `marvi-mno3bsdf-eastus2-project`, agente `faro-control-accesos`. Project endpoint: `https://marvi-mno3bsdf-eastus2.services.ai.azure.com/api/projects/marvi-mno3bsdf-eastus2-project`. Endpoint de prueba: `{project_endpoint}/agents/faro-control-accesos/endpoint/protocols/openai/responses?api-version=v1`. No se dispone aún de subscription/resource-group/ARM scope: seleccionar el recurso existente en Azure; no inventar su ID.
+4. Asignar al principal app `Foundry Agent Consumer` únicamente al scope individual del agente, DataAction `Microsoft.CognitiveServices/accounts/AIServices/endpoints/interact/action`. Si ya existe asignación equivalente, verificarla sin ampliarla. La app no obtiene Owner/Contributor/Foundry User. No cambiar el endpoint, selector, versiones, modelo `faro-chat` o definición de agente.
+5. Hacer disponible la configuración al contenedor por el mecanismo DEV existente. Editar un archivo de entorno del host no actualiza por sí solo el entorno de un contenedor que ya corre. Antes de aplicar, declarar si el mecanismo exige recrear exclusivamente `mantarraya-dev`; no reiniciar SSH, túnel, SQL, Docker ni otros servicios. No se ha solicitado ni ejecutado dicha recreación en este pase.
+6. Repetir `T052-preflight-mac.sh` desde Mac con endpoint confirmado. Solo `PASS` habilita T053–T056. Si hay 403, verificar scope/asignación/esquema; si hay 401, verificar tenant/audiencia/credencial. La salida recibida hoy no permite diagnosticar un permiso faltante de Foundry, porque no hubo HTTP.
+
+## Condición de salida
+
+Token app-only para audiencia `https://ai.azure.com`, petición única al endpoint directo con `x-agent-version-override: 4` y JSON esperado validado. Registrar resultado saneado real; mantener T052 como BLOCKED para promoción mientras sea `IDENTITY_UNAVAILABLE`. Conservar T053–T056 pendientes y SPEC abierto. Las regresiones independientes de Tester TEST-006-029 no sustituyen este preflight.
+
+Fuentes: [gestión de aplicaciones Entra](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/delegate-app-roles), [autorización de endpoint Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-endpoint-authorization).

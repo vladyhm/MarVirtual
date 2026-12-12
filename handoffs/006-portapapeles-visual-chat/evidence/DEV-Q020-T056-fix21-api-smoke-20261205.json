@@ -1,0 +1,33 @@
+{
+  "StartedUtc": "2026-12-05T17:34:49.5178421+00:00",
+  "CandidateSha256": "2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115",
+  "Target": "Mantarraya DEV direct API, QA ELFARO, synthetic queries; no fixture mutation",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Direct": {
+    "HttpStatus": 200,
+    "Intent": "COMPANY_APPLICATION",
+    "AgentCalls": "0",
+    "GroupCount": 1,
+    "ItemCount": 2,
+    "AppAMarker": true,
+    "AppBMarker": true,
+    "Result": "PASS"
+  },
+  "T056": {
+    "HttpStatus": 200,
+    "Intent": "ROLE_USER",
+    "PresentationKind": "results",
+    "AgentCalls": "1",
+    "AgentAction": "reintentar",
+    "CatalogRetry": "ACCEPTED",
+    "GroupCount": 1,
+    "ItemCount": 1,
+    "RoleMarker": true,
+    "UserMarker": true,
+    "ApplicationMarker": true,
+    "Result": "PASS"
+  },
+  "Result": "PASS_SMOKE_ONLY",
+  "FinishedUtc": "2026-12-05T17:34:55.2911334+00:00"
+}

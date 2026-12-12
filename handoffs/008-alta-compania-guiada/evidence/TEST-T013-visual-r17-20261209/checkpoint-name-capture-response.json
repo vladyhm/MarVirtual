@@ -1,0 +1,240 @@
+{
+  "task": "T013 visual r17: one typed /chat, one /view, Name /capture once, real guided-conversation cancel; no Code/Save",
+  "observedAt": "2026-12-09T21:40:00.075Z",
+  "environment": "Angular localhost:4200 + Mantarraya DEV proxy; observed in DEV, OCI image identity not attributed",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "operations": [
+    {
+      "operation": "chat",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/chat",
+      "status": 200
+    },
+    {
+      "operation": "view",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/view",
+      "status": 200
+    },
+    {
+      "operation": "capture",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/capture",
+      "status": 200,
+      "durationMs": null,
+      "field": "name"
+    }
+  ],
+  "measurements": {
+    "desktopPending": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 955,
+        "scrollY": 0
+      },
+      "timeline": {
+        "rect": {
+          "x": 207.7,
+          "y": 420,
+          "width": 88.1,
+          "height": 188
+        },
+        "circles": [
+          {
+            "index": 0,
+            "complete": false,
+            "center": {
+              "x": 250.3,
+              "y": 467
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          },
+          {
+            "index": 1,
+            "complete": false,
+            "center": {
+              "x": 250.3,
+              "y": 561
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          }
+        ]
+      },
+      "alert": {
+        "classes": "alert py-2 px-3 mb-0 alert-success",
+        "role": "alert",
+        "color": "rgb(33, 148, 82)",
+        "background": "rgb(223, 243, 231)",
+        "border": "rgb(169, 223, 191)"
+      },
+      "buttons": {
+        "cancel": {
+          "present": true,
+          "disabled": false,
+          "classes": "btn btn-outline-primary",
+          "color": "rgb(46, 55, 164)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "save": {
+          "present": false
+        }
+      },
+      "chat": {
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "scrollTop": 0,
+        "maxScrollTop": 0,
+        "rect": {
+          "top": 411,
+          "bottom": 891
+        }
+      }
+    },
+    "mobilePending": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 1419,
+        "scrollY": 55
+      },
+      "timeline": {
+        "rect": {
+          "x": 151,
+          "y": 442,
+          "width": 88.1,
+          "height": 188
+        },
+        "circles": [
+          {
+            "index": 0,
+            "complete": false,
+            "center": {
+              "x": 193.5,
+              "y": 489
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          },
+          {
+            "index": 1,
+            "complete": false,
+            "center": {
+              "x": 193.5,
+              "y": 583
+            },
+            "line": {
+              "width": "1px",
+              "color": "rgb(231, 232, 235)"
+            },
+            "marker": {
+              "width": "24px",
+              "height": "24px",
+              "background": "rgb(255, 255, 255)",
+              "border": "rgb(231, 232, 235)",
+              "radius": "50px"
+            }
+          }
+        ]
+      },
+      "alert": {
+        "classes": "alert py-2 px-3 mb-0 alert-success",
+        "role": "alert",
+        "color": "rgb(33, 148, 82)",
+        "background": "rgb(223, 243, 231)",
+        "border": "rgb(169, 223, 191)"
+      },
+      "buttons": {
+        "cancel": {
+          "present": true,
+          "disabled": false,
+          "classes": "btn btn-outline-primary",
+          "color": "rgb(46, 55, 164)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "save": {
+          "present": false
+        }
+      },
+      "chat": {
+        "clientHeight": 480,
+        "scrollHeight": 480,
+        "scrollTop": 0,
+        "maxScrollTop": 0,
+        "rect": {
+          "top": 820,
+          "bottom": 1300
+        }
+      }
+    }
+  },
+  "focus": [],
+  "scroll": {
+    "beforeName": {
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "scrollTop": 0,
+      "maxScrollTop": 0,
+      "rect": {
+        "top": 820,
+        "bottom": 1300
+      }
+    }
+  },
+  "chatRequestFlags": {
+    "exactCommand": true,
+    "conversationIdNull": true,
+    "registrationMetadataPresent": true,
+    "versionOne": true,
+    "noncePresent": true,
+    "requestIdPresent": true
+  },
+  "counts": {
+    "chat": 0,
+    "view": 0,
+    "capture": 0,
+    "cancel": 0,
+    "confirm": 0
+  },
+  "stoppedAt": null,
+  "cleanup": "runLocalQaCase closes only this QA browser context in finally"
+}

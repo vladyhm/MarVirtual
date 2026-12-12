@@ -1,0 +1,127 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 421B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:8.0
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#3 DONE 0.3s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:8.0
+#2 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 216B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520
+#5 resolve mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520 done
+#5 DONE 0.0s
+
+#6 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#6 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 112.19kB done
+#7 DONE 0.0s
+
+#8 [build 2/4] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/4] COPY . .
+#9 DONE 0.0s
+
+#10 [build 4/4] RUN dotnet publish MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj -c Release --self-contained false -o /out
+#10 0.301   Determining projects to restore...
+#10 0.522   Restored /src/Hineba/Shared/Hineba.AlphaInventory/Hineba.AlphaInventory.csproj (in 25 ms).
+#10 11.31 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44
+#10 11.31 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4
+#10 11.31 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q
+#10 11.31 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w
+#10 11.31 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-v76p-62qx-wwq2
+#10 11.31 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g
+#10 11.34   Restored /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj (in 10.85 sec).
+#10 11.38 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44
+#10 11.38 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4
+#10 11.38 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q
+#10 11.38 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w
+#10 11.38 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-v76p-62qx-wwq2
+#10 11.38 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g
+#10 11.95   Hineba.AlphaInventory -> /src/Hineba/Shared/Hineba.AlphaInventory/bin/Release/net8.0/Hineba.AlphaInventory.dll
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/AuthController.cs(387,21): warning CS8604: Possible null reference argument for parameter 'applicationCode' in 'string AuthController.GenerateJwtToken(Guid userId, string userName, string email, List<string> roles, Guid applicationId, string applicationCode)'. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs(526,15): warning CS8602: Dereference of a possibly null reference. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs(538,33): warning CS8602: Dereference of a possibly null reference. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs(578,15): warning CS8602: Dereference of a possibly null reference. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1762,34): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1763,30): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1764,34): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1765,32): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1766,36): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1767,33): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1768,40): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1769,40): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1770,29): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1771,32): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1772,32): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1773,29): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1774,34): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1775,35): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1799,37): warning CS8620: Argument of type 'Dictionary<string, object?>' cannot be used for parameter 'dict' of type 'IDictionary<string, object>' in 'object? RagDataController.GetValue(IDictionary<string, object> dict, string key)' due to differences in the nullability of reference types. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1800,37): warning CS8620: Argument of type 'Dictionary<string, object?>' cannot be used for parameter 'dict' of type 'IDictionary<string, object>' in 'object? RagDataController.GetValue(IDictionary<string, object> dict, string key)' due to differences in the nullability of reference types. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1801,37): warning CS8620: Argument of type 'Dictionary<string, object?>' cannot be used for parameter 'dict' of type 'IDictionary<string, object>' in 'object? RagDataController.GetValue(IDictionary<string, object> dict, string key)' due to differences in the nullability of reference types. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs(805,15): warning CS8602: Dereference of a possibly null reference. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1880,24): warning CS8603: Possible null reference return. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1937,35): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1938,39): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1939,42): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1940,41): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1941,42): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1942,42): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1943,39): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1944,43): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1945,41): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1946,45): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1947,42): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1948,49): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1949,38): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1950,44): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(1951,41): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2085,39): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2086,38): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2087,40): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2088,41): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2089,43): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2090,44): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2091,48): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2092,44): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2095,42): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2096,43): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2097,41): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2098,41): warning CS8601: Possible null reference assignment. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2144,41): warning CS8620: Argument of type 'Dictionary<string, object?>' cannot be used for parameter 'dict' of type 'IDictionary<string, object>' in 'object? RagDataController.GetValue(IDictionary<string, object> dict, string key)' due to differences in the nullability of reference types. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 12.97 /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs(2145,41): warning CS8620: Argument of type 'Dictionary<string, object?>' cannot be used for parameter 'dict' of type 'IDictionary<string, object>' in 'object? RagDataController.GetValue(IDictionary<string, object> dict, string key)' due to differences in the nullability of reference types. [/src/MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj]
+#10 13.01   Mantarraya.Auth.Api -> /src/MarVirtualPlatform/API/Mantarraya.Auth.Api/bin/Release/net8.0/Mantarraya.Auth.Api.dll
+#10 13.04   Mantarraya.Auth.Api -> /out/
+#10 DONE 13.2s
+
+#11 [stage-1 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 3/3] COPY --from=build /out/ .
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.4s done
+#13 exporting manifest sha256:0335a6d0cbefd3863819c2721be3a9009130b6b706b04683981a4f86a963b86e done
+#13 exporting config sha256:ce46f3f4aa82c7e7d7082fce623f7cf025cd4c1a82d7044d7bb808361d500a9c done
+#13 exporting attestation manifest sha256:7f8c7f611c17e3add4f8be116fc9fc41b35876566029d8c5f24b6bcbc4a67986 done
+#13 exporting manifest list sha256:848fb2c78b1e1f4304955c4863a02c20e51bef5c76636e453899a3451cd8f003 done
+#13 naming to docker.io/library/mantarraya-dev:rel-5954d9ca720049bba9a69f74d5815924ef3c2eacdeba65a673815f9096d22504 done
+#13 unpacking to docker.io/library/mantarraya-dev:rel-5954d9ca720049bba9a69f74d5815924ef3c2eacdeba65a673815f9096d22504 0.1s done
+#13 DONE 0.5s
+Imagen preparada, API sin cambios: 5954d9ca720049bba9a69f74d5815924ef3c2eacdeba65a673815f9096d22504

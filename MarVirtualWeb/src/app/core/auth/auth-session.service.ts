@@ -130,7 +130,11 @@ export class AuthSessionService {
     this.clearSession();
   }
 
-  private acceptSession(response: FaroSessionResponse): void {
+  acceptLoginResponse(response: FaroSessionResponse): void {
+    this.acceptSession(response);
+  }
+
+  protected acceptSession(response: FaroSessionResponse): void {
     this.accessTokenState.set(response.accessToken || response.token);
     this.writeRefreshToken(response.refreshToken);
     this.scheduleRenewal();

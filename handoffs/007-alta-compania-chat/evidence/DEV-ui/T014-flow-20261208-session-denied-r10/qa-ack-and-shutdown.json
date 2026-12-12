@@ -1,0 +1,44 @@
+{
+  "producer": "Developer frontend — cierre técnico y acuse QA",
+  "recordedAt": "2026-12-08T02:13:01-06:00",
+  "timezone": "America/Mexico_City",
+  "rootTesterMessage": "IAB r10 completado: historysynthetic→plus→EnviarREADY→Aceptar; tab9 cerrada; permite detener sesión65399",
+  "testerOwnObservation": {
+    "confirm": 1,
+    "message": "La sesión de prueba ha vencido. No se confirmó el alta.",
+    "success": 0,
+    "status": 0,
+    "acceptEnabled": false,
+    "layer": "E-UI mock",
+    "rejectEnabled": false,
+    "writes": 0,
+    "statusCodeStub": 401
+  },
+  "developerBrowserExecuted": false,
+  "developerRealApiSqlAuthCalls": false,
+  "notSameJwtOrEndToEndClaim": true,
+  "shutdown": {
+    "listenerAfter": 0,
+    "oldPid": 21004,
+    "assetsPreserved": true,
+    "method": "Ctrl-C exacta sesión autorizada",
+    "port": 4222,
+    "session": 65399
+  },
+  "normalDev": {
+    "modified": false,
+    "listeners": [
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 4200,
+        "OwningProcess": 18948
+      }
+    ],
+    "expectedPid": 18948,
+    "port": 4200
+  },
+  "sourceSha": "892849D30A2656AD758A16212B8B820C64C6B43064D2429B04399A0C51545D9A",
+  "buildManifestSha": "B885F9937E89363B0F276399D0C293573BF07A32E496839F496DE36A90FB2E95",
+  "releaseManifestSha": "838AC115F626073525294FB96A7243DB51305ADA63F08DD987F7186FBEDD2D22",
+  "noNewTestsOrBuilds": true
+}

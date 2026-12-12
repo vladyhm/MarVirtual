@@ -1,0 +1,35 @@
+{
+  "testId": "TEST-006-136",
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "candidate": {
+    "packageSha256": "8F2D79E2CB4DCA3AA8A658467F65C12F715E67D42BF7E6694C988AB4DE16499D",
+    "manifestSha256": "f810adff7f2e642b83e5f084705c16051f1758cbb6392ecc7beb593cada32013"
+  },
+  "attempt": {
+    "requestedNewTabUrl": "http://localhost:4200/administracion-accesos",
+    "observedUrl": "http://localhost:4200/login",
+    "qaSessionAuthenticated": false,
+    "visibleNewChatControlCount": 0,
+    "priorConversationContentInspected": false,
+    "personalSessionOrCredentialsUsed": false,
+    "loginAttempted": false,
+    "chatRequests": 0,
+    "preparationSent": false,
+    "followupSent": false
+  },
+  "observations": {
+    "httpStatus": "NOT_OBSERVED",
+    "foundryCalls": "NOT_OBSERVED",
+    "functionalResult": "NOT_EXECUTED"
+  },
+  "verdict": "BLOCKED",
+  "blocker": "Nueva pestaña redirigió a /login; no había sesión QA autenticada ni control visible para iniciar conversación vacía. No existe mecanismo QA de autenticación disponible en esta superficie.",
+  "resumeWhen": "Habilitar una superficie/sesión QA aislada autenticada y controlable, con chat vacío; no compartir credenciales ni reutilizar sesión personal.",
+  "scopeNotes": [
+    "No se leyeron conversaciones previas.",
+    "No se usó sesión personal ni credenciales.",
+    "No se ejecutaron consultas.",
+    "TEST-006-134 y el PASS histórico del caso03 permanecen intactos."
+  ]
+}

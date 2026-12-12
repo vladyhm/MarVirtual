@@ -1,0 +1,3 @@
+Web preflight oficial: FORM_HTTP=200 FORM_VISIBLE=true, exit 0.
+SQL preflight oficial por secret-reader.mjs alias DB-DEV: SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev, exit 0.
+No se consultaron datos de negocio antes del escenario.

@@ -1,0 +1,30 @@
+# Índice de evidencia documental — SPEC 006
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. Productor de lectura/registro: Coordinator. No evidencia Development/Tester de producto.
+
+| ID | Referencia recuperable | Productor / alcance | Versión / sensibilidad |
+|---|---|---|---|
+| E-006-DOC-01 | `specs/006-portapapeles-visual-chat/references/badge-propiedades-po.png` | PO; propiedades State Flat, Size Small, Color Cyan. Copia original sin editar. | SHA-256 `84B9E165D707C109F11FF1A389A79619EA0507ECEE9C4BB63EB3FDCF78449D19`; sin secretos. |
+| E-006-DOC-02 | `specs/006-portapapeles-visual-chat/references/badge-medidas-color-po.png` | PO; Badge/medidas/color de instancia Figma. Copia original sin editar. | SHA-256 `C0B3BE9517437A3DBB160D07B5F0DD5E0E69C3E1AD99CFCB888D89173D39A0FB`; sin secretos. |
+| E-006-DOC-03 | `specs/006-portapapeles-visual-chat/visual-map.md`; Figma 1:40 / 25:1096 | Coordinator; consulta read-only de referencia. | Sesión Figma registrada; no cotejo de candidato. Q-003 fija uso de plantilla para Badge. |
+| E-006-DOC-04 | `Plantilla/angular/src/app/features/pages/ui-interface/base-ui/badges/badges.component.html`; `_badge.scss` y `_variables.scss` | Fuentes nativas inspeccionadas; `badge bg-secondary`, Cyan/Secondary #00D3C7. | Lectura local; no UI ni build ejecutados. |
+| E-006-DOC-05 | `specs/006-portapapeles-visual-chat/research.md` | Coordinator y apoyo documental de lectura; contratos/identidades/persistencia existentes. | No SQL vivo ni secretos consultados; conclusiones limitadas a código. |
+| E-006-DOC-06 | `specs/006-portapapeles-visual-chat/analysis.md` y `tests/test-plan.md` | Coordinator; cobertura y análisis documental. | 24 FR, 9 SC, 32 tareas, 27 casos; cero ejecuciones producto. |
+| E-006-DOC-07 | `handoffs/006-portapapeles-visual-chat/snapshots/` | Coordinator; snapshots anteriores a aclaraciones/selector/estado general. | Conservación de historial documental; no candidato ejecutable. |
+
+Los futuros reportes de producto deberán agregar evidencia propia, fecha/zona,
+versión exacta, productor y caso. No atribuir estas lecturas al Tester.
+
+## Evidencia añadida — SDD-006-002
+
+| ID | Referencia recuperable | Productor / alcance | Versión / sensibilidad |
+|---|---|---|---|
+| E-006-DOC-08 | `handoffs/006-portapapeles-visual-chat/SDD_RUN.md` | Coordinator; cuatro auxiliares oficiales y revisión semántica en orden Clarify→Plan→Tasks→Analyze. | 2026-12-02T15:49:32-06:00 · America/Mexico_City; hashes de insumos y resultados documentales, sin secretos. |
+| E-006-DOC-09 | `handoffs/006-portapapeles-visual-chat/snapshots/` | Coordinator; versiones previas al nuevo ciclo, incluidas ANALYSIS-v001 y CONTRACT-v001. | Sin sobrescribir snapshots ni reportes de otros roles. |
+
+## Evidencia Development — inicio B-006-001
+
+| ID | Referencia recuperable | Productor / alcance | Versión / sensibilidad |
+|---|---|---|---|
+| E-006-DEV-01 | `handoffs/006-portapapeles-visual-chat/EXECUTIONS.md`; comprobación TCP documentada en `DEV_REPORT.md` | Development; baseline Git local y preflight de endpoint informado por PO. | 2026-12-02T16:04:20-06:00 · America/Mexico_City; resultado BLOCKED de conexión, sin secretos. |
+| E-006-DEV-02 | Copia `%TEMP%/Mantarraya-Mac-SPEC006-7c842f9496ee485dabdd3f05d25d43d6.tar.gz`; extracción `%TEMP%/SPEC006-Mac-Reference-20261202-1604/`; detalle en `DEV_REPORT.md` | Development; referencia activa Mac y comparación read-only por SHA-256 | SHA-256 tar `B21729921309BD5D1BEE100C39997AD75F9D0F63D0BFF950E00DFF6E832401CB`; archivos de fuente, sin secretos expuestos. |

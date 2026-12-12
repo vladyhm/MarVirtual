@@ -1,0 +1,289 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-115",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix36",
+  "candidatePackageSha256Expected": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateManifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "caseIds": [
+    "03",
+    "55",
+    "57",
+    "59",
+    "61"
+  ],
+  "runner": "Edge headless, perfil temporal aislado Tester",
+  "dataMutation": "none; no SQL, DML, Load, Reset, Verify, fixture or product changes",
+  "candidatePackageSha256Observed": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "angularLoginPageHttp": 200,
+  "swaggerHttp": 200,
+  "anonymousChatProxyHttp": 401,
+  "qaLoginHttp": 200,
+  "profileIsolated": true,
+  "credentialsAndTokensPersisted": false,
+  "caseResults": [
+    {
+      "caseId": "03",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "questionHmac": "4D74B9D0B88810B14BFDFAAC33763DFF9962C9C9CDC24981D7750422BA59B1F5",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "answerHmac": "3C7E4A58F9AB8C6F4D256FE2FE326D68F5380A1CDDAEA7A3CAFF62EEA89D0A05",
+      "answerMatchesDedicatedParagraph": true,
+      "referenceCounts": {
+        "USER": 1,
+        "COMPANY": 0,
+        "APPLICATION": 1,
+        "ROLE": 0,
+        "SCREEN": 0,
+        "DEVICE": 0
+      },
+      "checks": {
+        "http200": true,
+        "applicationUserIntent": true,
+        "oneExpectedUser": true,
+        "referenceEmailOnly": true,
+        "answerMatchesDedicatedParagraph": true,
+        "foundryZero": true,
+        "cardAndInsertionEmailOnly": false,
+        "selectionNoSend": true
+      },
+      "verdict": "PARTIAL",
+      "selection": {
+        "found": true,
+        "idOpaque": true,
+        "apiIdMatched": false,
+        "boxIdMatched": true,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": true
+      }
+    },
+    {
+      "caseId": "55",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "questionHmac": "85E61DD2073095DFC29A3690A00AA06FFEFE1B62CBCD24D4CDBAE457C68AD542",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "answerHmac": "B68D17BD5474ED87238C246A17652372CB4FFE607244D8A759613FC46EE3DF45",
+      "answerMatchesDedicatedParagraph": true,
+      "referenceCounts": {
+        "USER": 2,
+        "COMPANY": 0,
+        "APPLICATION": 0,
+        "ROLE": 0,
+        "SCREEN": 0,
+        "DEVICE": 0
+      },
+      "checks": {
+        "http200": true,
+        "clarification": true,
+        "exactlyTwoUserRefs": true,
+        "expectedEmailsLinkedToDistinctIds": false,
+        "opaqueIds": false,
+        "bothCardsAndInsertionsEmailOnly": false,
+        "eachSelectionPreservesId": false,
+        "noSendEitherSelection": false,
+        "foundryZero": true
+      },
+      "verdict": "FAIL",
+      "selection01": {
+        "found": true,
+        "idOpaque": true,
+        "idMatched": false,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": true
+      },
+      "selection02": {
+        "found": false,
+        "idOpaque": false,
+        "idMatched": false,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": false
+      }
+    },
+    {
+      "caseId": "57",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "questionHmac": "7BF8BDBFDE0FE7189D6DE511FD3C5B7F0F13DD015C93074E764C33825C2A0BBC",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "answerHmac": "60D92C8C4F8B072667D0A0091294BF5C40DD83C72E66653400C7C29E61D032E5",
+      "answerMatchesDedicatedParagraph": true,
+      "referenceCounts": {
+        "USER": 2,
+        "COMPANY": 0,
+        "APPLICATION": 0,
+        "ROLE": 0,
+        "SCREEN": 0,
+        "DEVICE": 0
+      },
+      "checks": {
+        "http200": true,
+        "applicationUserIntent": true,
+        "exactTwoExpectedUsers": true,
+        "distinctOpaqueIds": true,
+        "apiRefsEmailOnly": true,
+        "answerMatchesDedicatedParagraph": true,
+        "bothCardsInsertionsEmailOnly": false,
+        "idsPreserved": false,
+        "noSendEitherSelection": true,
+        "foundryZero": true
+      },
+      "verdict": "FAIL",
+      "selection01": {
+        "found": true,
+        "idMatched": false,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": true
+      },
+      "selection04": {
+        "found": true,
+        "idMatched": false,
+        "cardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "noSend": true
+      }
+    },
+    {
+      "caseId": "59",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "questionHmac": "75502018DD7C49A7828BA7CA083B7FC26B8A94377E18BC9410222F5091B76E02",
+      "httpStatus": 200,
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 1,
+      "answerHmac": "0437EFE1D7964C1B8219986D668E9D95C2B03DBF60E83C4F554F8291B6290E40",
+      "answerMatchesDedicatedParagraph": null,
+      "referenceCounts": {
+        "USER": 0,
+        "COMPANY": 1,
+        "APPLICATION": 2,
+        "ROLE": 0,
+        "SCREEN": 0,
+        "DEVICE": 0
+      },
+      "checks": {
+        "setupCatalogHttp200": true,
+        "syntheticCompanyReferenceSelected": true,
+        "companyIdOpaque": true,
+        "companyIdMatchesReference": true,
+        "companySelectionNoSend": true,
+        "explicitRelationPromptContainsSelectedCompany": true,
+        "explicitRelationIntent": true,
+        "explicitRelationExpectedApps": true,
+        "explicitRelationFoundryZero": true,
+        "approvedFollowupPromptExact": true,
+        "followupIntent": true,
+        "followupTwoExpectedApplicationRefs": true,
+        "followupRefsMatchFilteredRelationIds": false,
+        "followupUsesSameConversationAsFilteredRelation": true,
+        "followupFoundryZero": true,
+        "followupHttp200": true,
+        "followupAddedExactlyOneRequest": true
+      },
+      "verdict": "FAIL",
+      "setupAndRelationRequestCount": 2,
+      "followupRequestDelta": 1,
+      "companySelection": {
+        "found": true,
+        "idOpaque": true,
+        "idMatchesReference": true,
+        "boxIdMatchesReference": true,
+        "noSend": true
+      },
+      "explicitRelation": {
+        "intent": "COMPANY_APPLICATION",
+        "foundryCalls": "0",
+        "itemCount": 2,
+        "exactApplicationSet": true,
+        "filterDraftHasCompany": true
+      },
+      "followupConversationIdMatchesFilteredRelation": true,
+      "followupRefsMatchFilteredRelationIds": false
+    },
+    {
+      "caseId": "61",
+      "candidateSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+      "questionHmac": "4F06B1DFA8B2808B7D08CBA04AEDBCED6F2B87A127E9F6BC435C09977C1D2B80",
+      "httpStatus": 200,
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 1,
+      "answerHmac": "0437EFE1D7964C1B8219986D668E9D95C2B03DBF60E83C4F554F8291B6290E40",
+      "answerMatchesDedicatedParagraph": null,
+      "referenceCounts": {
+        "USER": 0,
+        "COMPANY": 1,
+        "APPLICATION": 2,
+        "ROLE": 0,
+        "SCREEN": 0,
+        "DEVICE": 0
+      },
+      "checks": {
+        "setupCatalogHttp200": true,
+        "syntheticCompanyReferenceSelected": true,
+        "companyIdOpaque": true,
+        "companyIdMatchesReference": true,
+        "companySelectionNoSend": true,
+        "explicitRelationPromptContainsSelectedCompany": true,
+        "explicitRelationIntent": true,
+        "explicitRelationExpectedApps": true,
+        "explicitRelationFoundryZero": true,
+        "approvedFollowupPromptExact": true,
+        "followupIntent": true,
+        "followupTwoExpectedApplicationRefs": true,
+        "followupRefsMatchFilteredRelationIds": false,
+        "followupUsesSameConversationAsFilteredRelation": true,
+        "followupFoundryZero": true,
+        "followupHttp200": true,
+        "followupAddedExactlyOneRequest": true
+      },
+      "verdict": "FAIL",
+      "setupAndRelationRequestCount": 2,
+      "followupRequestDelta": 1,
+      "companySelection": {
+        "found": true,
+        "idOpaque": true,
+        "idMatchesReference": true,
+        "boxIdMatchesReference": true,
+        "noSend": true
+      },
+      "explicitRelation": {
+        "intent": "COMPANY_APPLICATION",
+        "foundryCalls": "0",
+        "itemCount": 2,
+        "exactApplicationSet": true,
+        "filterDraftHasCompany": true
+      },
+      "followupConversationIdMatchesFilteredRelation": true,
+      "followupRefsMatchFilteredRelationIds": false
+    }
+  ],
+  "caseCount": 5,
+  "summary": {
+    "PASS": 0,
+    "PARTIAL": 1,
+    "FAIL": 4,
+    "BLOCKED": 0
+  },
+  "result": "FOCAL_RUN_COMPLETED",
+  "qaLogoutHttp": 200,
+  "profileRemoved": true,
+  "finishedAt": "2026-12-06T18:38:29.521Z"
+}

@@ -1,0 +1,339 @@
+{
+  "spec": "SPEC006",
+  "block": "Q023",
+  "task": "T073",
+  "candidate": "fix35",
+  "timezone": "America/Mexico_City",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateManifestSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "originalFullsetEvidence": {
+    "path": "handoffs/006-portapapeles-visual-chat/evidence/TESTER-Q023-T073-fullset-Angular-fix35-20261206.json",
+    "sha256": "B2725A01AB9323A1977D22ED2299BC3A0D8BDC9B4CB6C45F3FC14BC9BD35FD8A",
+    "submissions": 60,
+    "allHttp200": true,
+    "foundryZero": true,
+    "equivalentPairs": true
+  },
+  "targetSupplement": {
+    "path": "handoffs/006-portapapeles-visual-chat/evidence/TESTER-Q023-T073-fix35-targeted-gaps-20261206.json",
+    "sha256": "C2B7536525E74BF8FE443E0FAD69B48766DC7C3D2A9F0DE434698E595FE692FF",
+    "runner": "handoffs/006-portapapeles-visual-chat/evidence/TESTER-Q023-T073-fix35-targeted-gaps-20261206.mjs",
+    "runnerSha256": "76579C25F2960FFEB65F00A37438869B93987BE8C1118B6B2F3D116FDEC93462",
+    "submissions": 10,
+    "coveredCases": [
+      "Q023-07",
+      "Q023-11",
+      "Q023-15",
+      "Q023-17",
+      "Q023-19"
+    ],
+    "answerParagraphExact": [
+      "Q023-07",
+      "Q023-11",
+      "Q023-19"
+    ],
+    "groupStringsAndDom": [
+      "Q023-15",
+      "Q023-17"
+    ],
+    "noPiiPersisted": true
+  },
+  "groupRenderRetarget": {
+    "path": "handoffs/006-portapapeles-visual-chat/evidence/TESTER-Q023-T073-fix35-group-render-retarget-20261206.json",
+    "sha256": "8E98035099AF3D391587C19094C48394EE6F3EEDF4BD71EDC3FA651BBCBB74B7",
+    "submissions": 4,
+    "cases": [
+      "Q023-15",
+      "Q023-17"
+    ],
+    "allPass": true,
+    "twoVisibleAppLabelsAndChildren": true,
+    "perPairEquivalent": true,
+    "foundryCallsZero": true
+  },
+  "totalMatrixCases": 30,
+  "totalDistinctMatrixFormulations": 60,
+  "targetedSupplementalRequests": 14,
+  "finalCaseStatusCounts": {
+    "PASS": 30,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "overallT073": "PASS_60_OF_60_FIX35",
+  "qaGlobal": "NO",
+  "readyToClose": "NO",
+  "note": "La corrida inicial quedó preservada. Se hicieron observaciones focales únicamente para los 5 casos con comparadores insuficientes; los primeros 4 datos de grupo no permitían vincular etiqueta↔hijo, por lo que se repitieron sólo las cuatro formulaciones 15/17 con el extractor corregido (items string y DOM renderizado). Sin SQL, DML, fixtures, Load, Reset, Verify, cambios de producto o Foundry.",
+  "cases": [
+    {
+      "caseId": "Q023-01",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-02",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-03",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-04",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-05",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-06",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-07",
+      "result": "PASS",
+      "evidenceSource": "dedicated-answer-paragraph-supplement",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-08",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-09",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-10",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-11",
+      "result": "PASS",
+      "evidenceSource": "dedicated-answer-paragraph-supplement",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-12",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-13",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-14",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-15",
+      "result": "PASS",
+      "evidenceSource": "group-items-string-and-rendered-DOM-retarget",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-16",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-17",
+      "result": "PASS",
+      "evidenceSource": "group-items-string-and-rendered-DOM-retarget",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-18",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-19",
+      "result": "PASS",
+      "evidenceSource": "dedicated-answer-paragraph-supplement",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-20",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-21",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-22",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-23",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-24",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-25",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-26",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-27",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-28",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-29",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    },
+    {
+      "caseId": "Q023-30",
+      "result": "PASS",
+      "evidenceSource": "fullset-adjudication",
+      "formulations": 2,
+      "pairEquivalent": true,
+      "foundryCallsZero": true,
+      "http200BothFormulations": true
+    }
+  ]
+}

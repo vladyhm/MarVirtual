@@ -50,3 +50,28 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Archivos temporales y estado privado de las comprobaciones QA
+/.scratch/
+/handoffs/**/profile/
+/handoffs/**/profile-*/
+/handoffs/**/chrome-profile*/
+/handoffs/**/edge-profile*/
+/handoffs/**/.auth/
+/handoffs/**/storage-state*.json
+/handoffs/**/storageState*.json
+/handoffs/**/*.har
+/handoffs/**/browser/
+/handoffs/**/publish*/
+
+# Paquetes locales y copias de trabajo de la API compartida
+/handoffs/**/staging/
+/handoffs/**/MarVirtualPlatform/
+/handoffs/**/Hineba/
+/handoffs/**/API/
+/handoffs/**/Mantarraya.Auth.Api/
+/handoffs/**/*.tar
+/handoffs/**/*.tar.gz
+/handoffs/**/*.tgz
+/handoffs/**/*.zip
+/handoffs/**/*.7z

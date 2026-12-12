@@ -1,0 +1,4 @@
+PASS T005-27 preflight SQL aislado y fixture SPEC005PQA reiniciable
+FAIL descripción de rol User se consulta directamente y se filtra por ELFARO: Respuesta inesperada: 503.
+PASS SPEC006 T041 Todas conserva filtros vigentes y contexto vencido pide nueva selección
+PASS SPEC006 Chat68 directed-query regression cases use the synthetic SQL fixture

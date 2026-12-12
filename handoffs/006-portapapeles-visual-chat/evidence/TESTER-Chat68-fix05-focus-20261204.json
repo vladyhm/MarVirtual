@@ -1,0 +1,1028 @@
+{
+  "startedAt": "2026-12-04T21:08:27.340Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix05→MarVirtualDb_Dev",
+  "candidatePackageSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 68,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; Verify read-only before/after",
+  "candidatePackageSha256Observed": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "23",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "BF872AB66ECD4D69ED4A80A6FCD2D32B3B87E753EA06E4AFFD13F26A70BE9CC6",
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "DD92CC195D37A86E76BBC362C9C18AC875A09AA585633814F24CC9629A7F9E98",
+      "structuredReferences": [
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen ELFARO",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen ELFARO",
+          "valueHmac": "6615892100F4DA5F63AD0D1D88D31EF4A51C2096F791AF54E04DA0DC596FB298"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: ELFARO",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: ELFARO",
+          "valueHmac": "B803D9F831AED7E40887ED5477795233F4D05B23CE98BAFFBD536BB124046AEF"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: HINEBA",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: HINEBA",
+          "valueHmac": "554B37950A51BDA8B9A9D53F78DE0265A6BF65EB4FB82CD165F4E085996573C8"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: REVANNCHA",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: REVANNCHA",
+          "valueHmac": "F4217BA4829F8F8CE6421DC12C5C39DC2488314D81F6CE3DE81004C99724A34C"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_A",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_A",
+          "valueHmac": "71D5748C06FB9BE538C88F0AF2E81A6E8081FF8B97D3D613E04E8B2B546A335D"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_B",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_B",
+          "valueHmac": "C80289B33C4D43B1A624B56B7EFB68A22CBDB680FF299B315A3E5033A1DF11A6"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: TURNNO",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: TURNNO",
+          "valueHmac": "85B9261F47A56EB064A6D05631E45D1FF383C7931D55C4A4684CE130ACDB8E32"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": true,
+      "fixtureAppB": true,
+      "intent": "SCREEN_ROLE",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 6,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "24",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "90B47D358B295DDB3A7D9D930BA15FFE9A9327AD1160D715E2466727C986AF1C",
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "A7287FAA8456054C18312A51FEF1E278447B05862D44A9012AF8A865F0C9F3FB",
+      "structuredReferences": [
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen HINEBA",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen HINEBA",
+          "valueHmac": "8A53AB431CF3B149B9085711DD3A8206778790F512083A9990F819F890E16622"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN-HINEBA",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN-HINEBA",
+          "valueHmac": "52F2BCC6DF6990AE82B9C57EFF466B482AA6E18CEC2FB9FBB6E8C01D58026DCF"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "SCREEN_ROLE",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "42",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "CA07DB124176FA54BC409D3F1E301D4272BF45A28A647EEA5C20906103F82B78",
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "3B674726C738DD573F967E63B37B24A3F4873CD749B4A270026FB93F68217712",
+      "structuredReferences": [
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "769545E7F8F1861D72F9D27F1665A337DAC35280067838A13F090D0FD57D6333"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "789C5AC0793C79ABF40005572A83314BA82298FD88ADE38D718ADB5CD3457374"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "36D8B44B07205F7D71166207092CB73D674E55EB2A284805AF89B88B9151A26D"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "15F7A215AE95F8B511B73699FF18759D09A018D494178F20BB12CC78B05525B0"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen HINEBA",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen HINEBA",
+          "valueHmac": "8A53AB431CF3B149B9085711DD3A8206778790F512083A9990F819F890E16622"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_SCREEN",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 4,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "43",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "20BAA8C653363EF1E2D7551DBE0FFFA8EE524C2544B1DB3E5742AD84A4A644C5",
+      "interactionRequired": true,
+      "interaction": {
+        "draftHmac": "47A6D8244E0AE758A8858080DAFEC2AC365E032A881B9956475ED158B161B2A0",
+        "draftLength": 85,
+        "visibleHmac": "2A6A64B32FF98D12D6441F967C62DB9830D75E20F6E0DF90ACAF1F0740F27B98",
+        "selections": [
+          {
+            "type": "SCREEN",
+            "found": true,
+            "boxReady": true,
+            "inserted": true,
+            "labelHmac": "B299BC398570290B46FD253F8A79F1F105881042465B2C0C13FAD9E6795F249E",
+            "entityIdOpaque": true,
+            "noChatRequest": true,
+            "insertedValueHmac": "B299BC398570290B46FD253F8A79F1F105881042465B2C0C13FAD9E6795F249E"
+          },
+          {
+            "type": "SCREEN",
+            "boxReady": true,
+            "inserted": true,
+            "noChatRequest": true,
+            "insertedHmac": "B299BC398570290B46FD253F8A79F1F105881042465B2C0C13FAD9E6795F249E"
+          }
+        ],
+        "setupTrace": [
+          {
+            "step": "setup_screen_catalog",
+            "httpStatus": 200,
+            "intent": "APPLICATION_SCREEN",
+            "presentationKind": "results",
+            "clarificationRequired": false,
+            "foundryCalls": "0",
+            "itemCount": 1,
+            "groupCount": 1,
+            "empty": false,
+            "fixtureMarkerPresent": true,
+            "fixtureAppA": true,
+            "fixtureAppB": false,
+            "answerHmac": "D39B1767AF234EDB67030AD0C2A11CA0D40CE5865EBDF362BBC2E63AF0C32FAF",
+            "structuredReferences": [
+              {
+                "type": "APPLICATION",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA App A",
+                "syntheticInsertion": "SPEC006CHAT68QA App A",
+                "valueHmac": "39AAA6B6A9C79768D87E8D701B98A7BE4640E2BD804F9185715A48DFE8C36246"
+              },
+              {
+                "type": "SCREEN",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA Screen SPEC006CHAT68QA_APP_A",
+                "syntheticInsertion": "SPEC006CHAT68QA Screen SPEC006CHAT68QA_APP_A",
+                "valueHmac": "5DC39EE8ACA3E08072E7F28D98D935846021670BBFD51638D5F98361FD71FA36"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": false
+          }
+        ]
+      },
+      "responseVisible": true,
+      "answerHmac": "2A6A64B32FF98D12D6441F967C62DB9830D75E20F6E0DF90ACAF1F0740F27B98",
+      "structuredReferences": [
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen SPEC006CHAT68QA_APP_A",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen SPEC006CHAT68QA_APP_A",
+          "valueHmac": "5DC39EE8ACA3E08072E7F28D98D935846021670BBFD51638D5F98361FD71FA36"
+        },
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA App A",
+          "syntheticInsertion": "SPEC006CHAT68QA App A",
+          "valueHmac": "39AAA6B6A9C79768D87E8D701B98A7BE4640E2BD804F9185715A48DFE8C36246"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": true,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_SCREEN",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "46",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "DC59B168B2B8B4DFD7C20CCDAFCF3955A102A5AFB82D91F0E918556B510EF018",
+      "interactionRequired": true,
+      "interaction": {
+        "draftHmac": "7B8A3B6FDD7E79347888259762CE3FEF58900075AAF58B00E26B08B249558D9D",
+        "draftLength": 106,
+        "visibleHmac": "86AFE84B23C9D70F824F69C02A031B6ED2389243345B9A7C1ECAE42FDD026341",
+        "selections": [
+          {
+            "type": "APPLICATION",
+            "found": true,
+            "boxReady": true,
+            "inserted": true,
+            "labelHmac": "CA417DCF0735675B591DD7F8620B4F6C9EE0883DA299C272F8D500830B29DDEC",
+            "entityIdOpaque": true,
+            "noChatRequest": true,
+            "insertedValueHmac": "CA417DCF0735675B591DD7F8620B4F6C9EE0883DA299C272F8D500830B29DDEC"
+          },
+          {
+            "type": "ROLE",
+            "found": true,
+            "boxReady": true,
+            "inserted": true,
+            "labelHmac": "2D52DAE3B5B02CA8DC41100D4C2BC7BD2240500A4F44274C943E716628A26FDE",
+            "entityIdOpaque": true,
+            "noChatRequest": true,
+            "insertedValueHmac": "63F5ED338D925AB9ECA6686598568E9B0EA9E1F382CAE6CEFDBDD4FAF087C902"
+          },
+          {
+            "type": "ROLE",
+            "boxReady": true,
+            "inserted": true,
+            "noChatRequest": true,
+            "insertedHmac": "63F5ED338D925AB9ECA6686598568E9B0EA9E1F382CAE6CEFDBDD4FAF087C902"
+          },
+          {
+            "type": "APPLICATION",
+            "boxReady": true,
+            "inserted": true,
+            "noChatRequest": true,
+            "insertedHmac": "CA417DCF0735675B591DD7F8620B4F6C9EE0883DA299C272F8D500830B29DDEC"
+          }
+        ],
+        "setupTrace": [
+          {
+            "step": "setup_application_catalog",
+            "httpStatus": 200,
+            "intent": "COMPANY_APPLICATION",
+            "presentationKind": "results",
+            "clarificationRequired": false,
+            "foundryCalls": "0",
+            "itemCount": 2,
+            "groupCount": 1,
+            "empty": false,
+            "fixtureMarkerPresent": true,
+            "fixtureAppA": true,
+            "fixtureAppB": true,
+            "answerHmac": "8F0514B88705A99F81CAFC3F0C947F8274F23A5E46AF74CFFD46FCCA26296F49",
+            "structuredReferences": [
+              {
+                "type": "COMPANY",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA Company",
+                "syntheticInsertion": "SPEC006CHAT68QA Company",
+                "valueHmac": "B0662FCB5950AA0D640EECFAD3ADF503EE825DCE66BFA272E8D0B4FB58C55323"
+              },
+              {
+                "type": "APPLICATION",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA App A",
+                "syntheticInsertion": "SPEC006CHAT68QA App A",
+                "valueHmac": "39AAA6B6A9C79768D87E8D701B98A7BE4640E2BD804F9185715A48DFE8C36246"
+              },
+              {
+                "type": "APPLICATION",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA App B",
+                "syntheticInsertion": "SPEC006CHAT68QA App B",
+                "valueHmac": "5B63AE9DAC2F38D987E87E0EEE9B3BE3C411BA54097A665B4B0F76AA1F593C0F"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": false
+          },
+          {
+            "step": "setup_role_catalog",
+            "httpStatus": 200,
+            "intent": "APPLICATION_ROLE",
+            "presentationKind": "results",
+            "clarificationRequired": false,
+            "foundryCalls": "0",
+            "itemCount": 1,
+            "groupCount": 1,
+            "empty": false,
+            "fixtureMarkerPresent": true,
+            "fixtureAppA": true,
+            "fixtureAppB": false,
+            "answerHmac": "2F5E00305E21B39761F4237001FC3FFDDE66854FDEF521ECCE9FD6D2CBA9DD61",
+            "structuredReferences": [
+              {
+                "type": "APPLICATION",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA App A",
+                "syntheticInsertion": "SPEC006CHAT68QA App A",
+                "valueHmac": "39AAA6B6A9C79768D87E8D701B98A7BE4640E2BD804F9185715A48DFE8C36246"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN-SPEC006CHAT68QA_APP_A",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN-SPEC006CHAT68QA_APP_A",
+                "valueHmac": "03424E25973B0621203A77283CE23FB7D85FD91638D09DFF10B93352C1C89CB8"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": false
+          }
+        ]
+      },
+      "responseVisible": true,
+      "answerHmac": "86AFE84B23C9D70F824F69C02A031B6ED2389243345B9A7C1ECAE42FDD026341",
+      "structuredReferences": [
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN-spec006chat68qa app a",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN-spec006chat68qa app a",
+          "valueHmac": "A6AB98C67ED604E576BE8DA955CBE404C04AB428ED65CABE8066720E3C1CB50A"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen SPEC006CHAT68QA_APP_A",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen SPEC006CHAT68QA_APP_A",
+          "valueHmac": "5DC39EE8ACA3E08072E7F28D98D935846021670BBFD51638D5F98361FD71FA36"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": true,
+      "fixtureAppB": false,
+      "intent": "SCREEN_ROLE",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "47",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "555CF660C1EF2CC29FB19CD96BC651B0B60C740CA2BE0F534D806DB9FC0F6811",
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "1FF21F48B3330C374ED72D83855D0B94779915D3E51DD5F8C5E6444E3417BB23",
+      "structuredReferences": [
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN-TURNNO",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN-TURNNO",
+          "valueHmac": "3FB11A93C289BFC62E450A56F213F25D4393DFE3932158A21EF58777D3D8B769"
+        },
+        {
+          "type": "SCREEN",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Screen TURNNO",
+          "syntheticInsertion": "SPEC006CHAT68QA Screen TURNNO",
+          "valueHmac": "2349B92FCE9573B993A02A60184F6FF4D8C33948766E42AE2C29229A552EB110"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "SCREEN_ROLE",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "55",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "DF281835D678733309DB3EB9419922528841F90F6B66A6F569A19C403A9A290D",
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "88A0552D5F3299F14E2ACC499EAE6D8C829B4CAFCB4487D5150AFA0748715BD2",
+      "structuredReferences": [],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_USER",
+      "presentationKind": "message",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 0,
+      "empty": true,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "57",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "2313B31293D59A91A04F65DB97DE166F84DED642EC349A7F6DFC18FCFFB71638",
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "BEB08B40911E4B3BAA03F5180FAB047AE6AE3AC9A64CFC51C0B4A0AF9A57913F",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_USER01 (Spec006 Chat68 Homonimo)",
+          "syntheticInsertion": "SPEC006CHAT68QA_USER01 (Spec006 Chat68 Homonimo)",
+          "valueHmac": "AC5309D41B1D2143339EB9D63E18D7DE315D9E915C26D54658C80EE896F720E1"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+          "syntheticInsertion": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+          "valueHmac": "01BF293D15312B596A74FF6490B0B67DA5107838968CFBB2A291E816D3D12E85"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_USER",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "58",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "30FE37B84EBF08B3DC0C698119E01A94CE828A55AC93C3A204BB5DD657F9CDDF",
+      "interactionRequired": true,
+      "interaction": {
+        "draftHmac": "97EEC678452460620CED0E577C7BDF94D184F18F7594327C98C0BE0AF5BA0F90",
+        "draftLength": 106,
+        "visibleHmac": "052395065ABD1A38078C90AC9A6AF3FA6A488026A06712BB34D66462C6C3FB48",
+        "selections": [
+          {
+            "type": "APPLICATION",
+            "found": true,
+            "boxReady": true,
+            "inserted": true,
+            "labelHmac": "CA417DCF0735675B591DD7F8620B4F6C9EE0883DA299C272F8D500830B29DDEC",
+            "entityIdOpaque": true,
+            "noChatRequest": true,
+            "insertedValueHmac": "CA417DCF0735675B591DD7F8620B4F6C9EE0883DA299C272F8D500830B29DDEC"
+          },
+          {
+            "type": "USER",
+            "found": true,
+            "boxReady": true,
+            "inserted": true,
+            "labelHmac": "04E2D8A953C1C4A1AAC5D29B119CD272551F90BE2DA5442234C3D8D196338F6D",
+            "entityIdOpaque": true,
+            "noChatRequest": true,
+            "insertedValueHmac": "04E2D8A953C1C4A1AAC5D29B119CD272551F90BE2DA5442234C3D8D196338F6D"
+          },
+          {
+            "type": "USER",
+            "boxReady": true,
+            "inserted": true,
+            "noChatRequest": true,
+            "insertedHmac": "04E2D8A953C1C4A1AAC5D29B119CD272551F90BE2DA5442234C3D8D196338F6D"
+          },
+          {
+            "type": "APPLICATION",
+            "boxReady": true,
+            "inserted": true,
+            "noChatRequest": true,
+            "insertedHmac": "CA417DCF0735675B591DD7F8620B4F6C9EE0883DA299C272F8D500830B29DDEC"
+          }
+        ],
+        "setupTrace": [
+          {
+            "step": "setup_application_catalog",
+            "httpStatus": 200,
+            "intent": "COMPANY_APPLICATION",
+            "presentationKind": "results",
+            "clarificationRequired": false,
+            "foundryCalls": "0",
+            "itemCount": 2,
+            "groupCount": 1,
+            "empty": false,
+            "fixtureMarkerPresent": true,
+            "fixtureAppA": true,
+            "fixtureAppB": true,
+            "answerHmac": "8F0514B88705A99F81CAFC3F0C947F8274F23A5E46AF74CFFD46FCCA26296F49",
+            "structuredReferences": [
+              {
+                "type": "COMPANY",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA Company",
+                "syntheticInsertion": "SPEC006CHAT68QA Company",
+                "valueHmac": "B0662FCB5950AA0D640EECFAD3ADF503EE825DCE66BFA272E8D0B4FB58C55323"
+              },
+              {
+                "type": "APPLICATION",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA App A",
+                "syntheticInsertion": "SPEC006CHAT68QA App A",
+                "valueHmac": "39AAA6B6A9C79768D87E8D701B98A7BE4640E2BD804F9185715A48DFE8C36246"
+              },
+              {
+                "type": "APPLICATION",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA App B",
+                "syntheticInsertion": "SPEC006CHAT68QA App B",
+                "valueHmac": "5B63AE9DAC2F38D987E87E0EEE9B3BE3C411BA54097A665B4B0F76AA1F593C0F"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": false
+          },
+          {
+            "step": "setup_user_catalog",
+            "httpStatus": 200,
+            "intent": "ROLE_USER",
+            "presentationKind": "results",
+            "clarificationRequired": false,
+            "foundryCalls": "0",
+            "itemCount": 1,
+            "groupCount": 1,
+            "empty": false,
+            "fixtureMarkerPresent": true,
+            "fixtureAppA": true,
+            "fixtureAppB": false,
+            "answerHmac": "3437E87008AC950373A0F34A26D4804859EB245BB870140F5E8926B206DAC64A",
+            "structuredReferences": [
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN-SPEC006CHAT68QA_APP_A",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN-SPEC006CHAT68QA_APP_A",
+                "valueHmac": "03424E25973B0621203A77283CE23FB7D85FD91638D09DFF10B93352C1C89CB8"
+              },
+              {
+                "type": "USER",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+                "syntheticInsertion": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+                "valueHmac": "01BF293D15312B596A74FF6490B0B67DA5107838968CFBB2A291E816D3D12E85"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": false
+          }
+        ]
+      },
+      "responseVisible": true,
+      "answerHmac": "052395065ABD1A38078C90AC9A6AF3FA6A488026A06712BB34D66462C6C3FB48",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+          "syntheticInsertion": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+          "valueHmac": "01BF293D15312B596A74FF6490B0B67DA5107838968CFBB2A291E816D3D12E85"
+        },
+        {
+          "type": "ROLE",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_ADMIN-spec006chat68qa app a",
+          "syntheticInsertion": "SPEC006CHAT68QA_ADMIN-spec006chat68qa app a",
+          "valueHmac": "A6AB98C67ED604E576BE8DA955CBE404C04AB428ED65CABE8066720E3C1CB50A"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": true,
+      "fixtureAppB": false,
+      "intent": "ROLE_USER",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "61",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "4D32FEA74462F142A020F223F00CCA1411800F65467AAEA0930B6FB088DD8B3B",
+      "interactionRequired": true,
+      "interaction": {
+        "draftHmac": "4A55691ADC7B213572043F430F7DC9BDBC8348EA4A24290D75062E4967212EAA",
+        "draftLength": 64,
+        "visibleHmac": "8F0514B88705A99F81CAFC3F0C947F8274F23A5E46AF74CFFD46FCCA26296F49",
+        "selections": [
+          {
+            "type": "COMPANY",
+            "found": true,
+            "boxReady": true,
+            "inserted": true,
+            "labelHmac": "BC4248BB492F69EE95BA656A7C34CF27E93B08F8BDEDE0DF793CA9133AC8D603",
+            "entityIdOpaque": true,
+            "noChatRequest": true,
+            "insertedValueHmac": "BC4248BB492F69EE95BA656A7C34CF27E93B08F8BDEDE0DF793CA9133AC8D603"
+          },
+          {
+            "type": "COMPANY",
+            "boxReady": true,
+            "inserted": true,
+            "noChatRequest": true,
+            "insertedHmac": "BC4248BB492F69EE95BA656A7C34CF27E93B08F8BDEDE0DF793CA9133AC8D603"
+          }
+        ],
+        "setupTrace": [
+          {
+            "step": "setup_company_catalog",
+            "httpStatus": 200,
+            "intent": "COMPANY_APPLICATION",
+            "presentationKind": "results",
+            "clarificationRequired": false,
+            "foundryCalls": "0",
+            "itemCount": 2,
+            "groupCount": 1,
+            "empty": false,
+            "fixtureMarkerPresent": true,
+            "fixtureAppA": true,
+            "fixtureAppB": false,
+            "answerHmac": "C0CD05C6438203FC2572BD13D682FDB133C5171E5F9DEF7D69A262917BA34ADE",
+            "structuredReferences": [
+              {
+                "type": "APPLICATION",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA App A",
+                "syntheticInsertion": "SPEC006CHAT68QA App A",
+                "valueHmac": "39AAA6B6A9C79768D87E8D701B98A7BE4640E2BD804F9185715A48DFE8C36246"
+              },
+              {
+                "type": "COMPANY",
+                "fixtureMarker": false,
+                "syntheticLabel": null,
+                "syntheticInsertion": null,
+                "valueHmac": "230F7935B57E25ADBAAFA022BCB2A0B0362D69BA1DE77681E5E2C2D14B5B9F36"
+              },
+              {
+                "type": "COMPANY",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA Company",
+                "syntheticInsertion": "SPEC006CHAT68QA Company",
+                "valueHmac": "B0662FCB5950AA0D640EECFAD3ADF503EE825DCE66BFA272E8D0B4FB58C55323"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": false
+          }
+        ]
+      },
+      "responseVisible": true,
+      "answerHmac": "8F0514B88705A99F81CAFC3F0C947F8274F23A5E46AF74CFFD46FCCA26296F49",
+      "structuredReferences": [
+        {
+          "type": "COMPANY",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA Company",
+          "syntheticInsertion": "SPEC006CHAT68QA Company",
+          "valueHmac": "B0662FCB5950AA0D640EECFAD3ADF503EE825DCE66BFA272E8D0B4FB58C55323"
+        },
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA App A",
+          "syntheticInsertion": "SPEC006CHAT68QA App A",
+          "valueHmac": "39AAA6B6A9C79768D87E8D701B98A7BE4640E2BD804F9185715A48DFE8C36246"
+        },
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA App B",
+          "syntheticInsertion": "SPEC006CHAT68QA App B",
+          "valueHmac": "5B63AE9DAC2F38D987E87E0EEE9B3BE3C411BA54097A665B4B0F76AA1F593C0F"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": true,
+      "fixtureAppB": true,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "63",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "274C1E65AED70BB74085F777A49FFADE49EE4327729BA4E2FC85456CB4DB5A1D",
+      "interactionRequired": true,
+      "interaction": {
+        "draftHmac": "6D87A135ED3D9D46A9F4579735520DF4397093ADBE7A98A033FDB7189452ED60",
+        "draftLength": 29,
+        "visibleHmac": "FC4C7AF2F23B92C308AF5665805165E575A328F54ABB4D9824E25D3E0F33A13F",
+        "selections": [
+          {
+            "type": "USER",
+            "found": false,
+            "candidates": 1,
+            "noChatRequest": true
+          }
+        ],
+        "setupTrace": [
+          {
+            "step": "setup_homonym_options",
+            "httpStatus": 200,
+            "intent": "ROLE_USER",
+            "presentationKind": "results",
+            "clarificationRequired": false,
+            "foundryCalls": "0",
+            "itemCount": 5,
+            "groupCount": 1,
+            "empty": false,
+            "fixtureMarkerPresent": true,
+            "fixtureAppA": true,
+            "fixtureAppB": true,
+            "answerHmac": "6A6EA213D4275837B8506E370021F8C313A15BB389069EC235B0EAD65F9520D3",
+            "structuredReferences": [
+              {
+                "type": "USER",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+                "syntheticInsertion": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+                "valueHmac": "01BF293D15312B596A74FF6490B0B67DA5107838968CFBB2A291E816D3D12E85"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_A",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_A",
+                "valueHmac": "71D5748C06FB9BE538C88F0AF2E81A6E8081FF8B97D3D613E04E8B2B546A335D"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_B",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_B",
+                "valueHmac": "C80289B33C4D43B1A624B56B7EFB68A22CBDB680FF299B315A3E5033A1DF11A6"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: TURNNO",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: TURNNO",
+                "valueHmac": "85B9261F47A56EB064A6D05631E45D1FF383C7931D55C4A4684CE130ACDB8E32"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: ELFARO",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: ELFARO",
+                "valueHmac": "B803D9F831AED7E40887ED5477795233F4D05B23CE98BAFFBD536BB124046AEF"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: REVANNCHA",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: REVANNCHA",
+                "valueHmac": "F4217BA4829F8F8CE6421DC12C5C39DC2488314D81F6CE3DE81004C99724A34C"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": false
+          }
+        ]
+      },
+      "responseVisible": true,
+      "answerHmac": "FC4C7AF2F23B92C308AF5665805165E575A328F54ABB4D9824E25D3E0F33A13F",
+      "structuredReferences": [],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    },
+    {
+      "caseId": "64",
+      "candidateSha256": "EB511AE95DA899ED02D53B8D48CB93D33F84554B470E259253158FB6A883DC80",
+      "queryHmac": "222E7EA03A682DCA71341454E03D2983E68C3725C58D8036798B3EF5CD7CFBFD",
+      "interactionRequired": true,
+      "interaction": {
+        "draftHmac": "6D87A135ED3D9D46A9F4579735520DF4397093ADBE7A98A033FDB7189452ED60",
+        "draftLength": 29,
+        "visibleHmac": "FC4C7AF2F23B92C308AF5665805165E575A328F54ABB4D9824E25D3E0F33A13F",
+        "selections": [
+          {
+            "type": "USER",
+            "found": false,
+            "candidates": 1,
+            "noChatRequest": true
+          }
+        ],
+        "setupTrace": [
+          {
+            "step": "setup_homonym_options",
+            "httpStatus": 200,
+            "intent": "ROLE_USER",
+            "presentationKind": "results",
+            "clarificationRequired": false,
+            "foundryCalls": "0",
+            "itemCount": 5,
+            "groupCount": 1,
+            "empty": false,
+            "fixtureMarkerPresent": true,
+            "fixtureAppA": true,
+            "fixtureAppB": true,
+            "answerHmac": "6A6EA213D4275837B8506E370021F8C313A15BB389069EC235B0EAD65F9520D3",
+            "structuredReferences": [
+              {
+                "type": "USER",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+                "syntheticInsertion": "SPEC006CHAT68QA_VLADY (SPEC006CHAT68QA_USER)",
+                "valueHmac": "01BF293D15312B596A74FF6490B0B67DA5107838968CFBB2A291E816D3D12E85"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_A",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_A",
+                "valueHmac": "71D5748C06FB9BE538C88F0AF2E81A6E8081FF8B97D3D613E04E8B2B546A335D"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_B",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: SPEC006CHAT68QA_APP_B",
+                "valueHmac": "C80289B33C4D43B1A624B56B7EFB68A22CBDB680FF299B315A3E5033A1DF11A6"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: TURNNO",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: TURNNO",
+                "valueHmac": "85B9261F47A56EB064A6D05631E45D1FF383C7931D55C4A4684CE130ACDB8E32"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: ELFARO",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: ELFARO",
+                "valueHmac": "B803D9F831AED7E40887ED5477795233F4D05B23CE98BAFFBD536BB124046AEF"
+              },
+              {
+                "type": "ROLE",
+                "fixtureMarker": true,
+                "syntheticLabel": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: REVANNCHA",
+                "syntheticInsertion": "SPEC006CHAT68QA_ADMIN · Definido · Descripción: REVANNCHA",
+                "valueHmac": "F4217BA4829F8F8CE6421DC12C5C39DC2488314D81F6CE3DE81004C99724A34C"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": false
+          }
+        ]
+      },
+      "responseVisible": true,
+      "answerHmac": "FC4C7AF2F23B92C308AF5665805165E575A328F54ABB4D9824E25D3E0F33A13F",
+      "structuredReferences": [],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PARTIAL",
+      "contentReason": "Per-row exact DB comparison pending; only sanitized typed metadata, counts and response HMAC retained."
+    }
+  ],
+  "completedCases": 12,
+  "casesWithHttp200": 12,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FOCAL_12_CAPTURED_CONTENT_REVIEW_REQUIRED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-04T21:08:56.476Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

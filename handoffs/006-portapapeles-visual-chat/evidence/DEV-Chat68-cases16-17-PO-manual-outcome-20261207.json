@@ -1,0 +1,53 @@
+{
+  "spec": "SPEC006",
+  "cases": ["16", "17"],
+  "fecha": "2026-12-07",
+  "tipo": "evidencia_manual_PO; no es QA independiente",
+  "resultadosReportados": {
+    "caso16_consulta_sin_aplicacion": {
+      "consulta": "Dame la descripción del ROL User",
+      "resultado": "Se mostró una descripción para User en TPRefacciones",
+      "descripcionEsperadaEnFixtureAislado": "Rol para uso del público de la aplicación",
+      "dictamen": "no concluyente para el expected de caso16; la instancia compartida no distingue ni solicita selección de aplicación en esta respuesta"
+    },
+    "caso17_filtro_EL_FARO": {
+      "consulta": "Dame la descripción del ROL User en EL FARO",
+      "resultado": "mensaje de cero registros activos"
+    },
+    "caso17_filtro_ELFARO": {
+      "consulta": "Dame la descripción del ROL User en ELFARO",
+      "resultado": "mensaje de cero registros activos"
+    }
+  },
+  "evidenciaDevelopmentLocalAislada": {
+    "entorno": "LocalDB temporal FaroSpec005_<GUID> de harness local; aislado de datos compartidos y producción",
+    "semilla": [
+      {
+        "rol": "User",
+        "aplicacion": "ELFARO",
+        "descripcion": "Rol para uso del público de la aplicación"
+      },
+      {
+        "rol": "User",
+        "aplicacion": "SPEC005PQA_ROLE_OTHER",
+        "descripcion": "Descripción sintética de otra aplicación"
+      }
+    ],
+    "resolver_y_proyeccion_sin_filtro": "PASS 1/1; representa dos grupos con descripciones distintas",
+    "consulta_integrada_con_filtro_ELFARO": "PASS; una agrupación, descripción ELFARO exacta, Foundry=0",
+    "limitacion": "la integración LocalDB probó la forma con ‘en la aplicación EL FARO’; las formas exactas reportadas por PO no se ejecutaron en Angular/API DEV compartida"
+  },
+  "conclusion": "No hay evidencia para atribuir el resultado compartido a un defecto de código: el entorno compartido no demuestra contener los dos roles User sintéticos autorizados. El harness aislado local sí contiene ambos y su resolución/proyección, y el filtro ELFARO integrado pasó. No se declara PASS Tester ni se cambia el dictamen previo.",
+  "cambios": {
+    "codigoProducto": false,
+    "datosCompartidos": false,
+    "fixtureCompartido": false,
+    "SQLoSP": false,
+    "despliegue": false
+  },
+  "evidenciaRelacionada": {
+    "preparacionLocal": "evidence/DEV-Chat68-cases16-17-isolated-preflight-20261207.json",
+    "diagnosticoAnterior": "evidence/DEV-Chat68-cases16-17-readonly-diagnosis-20261206.json"
+  },
+  "estado": "localmente_preparado_y_verificado; DEV_compartida_no_verificable_sin_registros_aprobados; QA_independiente_pendiente"
+}

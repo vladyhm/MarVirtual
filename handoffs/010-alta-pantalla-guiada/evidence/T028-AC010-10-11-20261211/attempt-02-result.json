@@ -1,0 +1,77 @@
+{
+  "case": "T028 / AC-010-10/11",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "phases": [
+    "OPEN_PENDING",
+    "CANCELLED"
+  ],
+  "messages": [
+    {
+      "event": "OPEN_INITIAL_PROMPT",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollTop": 0,
+      "scrollHeight": 480,
+      "clientHeight": 480,
+      "hasOverflow": false,
+      "atBottom": true,
+      "lastMessage": "¿En qué aplicación?",
+      "lastMessageVisible": true,
+      "composerVisible": false,
+      "composerEnabled": true,
+      "pageScrollY": 0,
+      "chatRect": {
+        "top": 411,
+        "bottom": 891
+      },
+      "composerRect": {
+        "top": 904,
+        "bottom": 942
+      },
+      "visibleText": "Asistente MarVirtualAI\nAlta de pantalla en curso · La pantalla no se registra hasta que confirmes el resumen\n\nDa de alta una pantalla\n\n¿En qué aplicación?"
+    }
+  ],
+  "screenshots": [],
+  "checks": {
+    "unicode": "PASS_FOCAL",
+    "autoscroll": "FAIL",
+    "composer": "NOT_RUN",
+    "cancel": "PASS_FOCAL",
+    "postcheck": "FAIL"
+  },
+  "cleanup": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "failure": "SCROLL_OR_COMPOSER_FAIL_OPEN_INITIAL_PROMPT_1440",
+  "ids": {
+    "creationRequestId": "9e205e36-…-12a35af29d0b",
+    "operationId": "3b51f00d-…-90ae71fb4a83",
+    "conversationId": "05365da8-…-78f3f935fafc",
+    "viewId": "aad52753-…-865fe93882aa"
+  },
+  "postcheckPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "postcheck": {
+    "outcome": "FAIL_OR_SHAPE_INVALID",
+    "fieldCount": 8
+  },
+  "outcome": "PARTIAL"
+}

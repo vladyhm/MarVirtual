@@ -1,0 +1,53 @@
+{
+  "route": "local-static-render-of-access-admin-markup",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "alertCountInChat": 1,
+  "alertClasses": [
+    "alert alert-success border border-success py-2 px-3 mb-0"
+  ],
+  "alertText": [
+    "Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen"
+  ],
+  "duplicateLeftAlertCount": 0,
+  "markers": [
+    {
+      "scopeRoot": true,
+      "complete": true,
+      "line": {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(231, 232, 235)"
+      },
+      "circle": {
+        "content": "\"\"",
+        "width": "24px",
+        "height": "24px",
+        "left": "-13px",
+        "color": "rgb(39, 174, 96)",
+        "background": "rgb(39, 174, 96)",
+        "borderColor": "rgb(39, 174, 96)"
+      }
+    },
+    {
+      "scopeRoot": true,
+      "complete": false,
+      "line": {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(231, 232, 235)"
+      },
+      "circle": {
+        "content": "\"\"",
+        "width": "24px",
+        "height": "24px",
+        "left": "-13px",
+        "color": "rgb(206, 209, 215)",
+        "background": "rgb(255, 255, 255)",
+        "borderColor": "rgb(231, 232, 235)"
+      }
+    }
+  ]
+}

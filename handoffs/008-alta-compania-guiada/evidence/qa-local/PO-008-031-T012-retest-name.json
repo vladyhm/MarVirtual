@@ -1,0 +1,18 @@
+{
+  "authorization": "PO-008-031",
+  "resultLabel": "observado en DEV; imagen exacta no verificada",
+  "candidatePackageSha256": "92DCA58DC9363DB6DBC3ED19FC9491E19ACB22D117CEFB6DA8AD7FF3D983FED5",
+  "conversationId": "7a7d433e-f36b-1410-89c5-007abd9c3a9b",
+  "synthetic": true,
+  "viewStatus": 200,
+  "captureStatus": 200,
+  "viewErrorCode": null,
+  "captureErrorCode": null,
+  "correlationId": null,
+  "startedAt": "2026-12-09T17:42:50.859Z",
+  "loginStatus": 200,
+  "myScreensStatus": 200,
+  "historyStatus": 200,
+  "routePath": "/administracion-accesos",
+  "completedAt": "2026-12-09T17:42:53.444Z"
+}

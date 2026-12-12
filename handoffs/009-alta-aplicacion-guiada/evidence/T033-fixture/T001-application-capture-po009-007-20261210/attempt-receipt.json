@@ -1,0 +1,30 @@
+{
+  "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+  "clientViewNonce": "37284e9d-5086-4e15-aa53-280d99326f98",
+  "syntheticName": "T033 Application visual 565cb121",
+  "openRequest": {
+    "status": "SENT",
+    "flowKind": "APPLICATION_REGISTRATION",
+    "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+    "clientGeneratedRequestId": "9b15748d-892c-4bc8-a267-718fc1fb58b3"
+  },
+  "openResponse": {
+    "status": 200,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "state": "OPEN",
+    "conversationId": "467e433e-f36b-1410-89c5-007abd9c3a9b",
+    "creationRequestId": "1547bad0-4b39-4ab8-ab3d-8bb706d695dc",
+    "replayed": false,
+    "errorCode": null
+  },
+  "cancellation": {
+    "method": "UI_CANCEL",
+    "status": 200,
+    "state": "CANCELLED_AND_DELETED",
+    "replayed": false,
+    "panelClosed": true,
+    "syntheticNameAbsentFromChat": true
+  },
+  "errorStage": null,
+  "updatedAt": "2026-12-10T19:22:36.890Z"
+}

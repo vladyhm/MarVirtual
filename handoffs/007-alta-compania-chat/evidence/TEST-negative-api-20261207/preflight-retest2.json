@@ -1,0 +1,14 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:45:41.1485407-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Attempt": 2,
+  "Status": "PRE_IN_QA_FOCAL_API_DEV",
+  "HelperSha256": "E68F2F302A0FED96875BE2C723382A73F0AB6ADF25BF69FB943601F738DDF44E",
+  "OriginalHashReconstructedAfterRemovingOnlyAddType": "4A4CB47CC12822C07A93ABA3C07569E686493E1083AEABAD60A0E42295F3080F",
+  "OnlySourceChange": "Add-Type -AssemblyName System.Net.Http",
+  "SameShell": "powershell.exe -NoProfile",
+  "NewOutput": "result-retest2.json",
+  "Scope": "Sin WEB/Google/ResetAU; sesión propia A-SIN normal, lecturas guardadas y logout finally",
+  "PreExecutionSourceCheck": "Primer verificador esperaba CRLF y abortó antes del helper; se corrigió para LF real y la reconstrucción exacta coincide"
+}

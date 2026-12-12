@@ -1,0 +1,59 @@
+{
+  "case": "T029 / AC-010-12 attempt-02; wait for settled history list before Screen Open",
+  "observedAt": "2026-12-11T19:12:14.684Z",
+  "environment": "Angular localhost:4200 + API DEV por proxy vigente",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "preflightBeforeRun": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "authentication": "runner_callback_reached",
+  "ordinaryQuery": {
+    "status": 200,
+    "conversationIdPresent": true,
+    "requestHadConversationId": false,
+    "answerPresent": true,
+    "messageDelta": 2,
+    "markerOccurrences": 1,
+    "transcriptSha256": "28D2FCE6186C255E71852201A4D9FBC0C4B0B2CA385BA2859282874C95A622D7"
+  },
+  "history": {
+    "loaderHiddenBeforeQuery": true,
+    "loaderHiddenBeforeOpen": true,
+    "initialItems": 3,
+    "itemsAfterQuery": 3,
+    "matchingConversationCount": 1,
+    "markerTitleOccurrences": 1,
+    "listStatus": 200,
+    "afterCancelItems": null,
+    "afterCancelMatchingConversationCount": null,
+    "afterCancelMarkerTitleOccurrences": null
+  },
+  "guidedOpen": {
+    "status": 200,
+    "pending": true,
+    "applicationStep": true,
+    "separateConversation": true,
+    "visibleMessageCount": 2,
+    "priorMarkerOccurrences": 0,
+    "cleanPrompt": true
+  },
+  "checks": {
+    "ordinaryQuery": "PASS_FOCAL",
+    "priorHistoryOnce": "PASS_FOCAL",
+    "cleanInitialState": "PASS_FOCAL",
+    "cancel": "NOT_RUN",
+    "postcheck": "NOT_RUN"
+  },
+  "cleanup": {
+    "cancelHttpStatus": 200,
+    "state": "CANCELLED",
+    "operationIdMatch": true,
+    "outcome": "NOT_VERIFIED",
+    "code": "CANCEL_NOT_VERIFIED"
+  },
+  "failureCode": null,
+  "stage": "SCREEN_CANCEL",
+  "outcome": "PARTIAL"
+}

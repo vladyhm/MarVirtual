@@ -1,0 +1,73 @@
+{
+  "test": "TEST-006-102",
+  "candidate": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateManifestSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "sourceEvidence": {
+    "path": "evidence/TESTER-Chat68-fix35-cases21-22-50-20261206.json",
+    "sha256": "843FB3EB9CF05321FBD7EE9F2CF6D4A5C85427DAFA9721455E5B7B66358CEB95"
+  },
+  "preflight": {
+    "packageShaMatchesObserved": true,
+    "angularLogin200": true,
+    "qaLoginLogout200": true,
+    "proxyTarget": "http://127.0.0.1:15009"
+  },
+  "cases": [
+    {
+      "caseId": "21",
+      "status": "PARTIAL",
+      "checks": {
+        "roleReferenceCount": 4,
+        "atLeastTwoRoleRefs": true,
+        "atLeastTwoApprovedRoleRefs": false,
+        "knownRoleRefCount": 0,
+        "roleLabelFlags": {
+          "ADMIN": false,
+          "KIOSK": false,
+          "SPEC006CHAT68QA_ADMIN": false,
+          "SYSADMIN": false
+        },
+        "turnnoFilterVisible": true,
+        "foundryZero": true
+      }
+    },
+    {
+      "caseId": "22",
+      "status": "PARTIAL",
+      "checks": {
+        "expectedIntent": true,
+        "roleReferenceCount": 4,
+        "exactFourExpectedRoleRefs": false,
+        "roleLabelFlags": {
+          "ADMIN": false,
+          "KIOSK": false,
+          "SPEC006CHAT68QA_ADMIN": false,
+          "SYSADMIN": false
+        },
+        "visibleRoleLabelCount": 4,
+        "turnnoFilterVisible": true,
+        "foundryZero": true
+      }
+    },
+    {
+      "caseId": "50",
+      "status": "FAIL",
+      "checks": {
+        "userApplicationIntent": false,
+        "expectedCount6": false,
+        "visibleExpectedNameSetExact": false,
+        "visibleExpectedNameCount": 0,
+        "user04IdentityPreserved": false,
+        "userEmailOnlyCard": false,
+        "userEmailOnlyInsertion": false,
+        "clipboardBoxEmailOnly": false,
+        "selectionNoChatRequest": true,
+        "foundryZero": false,
+        "typedApplicationReferenceCount": 0,
+        "applicationItemTypeRequired": false
+      }
+    }
+  ],
+  "notes": "No SQL, DML, fixtures, Load, Reset, or Verify. No PII or credentials persisted."
+}

@@ -42,6 +42,21 @@
 
 [Gates determined based on constitution file]
 
+## Testabilidad y preflight (obligatorio)
+
+Para cada criterio de aceptación obligatorio, enlazar un caso de la matriz e
+indicar capa, entorno/dispositivo y versión, cuenta/rol, datos sintéticos,
+preparación/reinicio, resultado esperado, evidencia y responsable de preparar y
+ejecutar. Ningún criterio se elimina para habilitar desarrollo. Si un recurso
+no está disponible, agregar tarea de preparación con dueño y bloquear el bloque
+dependiente antes de `READY_FOR_DEV`.
+
+Para L2/L3, antes de `READY_FOR_QA` Development entrega candidato exacto,
+cuentas mediante canal autorizado, fixtures reiniciables y referencias
+aprobadas; Tester valida desde su entorno candidato, cuentas, reset y
+referencias y deja acuse independiente antes de `IN_QA`. Development registra
+smoke del mismo candidato. L1 requiere autoverificación equivalente.
+
 ## Project Structure
 
 ### Documentation (this feature)

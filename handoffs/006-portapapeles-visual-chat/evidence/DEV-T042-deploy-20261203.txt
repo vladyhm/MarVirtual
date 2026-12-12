@@ -1,0 +1,9 @@
+Despliegue T042 a DEV — 2026-12-03 · America/Mexico_City
+Destino: mantarraya-dev (Mac 192.168.3.188), sólo DEV.
+Paquete: evidence/SPEC006-T042-20261203-r1.tar.gz
+SHA-256 verificado antes de Preparar y antes de Enviar: 22E06AB878C618D7227B20DA46AE3E2815A278373052BAA3CEE9EE3F949CC640.
+Preparar: exit 0; compilación Docker completada con avisos NU1902/NU1903 existentes de ImageSharp y nullable; tag mantarraya-dev:rel-22e06ab878c618d7227b20da46ae3e2815a278373052baa3cee9ee3f949cc640; manifest candidato dee85d19c17d4f368edd8ac793a60e18628b8f071b5dd470bccd9a09e0c7c1fe.
+Enviar: exit 0; servicio mantarraya-dev recreado e iniciado. El runbook reportó “Despliegue DEV validado por Swagger”; durante el arranque imprimió un “curl: (52) Empty reply from server” transitorio y continuó hasta éxito, sin rollback.
+Verificación independiente postenvío: GET http://127.0.0.1:15009/swagger/RAG-MarVirtual/swagger.json HTTP 200; info.title=RAG-MarVirtual, version=v1, contiene POST /api/RAG-MarVirtual/chat.
+Imagen manifest reportado al Enviar: sha256:a8150bc64e05ec94da92706af7c1c38d52a443c17b5682dd8f728581f86832df.
+Alcance: no cambios SQL/SP, .env.dev, Azure, permisos ni producción; sin sesión/cuenta personal ni secretos. Tester funcional autenticado aún pendiente por identidad QA y fixture reiniciable.

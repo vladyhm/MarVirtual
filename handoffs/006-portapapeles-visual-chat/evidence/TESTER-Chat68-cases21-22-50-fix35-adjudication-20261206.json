@@ -1,0 +1,112 @@
+{
+  "test": "TEST-006-106",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "version": "fix35",
+    "packageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+    "tag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814c17a32d332",
+    "manifestSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+    "packageShaRechecked": true
+  },
+  "preflight": {
+    "angularLoginHttp": 200,
+    "angularChatRouteHttp": 200,
+    "apiSwaggerHttp": 200,
+    "proxyTarget": "http://127.0.0.1:15009",
+    "testerLoginHttp": 200,
+    "testerLogoutHttp": 200,
+    "browser": "isolated headless Edge temporary profile",
+    "personalBrowserUsed": false,
+    "angularReleased": true
+  },
+  "sourceEvidence": [
+    {
+      "path": "evidence/TESTER-Chat68-fix35-cases21-22-50-semantic-20261206.json",
+      "sha256": "54D51BA1A937016C16FA1FE19B81C72C54C9D57D84D2736C31410F86382098E7",
+      "casesUsed": ["21", "22"],
+      "note": "Raw execution; case 50 contains an initial non-canonical email lookup only and did not send the final case query."
+    },
+    {
+      "path": "evidence/TESTER-Chat68-case50-fix35-approved-flow-20261206.json",
+      "sha256": "BE444B032DE512165A155050C7919E82A60D4732D3BFE312C93A24E3745AE2C9",
+      "runnerSha256AtExecution": "D816B9F7EA99158214DA92E4BAA8EEAF79E1D9034B412F5F5291F836DC343023",
+      "casesUsed": ["50"],
+      "note": "Raw canonical alias setup and one final case query; all recorded functional flags are true. Original exactMatch aggregate was false because the runner's diagnostic-field exclusion predicate was inverted. No chat query was repeated after finding this comparator bug."
+    }
+  ],
+  "testerRunnerCorrectedSha256": "EF7F6865C43BE5C8E0FF5A6E87D495A113BE17A7284A8B0A44EC93CC7B6E7A61",
+  "cases": [
+    {
+      "caseId": "21",
+      "status": "PASS",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "roleReferenceCount": 4,
+      "atLeastTwoApprovedRoleApplicationReferences": true,
+      "approvedRoleApplicationFlags": {
+        "ADMIN": true,
+        "KIOSK": true,
+        "SPEC006CHAT68QA_ADMIN": true,
+        "SYSADMIN": true
+      },
+      "turnnoFilterVisible": true,
+      "foundryCalls": 0,
+      "responseVisible": true,
+      "rawLabelsOrIdsPersisted": false
+    },
+    {
+      "caseId": "22",
+      "status": "PASS",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "roleReferenceCount": 4,
+      "exactFourApprovedRoleApplicationReferences": true,
+      "approvedRoleApplicationFlags": {
+        "ADMIN": true,
+        "KIOSK": true,
+        "SPEC006CHAT68QA_ADMIN": true,
+        "SYSADMIN": true
+      },
+      "turnnoFilterVisible": true,
+      "foundryCalls": 0,
+      "responseVisible": true,
+      "rawLabelsOrIdsPersisted": false
+    },
+    {
+      "caseId": "50",
+      "status": "PASS",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "userReferenceFound": true,
+      "selectionBoxReady": true,
+      "selectionInsertionOccurred": true,
+      "userCardEmailOnly": true,
+      "clipboardBoxEmailOnly": true,
+      "draftContainsExpectedUserEmail": true,
+      "deterministicQueryPatternExact": true,
+      "selectionSentNoChatRequest": true,
+      "conversationIdPresentOnQueryRequest": true,
+      "finalQuerySentOnce": true,
+      "applicationReferenceCount": 6,
+      "totalReferenceCount": 7,
+      "expectedSixApplicationNamesVisible": [true, true, true, true, true, true],
+      "expectedApplicationItemCount": 6,
+      "orphanApplicationAbsent": true,
+      "foundryCalls": 0,
+      "answerVisible": true,
+      "answerHmac": "CA2EC4011E68266744C66A864683784388A89FCDE54818EFAB3F22068A15FD4E",
+      "visibleHmac": "1FE263D233A8A87B00F6CEA2C0D6917B71C4AF5B6C63014F43BFCDE52C7EBC5E",
+      "rawAnswerEmailIdsOrDraftPersisted": false,
+      "adjudication": "PASS derivado de todas las flags funcionales capturadas; el false de exactMatch original fue error del comparador Tester, no resultado del producto."
+    }
+  ],
+  "safety": {
+    "sqlOrStoredProceduresCalled": false,
+    "fixtureOrDmlOperationsPerformed": false,
+    "rawEmailsIdsQuestionsOrAnswersPersisted": false,
+    "tokensOrCredentialsPersisted": false,
+    "angularStoppedAfterQa": true
+  },
+  "overall": "PASS_FOCAL_3_OF_3_FIX35; QA_PASSED=NO; READY_TO_CLOSE=NO"
+}

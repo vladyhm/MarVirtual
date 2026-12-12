@@ -1,0 +1,47 @@
+{
+  "spec": "SPEC006",
+  "block": "Chat68",
+  "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "target": "Mantarraya DEV API normal; synthetic authorization scope; no DML/SQL changes",
+  "startedUtc": "2026-12-06T05:48:09.7515674+00:00",
+  "swaggerStatus": 200,
+  "loginStatus": 200,
+  "cases": [
+    {
+      "caseId": "27",
+      "httpStatus": 200,
+      "intent": "COMPANY",
+      "foundryCalls": "0",
+      "answerSha256": "20CAC543CA886545A33D984EAC54E9DCFD8141ECFF6CD7667D0C71D590879D4D",
+      "expectedContent": true,
+      "typedReferences": true,
+      "result": "PASS_API",
+      "referenceCount": 5
+    },
+    {
+      "caseId": "39",
+      "httpStatus": 200,
+      "intent": "COMPANY",
+      "foundryCalls": "0",
+      "answerSha256": "20CAC543CA886545A33D984EAC54E9DCFD8141ECFF6CD7667D0C71D590879D4D",
+      "expectedContent": true,
+      "typedReferences": true,
+      "result": "PASS_API",
+      "referenceCount": 5
+    },
+    {
+      "caseId": "57",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "answerSha256": "D5B523C97D2A7828EEF63937AD3BAD212D286510A6338C2C8B77FACE536A0A89",
+      "expectedContent": false,
+      "typedReferences": false,
+      "result": "FAIL",
+      "referenceCount": 2
+    }
+  ],
+  "logoutStatus": 200,
+  "outcome": "FAIL_API_SMOKE",
+  "finishedUtc": "2026-12-06T05:48:10.9033092+00:00"
+}

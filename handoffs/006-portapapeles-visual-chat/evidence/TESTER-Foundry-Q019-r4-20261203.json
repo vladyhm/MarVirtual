@@ -1,0 +1,73 @@
+{
+  "startedAt": "2026-12-03T22:14:20.937Z",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular → proxy DEV → Mantarraya r3 → MarVirtualDb_Dev / Foundry",
+  "candidateSha256": "7837B84BD38882B3A11AA820D9EF79809985848FF007588E6F10B05EA882BF14",
+  "isolatedEdgeProfile": true,
+  "dataSynthetic": true,
+  "cases": [
+    {
+      "label": "deterministic-baseline",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "roleMarker": false,
+      "appsMarker": true,
+      "targetUserMarker": false,
+      "applicationMarker": false,
+      "noMatchTextNatural": false,
+      "answerSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F"
+    },
+    {
+      "label": "foundry-typo-role",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "presentationKind": "results",
+      "roleMarker": true,
+      "appsMarker": false,
+      "targetUserMarker": true,
+      "applicationMarker": true,
+      "noMatchTextNatural": false,
+      "answerSha256": "F8A6531BF5492C434FA6231225F3FE791F917B1A610854DF96838AC5A8BAFA20"
+    },
+    {
+      "label": "foundry-typo-role-after-reset",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "presentationKind": "results",
+      "roleMarker": true,
+      "appsMarker": false,
+      "targetUserMarker": true,
+      "applicationMarker": true,
+      "noMatchTextNatural": false,
+      "answerSha256": "F8A6531BF5492C434FA6231225F3FE791F917B1A610854DF96838AC5A8BAFA20"
+    },
+    {
+      "label": "deterministic-empty-foundry-clarification",
+      "status": 200,
+      "intent": "ROLE_USER",
+      "presentationKind": "message",
+      "roleMarker": false,
+      "appsMarker": false,
+      "targetUserMarker": false,
+      "applicationMarker": false,
+      "noMatchTextNatural": true,
+      "answerSha256": "45AD513893691C687403A88289D3E3E8FEBDDE7E89889ADBF762436B7F5E094B"
+    }
+  ],
+  "fixtureInitialVerified": true,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "result": "FAIL_OR_BLOCKED_Q019",
+  "failure": "Foundry clarification for an empty relation was not presented as natural text",
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "chatStatuses": [
+    200,
+    200,
+    200,
+    200
+  ]
+}

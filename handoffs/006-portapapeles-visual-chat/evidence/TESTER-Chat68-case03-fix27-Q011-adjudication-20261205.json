@@ -1,0 +1,46 @@
+{
+  "reportId": "TEST-006-082",
+  "recordedAt": "2026-12-05T22:32:00-06:00",
+  "candidate": {
+    "label": "fix27",
+    "packageSha256": "B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D",
+    "runtimeDigestIndependentlyObservable": false
+  },
+  "case": {
+    "id": "03",
+    "http": 200,
+    "intent": "APPLICATION_USER",
+    "foundryCalls": 0,
+    "userReferences": 1,
+    "expectedSyntheticIdentityMatchedInMemory": true,
+    "controlFoundByAccessibleName": true,
+    "entityType": "USER",
+    "opaqueEntityIdPresent": true,
+    "sameReferenceEntityIdRetainedInClipboard": true,
+    "visibleCardIsEmailOnly": false,
+    "insertedValueIsEmailOnly": true,
+    "clickCausedChatRequest": false,
+    "status": "FAIL_FOCAL_Q011"
+  },
+  "preflight": {
+    "angularHttp": 200,
+    "swaggerHttp": 200,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200,
+    "isolatedBrowserProfileCleaned": true
+  },
+  "privacy": {
+    "persistedEmailLiteral": false,
+    "persistedRawBody": false,
+    "persistedOpaqueId": false,
+    "credentialsOrTokensPersisted": false
+  },
+  "historicalReportSanitization": {
+    "realEmailLiteralsRedacted": 2,
+    "syntheticExampleEmailsPreserved": 2,
+    "newBlock081EmailLiterals": 0
+  },
+  "scope": "One focused Angular retest of case03 only. No SQL, DML, fixtures, Load, Reset, Verify, product or UI changes. T073 remains blocked pending full T072 PASS on fix27 and current DB/SP.",
+  "qaPassed": false,
+  "readyToClose": false
+}

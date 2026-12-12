@@ -1,0 +1,28 @@
+{
+  "task": "T015 smoke DEV — selector Application read-only",
+  "observedAt": "2026-12-12T02:03:20.636Z",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "routePath": "/administracion-accesos",
+  "selector": {
+    "status": 200,
+    "resultCount": 2,
+    "options": [
+      {
+        "name": "HINEBA",
+        "code": "HINEBA"
+      },
+      {
+        "name": "HINEBAAPP",
+        "code": "HINEBAAPP"
+      }
+    ],
+    "hinebaPresent": true,
+    "projectionState": "SEARCH_COMPLETE"
+  },
+  "chatRequestCountDuringProbe": 0,
+  "applicationOpenRequestCountDuringProbe": 0,
+  "outcome": "PASS_FOCAL_READ_ONLY_SELECTOR",
+  "helperSha256": "690b41404b955610dec7ae6de3f04e6583e8d755c5dbc8c890a8e1db6de861fe"
+}

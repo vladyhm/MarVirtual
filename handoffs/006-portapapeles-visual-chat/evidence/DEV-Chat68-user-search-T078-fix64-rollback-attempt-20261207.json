@@ -1,0 +1,14 @@
+{
+  "spec": "SPEC006",
+  "task": "T078",
+  "candidateTested": "F41356EABECAD82D1191489E1B55A3D1BDEF1D76ACFC70D9DE6A229F91E0C4B4",
+  "rollbackTargetPackageSha256": "036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D",
+  "rollbackMethod": "Mantarraya-Dev.ps1 -Accion Enviar",
+  "rollbackResult": "BLOCKED",
+  "sanitizedError": "SSH connection to DEV host 192.168.3.188 port 22 timed out; runbook exit code 255",
+  "statusCheck": "BLOCKED_SAME_SSH_TIMEOUT",
+  "localSwaggerHttp": 200,
+  "activeCandidateVerified": false,
+  "noTunnelOrConfigurationChanges": true,
+  "timestampLocal": "2026-12-07"
+}

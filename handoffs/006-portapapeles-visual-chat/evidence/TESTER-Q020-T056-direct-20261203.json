@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-04T00:05:11.910Z",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular → proxy Mantarraya DEV r3 (Coordinator-reported) → MarVirtualDb_Dev; Foundry scenarios excluded",
+  "candidate": "6FEB3CA47326D540359A3284C73C526127D63D1775A4425F5DFA3D7EB8809CD1",
+  "suiteMode": "DIRECT_ONLY_INVESTIGATION",
+  "isolatedEdgeProfile": true,
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "testStatus": "BLOCKED_OR_FAILED",
+  "agentCallsHeader": "X-Faro-Agent-Calls",
+  "agentVersionObservedFromBrowser": false,
+  "storedProcedureCountObservedFromBrowser": false,
+  "cases": [],
+  "candidateStatus": "ACTIVE_R3_REPORTED_BY_COORDINATOR_NOT_INDEPENDENTLY_ATTESTED",
+  "failure": "Fixture Verify failed (1); Sqlcmd: Error: Microsoft ODBC Driver 17 for SQL Server : TCP Provider: Intento de acceso a un socket no permitido por sus permisos de acceso.\r\n.\r\nSqlcmd:",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "agentCallsHeaderOnly": true,
+  "storedProcedureCallsObserved": false,
+  "agentVersionVerifiedAtRuntime": false,
+  "finishedAt": "2026-12-04T00:05:20.675Z"
+}

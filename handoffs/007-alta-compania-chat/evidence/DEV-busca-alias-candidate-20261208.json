@@ -1,0 +1,89 @@
+{
+  "spec": "007",
+  "recordedAt": "2026-12-08T02:01:35-06:00",
+  "timezone": "America/Mexico_City",
+  "state": "PREPARED_INACTIVE_NO_SEND",
+  "source": {
+    "officialApi": "D:/Proyectos/API_dev",
+    "git": "NO_DISPONIBLE",
+    "freshMacTar": "D:/Proyectos/API_dev/comparaciones/SPEC007-alias-20261208-015719/Mantarraya-Mac-20261208-015719.tar.gz",
+    "freshMacTarSha256": "A4FBEDA373CBF302EB88C811CACAD84DFC671E1B8D513B40615ED11AA228AC18",
+    "allowlistedSourcesCompared": 125,
+    "differencesFromFreshMac": 2,
+    "unchangedRuntimeSources": 123,
+    "runtimeDelta": [
+      {
+        "path": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+        "sha256": "A99ED5679A2FC9133D977573B20C56F06A86BFD8DA6B8CB4B7A731650FF84134",
+        "change": "One literal: add busca to ListingVerbs"
+      },
+      {
+        "path": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+        "sha256": "295CCD0E43434877D0E50BE6406800074D2E07E1A55BDCDC9D92687109AE93B6",
+        "change": "One literal: add busca to screen/roles question prefix"
+      }
+    ],
+    "programSha256": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+    "authenticationPolicyWriterSqlContractChanged": false
+  },
+  "developerEvidence": {
+    "report": "DEV-busca-alias-20261208.md",
+    "reportSha256": "4B83D4F9777323179564EB074B6D55F4A6771D3A996F922335C75248B3989ADD",
+    "sourceManifest": "DEV-busca-alias-20261208/manifest.json",
+    "sourceManifestSha256": "36453DD99ABCF061F9CD1B65C92615F151924459906C5F290B1FEEF7045FF7DD",
+    "runtimeDiff": "DEV-busca-alias-20261208/runtime.diff",
+    "runtimeDiffSha256": "B8DAEF9114B5EF64A22E32E7E25329110D6E40DCB193E87196AF25859C262220",
+    "releaseBuild": {
+      "errors": 0,
+      "warnings": 68,
+      "actor": "Developer frontend",
+      "qaIndependent": false
+    },
+    "tests": {
+      "spec007Passed": 10,
+      "spec006Passed": 91,
+      "actor": "Developer frontend",
+      "qaIndependent": false
+    }
+  },
+  "staging": {
+    "path": "D:/Proyectos/API_dev/staging/SPEC007-20261208-busca-alias",
+    "manifest": "DEV-busca-alias-20261208-staging-manifest.json",
+    "manifestSha256": "4EEBACBF087D5A62D182D28D330513E0812AE31B4375EB6460E5F694FC511B0A",
+    "fileCount": 125,
+    "components": {
+      "Auth": 117,
+      "Utilerias": 6,
+      "AlphaInventory": 2
+    },
+    "sourceToStagingHashesMatched": true,
+    "packageFileCount": 125,
+    "packageTarEntryCount": 143,
+    "forbiddenEntriesFound": false
+  },
+  "package": {
+    "path": "D:/Proyectos/API_dev/staging/SPEC007-20261208-busca-alias-candidate.tar.gz",
+    "sha256BeforePrepare": "0693DBFBB7AA22B292397E17AB831F2D6A1C72B78FD6DFDF8F5742881A1D4DEF",
+    "sha256AfterPrepare": "0693DBFBB7AA22B292397E17AB831F2D6A1C72B78FD6DFDF8F5742881A1D4DEF",
+    "unchanged": true
+  },
+  "prepare": {
+    "runbook": "C:/Users/vlady/Mantarraya-Dev-Acceso/Mantarraya-Dev.ps1",
+    "action": "Preparar",
+    "result": "Imagen preparada, API sin cambios",
+    "candidateTag": "mantarraya-dev:rel-0693dbfbb7aa22b292397e17ab831f2d6a1c72b78fd6dfdf8f5742881a1d4def",
+    "candidateImageActive": false,
+    "sendExecuted": false,
+    "apiRestarted": false,
+    "sqlAccessed": false,
+    "digestOutputReported": true,
+    "digestRecorded": false,
+    "digestRecordStatus": "Docker emitió líneas de exporting manifest/config/manifest list; el handoff no conserva un valor SHA-256 completo verificable.",
+    "runtimeImageInspected": false
+  },
+  "limitations": [
+    "The Developer unit/local regressions are not independent Tester QA.",
+    "No functional retest in Angular/IAB against this inactive candidate.",
+    "No Enviar, API activation, SQL, auth changes, or policy changes."
+  ]
+}

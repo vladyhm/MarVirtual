@@ -1,0 +1,106 @@
+{
+    "SchemaVersion":  1,
+    "Spec":  "007",
+    "RunId":  "e4a9f716-953f-4157-81b7-34847286d24b",
+    "Target":  "Dev",
+    "Server":  "127.0.0.1,11433",
+    "Database":  "MarVirtualDb_Dev",
+    "State":  "RESET",
+    "LoadedAtUtc":  "2026-12-08T08:18:41.8007908",
+    "RecordedAt":  "2026-12-08T02:18:42.9801309-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Companies":  [
+                      {
+                          "Key":  "CONTROL",
+                          "Id":  "B67C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_e4a9f716953f415781b734847286d24b_CTRL",
+                          "Name":  "SPEC007 e4a9f716953f415781b734847286d24b CONTROL",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T08:18:41.8007908"
+                      },
+                      {
+                          "Key":  "DUP_CODE_ACTIVE",
+                          "Id":  "B77C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_e4a9f716953f415781b734847286d24b_CA",
+                          "Name":  "SPEC007 e4a9f716953f415781b734847286d24b DUP_CODE_ACTIVE",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T08:18:41.8007908"
+                      },
+                      {
+                          "Key":  "DUP_CODE_INACTIVE",
+                          "Id":  "B87C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_e4a9f716953f415781b734847286d24b_CI",
+                          "Name":  "SPEC007 e4a9f716953f415781b734847286d24b DUP_CODE_INACTIVE",
+                          "IsActive":  false,
+                          "CreatedAt":  "2026-12-08T08:18:41.8007908"
+                      },
+                      {
+                          "Key":  "DUP_NAME_ACTIVE",
+                          "Id":  "B97C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_e4a9f716953f415781b734847286d24b_NA",
+                          "Name":  "SPEC007 e4a9f716953f415781b734847286d24b DUP_NAME_ACTIVE",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T08:18:41.8007908"
+                      },
+                      {
+                          "Key":  "DUP_NAME_INACTIVE",
+                          "Id":  "BA7C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_e4a9f716953f415781b734847286d24b_NI",
+                          "Name":  "SPEC007 e4a9f716953f415781b734847286d24b DUP_NAME_INACTIVE",
+                          "IsActive":  false,
+                          "CreatedAt":  "2026-12-08T08:18:41.8007908"
+                      },
+                      {
+                          "Key":  "LIMIT_49_99",
+                          "Id":  "BB7C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_e4a9f716953f415781b734847286d24b_49aaaaaaaaa",
+                          "Name":  "SPEC007 e4a9f716953f415781b734847286d24b 99aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T08:18:41.8007908"
+                      },
+                      {
+                          "Key":  "LIMIT_50_100",
+                          "Id":  "BC7C433E-F36B-1410-89C5-007ABD9C3A9B",
+                          "Code":  "S007_e4a9f716953f415781b734847286d24b_50bbbbbbbbbb",
+                          "Name":  "SPEC007 e4a9f716953f415781b734847286d24b 100bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                          "IsActive":  true,
+                          "CreatedAt":  "2026-12-08T08:18:41.8007908"
+                      }
+                  ],
+    "Candidate":  {
+                      "Key":  "NEW",
+                      "Code":  "S007_e4a9f716953f415781b734847286d24b_NEW",
+                      "Name":  "SPEC007 e4a9f716953f415781b734847286d24b New company",
+                      "Id":  null,
+                      "IsActive":  true,
+                      "CreatedAt":  null
+                  },
+    "Boundaries":  {
+                       "Code51":  "S007_e4a9f716953f415781b734847286d24b_51ccccccccccc",
+                       "Name101":  "SPEC007 e4a9f716953f415781b734847286d24b 101ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                       "CodeLowerCase":  "s007_e4a9f716953f415781b734847286d24b_ca",
+                       "NameUpperCase":  "SPEC007 E4A9F716953F415781B734847286D24B DUP_NAME_ACTIVE",
+                       "CodeWithSpaces":  " S007_e4a9f716953f415781b734847286d24b_CA ",
+                       "NameWithSpaces":  " SPEC007 e4a9f716953f415781b734847286d24b DUP_NAME_ACTIVE ",
+                       "CodeUnaccented":  "S007_e4a9f716953f415781b734847286d24b_Mapa",
+                       "CodeAccented":  "S007_e4a9f716953f415781b734847286d24b_Mápa",
+                       "NameUnaccented":  "SPEC007 e4a9f716953f415781b734847286d24b Mapa",
+                       "NameAccented":  "SPEC007 e4a9f716953f415781b734847286d24b Mápa",
+                       "CodeSurrogatePair50":  "S007_e4a9f716953f415781b734847286d24b_Ssssssssss🚀",
+                       "NameSurrogatePair100":  "SPEC007 e4a9f716953f415781b734847286d24b Sssssssssssssssssssssssssssssssssssssssssssssssssssssssss🚀",
+                       "Blank":  "   "
+                   },
+    "Identity":  {
+                     "OperatorUserId":  "88fd12d9-5033-4557-8805-eb02f16cfd28",
+                     "OperatorApplicationId":  "b412433e-f36b-1410-89c1-007abd9c3a9b",
+                     "ConversationId":  "b57c433e-f36b-1410-89c5-007abd9c3a9b"
+                 },
+    "Views":  [
+                  "4C02F404-906A-42CF-A304-65D97A8D2282"
+              ],
+    "Operations":  [
+                       "74F5778B-CC2F-429D-9B6E-75B37AE3E3F6"
+                   ],
+    "CompanyApplicationsDigest":  "08FADF99AFE17AAE90D4058356C1A375E6231E7CBF7B43AE614F94AB15564F73",
+    "LastVerification":  "2026-12-08T08:32:23.6509864"
+}

@@ -1,0 +1,56 @@
+{
+  "task": "T019 / AC-010-04/05 — selector sin resultados/ambiguo y límites; sin Confirm",
+  "observedAt": "2026-12-11T19:36:47.372Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "stage": "SELECTOR_AMBIGUOUS",
+  "outcome": "PARTIAL",
+  "openStatus": 200,
+  "selector": {
+    "noResults": {
+      "resultCount": 0,
+      "visibleButtons": 0,
+      "promptVisible": true
+    },
+    "ambiguous": {
+      "resultCount": 2,
+      "visibleButtons": 2
+    },
+    "unique": null,
+    "noAutoSelect": false,
+    "labels": [
+      {
+        "name": "HINEBA",
+        "code": "HINEBA"
+      },
+      {
+        "name": "HINEBAAPP",
+        "code": "HINEBAAPP"
+      }
+    ]
+  },
+  "invalid": {
+    "code81": null,
+    "route201": null,
+    "title121": null
+  },
+  "accepted": {
+    "code80": null,
+    "route200": null,
+    "title120": null,
+    "sortOrderOmitted": null,
+    "reviewSummary": null
+  },
+  "generalChatRequestsDuringCapture": 0,
+  "captureStatusCodes": [],
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED",
+  "operationIdMatch": true,
+  "postcheck": "PASS_FOCAL",
+  "noConfirm": true,
+  "errorCode": "AMBIGUOUS_AUTOSELECTION_OR_LABELS"
+}

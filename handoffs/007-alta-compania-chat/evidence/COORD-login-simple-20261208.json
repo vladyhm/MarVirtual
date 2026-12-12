@@ -1,0 +1,69 @@
+{
+  "scope": "Simplificación documental del login local autorizado PO-028; no QA global",
+  "checks": {
+    "local_url_in_role_guides": true,
+    "simple_command_documented": true,
+    "remote_login_gate_removed": true,
+    "no_clipboard_sequence_in_current_runbook": true,
+    "login_script_registered": true,
+    "reusable_session_exported": true,
+    "authorization_supersession_recorded": true,
+    "local_links_and_fences_valid": true,
+    "tester_login_A-CHAT": true,
+    "tester_login_A-MFRIOS": true,
+    "tester_login_A-SIN-CHAT": true,
+    "task_count_consistent": true
+  },
+  "brokenLinks": [],
+  "tasks": {
+    "total": 45,
+    "complete": 39,
+    "open": [
+      "T003",
+      "T018",
+      "T032",
+      "T034",
+      "T036",
+      "T044"
+    ]
+  },
+  "testerReceipts": [
+    {
+      "alias": "A-CHAT",
+      "file": "handoffs/007-alta-compania-chat/evidence/qa-login/tester-chat-command-20261208-01/result.json",
+      "sha256": "D10440FD069A32E0607C62B37CAEEE622FF8114DCFF180C3026A035ACCD64B88",
+      "authentication": "AUTHENTICATED",
+      "authorization": "HISTORY_ALLOWED"
+    },
+    {
+      "alias": "A-MFRIOS",
+      "file": "handoffs/007-alta-compania-chat/evidence/qa-login/tester-mfrios-command-20261208-01/result.json",
+      "sha256": "119D7BFD9E835B48F27F2935D9E576FC67A4B8B434C2795EA08B37FFF14A2947",
+      "authentication": "AUTHENTICATED",
+      "authorization": "PROTECTED_ROUTE_NOT_REACHED"
+    },
+    {
+      "alias": "A-SIN-CHAT",
+      "file": "handoffs/007-alta-compania-chat/evidence/qa-login/tester-sinchat-command-20261208-01/result.json",
+      "sha256": "1D78F22DFB59A3339C032DC0ED63F36A3B721A2E87DFAAD767117E50C93B2151",
+      "authentication": "AUTHENTICATED",
+      "authorization": "PROTECTED_ROUTE_NOT_REACHED"
+    }
+  ],
+  "filesChanged": [
+    "AGENTS.md",
+    "AGENTES/COORDINADOR/AGENTS.md",
+    "AGENTES/DEVELOPMENT/AGENTS.md",
+    "AGENTES/TESTER/AGENTS.md",
+    "handoffs/QA_LOGIN_DEV.md",
+    "handoffs/WORKFLOW.md",
+    "specs/007-alta-compania-chat/plan.md",
+    "specs/007-alta-compania-chat/tasks.md",
+    "specs/007-alta-compania-chat/tests/test-plan.md",
+    "specs/007-alta-compania-chat/quickstart.md",
+    "handoffs/007-alta-compania-chat/PENDING_REGRESSION_QUERIES.md",
+    "handoffs/007-alta-compania-chat/CURRENT_TASK.md",
+    "handoffs/007-alta-compania-chat/AUTHORIZATIONS.md"
+  ],
+  "codeSha256": "A9F7E57F7DEA507F91F2ADDAA84290C7DD5A0BB72CA6B5311E9BE20BB1219749"
+}

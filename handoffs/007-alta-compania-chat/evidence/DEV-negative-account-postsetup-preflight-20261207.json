@@ -1,0 +1,43 @@
+﻿{
+    "productor":  "Developer tecnico",
+    "alias":  "A-SIN-CHAT",
+    "fecha":  "2026-12-07T23:09:12-06:00",
+    "zona":  "America/Mexico_City",
+    "destino":  "http://localhost:4200",
+    "metodo":  "API normal DEV mediante proxy Angular; no QA WEB",
+    "fuente":  {
+                   "applicationCodeValidado":  true,
+                   "identidadResultadoCoincide":  true,
+                   "authControllerSha256":  "48887B5D87709217A6691508639F04712BB9D2AE7ACD8F3C67639FF700AB1E09",
+                   "imagenApiObservada":  "NO_DISPONIBLE",
+                   "sessionRolesCount":  0
+               },
+    "login":  {
+                  "http":  200,
+                  "resultado":  "AUTENTICADA",
+                  "motivo":  null
+              },
+    "pantallas":  {
+                      "http":  200,
+                      "cantidad":  0,
+                      "accesoAdministracion":  false
+                  },
+    "chat":  {
+                 "http":  403,
+                 "accesoDenegado":  true,
+                 "companiaCreada":  false,
+                 "consultaEnviada":  false
+             },
+    "cierre":  {
+                   "rutaVerificada":  "/api/Auth/logout",
+                   "http":  200,
+                   "revocacionRefreshConfirmada":  true,
+                   "expiresAtUtc":  null
+               },
+    "valoresEmitidos":  false,
+    "sqlDirecto":  false,
+    "permisosModificados":  false,
+    "rolQaTester":  false,
+    "etapa":  "COMPLETADA",
+    "dictamen":  "PASS_TECNICO_NEGATIVO"
+}

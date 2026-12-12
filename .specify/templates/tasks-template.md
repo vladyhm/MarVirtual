@@ -162,6 +162,23 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Dependencies & Execution Order
 
+## Preflight obligatorio por criterio
+
+Mantener una matriz enlazada para todos los criterios obligatorios de
+`spec.md`. Cada fila debe incluir ID del caso, criterio, capa de prueba,
+entorno/dispositivo y versión, cuenta/rol, datos, pasos de preparación y
+reinicio, resultado esperado, evidencia esperada, preparador y ejecutor. Si una
+prueba aún no es ejecutable, agregar aquí una tarea bloqueante de preparación
+con responsable y condición de salida antes de `READY_FOR_DEV`; no borrar ni
+diferir el caso sin aprobación PO.
+
+Agregar tareas de handoff/preflight de Development (candidato exacto, URL o
+artefacto, acceso por canal autorizado, fixtures reiniciables, referencias
+aprobadas y smoke del mismo candidato). En L2/L3 agregar el acuse de Tester
+desde su propio entorno antes de `IN_QA`, con verificación separada de
+candidato, login/roles, reset y referencias. L1 exige autoverificación de
+Development. La preparación no marca casos funcionales como PASS.
+
 ### Phase Dependencies
 
 - **Setup (Phase 1)**: No dependencies - can start immediately

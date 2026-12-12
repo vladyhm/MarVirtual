@@ -1,0 +1,9 @@
+T060 Fixture Load/Verify retry - 2026-12-03 20:10:47 -06:00
+--- Load ---
+result database_name database_user fixture_summary
+------ ------------- ------------- ---------------
+LOAD_PASS MarVirtualDb_Dev marvirtual_dev company=1;apps=3;orphan_apps=1;users=4;roles=6;screens=6;company_apps=4;app_users=14;user_roles=6;role_screens=6;devices=1
+--- Verify ---
+result database_name database_user fixture_summary
+------ ------------- ------------- ---------------
+VERIFY_PASS MarVirtualDb_Dev marvirtual_dev company=1;apps=3;orphan_apps=1;users=4;roles=6;screens=6;company_apps=4;app_users=14;user_roles=6;role_screens=6;devices=1

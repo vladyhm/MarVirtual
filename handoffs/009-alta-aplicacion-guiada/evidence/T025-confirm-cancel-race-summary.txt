@@ -1,0 +1,7 @@
+Preflight=PASS (MarVirtualDb_Dev/marvirtual_dev; required permissions PASS)
+Setup=PASS (synthetic Application proposal reached READY)
+Barrier=two workers signaled ready before shared-lock release; completion count 2
+ConfirmSession=CONFIRM_ERROR|1205|0
+CancelSession=CANCEL_RESULT|CANCELLED_AND_DELETED|0
+Outcome=CANCEL_WON|RESET_OK|0|0
+Cleanup=exact owned fixture reset and zero-row verification from SQL guard

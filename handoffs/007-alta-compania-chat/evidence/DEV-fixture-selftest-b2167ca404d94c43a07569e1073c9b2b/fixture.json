@@ -1,0 +1,98 @@
+{
+    "SchemaVersion":  1,
+    "Spec":  "007",
+    "RunId":  "aa656910-c465-437b-9842-ab2e008084c3",
+    "Target":  "Isolated",
+    "Server":  "(localdb)\\MSSQLLocalDB",
+    "Database":  "FaroSpec007_b2167ca404d94c43a07569e1073c9b2b",
+    "State":  "PREPARING",
+    "LoadedAtUtc":  null,
+    "RecordedAt":  "2026-12-07T22:19:41.1035407-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Companies":  [
+                      {
+                          "Key":  "CONTROL",
+                          "Id":  null,
+                          "Code":  "S007_aa656910c465437b9842ab2e008084c3_CTRL",
+                          "Name":  "SPEC007 aa656910c465437b9842ab2e008084c3 CONTROL",
+                          "IsActive":  true,
+                          "CreatedAt":  null
+                      },
+                      {
+                          "Key":  "DUP_CODE_ACTIVE",
+                          "Id":  null,
+                          "Code":  "S007_aa656910c465437b9842ab2e008084c3_CA",
+                          "Name":  "SPEC007 aa656910c465437b9842ab2e008084c3 DUP_CODE_ACTIVE",
+                          "IsActive":  true,
+                          "CreatedAt":  null
+                      },
+                      {
+                          "Key":  "DUP_CODE_INACTIVE",
+                          "Id":  null,
+                          "Code":  "S007_aa656910c465437b9842ab2e008084c3_CI",
+                          "Name":  "SPEC007 aa656910c465437b9842ab2e008084c3 DUP_CODE_INACTIVE",
+                          "IsActive":  false,
+                          "CreatedAt":  null
+                      },
+                      {
+                          "Key":  "DUP_NAME_ACTIVE",
+                          "Id":  null,
+                          "Code":  "S007_aa656910c465437b9842ab2e008084c3_NA",
+                          "Name":  "SPEC007 aa656910c465437b9842ab2e008084c3 DUP_NAME_ACTIVE",
+                          "IsActive":  true,
+                          "CreatedAt":  null
+                      },
+                      {
+                          "Key":  "DUP_NAME_INACTIVE",
+                          "Id":  null,
+                          "Code":  "S007_aa656910c465437b9842ab2e008084c3_NI",
+                          "Name":  "SPEC007 aa656910c465437b9842ab2e008084c3 DUP_NAME_INACTIVE",
+                          "IsActive":  false,
+                          "CreatedAt":  null
+                      },
+                      {
+                          "Key":  "LIMIT_49_99",
+                          "Id":  null,
+                          "Code":  "S007_aa656910c465437b9842ab2e008084c3_49aaaaaaaaa",
+                          "Name":  "SPEC007 aa656910c465437b9842ab2e008084c3 99aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "IsActive":  true,
+                          "CreatedAt":  null
+                      },
+                      {
+                          "Key":  "LIMIT_50_100",
+                          "Id":  null,
+                          "Code":  "S007_aa656910c465437b9842ab2e008084c3_50bbbbbbbbbb",
+                          "Name":  "SPEC007 aa656910c465437b9842ab2e008084c3 100bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                          "IsActive":  true,
+                          "CreatedAt":  null
+                      }
+                  ],
+    "Candidate":  {
+                      "Key":  "NEW",
+                      "Code":  "S007_aa656910c465437b9842ab2e008084c3_NEW",
+                      "Name":  "SPEC007 aa656910c465437b9842ab2e008084c3 New company",
+                      "Id":  null,
+                      "IsActive":  true,
+                      "CreatedAt":  null
+                  },
+    "Boundaries":  {
+                       "Code51":  "S007_aa656910c465437b9842ab2e008084c3_51ccccccccccc",
+                       "Name101":  "SPEC007 aa656910c465437b9842ab2e008084c3 101ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                       "CodeLowerCase":  "s007_aa656910c465437b9842ab2e008084c3_ca",
+                       "CodeWithSpaces":  " S007_aa656910c465437b9842ab2e008084c3_CA ",
+                       "NameWithSpaces":  " SPEC007 aa656910c465437b9842ab2e008084c3 DUP_NAME_ACTIVE "
+                   },
+    "Identity":  {
+                     "OperatorUserId":  "9fe6af7a-d773-488e-90d6-f77d889ac1ae",
+                     "OperatorApplicationId":  "548a51ae-725b-4874-8493-399f3d3ddfe5",
+                     "ConversationId":  "6622e829-4664-4a78-853e-b73eb1fb08c6"
+                 },
+    "Views":  [
+
+              ],
+    "Operations":  [
+
+                   ],
+    "CompanyApplicationsDigest":  null,
+    "LastVerification":  null
+}

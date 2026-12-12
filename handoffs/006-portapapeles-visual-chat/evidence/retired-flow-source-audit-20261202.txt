@@ -1,0 +1,6 @@
+Fecha/zona: 2026-12-02 · America/Mexico_City
+Alcance: API actual de producción, Angular source, API test source. Búsqueda de identificadores/intenciones legacy y frases del diagnóstico retirado. No incluye artefactos históricos ni migración de retiro.
+Patrones: 
+USER_ACCESS_OVERVIEW|USER_ACCESS_DIAGNOSTIC|LEGACY_USER_ACCESS|legacy.*access|accesos tiene Ana|qué accesos tiene|por qué Ana no ve Inventario|porque Ana no ve Inventario
+Coincidencias actuales: 0
+Sin coincidencias en las rutas consultadas.

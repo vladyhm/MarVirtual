@@ -1,0 +1,27 @@
+{
+  "testId": "TEST-006-T056-fix38-angular",
+  "candidateApiPackageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+  "candidateManifest": "sha256:be9a3a8a72340ee8f45e1b0a3ff704b15e772f8bcf45db3fe84a43072fe37c0b",
+  "runtimeControllerSha256": "A5BC1C3E4DF50F4D17BEE97FFC463F1E81753E462F577454B898D94AEF297F27",
+  "agentVersionPin": 5,
+  "channel": "Angular localhost:4200 → proxy /api → Mantarraya DEV",
+  "candidateSourceVerifiedBy": "runbook Estado + read-only Traer; 127/127 files match candidate archive",
+  "preflight": {
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "chatRoutePresent": true,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200
+  },
+  "sessionIsolatedEdge": true,
+  "sqlFixtureDmlLoadResetVerify": false,
+  "rawQuestionAnswerEmailIdsOrSecretsPersisted": false,
+  "chatRequestCount": 0,
+  "observation": null,
+  "globalQaPassed": false,
+  "readyToClose": false,
+  "testStatus": "BLOCKED_OR_FAILED",
+  "failureCode": "BROWSER_EVALUATION_FAILED",
+  "isolatedProfileCleaned": true,
+  "finishedAt": "2026-12-06T19:43:58.288Z"
+}

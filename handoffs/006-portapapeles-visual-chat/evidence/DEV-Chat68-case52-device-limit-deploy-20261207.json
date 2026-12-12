@@ -1,0 +1,28 @@
+{
+  "spec": "SPEC006",
+  "case": "Chat68-52",
+  "date": "2026-12-07",
+  "timezone": "America/Mexico_City",
+  "packageSha256": "A2A72474DBAED7EEF801743CC047B1845E578598A43D3D93C89467D464096995",
+  "packagePath": "D:/Proyectos/API_dev/artifacts/SPEC006-case52-device-limit-20261207-112252.tar.gz",
+  "imageTag": "mantarraya-dev:rel-a2a72474dbaed7eef801743cc047b1845e578598a43d3d93c89467d464096995",
+  "imageManifestListSha256": "19796F8AC703F3F60C5198BDD8D4631EB20A4B0409F0738F666882D954416657",
+  "preparedImageManifestListSha256": "F750717341056DBEF757AEBFF92348D4DAB821FB80F166755209ECBCD36D319A",
+  "sourceComparison": {
+    "activeTarSha256": "A413800C30BE6160A0287E89831F982948C518C668541312DF1F77089BB23D49",
+    "postDeployTarSha256": "7F9D990A50FF235B0B89576314F4A91436A56D7C3674A74B63E6493C52AE0B82",
+    "sourceFilesCompared": 126,
+    "differencesAfterDeploy": 0,
+    "activeParserSha256": "46380BE86135C63159BF52917B9AE1444CB9756A91A2A60D2801E6F151397D04"
+  },
+  "preparation": "PASS: Docker image prepared; package SHA unchanged",
+  "deployment": "PASS: Enviar reported DEV deployment and Swagger validated; subsequent Estado reported Swagger responds",
+  "restartObservation": "curl returned empty reply during restart; subsequent deployment Swagger validation and Estado succeeded",
+  "rollback": "not triggered",
+  "sql": "not invoked",
+  "foundry": "not invoked",
+  "authenticatedFunctionalSmoke": "not run",
+  "testerQa": "pending",
+  "selectableSyntheticDevice": "not confirmed",
+  "readyForQa": "NO"
+}

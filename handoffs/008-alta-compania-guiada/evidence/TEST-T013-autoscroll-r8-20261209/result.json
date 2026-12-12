@@ -1,0 +1,144 @@
+{
+  "task": "T013 autoscroll with synthetic greeting content; Name once, Code pending, cancel; no company save",
+  "observedAt": "2026-12-09T18:53:11.292Z",
+  "environment": "Faro Angular localhost:4200 + Mantarraya DEV",
+  "candidateAttribution": "observado en DEV; imagen exacta no verificada",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "greetingCount": 5,
+  "metrics": [
+    {
+      "phase": "normal-1",
+      "status": 200,
+      "chatMessages": 2,
+      "scrollTop": 0,
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "atBottom": true,
+      "windowScrollY": 42,
+      "entitiesTop": 96,
+      "alertClass": "alert py-2 px-3 mb-0 alert-info"
+    },
+    {
+      "phase": "normal-2",
+      "status": 200,
+      "chatMessages": 4,
+      "scrollTop": 0,
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "atBottom": true,
+      "windowScrollY": 42,
+      "entitiesTop": 96,
+      "alertClass": "alert py-2 px-3 mb-0 alert-info"
+    },
+    {
+      "phase": "normal-3",
+      "status": 200,
+      "chatMessages": 6,
+      "scrollTop": 77,
+      "clientHeight": 480,
+      "scrollHeight": 557,
+      "atBottom": true,
+      "windowScrollY": 42,
+      "entitiesTop": 96,
+      "alertClass": "alert py-2 px-3 mb-0 alert-info"
+    },
+    {
+      "phase": "normal-4",
+      "status": 200,
+      "chatMessages": 8,
+      "scrollTop": 252,
+      "clientHeight": 480,
+      "scrollHeight": 732,
+      "atBottom": true,
+      "windowScrollY": 42,
+      "entitiesTop": 96,
+      "alertClass": "alert py-2 px-3 mb-0 alert-info"
+    },
+    {
+      "phase": "normal-5",
+      "status": 200,
+      "chatMessages": 10,
+      "scrollTop": 427,
+      "clientHeight": 480,
+      "scrollHeight": 907,
+      "atBottom": true,
+      "windowScrollY": 42,
+      "entitiesTop": 96,
+      "alertClass": "alert py-2 px-3 mb-0 alert-info"
+    },
+    {
+      "phase": "registration-open-desktop",
+      "chatMessages": 2,
+      "scrollTop": 0,
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "atBottom": true,
+      "windowScrollY": 42,
+      "entitiesTop": 96,
+      "alertClass": "alert py-2 px-3 mb-0 alert-success"
+    },
+    {
+      "phase": "registration-open-mobile",
+      "pageWidth": {
+        "clientWidth": 390,
+        "scrollWidth": 390
+      },
+      "chatMessages": 2,
+      "scrollTop": 0,
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "atBottom": true,
+      "windowScrollY": 42,
+      "entitiesTop": 183,
+      "alertClass": "alert py-2 px-3 mb-0 alert-success"
+    },
+    {
+      "phase": "code-pending-mobile-after-name",
+      "chatMessages": 4,
+      "scrollTop": 0,
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "atBottom": true,
+      "windowScrollY": 525,
+      "entitiesTop": -300,
+      "alertClass": "alert py-2 px-3 mb-0 alert-success"
+    },
+    {
+      "phase": "code-pending-desktop-after-name",
+      "chatMessages": 4,
+      "scrollTop": 0,
+      "clientHeight": 480,
+      "scrollHeight": 480,
+      "atBottom": true,
+      "windowScrollY": 525,
+      "entityTop": -300
+    }
+  ],
+  "operations": [
+    {
+      "operation": "plus-view",
+      "status": 200,
+      "chatRequestsDelta": 0
+    },
+    {
+      "operation": "capture-name-only",
+      "status": 200
+    },
+    {
+      "operation": "cancel-code-pending",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "zeroConfirm": true,
+    "captureCount": 1,
+    "greetingPosts": 5,
+    "noSearchApi": true
+  },
+  "cleanup": "runLocalQaCase finally closes own context",
+  "stopReason": "SCENARIO_COMPLETED"
+}

@@ -1,0 +1,45 @@
+PASS T005-27 preflight SQL aislado y fixture SPEC005PQA reiniciable
+PASS SPEC006 phrase users of HINEBA queries and presents synthetic rows
+PASS SPEC006 named user search matches all name parts across a middle name
+PASS SPEC006 role lookup by email and REVANNCHA returns only that application role
+PASS T005-27 COMPANY_APPLICATION LEFT_TO_RIGHT
+PASS T005-27 COMPANY_APPLICATION RIGHT_TO_LEFT
+PASS T005-27 APPLICATION_SCREEN LEFT_TO_RIGHT
+PASS T005-27 APPLICATION_SCREEN RIGHT_TO_LEFT
+PASS T005-27 SCREEN_ROLE LEFT_TO_RIGHT
+PASS T005-27 SCREEN_ROLE RIGHT_TO_LEFT
+PASS T005-27 ROLE_USER LEFT_TO_RIGHT
+PASS T005-27 ROLE_USER RIGHT_TO_LEFT
+PASS T005-27 APPLICATION_USER LEFT_TO_RIGHT
+PASS T005-27 APPLICATION_USER RIGHT_TO_LEFT
+PASS T005-27 USER_DEVICE LEFT_TO_RIGHT
+PASS T005-27 USER_DEVICE RIGHT_TO_LEFT
+PASS T005-27 seguimiento COMPANY_APPLICATION LEFT_TO_RIGHT
+PASS T005-27 seguimiento COMPANY_APPLICATION RIGHT_TO_LEFT
+PASS T005-27 seguimiento APPLICATION_SCREEN LEFT_TO_RIGHT
+PASS T005-27 seguimiento APPLICATION_SCREEN RIGHT_TO_LEFT
+PASS T005-27 seguimiento SCREEN_ROLE LEFT_TO_RIGHT
+PASS T005-27 seguimiento SCREEN_ROLE RIGHT_TO_LEFT
+PASS T005-27 seguimiento ROLE_USER LEFT_TO_RIGHT
+PASS T005-27 seguimiento ROLE_USER RIGHT_TO_LEFT
+PASS T005-27 seguimiento APPLICATION_USER LEFT_TO_RIGHT
+PASS T005-27 seguimiento APPLICATION_USER RIGHT_TO_LEFT
+PASS T005-27 seguimiento USER_DEVICE LEFT_TO_RIGHT
+PASS T005-27 seguimiento USER_DEVICE RIGHT_TO_LEFT
+PASS T005-28 homónimos con ID distinto y atributos comunes
+PASS T005-09 seleccionar una cuenta tras coincidencias en consulta de aplicaciones
+PASS T005-31 nombre de usuario exacto prevalece sobre coincidencia parcial de correo
+PASS consulta de roles por correo filtra la aplicación ELFARO
+PASS descripción de rol User se consulta directamente y se filtra por ELFARO
+PASS T005-34 contacto solicita campo concreto, resuelve homónimo y evita Foundry
+PASS T005-29 cero resultados y detalle solo bajo pedido
+PASS T005-26/30 seguimiento sin Foundry y reapertura estructurada
+PASS SPEC006 T038 genéricos preservan seguimientos contextuales y catálogo sin contexto
+PASS SPEC006 T041 Todas conserva filtros vigentes y contexto vencido pide nueva selección
+PASS T005-12 dos compañías y filtro correcto
+PASS T005-23 revocación rechaza el siguiente seguimiento
+PASS T005-24 caducidad y limpieza del contexto
+PASS T005-19 historial aislado y máximo de tres
+PASS T005-14 registro de dispositivo sin secretos
+PASS T005-17 permiso denegado antes de Foundry
+PASS SPEC006 exact vladyhm email returns only roles in REVANNCHA

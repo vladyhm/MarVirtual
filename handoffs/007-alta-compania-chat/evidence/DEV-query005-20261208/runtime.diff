@@ -1,0 +1,12 @@
+diff --git "a/D:\\Proyectos\\MarVirtualPlatform\\handoffs\\007-alta-compania-chat\\evidence\\DEV-query005-20261208\\RagMarVirtualController.cs.before" b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+index 4f935e4..028bd76 100644
+--- "a/D:\\Proyectos\\MarVirtualPlatform\\handoffs\\007-alta-compania-chat\\evidence\\DEV-query005-20261208\\RagMarVirtualController.cs.before"
++++ b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+@@ -630,7 +630,6 @@ public sealed partial class RagMarVirtualController : ControllerBase
+             case RagChatEntityType.SCREEN:
+                 if (row.LeftName is not null) yield return row.LeftName;
+                 if (row.LeftCode is not null) yield return row.LeftCode;
+-                if (row.Detail is not null) yield return row.Detail;
+                 yield break;
+             case RagChatEntityType.ROLE:
+                 if (row.LeftName is not null) yield return row.LeftName;

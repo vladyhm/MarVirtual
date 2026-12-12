@@ -1,0 +1,59 @@
+{
+  "environment": "Local Angular with localhost-only mock API; synthetic UI fixture; no SECRET/DEV/API/SQL/real account.",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "pageHeight": 955,
+  "state": {
+    "route": "/administracion-accesos",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "leftHeading": "Capturando compañías",
+    "leftContainsActiveQuestion": false,
+    "chatHasCommand": true,
+    "chatHasFaroQuestion": true,
+    "chatHasUserAnswer": true,
+    "chatHasNextFaroQuestion": true,
+    "composerPresent": true,
+    "historicConversationListVisible": false,
+    "historyMessageCount": 6,
+    "timelineMarkers": [
+      {
+        "complete": true,
+        "borderLeftWidth": "1px",
+        "borderLeftStyle": "solid",
+        "borderLeftColor": "rgb(231, 232, 235)",
+        "markerBackground": "rgb(39, 174, 96)",
+        "markerColor": "rgb(255, 255, 255)",
+        "markerBorderColor": "rgb(39, 174, 96)",
+        "markerContent": "\"\"",
+        "markerLeft": "-13px",
+        "markerTop": "47px",
+        "markerWidth": "24px",
+        "markerHeight": "24px"
+      },
+      {
+        "complete": false,
+        "borderLeftWidth": "1px",
+        "borderLeftStyle": "solid",
+        "borderLeftColor": "rgb(231, 232, 235)",
+        "markerBackground": "rgb(255, 255, 255)",
+        "markerColor": "rgb(206, 209, 215)",
+        "markerBorderColor": "rgb(231, 232, 235)",
+        "markerContent": "\"\"",
+        "markerLeft": "-13px",
+        "markerTop": "47px",
+        "markerWidth": "24px",
+        "markerHeight": "24px"
+      }
+    ]
+  },
+  "screenshot": "desktop-viewport.png",
+  "screenshotSha256": "4C51D91AF8B762E6B13F11B6CDCF06C00936EC4063A2873DE43DCA800F676ED3",
+  "fullPageScreenshot": null,
+  "fullPageSha256": null
+}

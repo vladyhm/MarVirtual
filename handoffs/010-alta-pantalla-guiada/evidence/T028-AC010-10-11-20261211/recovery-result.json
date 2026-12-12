@@ -1,0 +1,22 @@
+{
+  "stage": "CANCEL",
+  "lookup": {
+    "count": "1",
+    "operationId": "30753701-…-E7CB9A5B2D2D",
+    "creationRequestId": "B3176FF9-…-3A98ADB63CFF",
+    "conversationId": "4978F6A9-…-E983FD1BD978",
+    "viewId": "9DAAEB4C-…-4776976106F1",
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "revision": 1
+  },
+  "cancel": {
+    "outcome": "CALLBACK_AMBIGUOUS",
+    "stage": "CANCEL_CALL",
+    "requestObserved": true,
+    "httpStatus": 200
+  },
+  "postcheck": null,
+  "preflightLookup": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "failure": "CANCEL_NOT_VERIFIED_NO_RETRY"
+}

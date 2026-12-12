@@ -1,0 +1,8 @@
+target_db=MarVirtualDb_Dev
+homonyms=MULTIPLE_USERS:2
+screen_access=HAS_ACCESS_and_ROLE_NOT_GRANTED
+eligibility=PASS;inactive/blocked/deleted/email/sales/membership/no-match
+history_counts=A:0/1/3/3;B:0/1
+owner_isolation=PASS
+non_admin=DENIED_51601
+rollback=PASS;remaining_synthetic_users=0

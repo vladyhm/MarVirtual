@@ -1,0 +1,135 @@
+{
+  "Spec": "007",
+  "Tasks": [
+    "T005",
+    "T008",
+    "T023"
+  ],
+  "Producer": "Developer",
+  "Mode": "FINAL_FOCAL_LOCALDB",
+  "RecordedAt": "2026-12-07T22:38:18.213931-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_4d9d791b51814b4c9e1c434464771c34",
+  "DatabaseDropped": true,
+  "MigrationSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "ApiAssemblySha256": "229DACC0CAE33B400E00A5A27AF624A6317A7BC73F72C478088819D62DC40AC8",
+  "MigrationExecuted": true,
+  "FailedBatch": null,
+  "SetupError": null,
+  "Cases": [
+    {
+      "Id": "P001-MIGRATION-COMPILES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P022-HTTP-CONTRACT-REAL-POLICY-AND-REPOSITORY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P023-CONFIRM-REJECT-CONCURRENT-SINGLE-RESULT",
+      "Status": "PASS",
+      "Error": null
+    }
+  ],
+  "Observations": {
+    "HttpContract": [
+      {
+        "Id": "H001",
+        "Status": 401,
+        "Code": null,
+        "Expected": 401
+      },
+      {
+        "Id": "H002",
+        "Status": 403,
+        "Code": null,
+        "Expected": 403
+      },
+      {
+        "Id": "H003",
+        "Status": 403,
+        "Code": "CHAT_ACCESS_DENIED",
+        "Expected": 403
+      },
+      {
+        "Id": "H004",
+        "Status": 400,
+        "Code": "INVALID_REQUEST",
+        "Expected": 400
+      },
+      {
+        "Id": "H005",
+        "Status": 409,
+        "Code": "SUMMARY_STALE",
+        "Expected": 409
+      },
+      {
+        "Id": "H006",
+        "Status": 409,
+        "Code": "VIEW_EXPIRED",
+        "Expected": 409
+      },
+      {
+        "Id": "H006S",
+        "Status": 200,
+        "Code": null,
+        "Expected": 200
+      },
+      {
+        "Id": "H006R",
+        "Status": 409,
+        "Code": "VIEW_EXPIRED",
+        "Expected": 409
+      },
+      {
+        "Id": "H007",
+        "Status": 200,
+        "Code": null,
+        "Expected": 200
+      },
+      {
+        "Id": "H008",
+        "Status": 200,
+        "Code": null,
+        "Expected": 200
+      },
+      {
+        "Id": "H009",
+        "Status": 409,
+        "Code": "ALREADY_COMMITTED",
+        "Expected": 409
+      },
+      {
+        "Id": "H010",
+        "Status": 409,
+        "Code": "CODE_EXISTS",
+        "Expected": 409
+      },
+      {
+        "Id": "H011",
+        "Status": 409,
+        "Code": "NAME_EXISTS",
+        "Expected": 409
+      },
+      {
+        "Id": "H012",
+        "Status": 200,
+        "Code": null,
+        "Expected": 200
+      },
+      {
+        "Id": "H013",
+        "Status": 503,
+        "Code": "PERSISTENCE_UNAVAILABLE",
+        "Expected": 503
+      }
+    ],
+    "ConfirmRejectRace": {
+      "FinalState": "CANCELLED",
+      "CompanyRows": 0
+    }
+  },
+  "Limitation": "SQL and typed HTTP provider real in isolated loopback testhost; synthetic authentication is confined to test assembly and normal policy plus real SQL assertion are exercised. Not Google, QA identities, browser or shared DEV migration."
+}

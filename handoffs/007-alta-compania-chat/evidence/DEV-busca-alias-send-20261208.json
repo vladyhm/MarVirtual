@@ -1,0 +1,37 @@
+{
+  "spec": "007",
+  "recordedAt": "2026-12-08T02:02:48-06:00",
+  "timezone": "America/Mexico_City",
+  "authorization": "GO SDD-007-072",
+  "state": "DEPLOYED_DEV_TESTER_RETEST_PENDING",
+  "package": {
+    "path": "D:/Proyectos/API_dev/staging/SPEC007-20261208-busca-alias-candidate.tar.gz",
+    "sha256Expected": "0693DBFBB7AA22B292397E17AB831F2D6A1C72B78FD6DFDF8F5742881A1D4DEF",
+    "sha256BeforeSend": "0693DBFBB7AA22B292397E17AB831F2D6A1C72B78FD6DFDF8F5742881A1D4DEF",
+    "sha256AfterSend": "0693DBFBB7AA22B292397E17AB831F2D6A1C72B78FD6DFDF8F5742881A1D4DEF",
+    "unchanged": true
+  },
+  "runbook": {
+    "path": "C:/Users/vlady/Mantarraya-Dev-Acceso/Mantarraya-Dev.ps1",
+    "sendInvocations": 1,
+    "actionResult": "Despliegue DEV validado por Swagger",
+    "stateAction": "Mantarraya DEV: Swagger responde en la Mac",
+    "transientStartupOutput": "curl: (52) Empty reply from server",
+    "transientFollowedBySuccessfulValidation": true,
+    "candidateTag": "mantarraya-dev:rel-0693dbfbb7aa22b292397e17ab831f2d6a1c72b78fd6dfdf8f5742881a1d4def",
+    "exportedDigest": {
+      "value": "sha256:47a897ce53c310087e28496dcddc289fb5e69fabad0db27c71cee39e90a500dd",
+      "type": "Docker build manifest list from exporting manifest list output",
+      "runtimeImageInspected": false
+    },
+    "sqlAccessed": false,
+    "authOrPolicyChanged": false,
+    "testerBrowserUsed": false
+  },
+  "knownLocalHarnessIssue": "After successful runbook Estado output, the surrounding PowerShell command tested a null LASTEXITCODE and raised a local wrapper exception. No second Estado or Enviar was run; runbook output itself reported Swagger responds.",
+  "next": {
+    "owner": "Tester",
+    "action": "Retest busca/lista query pairs from Angular in this chat IAB and report independent QA.",
+    "developerQaAttributed": false
+  }
+}

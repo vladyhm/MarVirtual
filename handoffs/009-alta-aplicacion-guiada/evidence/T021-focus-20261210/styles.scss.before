@@ -1,0 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Wix+Madefor+Display:wght@500;600;700&display=swap");
+@import './assets/template/bootstrap.min.css';
+@import './assets/template/tabler-icons.css';
+
+:root {
+  color-scheme: light;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  /* Paleta y escala de la plantilla Preclinic: Plantilla/angular/src/assets/scss/_variables.scss */
+  --bs-primary: #2e37a4;
+  --bs-primary-rgb: 46, 55, 164;
+  --bs-primary-bg-subtle: rgb(223.65, 225, 241.35);
+  --bs-primary-border-subtle: rgb(171.4, 175, 218.6);
+  --bs-secondary: #00d3c7;
+  --bs-secondary-rgb: 0, 211, 199;
+  --bs-secondary-bg-subtle: rgb(216.75, 248.4, 246.6);
+  --bs-success: #27ae60;
+  --bs-success-rgb: 39, 174, 96;
+  --bs-success-bg-subtle: rgb(222.6, 242.85, 231.15);
+  --bs-success-border-subtle: rgb(168.6, 222.6, 191.4);
+  --bs-info: #2f80ed;
+  --bs-info-rgb: 47, 128, 237;
+  --bs-warning: #e2b93b;
+  --bs-warning-rgb: 226, 185, 59;
+  --bs-danger: #ef1e1e;
+  --bs-danger-rgb: 239, 30, 30;
+  --bs-light: #f5f6f8;
+  --bs-light-rgb: 245, 246, 248;
+  --bs-dark: #0b0d0e;
+  --bs-dark-rgb: 11, 13, 14;
+  --bs-body-color: #6c7688;
+  --bs-secondary-color: #6c7688;
+  --bs-body-bg: #f5f6f8;
+  --bs-heading-color: #0a1b39;
+  --bs-border-color: #e7e8eb;
+  --bs-border-radius: 0.3rem;
+  --bs-border-radius-sm: 0.25rem;
+  --bs-box-shadow-sm: 0 1px 1px 0 rgba(0, 0, 0, 0.05);
+  --faro-navy: #0a1b39;
+  --faro-blue: #2e37a4;
+  --faro-ink: #0a1b39;
+  --faro-muted: #6c7688;
+  --faro-border: #e7e8eb;
+  --faro-canvas: #f5f6f8;
+}
+
+* { box-sizing: border-box; }
+
+html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { color: var(--faro-ink); font-family: Inter, Arial, Helvetica, sans-serif; font-size: 14px; }
+button, input { font: inherit; }
+
+/* Utilidades usadas por ai-assistant.component.html; valores de style.css de la plantilla. */
+.fs-12 { font-size: 12px !important; }
+.fs-14 { font-size: 14px !important; }
+.fs-20 { font-size: 20px !important; }
+.fw-medium { font-weight: 500 !important; }
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.3rem;
+  color: #fff;
+  font-weight: 500;
+}
+
+.avatar.avatar-sm { width: 2rem; height: 2rem; line-height: 2rem; font-size: 0.65rem; }
+.avatar.avatar-md { width: 2.25rem; height: 2.25rem; line-height: 2.25rem; font-size: 0.8rem; }
+.badge-soft-success { color: var(--bs-success); background-color: var(--bs-success-bg-subtle); }
+
+.input-icon-addon {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  color: #858d9c;
+  pointer-events: none;
+  font-size: 14px;
+}
+
+.input-icon-start .form-control { padding-left: 32px; }
+
+/* Reglas de tarjeta y texto tomadas de Plantilla/angular/src/assets/scss/components/_card.scss y _background.scss. */
+.workspace .card { color: inherit; background-color: #fff; border-color: #e7e8eb; border-radius: 5px; }
+.workspace .card-header { padding: 0.9375rem 1.25rem; background-color: transparent; border-color: #e7e8eb; }
+.workspace .card-footer { padding: 0.75rem 1.25rem; background-color: #fff; border-color: #e7e8eb; }
+.workspace .text-dark { color: #0a1b39 !important; }
+.workspace .bg-light-subtle { background-color: #f5f6f8 !important; }
+.workspace .text-muted { color: #6c7688 !important; }
+.workspace .input-group .form-control { height: 38px; font-size: 14px; }
+.workspace .form-control { background-color: #fff; }
+.workspace .input-group .form-control:focus { border-color: #e7e8eb; box-shadow: none; }
+.workspace .input-group .btn { padding: 6px 10px; border-radius: 5px; font-size: 12px; box-shadow: none; }
+.workspace .input-group .btn-outline-white { color: #0a1b39; background-color: #fff; border-color: #e7e8eb; }
+.workspace .input-group .btn-outline-white:hover { color: #0a1b39; background-color: #f5f6f8; border-color: #f5f6f8; }
+.workspace .input-group .btn-primary { color: #fff; background-color: #2e37a4; border-color: #2e37a4; }
+.workspace .input-group .btn-primary:hover { color: #fff; background-color: #292f94; border-color: #2a3297; }

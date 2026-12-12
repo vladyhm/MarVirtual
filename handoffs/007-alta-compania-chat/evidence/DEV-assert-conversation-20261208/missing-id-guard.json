@@ -1,0 +1,7 @@
+{
+  "Case": "Sin ConversationId",
+  "ExitCode": 1,
+  "ExpectedGuard": true,
+  "SecretRead": false,
+  "SqlOpened": false
+}

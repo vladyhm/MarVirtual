@@ -1,0 +1,207 @@
+{
+  "startedAt": "2026-12-05T00:33:47.469Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix10→MarVirtualDb_Dev",
+  "candidatePackageSha256": "CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 7,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "63",
+      "candidateSha256": "CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E",
+      "exactMatch": true,
+      "fixtureMarkerMatch": null,
+      "queryHmac": "543F23878D0AF2C5902FD6FEB9B715BD7AFC65D67D3D845E974E3BB45AA5C427",
+      "selectableUi": null,
+      "interactionRequired": true,
+      "interaction": {
+        "draftHmac": "908BDDC88F243F9B7DA54FC7772A7FFE61507D71A96B44F87A3DC87166F61C6F",
+        "draftLength": 53,
+        "draftFixture": null,
+        "selectedUserDraftMatch": true,
+        "explicitHinebaInDraft": true,
+        "chatRequestCount": 2,
+        "visibleHmac": "DA91782A847848DF54DD11B0CBADF18E082B0B5D8FC7CA11CA2CDB014F3BC2E3",
+        "selections": [
+          {
+            "type": "USER",
+            "found": true,
+            "boxReady": true,
+            "inserted": true,
+            "labelHmac": "9CE4E8B99710E449EB129FA331A653EF06B2544D5C7009A0FA9B67483FA40427",
+            "entityIdOpaque": true,
+            "noChatRequest": true,
+            "insertedValueHmac": "9CE4E8B99710E449EB129FA331A653EF06B2544D5C7009A0FA9B67483FA40427",
+            "expectedInsertionMatch": true
+          }
+        ],
+        "setupTrace": [
+          {
+            "step": "setup_homonym_options",
+            "httpStatus": 200,
+            "intent": "clarify",
+            "presentationKind": "clarification",
+            "clarificationRequired": true,
+            "foundryCalls": "0",
+            "itemCount": 2,
+            "groupCount": 0,
+            "empty": false,
+            "fixtureMarkerPresent": false,
+            "fixtureAppA": false,
+            "fixtureAppB": false,
+            "answerHmac": "5E46C762433DDF93F16F821BAFEDAF1E20189A0A066010BB8FBD56C194BF34FB",
+            "structuredReferences": [
+              {
+                "type": "USER",
+                "fixtureMarker": false,
+                "syntheticLabel": null,
+                "syntheticInsertion": null,
+                "valueHmac": "9070581C98D708CAF251F6E2002B52912F3E2EF5C4BE32D1DA12907C9C74FD45"
+              },
+              {
+                "type": "USER",
+                "fixtureMarker": false,
+                "syntheticLabel": null,
+                "syntheticInsertion": null,
+                "valueHmac": "B4D4EA996F2033305FEFDE8F0B7EA802275481DF3111684E194B511482C0A67B"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": true
+          }
+        ]
+      },
+      "relationAcceptance": {
+        "pass": false
+      },
+      "responseVisible": true,
+      "answerHmac": "DA91782A847848DF54DD11B0CBADF18E082B0B5D8FC7CA11CA2CDB014F3BC2E3",
+      "structuredReferences": [],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_USER",
+      "presentationKind": "message",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 0,
+      "empty": true,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected email-only insertion was compared in memory; continuation should return the approved zero-row HINEBA outcome, only booleans/counts persist."
+    },
+    {
+      "caseId": "64",
+      "candidateSha256": "CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E",
+      "exactMatch": true,
+      "fixtureMarkerMatch": null,
+      "queryHmac": "5DC550B455E36F8FD86703825D9ECCE758E4691E7D0A93492CE3EB805FBA6C40",
+      "selectableUi": null,
+      "interactionRequired": true,
+      "interaction": {
+        "draftHmac": "985DA8A96A126A1AD15492F79BADFEA9512F6D10FCAC4A6125B66E359B4C6372",
+        "draftLength": 53,
+        "draftFixture": null,
+        "selectedUserDraftMatch": true,
+        "explicitHinebaInDraft": true,
+        "chatRequestCount": 2,
+        "visibleHmac": "DA91782A847848DF54DD11B0CBADF18E082B0B5D8FC7CA11CA2CDB014F3BC2E3",
+        "selections": [
+          {
+            "type": "USER",
+            "found": true,
+            "boxReady": true,
+            "inserted": true,
+            "labelHmac": "8DF91DF1996465153A2CE3408BD1385D66D2390525D2B76F0395BA26146DC235",
+            "entityIdOpaque": true,
+            "noChatRequest": true,
+            "insertedValueHmac": "8DF91DF1996465153A2CE3408BD1385D66D2390525D2B76F0395BA26146DC235",
+            "expectedInsertionMatch": true
+          }
+        ],
+        "setupTrace": [
+          {
+            "step": "setup_homonym_options",
+            "httpStatus": 200,
+            "intent": "clarify",
+            "presentationKind": "clarification",
+            "clarificationRequired": true,
+            "foundryCalls": "0",
+            "itemCount": 2,
+            "groupCount": 0,
+            "empty": false,
+            "fixtureMarkerPresent": false,
+            "fixtureAppA": false,
+            "fixtureAppB": false,
+            "answerHmac": "5E46C762433DDF93F16F821BAFEDAF1E20189A0A066010BB8FBD56C194BF34FB",
+            "structuredReferences": [
+              {
+                "type": "USER",
+                "fixtureMarker": false,
+                "syntheticLabel": null,
+                "syntheticInsertion": null,
+                "valueHmac": "9070581C98D708CAF251F6E2002B52912F3E2EF5C4BE32D1DA12907C9C74FD45"
+              },
+              {
+                "type": "USER",
+                "fixtureMarker": false,
+                "syntheticLabel": null,
+                "syntheticInsertion": null,
+                "valueHmac": "B4D4EA996F2033305FEFDE8F0B7EA802275481DF3111684E194B511482C0A67B"
+              }
+            ],
+            "answerOrReferenceContainsRawEmail": true
+          }
+        ]
+      },
+      "relationAcceptance": {
+        "pass": false
+      },
+      "responseVisible": true,
+      "answerHmac": "DA91782A847848DF54DD11B0CBADF18E082B0B5D8FC7CA11CA2CDB014F3BC2E3",
+      "structuredReferences": [],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_USER",
+      "presentationKind": "message",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 0,
+      "empty": true,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected email-only insertion was compared in memory; continuation should return the approved zero-row HINEBA outcome, only booleans/counts persist."
+    }
+  ],
+  "completedCases": 2,
+  "casesWithHttp200": 2,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "INDEPENDENT_FOLLOWUPS_INCOMPLETE",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T00:33:53.206Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

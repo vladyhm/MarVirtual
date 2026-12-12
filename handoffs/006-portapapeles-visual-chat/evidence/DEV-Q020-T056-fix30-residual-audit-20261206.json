@@ -1,0 +1,55 @@
+{
+  "candidateApiPackageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "candidateManifest": "sha256:18cd5005d183cf73f1eb4b20e38276f28964f2faa8ed8ecb64563d13961a920c",
+  "sourceControllerSha256": "7E6DE4C2555823E65C8C7926934E2BD6FF9A2E48C0B876453B149D918E099B80",
+  "clarification": {
+    "windowUtc": "2026-12-06T01:10:21.996Z/2026-12-06T01:10:26.505Z",
+    "http": 200,
+    "agentCalls": 1,
+    "action": "aclarar",
+    "groups": 0,
+    "items": 0,
+    "spCount": "NOT_OBSERVED",
+    "runtimeLogsAvailable": false
+  },
+  "outOfScope": {
+    "windowUtc": "2026-12-06T01:10:51.760Z/2026-12-06T01:10:54.498Z",
+    "http": 200,
+    "agentCalls": 1,
+    "action": "fuera_de_alcance",
+    "groups": 0,
+    "items": 0,
+    "spCount": "NOT_OBSERVED",
+    "runtimeLogsAvailable": false
+  },
+  "sourceInspection": {
+    "controllerMethod": "Chat",
+    "agentNonRetryReturnBeforeExploreListEntities": true,
+    "meaning": "source-level path only; not runtime SQL/SP counter evidence"
+  },
+  "logAccess": {
+    "logsFoundInEvidence": false,
+    "runbookActions": "Instalar,Estado,Traer,Preparar,Enviar,Empacar",
+    "logActionAvailable": false,
+    "blocker": "No existe salida/logs de contenedor en los artefactos locales ni acción autorizada de consulta de logs en el runbook disponible; no se usó SSH/Docker ad hoc ni instrumentación."
+  },
+  "noMatchVector": {
+    "syntheticEmailVectorPreviouslyRecorded": true,
+    "priorEvidenceHashes": {
+      "evidence/DEV-Q020-T056-fix23-api-smoke-20261205.json": "B02863930A1091BB453B8C22E981A23E5DE7C9E8BA411F3267663D5FADA88B06",
+      "evidence/DEV-Q020-T056-exact-trigger-fix21-20261205.json": "1506E1FDB1A74915BDD99C34A8D5287386A17D581BF1C94C01E71356ADD414DC"
+    },
+    "currentTestStatus": "BLOCKED",
+    "currentArtifact": "TEST-006-093",
+    "currentBlock": "El artefacto vigente declara que no hay prompt sintético aprobado que reproduzca reintentar seguido de intent NONE; el vector ausente no está aprobado por ese artefacto vigente.",
+    "executed": false
+  },
+  "inputEvidenceHashes": {
+    "evidence/TESTER-Q020-T056-fix30-clarification-action-angular-20261205.json": "73B32231941DBC0D396178C35F822B7943921C3BBC99A00C38D227A758BEDE6E",
+    "evidence/TESTER-Q020-T056-fix30-out-of-scope-action-angular-20261205.json": "297503B1F117AA54A68E5431CF315BC175CB063982EC5540259C7733267A9031",
+    "evidence/TESTER-Q020-T056-fix30-branches-adjudication-20261206.json": "70D6BCC6B48640D33A28C1055AE1A06A510EEF705C9D4DCBC6E07AD3EB2068E4"
+  },
+  "noApiChanges": true,
+  "noDeploy": true,
+  "noSecretsOrRawContentPersisted": true
+}

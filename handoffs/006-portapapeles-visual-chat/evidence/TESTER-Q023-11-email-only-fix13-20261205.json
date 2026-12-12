@@ -1,0 +1,113 @@
+{
+  "spec": "SPEC006",
+  "block": "Q023",
+  "task": "T073",
+  "startedAtUtc": "2026-12-05T15:52:24.790Z",
+  "timezone": "America/Mexico_City",
+  "channel": "Angular localhost:4200 /api proxy → Mantarraya DEV",
+  "candidateSha256DeclaredByDevelopment": "7C520F14AA64F383F0AC5490C1FA13A9057C439273A2CC75C4CB5C6571CC0C3E",
+  "candidatePackageIndependentlyCompared": false,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "angularLoginRouteStatus": 200,
+  "protectedRouteUnauthenticatedStatus": 401,
+  "isolatedEdgeProfile": true,
+  "googleFontsBlocked": true,
+  "credentialSecretOrTokenPersisted": false,
+  "rawPromptsAnswersRowsOrIdsPersisted": false,
+  "fixtureAction": "No SQL, Verify, Load, Reset or DML; synthetic Angular chat only",
+  "candidateVersionLabel": "fix13/pin4",
+  "candidatePackageSha256": "0C78631EA01DCE769407F426F4E0A85454B6C785DDC21ACBA0CF61FDBFCD1459",
+  "candidateRuntimeImageIdFromDevelopmentRollback": "sha256:b4f22335dc1b999eeb1ac83a82236d907bbb1d162d2ea8d8f84286283b433c9e",
+  "candidateIdentitySource": "DEV_REPORT.md rollback entry 2026-12-05; runtime pin 4 corroborated by DEV-Q020-T056-post-rollback-diagnosis-20261205.json. Tester preflight verifies routes only.",
+  "excludedCases": [
+    "Q023-13 USER_DEVICE (held with Chat68 case51)",
+    "Q023-24 DEVICE_USER (held with Chat68 case52)"
+  ],
+  "cases": [
+    {
+      "caseId": "Q023-11",
+      "formulation": 1,
+      "result": "PASS",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentationKind": "results",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisibleInApiAndAngular": null,
+      "forbiddenTextAbsent": null,
+      "syntheticTextChecks": {
+        "mentionsApplication": false,
+        "includesAppACode": true,
+        "includesAppBCode": false,
+        "includesRoleCode": true
+      },
+      "appGrouping": null,
+      "emailOnlyMatch": true,
+      "roleAndAppMatch": true,
+      "expectedGroupCount": null,
+      "groupCount": 1,
+      "groupsContainAppA": true,
+      "groupsContainAppB": false,
+      "structuredReferenceCountObserved": 1,
+      "structuredEntityTypesObserved": [
+        "USER"
+      ],
+      "visibleAssistantMessage": true,
+      "foundryCalls": "0",
+      "requestMatchesForm": true,
+      "hiddenFilterKeys": [],
+      "resultHmac": "895B77873612D746BCF176EBDC277F1E0E2D50C71301C64AFA7B41A2D1EC24F9",
+      "promptSha256": "1D374B2C105A40A6CF34B002C0DC4AD1D95BE275072C2ED3D32BE4430675DDB7",
+      "equivalentPair": true
+    },
+    {
+      "caseId": "Q023-11",
+      "formulation": 2,
+      "result": "PASS",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "presentationKind": "results",
+      "expectedMarkerVisible": true,
+      "expectedExplanationVisibleInApiAndAngular": null,
+      "forbiddenTextAbsent": null,
+      "syntheticTextChecks": {
+        "mentionsApplication": false,
+        "includesAppACode": true,
+        "includesAppBCode": false,
+        "includesRoleCode": true
+      },
+      "appGrouping": null,
+      "emailOnlyMatch": true,
+      "roleAndAppMatch": true,
+      "expectedGroupCount": null,
+      "groupCount": 1,
+      "groupsContainAppA": true,
+      "groupsContainAppB": false,
+      "structuredReferenceCountObserved": 1,
+      "structuredEntityTypesObserved": [
+        "USER"
+      ],
+      "visibleAssistantMessage": true,
+      "foundryCalls": "0",
+      "requestMatchesForm": true,
+      "hiddenFilterKeys": [],
+      "resultHmac": "895B77873612D746BCF176EBDC277F1E0E2D50C71301C64AFA7B41A2D1EC24F9",
+      "promptSha256": "55846712DCB7D9D4D5A325896EA593EBADC6B84ABFB9B35F46A2D40646AF6F38",
+      "equivalentPair": true
+    }
+  ],
+  "result": "PASS_Q023_T073_FOCAL_NONDEVICE",
+  "loginStatus": 200,
+  "authenticatedAngularChatReady": true,
+  "matrix": {
+    "casePairs": 30,
+    "angularSubmissions": 60,
+    "passed": 2,
+    "failed": 0
+  },
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAtUtc": "2026-12-05T15:52:26.868Z"
+}

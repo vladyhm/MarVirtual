@@ -1,0 +1,85 @@
+{
+  "task": "T019 / AC-010-05 — rechazo server-side de Code vacío, sin Confirm",
+  "observedAt": "2026-12-12T02:18:03.296Z",
+  "applicationCode": "HINEBA",
+  "fixture": {
+    "codeLength": 49,
+    "codeSha256": "20367e35b5f9b73905b04b011c25285d615982584df79c16bd44e6585e87fa41",
+    "route": "/__qa/spec010/t019-code-empty/f8f1097b6df64c0ca806a716fcd0d727"
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "actorCount": 1,
+    "activeApplicationCount": 1,
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "requestCollisionCount": 0,
+    "codeScreenCount": 0,
+    "routeScreenCount": 0,
+    "codeOperationCount": 0,
+    "routeOperationCount": 0,
+    "exactCancelPostcheckAvailable": true
+  },
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED_CODE_STEP",
+    "EMPTY_CODE_SERVER_RESPONSE_OBSERVED",
+    "APPLICATION_ADVANCE_PRESERVED",
+    "CANCEL_POSTCHECK_PASS"
+  ],
+  "endpointStatuses": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "cancel-once",
+      "status": 200
+    }
+  ],
+  "invalidCode": {
+    "kind": "HTTP_ERROR",
+    "status": 400,
+    "code": "FIELD_REQUIRED",
+    "field": "code",
+    "message": "El código es obligatorio."
+  },
+  "preservation": {
+    "selectedApplicationVisible": true,
+    "codeStillPending": true,
+    "currentStepRemainsCode": true,
+    "captureRequests": 2,
+    "chatRequests": 0,
+    "noConfirmOrSave": true
+  },
+  "cancel": {
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|1|1|0|0|0|0|0",
+  "outcome": "PASS_FOCAL_ACTIONABLE_SERVER_ERROR",
+  "routePath": "/administracion-accesos",
+  "correlators": {
+    "creationRequestId": "914146b2-…-16693f6f21e8",
+    "operationId": "ca52611d-…-27e7cd25efb9",
+    "conversationId": "64586afe-…-9b373923e91e",
+    "viewId": "ab371e72-…-922fd89bfa61"
+  },
+  "serverErrorContractPass": true,
+  "captureRequests": 2,
+  "postcheckPass": true,
+  "cleanupAttempted": true,
+  "helperSha256": "f82a2e29c733bb2d74fcda3a1ea85daa8cb965fe5250e20af1fe48a0e94c65e7"
+}

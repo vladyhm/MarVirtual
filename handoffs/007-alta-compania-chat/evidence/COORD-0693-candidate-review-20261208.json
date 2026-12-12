@@ -1,0 +1,17 @@
+{
+  "Spec": "007",
+  "Producer": "Coordinator",
+  "RecordedAt": "2026-12-08T02:06:05.8974124-06:00",
+  "Result": "PASS",
+  "SourceHashesMatched": 125,
+  "RuntimeDeltaFiles": 2,
+  "RuntimeDelta": "Solo añade busca en gramáticas existentes",
+  "PackageSha256": "0693DBFBB7AA22B292397E17AB831F2D6A1C72B78FD6DFDF8F5742881A1D4DEF",
+  "TarEntries": 143,
+  "AllowedFiles": 125,
+  "ForbiddenEntries": 0,
+  "ScopeCheckNote": "Proveedor AzureKeyVaultSecretProvider.cs es fuente legítima; no se confunde su nombre con un archivo de secretos",
+  "ProgramSha256": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+  "SqlSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "RuntimeDigestInspected": false
+}

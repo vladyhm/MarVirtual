@@ -1,0 +1,320 @@
+{
+  "startedAt": "2026-12-04T02:26:36.734Z",
+  "suite": "SPEC006 / Q-021 / T061",
+  "baseUrl": "http://localhost:4200",
+  "candidateSha256DeclaredByCoordinator": "443DD82849F458EFFED0A5D69530042B208943BAC15422022A12D8FEB443DEC0",
+  "candidateDigestIndependentlyVerified": false,
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "suiteMode": "FOCUSED_APPS_FOLLOWUP_ORPHAN_BADGE",
+  "testStatus": "FAIL_T061_FOCUSED",
+  "isolatedEdgeProfile": true,
+  "exactQueriesStored": false,
+  "rawRowsStored": false,
+  "IDsLabelsEmailsPhonesStored": false,
+  "ephemeralHmacStored": true,
+  "hmacAlgorithm": "HMAC-SHA256 over sorted multiset of entityType, displayLabel, insertionText; opaque IDs excluded; random per-run key held only in process/page memory",
+  "agentCallHeader": "X-Faro-Agent-Calls",
+  "storedProcedureCallsObserved": false,
+  "fixtureCaseResetCount": 9,
+  "cases": [
+    {
+      "id": "Q021-T061-APP-01",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "792A9D9101AB2CBD741F6001AD8C1DA4C09E44F493F7923B068ABEF976439E75",
+      "agentCalls": 0,
+      "applicationOrphanPresent": true,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "catalogEquivalentToBaseline": true
+    },
+    {
+      "id": "Q021-T061-APP-02",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "792A9D9101AB2CBD741F6001AD8C1DA4C09E44F493F7923B068ABEF976439E75",
+      "agentCalls": 0,
+      "applicationOrphanPresent": true,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "catalogEquivalentToBaseline": true
+    },
+    {
+      "id": "Q021-T061-APP-03",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "792A9D9101AB2CBD741F6001AD8C1DA4C09E44F493F7923B068ABEF976439E75",
+      "agentCalls": 0,
+      "applicationOrphanPresent": true,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "catalogEquivalentToBaseline": true
+    },
+    {
+      "id": "Q021-T061-APP-04",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "792A9D9101AB2CBD741F6001AD8C1DA4C09E44F493F7923B068ABEF976439E75",
+      "agentCalls": 0,
+      "applicationOrphanPresent": true,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "catalogEquivalentToBaseline": true
+    },
+    {
+      "id": "Q021-T061-APP-05",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "792A9D9101AB2CBD741F6001AD8C1DA4C09E44F493F7923B068ABEF976439E75",
+      "agentCalls": 0,
+      "applicationOrphanPresent": true,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "catalogEquivalentToBaseline": true
+    },
+    {
+      "id": "Q021-T061-APP-06",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "792A9D9101AB2CBD741F6001AD8C1DA4C09E44F493F7923B068ABEF976439E75",
+      "agentCalls": 0,
+      "applicationOrphanPresent": true,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "catalogEquivalentToBaseline": true
+    },
+    {
+      "id": "Q021-T061-APP-07",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "792A9D9101AB2CBD741F6001AD8C1DA4C09E44F493F7923B068ABEF976439E75",
+      "agentCalls": 0,
+      "applicationOrphanPresent": true,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "catalogEquivalentToBaseline": true
+    },
+    {
+      "id": "Q021-T061-RELATION-A",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 4,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "7A094C819B63A6A02C7F3D48E5C46FF82B9EDAB5E984FDAD6A32A412C0F03BF8",
+      "agentCalls": 0,
+      "applicationOrphanPresent": false,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "directionCheck": true
+    },
+    {
+      "id": "Q021-T061-FOLLOW-UP",
+      "result": "PASS",
+      "checks": {
+        "status200": true,
+        "presentationResults": true,
+        "nonempty": true,
+        "expectedEntityTypes": true,
+        "agentCallsZero": true,
+        "exactQuestionForwarded": true,
+        "noHiddenFilterFields": true,
+        "parseable": true
+      },
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentationKind": "results",
+      "resultCount": 4,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "7A094C819B63A6A02C7F3D48E5C46FF82B9EDAB5E984FDAD6A32A412C0F03BF8",
+      "agentCalls": 0,
+      "applicationOrphanPresent": false,
+      "tpRefaccionesCompanyPresent": false,
+      "expectedCompanyPresent": false,
+      "requestQuestionMatches": true,
+      "requestFilterKeysPresent": false,
+      "sameContextualCatalog": true
+    },
+    {
+      "id": "Q021-T061-ORPHAN-SELECTION",
+      "result": "FAIL",
+      "visibleMarker": true,
+      "sameOpaqueIdInSameResponse": true,
+      "badgePresent": false,
+      "badgeLabelMatches": false,
+      "badgeOpaqueIdMatchesResponse": false,
+      "responseStatus": 200,
+      "agentCalls": 0
+    },
+    {
+      "id": "Q021-T061-BADGE-NO-HIDDEN-FILTER",
+      "result": "BLOCKED",
+      "reason": "Orphan reference could not be selected and tied to its response ID."
+    }
+  ],
+  "matrixCasesPrepared": 187,
+  "patternForms": 17,
+  "entityTypes": [
+    "COMPANY",
+    "APPLICATION",
+    "SCREEN",
+    "ROLE",
+    "USER",
+    "DEVICE"
+  ],
+  "fixtureLoaded": true,
+  "fixtureLoadedVerified": true,
+  "angularLoginRouteStatus": 200,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "fixtureFinalReset": true,
+  "fixtureFinalVerified": true,
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "finishedAt": "2026-12-04T02:26:56.029Z"
+}

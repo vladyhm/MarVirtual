@@ -1,0 +1,40 @@
+{
+  "StartedUtc": "2026-12-05T15:58:15.6336513+00:00",
+  "CandidateSha256": "D6BB8CA5B6FD0D34B5175E9821F446E20BFA983178D1430D50CE00A6FA3FC841",
+  "RequestedAgentVersion": "5",
+  "Target": "Mantarraya DEV API tunnel 127.0.0.1:15009; normal QA login; synthetic chat smoke",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Direct": {
+    "HttpStatus": 200,
+    "Intent": "COMPANY_APPLICATION",
+    "AgentCalls": "0",
+    "GroupCount": 1,
+    "ItemCount": 2,
+    "ExpectedAppsVisible": true,
+    "Result": "PASS"
+  },
+  "T056": {
+    "HttpStatus": 200,
+    "Intent": "clarify",
+    "PresentationKind": "clarification",
+    "AgentCalls": "1",
+    "AgentAction": "reintentar",
+    "CatalogRetry": "FILTER_REJECTED",
+    "DiagnosticReason": "INCOMPLETE_EXPLICIT_USER_IDENTIFIER",
+    "EmailLiteralPreserved": "true",
+    "SubjectMatchesEmail": "false",
+    "ApplicationFilterMatches": "false",
+    "IntentGrounded": "false",
+    "ContextCheckApplicable": "false",
+    "ContextFiltersMatch": "true",
+    "GroupCount": 0,
+    "ItemCount": 0,
+    "Result": "DIAGNOSTIC_CAPTURED",
+    "SyntheticUserVisible": false,
+    "ExpectedRoleVisible": false,
+    "ApplicationVisible": false
+  },
+  "Result": "DIAGNOSTIC_CAPTURED",
+  "FinishedUtc": "2026-12-05T15:58:20.3406079+00:00"
+}

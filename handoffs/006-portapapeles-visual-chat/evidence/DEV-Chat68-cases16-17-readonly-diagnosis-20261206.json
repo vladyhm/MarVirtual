@@ -1,0 +1,41 @@
+{
+  "spec": "SPEC006",
+  "cases": [
+    "16",
+    "17"
+  ],
+  "date": "2026-12-06 America/Mexico_City",
+  "mode": "read-only diagnosis",
+  "manualPoObservation": "No active records found for role User; preserved as manual FAIL observation",
+  "resolver": {
+    "unscopedRoleDescription": "ROLE_DESCRIPTION/LEFT_TO_RIGHT",
+    "method": "TryResolveRoleDescriptionQuestion",
+    "explicitELFAROAlias": "ROLE_DESCRIPTION/LEFT_TO_RIGHT, ApplicationQuery=ELFARO",
+    "exactNamePreserved": "User",
+    "localExistingRegression": "RoleDescriptionQueryIsResolvedAndPresented",
+    "explicitELFARO": "ROLE_DESCRIPTION/LEFT_TO_RIGHT, ApplicationQuery=ELFARO",
+    "appQueryAppliedOnlyWhenExplicit": true,
+    "localTestCommand": "dotnet run --project Mantarraya.Auth.Api.Tests.csproj -- --filter SPEC005 role description query is resolved as a role and presented by application",
+    "localTestResult": "PASS"
+  },
+  "fixture": {
+    "roleRows": "SPEC006CHAT68QA_ADMIN only",
+    "roleUserPresent": false,
+    "approvedFixtureReviewed": true,
+    "fixtureSha256": "ABBC3F1E6F76F64FC8A61A14A078B7DCFB5F9C4D607414A54F215840E445D35E"
+  },
+  "source": {
+    "testSourceSha256": "AD3844205D8DA2B5774D3720AC105488DD6CF38010427F56F50440746FBFD542",
+    "controllerSha256": "14A63F0AAA0A54E0AE5D4B2B7B570D7ACF985CAFA63FC7E27AD3570A7704E8CD"
+  },
+  "conclusion": "No resolver/parser defect reproduced. The manual no-results outcome matches absence of the expected role in the approved synthetic fixture; do not replace it with Admin.",
+  "limitations": [
+    "No API/SQL/SP/database query was executed.",
+    "No fixture/data/code was changed.",
+    "No package, deployment, smoke or Tester PASS.",
+    "Exact app aliases and unaccented test forms are covered in local deterministic resolver regression; NormalizeText is accent-insensitive."
+  ],
+  "nextRequirement": "PO must approve an expected synthetic ROLE User value in a separate authorized fixture/data scope, or Coordinator must mark cases16/17 non-verifiable/excluded under the frozen scope; no role substitution.",
+  "qaGlobal": "NO",
+  "readyToClose": "NO"
+}

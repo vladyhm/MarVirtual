@@ -1,0 +1,40 @@
+{
+  "testId": "TEST-006-127",
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "dateLocal": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "label": "fix38",
+    "packageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+    "preflightReverifiedThisRun": false
+  },
+  "environment": "Faro DEV, localhost:4200, authenticated Chrome session",
+  "conversation": "new conversation initialized before the test; no reload or conversation switch between preparation, selection, and follow-up",
+  "preparation": {
+    "sent": true,
+    "syntheticCarlosReturned": true,
+    "expectedApplicationFilterVisible": true,
+    "expectedApplicationFilter": "REVANNCHA"
+  },
+  "selection": {
+    "userReferenceClicked": true,
+    "insertReferenceControlBecameAvailable": true,
+    "composerRemainedEmptyBeforeFollowUp": true,
+    "selectionDistinctFromDraftInsertion": true
+  },
+  "followUp": {
+    "sentExactlyOnce": true,
+    "text": "Delgado.",
+    "contextExpiredMessage": false,
+    "assistantReturnedGenericCategoryClarification": true,
+    "revannchaMentionedOrPreservedInVisibleResponse": false,
+    "narrowedToExpectedSyntheticUser": false
+  },
+  "httpStatusObserved": false,
+  "foundryCallCountObserved": false,
+  "verdict": "FAIL_FOCAL",
+  "reason": "The continuous follow-up did not expire, but returned a broad category clarification and did not retain or evidence the REVANNCHA filter expected for case04.",
+  "case03": "historical PASS unchanged; not repeated or reopened",
+  "manualPriorAttempt": "Recorded separately: the user reported the Carlos label remained visible, then Delgado returned a context-expired message. This manual observation is not PASS and has no HTTP telemetry."
+}

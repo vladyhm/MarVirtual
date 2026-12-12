@@ -1,0 +1,39 @@
+{
+  "recordedAt": "2026-12-07T23:41:20-06:00",
+  "timezone": "America/Mexico_City",
+  "producer": "Developer frontend",
+  "incident": "Servidor r6 desapareció tras finalizar el turno de su agente; root observó ERR_CONNECTION_REFUSED, sin listener ni PID9196",
+  "classification": "ENTORNO_PROCESO_LOCAL; no error Google ni bloqueo IAB",
+  "action": "Reutilizar literalmente el servidor/runner estático existente sin ejecutar bloque build",
+  "recovered": {
+    "execSession": 79964,
+    "processId": 1676,
+    "faroHttp": 200,
+    "listener": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 4218,
+        "OwningProcess": 1676
+      }
+    ],
+    "url": "http://127.0.0.1:4218/__spec007/runner",
+    "originalHttp": 200,
+    "servedMainSha": "A1AA3C67A45F3DA2ED8A88B03789ADC4E8E7694D6AE0C73326AAA2655F7CCE12"
+  },
+  "preserved": {
+    "serverFragmentSha": "EA89FA1BC65322B405C39D72BD802E289DD817BC1F714037A4BF36E6411EB369",
+    "releaseManifestSha": "F7542F8924B55AA711DCE762A8EC472BBE788462BAE2563A7D1091ACF7BF2605",
+    "launcherSha": "AF8C748A3B7F3D2EACEC7A305E92D6FBB3C1450D6B9EBC6DB13CB7AE7168BD35",
+    "originalReportSha": "5693C114A006AD6290A72C7D48EAF0568911981455405E5B9065538D163C5909",
+    "runnerSourceSha": "EFBCFAB96B4D8B066F4D82E6E5124BFA19475B3EB32B6B1914DECB29E9D5F108",
+    "manifestSha": "D7B314F25BB18E46209D3AF5BDEA374F71BDFFEB9C38B72166B36DAF1B8DE3E1"
+  },
+  "buildRepeated": false,
+  "testsRepeated": false,
+  "productSourceChanged": false,
+  "browserOpenedByDeveloper": false,
+  "credentialRead": false,
+  "businessRequestsExecuted": false,
+  "turnLifetime": "Mantener turno de agente abierto hasta orden de limpieza del Coordinator",
+  "qaVerdict": "PENDING_TESTER"
+}

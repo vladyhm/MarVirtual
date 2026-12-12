@@ -1,0 +1,9 @@
+{
+  "Producer": "Tester",
+  "Mode": "Preflight",
+  "RecordedAt": "2026-12-08T01:35:04.6167386-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 0,
+  "SqlReadOnly": true,
+  "ApiLoginAttempted": false
+}

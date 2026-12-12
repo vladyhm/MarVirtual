@@ -1,0 +1,46 @@
+FAIL SPEC005 POST rejects invalid JSON before consultation: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8007)
+FAIL SPEC005 GET and POST share five states and error responses: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8010)
+PASS SPEC005 Michoacan front preserves permanent validity
+PASS SPEC005 Guerrero keeps full name without splitting identity
+PASS SPEC005 license fields distinguish absent illegible and ambiguous
+PASS SPEC005 unsupported document exposes no extracted identity
+PASS SPEC005 INE birth inferred from CURP requires explicit review
+PASS SPEC005 license preserves name accents and flags contradictory validity
+FAIL SPEC005 signed JWT application policy covers every RAG endpoint: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8017)
+PASS SPEC005 first OCR timeout consumes a single 30 second budget
+PASS SPEC005 second OCR timeout returns usable partial without resetting budget
+PASS SPEC005 two OCR readings fit the shared budget
+PASS SPEC005 caller cancellation remains cancellation
+PASS SPEC005 competing OCR identities remain ambiguous without merging
+FAIL SPEC005 OCR multipart supports legacy INE and explicit document selector: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8024)
+FAIL SPEC005 OCR rejects invalid files and total multipart overhead: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8026)
+FAIL SPEC005 OCR preserves upstream errors and timeout responses: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8028)
+FAIL SPEC005 partial OCR cannot register incomplete identity: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8030)
+FAIL SPEC005 Swagger preserves GET and documents additive POST OCR contracts: Intento de acceso a un socket no permitido por sus permisos de acceso. (127.0.0.1:8032)
+PASS SPEC005 Foundry returns allowlisted company-application relation
+PASS SPEC005 Foundry parses entity-only listing
+PASS SPEC005 Foundry returns allowlisted application-screen relation
+PASS SPEC005 Foundry returns allowlisted screen-role relation
+PASS SPEC005 Foundry returns allowlisted role-user relation
+PASS SPEC005 Foundry returns allowlisted application-user relation
+PASS SPEC005 Foundry returns allowlisted user-device relation
+PASS SPEC005 Foundry recognizes canonical effective-screen traversal
+PASS SPEC005 Foundry rejects unknown relation
+PASS SPEC005 Foundry rate limit remains a controlled 429
+PASS SPEC005 followup Roles retains selected user without Foundry classification
+PASS SPEC005 Faro screens clarification preserves application and accepts username
+PASS SPEC005 followup Pantallas on a user resolves effective screens
+PASS SPEC005 entity choice refines stored relation without Foundry classification
+PASS SPEC005 followup expired context requires a new selection
+PASS SPEC005 listing applications uses plural related entity
+PASS SPEC005 all-applications list clears only a generic model filter
+PASS SPEC005 presentation groups by identity, separates states and filters technical detail
+PASS SPEC005 named lookup ignores connector de and asks which account
+PASS SPEC005 role lookup keeps email and canonicalizes El Faro
+PASS SPEC005 role description query is resolved as a role and presented by application
+PASS SPEC005 named user search preserves filter and asks to resolve homonyms
+PASS SPEC005 explicit user contact questions resolve email and phone without Foundry
+PASS SPEC005 contact presentation distinguishes accounts and omits missing values
+
+8 test(s) failed.
+EXITCODE=1

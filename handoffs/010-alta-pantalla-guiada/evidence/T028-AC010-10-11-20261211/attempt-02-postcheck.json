@@ -1,0 +1,15 @@
+{
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "postcheck": {
+    "operationCount": "1",
+    "status": "CANCELLED",
+    "currentStep": "APPLICATION",
+    "revision": "1",
+    "resultScreenId": null,
+    "relatedScreenCount": "0",
+    "conversationCount": "0",
+    "messageCount": "0",
+    "outcome": "PASS_EXACT_TOMBSTONE_AND_ZERO_RELATED_ROWS"
+  },
+  "failure": null
+}

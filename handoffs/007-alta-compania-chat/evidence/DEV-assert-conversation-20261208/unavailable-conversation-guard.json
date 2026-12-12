@@ -1,0 +1,7 @@
+{
+  "Case": "ConversationId inexistente de control",
+  "ExitCode": 1,
+  "ExpectedGuard": true,
+  "ReadOnly": true,
+  "ContentEmitted": false
+}

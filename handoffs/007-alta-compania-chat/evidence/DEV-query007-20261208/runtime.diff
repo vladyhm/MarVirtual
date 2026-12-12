@@ -1,0 +1,14 @@
+diff --git "a/D:\\Proyectos\\MarVirtualPlatform\\handoffs\\007-alta-compania-chat\\evidence\\DEV-query007-20261208\\RagMarVirtualSelectablePresentation.cs.before" b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualSelectablePresentation.cs
+index dc82a3c..c3f4224 100644
+--- "a/D:\\Proyectos\\MarVirtualPlatform\\handoffs\\007-alta-compania-chat\\evidence\\DEV-query007-20261208\\RagMarVirtualSelectablePresentation.cs.before"
++++ b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualSelectablePresentation.cs
+@@ -420,6 +420,9 @@ public sealed partial class RagMarVirtualController
+         var roleCode = useLeft ? row.LeftCode : row.RightCode;
+         var role = string.IsNullOrWhiteSpace(roleName) ? roleCode?.Trim() : roleName.Trim();
+         var application = row.AppName ?? ExtractApplicationFromDetail(row.Detail) ?? intent.ApplicationQuery ?? intent.ApplicationCode;
++        if (string.IsNullOrWhiteSpace(application) && !useLeft &&
++            intent.RelationCode == "SCREEN_ROLE" && intent.DirectionCode == "LEFT_TO_RIGHT")
++            application = ScreenApplicationScope(row);
+         if (string.IsNullOrWhiteSpace(role) || string.IsNullOrWhiteSpace(application)) return fallback;
+ 
+         return $"{role}-{application.Trim()}";

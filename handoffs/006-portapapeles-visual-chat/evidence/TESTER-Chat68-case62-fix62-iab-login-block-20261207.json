@@ -1,0 +1,22 @@
+{
+  "test": "TEST-006-140",
+  "spec": "SPEC006",
+  "caso": "Chat68-62",
+  "candidatoDeclaradoDevelopment": "036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D",
+  "manifestDeclaradoDevelopment": "sha256:88433f039afa86ed36607bad1deec3e1bf87eb96403bfaef5087ceddb68c90e4",
+  "frontend": "http://localhost:4200/administracion-accesos",
+  "navegador": "Codex Desktop @Browser (IAB)",
+  "preflight": "BLOCKED",
+  "routeVisible": "/login",
+  "sessionQA": "no disponible",
+  "conversacionNueva": "no iniciada",
+  "turnosEnviados": 0,
+  "statusHTTP": "NO_OBSERVADO",
+  "llamadasFoundry": "NO_OBSERVADAS",
+  "identidadCandidataEnSesion": "NO_VERIFICABLE: no hubo sesión ni request funcional",
+  "resultado": "BLOCKED antes de ejecutar, no es FAIL funcional",
+  "motivo": "El IAB redirigió a /login y ofreció una continuación Google de perfil PO, no una sesión QA autorizada. No se usó perfil personal ni credenciales.",
+  "accionParaReanudar": "Habilitar una sesión QA autorizada en IAB/Codex Desktop o proporcionar una conversación QA ya autenticada y vacía junto con señal observable de identidad de la candidata; luego ejecutar ambos turnos una sola vez en esa conversación.",
+  "sql": "NO_EJECUTADO",
+  "datosFixture": "SIN_CAMBIOS"
+}

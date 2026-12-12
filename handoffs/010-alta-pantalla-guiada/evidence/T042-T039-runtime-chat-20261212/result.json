@@ -1,0 +1,21 @@
+{
+  "task": "T042/T039-RUNTIME: una consulta sintética a pantallas de RUTTO WEB",
+  "observedAt": "2026-12-12T07:26:16.707Z",
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "routePath": "/administracion-accesos",
+  "initialMessageCount": 0,
+  "requestCount": 1,
+  "requestMatchesExactQuery": true,
+  "requestHadConversationId": false,
+  "httpStatus": 200,
+  "responseConversationCreated": true,
+  "responseIntent": "OTHER_OR_UNAVAILABLE",
+  "observedResponse": "Esta aplicación no tiene pantallas asociadas.",
+  "visibleMessageCount": 2,
+  "visibleResponseMatches": true,
+  "transcriptRetainedAsOwnSyntheticQa": true,
+  "outcome": "FAIL_FOCAL",
+  "error": null,
+  "helperSha256": "7C4B726E71A25BB7E45A216B9D8AE67FF7B2E791395A3D60F7E0DD974025CE62"
+}

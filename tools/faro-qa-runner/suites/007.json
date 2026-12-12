@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "spec": "007",
+  "nodeVersion": "24.19.0",
+  "playwrightVersion": "1.65.2",
+  "handoffEvidenceRoot": "handoffs/007-alta-compania-chat/evidence/qa-runner",
+  "authorizedAliases": ["A-CHAT", "A-SIN-CHAT", "A-MFRIOS"],
+  "readerAliases": ["A-CHAT", "A-SIN-CHAT", "A-MFRIOS"],
+  "endpointAllowlist": {
+    "preflight": ["auth-my-screens"],
+    "A-CHAT": ["auth-login", "auth-my-screens", "auth-refresh", "auth-logout", "history-list", "context-clear"],
+    "A-SIN-CHAT": ["auth-login", "auth-my-screens", "auth-refresh", "auth-logout", "history-list", "company-confirm"],
+    "A-MFRIOS": ["auth-login", "auth-my-screens", "auth-refresh", "auth-logout", "history-list", "company-confirm"]
+  },
+  "candidates": {
+    "T041-20261208": {
+      "task": "SPEC007 T041 / PO-007-DEV-023",
+      "state": "ISOLATED_TESTED_NOT_APPLIED",
+      "url": "http://127.0.0.1:4218",
+      "sha256": "4F6EF9599D08E611DE40302FBDB2DB511D0A98C9257B2A0C623C5F1CC900A37F",
+      "manifestPath": "tools/faro-qa-runner/suites/007/T041-20261208/manifest.json",
+      "manifestSha256": "9229DB8AAFC7F19C782F0B96CCC2DE2519BC400C90D6E93CDDC9690034B78D9E",
+      "archivePath": "tools/faro-qa-runner/suites/007/T041-20261208/candidate-source.zip",
+      "sourceRoot": "D:\\Proyectos\\MarVirtualQA\\SPEC007-T041-20261208\\MarVirtualWeb",
+      "expectedSourceFiles": 8,
+      "browserVersion": "159.0.8154.6",
+      "externalScriptsBlocked": 1,
+      "runtimeScripts": [
+        { "path": "/main.js", "sha256": "97B757E27635C5CE23B963D971DD5CFF01A2A5C5EF931B07E6BACB8BF9720846" },
+        { "path": "/chunk-7JCRRF7Y.js", "sha256": "9DEF2A722F24C994DB718EA839F29D973D262F02486C28DB602FF36C21FEE25A" },
+        { "path": "/chunk-JVF2JQWA.js", "sha256": "68D2197B026B936FF67CEE6602A8004D8482C00F87C974692D9E6B915B5029B7" },
+        { "path": "/chunk-42QDZNDU.js", "sha256": "F5EF7D43EE66FB90DE35FB853130ED3575E500477682BD2CC142F0F986172C79" },
+        { "path": "/chunk-JV7YTQJP.js", "sha256": "ABB68C5EDF6041CB29EFC313E897B2A5654499186F0C273A9B04A4D4DEB636C0" }
+      ]
+    }
+  },
+  "expectations": {
+    "A-CHAT": { "operation": "history-list", "requiredStatus": "2xx" },
+    "A-SIN-CHAT": {
+      "authentication": "2xx",
+      "myScreens": { "status": "2xx", "screenCount": 0, "uiRoute": "/login" },
+      "historyList": { "endpoint": "POST /api/RAG-MarVirtual/conversations/list", "requiredStatus": 403 },
+      "companyConfirm": { "endpoint": "POST /api/RAG-MarVirtual/company-registration/v1/confirm", "requiredStatus": 403 },
+      "logout": "2xx"
+    },
+    "A-MFRIOS": {
+      "authentication": "2xx",
+      "myScreens": { "status": "2xx", "screenCount": 0, "uiRoute": "/login" },
+      "historyList": { "endpoint": "POST /api/RAG-MarVirtual/conversations/list", "requiredStatus": 403 },
+      "companyConfirm": { "endpoint": "POST /api/RAG-MarVirtual/company-registration/v1/confirm", "requiredStatus": 403 },
+      "logout": "2xx"
+    }
+  }
+}

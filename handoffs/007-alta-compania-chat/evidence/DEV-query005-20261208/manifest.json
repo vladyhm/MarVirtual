@@ -1,0 +1,85 @@
+{
+  "SchemaVersion": 1,
+  "CapturedAt": "2026-12-08T02:41:48.3718471-06:00",
+  "Change": "QUERY005",
+  "RuntimeDelta": "Remove only SCREEN row.Detail as origin identity",
+  "BeforeController": "295CCD0E43434877D0E50BE6406800074D2E07E1A55BDCDC9D92687109AE93B6",
+  "Files": [
+    {
+      "Path": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "SHA256": "26935CA21CA9C70FC2FA45097CB21642C2D7DD7F683EF31D52DD66F200694635"
+    },
+    {
+      "Path": "Mantarraya.Auth.Api.Tests/Spec007ScreenIdentityTests.cs",
+      "SHA256": "9BF913BDA3692C39D9AE3CA8D7F07F5029827817F4E2001B77D4846EC92011E8"
+    },
+    {
+      "Path": "Mantarraya.Auth.Api.Tests/Spec006SelectablePresentationTests.cs",
+      "SHA256": "91E31CDF9EE4898D0CA9A0AE60EA59FF5361C10967BEEAEBFC0514C0FA0FD3D7"
+    },
+    {
+      "Path": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+      "SHA256": "A99ED5679A2FC9133D977573B20C56F06A86BFD8DA6B8CB4B7A731650FF84134"
+    },
+    {
+      "Path": "Mantarraya.Auth.Api/Program.cs",
+      "SHA256": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424"
+    }
+  ],
+  "Evidence": [
+    {
+      "Path": "green-build.log",
+      "SHA256": "91A68BDE94B57972D0F9D64339018BCC3D15790153FC6203FB6FB8CCF2E43DB2"
+    },
+    {
+      "Path": "green-spec006-source-resource.log",
+      "SHA256": "8394E64939DE16917841EA25F982D530505256AAE8D9A461A148C485D1C25A7A"
+    },
+    {
+      "Path": "green-spec006.log",
+      "SHA256": "1E014C808F0687CA841A56831ED6DFD548C7D14D6C5303F61A8EA39244FC408D"
+    },
+    {
+      "Path": "green-spec007.log",
+      "SHA256": "7BCEB50FF2C8F1912D08133AC6007140545A282CD0DB7F7110476C55635DAA94"
+    },
+    {
+      "Path": "RagMarVirtualController.cs.before",
+      "SHA256": "295CCD0E43434877D0E50BE6406800074D2E07E1A55BDCDC9D92687109AE93B6"
+    },
+    {
+      "Path": "red-build-restored.log",
+      "SHA256": "85095EEEE0B9F5D2171F7C35EBC25924E00F7F6649E092EE1AAC82928A7CED0B"
+    },
+    {
+      "Path": "red-build.log",
+      "SHA256": "98375393410A19C69C6ACA10E37A7A2EBB982E41895F0CD136A0E6EC3C76DD25"
+    },
+    {
+      "Path": "red-tests.log",
+      "SHA256": "A2466D5A90FFAFD97EC8B6EE59DF826076BB584C7532DF136640E8ED5A46D8C3"
+    },
+    {
+      "Path": "runtime.diff",
+      "SHA256": "E3270B178544545C407A85742D7E5DE321C152548DD6B03112EC3EDAC8BFD319"
+    },
+    {
+      "Path": "Spec006SelectablePresentationTests.cs.before",
+      "SHA256": "F0F24EFB3C56A0BF820F820D765A6895ED4B3544829AF4E0EF8585BC5D9923E3"
+    },
+    {
+      "Path": "test-source-resource.json",
+      "SHA256": "A1F39694A3C5923A954D33172284EED16A7214655D3A44190F1B37877423A46A"
+    }
+  ],
+  "Tests": {
+    "Red": "1 FAIL, 2 PASS",
+    "Spec006": "91 PASS after identical source resource copy",
+    "Spec007": "13 PASS",
+    "ReleaseBuild": "0 errors, 68 existing warnings"
+  },
+  "LiveApiCalled": false,
+  "SqlCalled": false,
+  "BrowserUsed": false,
+  "Deployed": false
+}

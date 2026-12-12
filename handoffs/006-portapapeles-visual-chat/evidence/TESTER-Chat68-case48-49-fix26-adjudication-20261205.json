@@ -1,0 +1,91 @@
+{
+  "testId": "TEST-006-078",
+  "createdAt": "2026-12-05",
+  "candidateVersion": "fix26",
+  "candidateTag": "mantarraya-dev:rel-fd0df04e70f0f53b63a27c6cec599f0a89d487e8a4eb7d99b1a9d2d02d7dbd2a",
+  "candidatePackageSha256": "FD0DF04E70F0F53B63A27C6CEC599F0A89D487E8A4EB7D99B1A9D2D02D7DBD2A",
+  "candidateManifestSha256": "109149dc0b2920f1bfbbb9a01c2de7b999626b5dc9aacbe5ac1684e2abc89642",
+  "localPackageHashMatched": true,
+  "runtimeDigestIndependentlyObserved": false,
+  "preflight": {
+    "qaLogoutHttp": 200,
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "route": "Angular localhost:4200 -> proxy -> Mantarraya DEV",
+    "qaLoginHttp": 200,
+    "profile": "Edge temporal aislado"
+  },
+  "dataMutation": "none; no SQL, DML, Load, Reset, Verify",
+  "case49": {
+    "http": 200,
+    "distinctOpaqueEntityIds": true,
+    "intent": "APPLICATION_USER",
+    "q011CardEmailOnly": false,
+    "entityTypeIdAndBoxIdPreservedForBoth": true,
+    "foundryCalls": 0,
+    "resultGroups": 1,
+    "status": "FAIL_FOCAL",
+    "q011InsertionEmailOnly": false,
+    "expectedUsersExact": true,
+    "q011ApiReferenceEmailOnly": false,
+    "resultItems": 2,
+    "appAFilterPreserved": true,
+    "selectionNoAutoSend": true,
+    "userReferencesTypeCorrect": true
+  },
+  "case48": {
+    "http": 200,
+    "resultItems": 0,
+    "selectedEntity": "USER04 synthetic",
+    "intent": "ROLE_USER",
+    "expectedAdminRoleInAppA": false,
+    "expectedAdminRoleCount": 1,
+    "foundryCalls": 0,
+    "resultGroups": 0,
+    "status": "FAIL_FOCAL",
+    "explicitSendAddedExactlyOneRequest": true,
+    "userAndApplicationInsertionNoAutoSend": true,
+    "userBoxFilterPreserved": false,
+    "selectedEntityIdPreserved": true,
+    "appAFilterPreserved": true,
+    "visualFollowupRenderCaptured": false
+  },
+  "exploratorySetup": [
+    {
+      "sha256": "80A6B79FD1BC301DD78B6A73A4028AFC9EECEB6B9909341115AE3D9745035983",
+      "file": "TESTER-Chat68-case48-USER04-AppA-fix26-20261205.json",
+      "excludedFromFinalCase48": "incomplete search setup; response APPLICATION_ROLE"
+    },
+    {
+      "sha256": "F1B4F9D9FBABDD363BBEE11159B898FB50094F0C427DAF61EE49A56AE7B28155",
+      "file": "TESTER-Chat68-case48-USER04-AppA-fix26-run02-20261205.json",
+      "excludedFromFinalCase48": "exact role query setup attempt; response APPLICATION_ROLE"
+    },
+    {
+      "sha256": "AE0EC14E889596997F9553CA8301298BA953BD784F5850F511DE82494CAE86A8",
+      "file": "TESTER-Chat68-case48-USER04-AppA-fix26-run03-20261205.json",
+      "excludedFromFinalCase48": "exact role query setup attempt; response APPLICATION_ROLE"
+    },
+    {
+      "sha256": "9B3817BB702710DF55937C62FCC70C03D4FA73DDF6D15FD9AED33F88D098893A",
+      "file": "TESTER-Chat68-case48-USER04-AppA-fix26-run04-20261205.json",
+      "excludedFromFinalCase48": "explicit user wording setup attempt; clarification"
+    },
+    {
+      "sha256": "128D0D35566CB087AB0BCFC6C242CC680BC55BDDA396787C7DB5A6D68DB8FFDD",
+      "file": "TESTER-Chat68-case48-USER04-AppA-fix26-run05-20261205.json",
+      "excludedFromFinalCase48": "exact synthetic email search setup attempt; clarification"
+    }
+  ],
+  "primaryEvidence": {
+    "developerSmoke": "DEV-Chat68-case48-49-fix26-api-smoke-20261205.json",
+    "runner": "TESTER-Chat68-case48-49-fix26-20261205.mjs",
+    "sha256": "C99C426A6610835DB207BF10CB4F32E482DD945EA5B848619CEB0807942E1B8B",
+    "developerSmokeSha256": "69B3361C5550406EC1B04A19A8821E3D551A3E370EDA2A39A5902D7D2196D454",
+    "runnerSha256": "19465BFE2E407BA8B11461A45D6D70AF191B9EF740C67485922BE0B32B2CF02C",
+    "file": "TESTER-Chat68-case48-49-fix26-20261205.json"
+  },
+  "privacy": "No real user data, response text, raw email, opaque entity ID, token or credential is included. Synthetic values were assessed in memory and evidence contains only booleans, counts, HMACs and statuses.",
+  "result": "FAIL_FOCAL_CASE48_AND_CASE49",
+  "limits": "Angular runtime exposes no package digest. Candidate attribution is based on Developer handoff and local package SHA; follow-up UI-render boolean was not persisted, though API HTTP response was observed."
+}

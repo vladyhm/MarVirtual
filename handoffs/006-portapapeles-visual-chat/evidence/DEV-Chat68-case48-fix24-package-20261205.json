@@ -1,0 +1,56 @@
+{
+  "prueba": "SPEC006 Chat68 caso48 fix24, base limpia fix23",
+  "fechaUtc": "2026-12-05",
+  "runtimeAntes": "fix23; solo se consultó Estado después de Preparar",
+  "fuenteBase": "D:/Proyectos/API_dev/staging/T056-fix23-active-source-20261205",
+  "fuenteCandidata": "D:/Proyectos/API_dev/staging/Chat68-case48-fix24-from-fix23-20261205",
+  "causa": "La ruta ListEntities(USER) creaba referencias seleccionables a partir de alias/nombre y no adjuntaba el resultado de USER_EMAIL.",
+  "diffRuntime": {
+    "archivosDiferentes": 1,
+    "archivo": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+    "fix23Sha256": "2472DE6711F16C2BAA1559381F3FBC55650EEDD6869F2342D5A0360F4AFE341F",
+    "candidatoSha256": "3E5185032AA067D133912AFA5B9E4E752E15482926965976933D4813DCFEB6D4",
+    "controllerEmpaquetadoSha256": "3E5185032AA067D133912AFA5B9E4E752E15482926965976933D4813DCFEB6D4",
+    "testsIncluidosEnRuntime": false
+  },
+  "regresion": {
+    "proyecto": "D:/Proyectos/API_dev/staging/Chat68-case48-fix24-test/Case48ProjectionSmoke.csproj",
+    "programSha256": "1E2DFEFAB2586BE872AF915BE41F994101E7C99FDC79EA4A818DC440D22780D6",
+    "resultado": "PASS",
+    "comprobaciones": {
+      "emailEnTextoVisibleDisplayLabelInsertionText": true,
+      "entityTypeUSER": true,
+      "entityIdNoVacio": true,
+      "sinCorreoNoEmiteReferencia": true,
+      "aliasAusenteEnPresentacionSerializada": true
+    }
+  },
+  "build": {
+    "proyecto": "MarVirtual.Auth.Api.csproj",
+    "configuracion": "Release",
+    "resultado": "PASS",
+    "errores": 0,
+    "advertencias": 6
+  },
+  "empaque": {
+    "archivo": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case48-fix24-20261205.tar.gz",
+    "sha256": "34A36C7FB082FCDD60257AD8334BBCAA66445CEDC8A236A8984DE4F9C0C855B2",
+    "tagPreparado": "mantarraya-dev:rel-34a36c7fb082fcdd60257ad8334bbcaa66445cedc8a236a8984de4f9c0c855b2",
+    "ociManifestListSha256": "872E670B61A2DCD14D20D67716046D385CB10D5473DE0A5AF4423057582C878D",
+    "ociImageManifestSha256": "8A3503B1362039F938F90499593EAD3B6D081FFFA36568BD91DCE0BFE463C8F7",
+    "ociConfigSha256": "C34C893AAC24DBA4054020A70DCCDD7FEB231F560A06E3A27582D00981F164CF9"
+  },
+  "preparar": {
+    "resultado": "PASS",
+    "dockerPublish": "PASS",
+    "apiActivaModificada": false,
+    "shaPaqueteAntes": "34A36C7FB082FCDD60257AD8334BBCAA66445CEDC8A236A8984DE4F9C0C855B2",
+    "shaPaqueteDespues": "34A36C7FB082FCDD60257AD8334BBCAA66445CEDC8A236A8984DE4F9C0C855B2"
+  },
+  "estado": {
+    "resultado": "PASS",
+    "swaggerResponde": true,
+    "candidatoEnviado": false
+  },
+  "pendiente": "Smoke de la consulta sintética desde la API normal de DEV y QA independiente Angular después de autorizar el siguiente paso."
+}

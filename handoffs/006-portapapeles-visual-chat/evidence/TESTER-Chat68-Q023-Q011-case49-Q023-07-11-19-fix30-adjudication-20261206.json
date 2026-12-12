@@ -1,0 +1,15 @@
+{
+  "testId": "TEST-006-095",
+  "finishedAtUtc": "2026-12-06T01:26:30Z",
+  "candidateApiPackageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "candidateManifest": "sha256:18cd5005d183cf73f1eb4b20e38276f28964f2faa8ed8ecb64563d13961a920c",
+  "packageIndependentlyRehashed": true,
+  "runtimeDigestObservedInAngular": false,
+  "preflight": {"swaggerHttp": 200, "chatRoutePresent": true, "angularLoginHttp": 200, "protectedRouteUnauthenticated": 401, "qaLoginHttp": 200, "qaLogoutHttp": 200, "isolatedEdgeProfile": true},
+  "case49": {"status": "PASS_FOCAL", "http": 200, "intent": "APPLICATION_USER", "foundryCalls": 0, "observedUserReferences": 2, "expectedUserSetExact": true, "appAFilterPreserved": true, "userTypesCorrect": true, "distinctOpaqueEntityIds": true, "referencesEmailOnly": true, "cardsAndInsertionsEmailOnly": true, "referenceAndBadgeIdsMatch": true, "selectionClicksNoSend": true, "originalAnswerVisibleUnchanged": true},
+  "q023_07_11_19": {"status": "PASS_FOCAL", "submissionCount": 6, "passed": 6, "failed": 0, "variantsPerCase": 2, "eachHttp200": true, "catalogIntentAndFilterExpected": true, "foundryCallsZero": true, "userReferencesEmailOnly": true, "entityTypeAndDistinctOpaqueIds": true, "cardsAndInsertionsEmailOnly": true, "selectionClicksNoSend": true, "originalAnswersVisibleUnchanged": true, "variantPairsEquivalent": true},
+  "sqlDmlFixtureLoadResetVerify": false,
+  "rawPromptsAnswersNamesEmailsIdsCredentialsOrTokensPersisted": false,
+  "qaPassedGlobal": false,
+  "readyToClose": false
+}

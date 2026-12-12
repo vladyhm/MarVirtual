@@ -1,0 +1,23 @@
+{
+  "case": "T019-LOGIN-DIAG",
+  "observedAtLocal": "2026-12-11 America/Mexico_City",
+  "startCommand": "npm --prefix MarVirtualWeb start",
+  "ngServe": "Build complete; watch mode enabled; Local http://localhost:4200/",
+  "browser": "Packaged Playwright Chromium, headless, service workers blocked",
+  "requestPolicy": "One GET, same-origin localhost:4200 only; API paths and other origins aborted; no credentials",
+  "documentUrl": "http://localhost:4200/login",
+  "documentRequest": { "stage": "request", "method": "GET", "elapsedMs": 203, "path": "/login" },
+  "documentResponseHeaders": null,
+  "responseStatus": null,
+  "contentType": null,
+  "domContentLoaded": null,
+  "load": null,
+  "requestFailed": { "elapsedMs": 1219, "path": "/login", "error": "net::ERR_CONNECTION_TIMED_OUT" },
+  "serverStdoutAfterRequest": "No request line appeared in available stdout before server stop; this is not proof the server did not receive it.",
+  "outcome": "No HTTP response received by Chromium; failure occurred before document headers, not after receiving a document while waiting for resources/events.",
+  "serviceStopped": true,
+  "loginOrBusinessRequests": false,
+  "apiOrSql": false,
+  "retry": false,
+  "setupNote": "Initial instrumentation launch failed before navigation because PLAYWRIGHT_BROWSERS_PATH was set after a static import. Corrected in-memory ordering before the sole navigation; no URL request occurred in the setup failure."
+}

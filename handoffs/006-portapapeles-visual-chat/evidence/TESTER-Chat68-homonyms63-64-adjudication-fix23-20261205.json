@@ -1,0 +1,53 @@
+{
+  "testId": "TEST-006-077",
+  "createdAt": "2026-12-05",
+  "candidateVersion": "fix23/pin5",
+  "candidatePackageSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "candidateManifestSha256": "477bad339259f76278867bbc3647a2c88aaf05a1b943399e9a03ceb6841be872",
+  "runtimeDigestIndependentlyObserved": false,
+  "preflight": {
+    "isolatedEdgeProfile": true,
+    "qaLoginHttp": 200,
+    "swaggerHttp": 200,
+    "qaLogoutHttp": 200,
+    "angularLoginHttp": 200,
+    "candidateArchiveHashMatched": true
+  },
+  "dataMutation": "none; no SQL, DML, Load, Reset, Verify",
+  "cases": [
+    {
+      "http": 200,
+      "itemCount": 0,
+      "cardAndInsertionEmailOnly": true,
+      "twoSyntheticHomonymsAvailable": true,
+      "intent": "ROLE_USER",
+      "foundry": 0,
+      "expectedNoRolesInHINEBA": true,
+      "clickNoSend": true,
+      "selectedExpectedUserReference": true,
+      "caseId": "63",
+      "HinebaFilterPreserved": true,
+      "status": "PASS_FOCAL"
+    },
+    {
+      "http": 200,
+      "itemCount": 0,
+      "cardAndInsertionEmailOnly": true,
+      "twoSyntheticHomonymsAvailable": true,
+      "intent": "ROLE_USER",
+      "foundry": 0,
+      "expectedNoRolesInHINEBA": true,
+      "clickNoSend": true,
+      "selectedExpectedUserReference": true,
+      "caseId": "64",
+      "HinebaFilterPreserved": true,
+      "status": "PASS_FOCAL"
+    }
+  ],
+  "rawEvidence": "TESTER-Chat68-homonyms63-64-fix23-20261205.json",
+  "rawEvidenceSha256": "B9738205FD3E3102EB7ACD837A69ED68F3E5B71FD86B9D811770DE59D8985457",
+  "runner": "TESTER-Chat68-homonyms63-64-fix23-20261205.mjs",
+  "runnerSha256": "FC6BEB2719C917E0E5429A4B1F9AE77D14C2C76729D1426BCD217CC1BEF82FFB",
+  "privacy": "Only booleans/counts recorded here; fixture identity uses qa.chat68.*@example.test, no real-user data, raw message, token or credentials in report.",
+  "result": "PASS_FOCAL_CHAT68_63_64"
+}

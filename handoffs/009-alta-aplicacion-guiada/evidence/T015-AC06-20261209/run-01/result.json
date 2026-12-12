@@ -1,0 +1,109 @@
+{
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "HISTORY_ALLOWED",
+    "loginStatus": 200,
+    "historyStatus": 200
+  },
+  "creationRequestIdSha256": "6038bea048a65c2940000a85be962f6984f8fb821b55c8bbda27ee0cd3f3639c",
+  "syntheticName": "SPEC009 AC06 7345dd25-3e9",
+  "baselineCode": "HINEBA",
+  "openStatus": 200,
+  "conversationId": "CORRELATED",
+  "captureStatuses": [
+    200,
+    200
+  ],
+  "unexpectedApplicationCatalogCalls": [],
+  "confirmStatus": 409,
+  "confirmCode": "CODE_ALREADY_EXISTS",
+  "confirmField": "code",
+  "confirmSnapshotState": "READY",
+  "proposalInConfirmSnapshot": true,
+  "proposalVisibleAfterConfirm": true,
+  "summaryVisibleAfterConfirm": true,
+  "alertVisibleAfterConfirm": true,
+  "confirmRequestCount": 1,
+  "desktopCodeAccepted": true,
+  "mobileCodeAccepted": true,
+  "desktopDuplicateError": true,
+  "mobileDuplicateError": true,
+  "desktopNormalAfterCancel": true,
+  "mobileNormalAfterCancel": true,
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED_AND_DELETED",
+  "cancelRequestId": null,
+  "panelClosedAfterCancel": true,
+  "errorStage": null,
+  "safeError": null,
+  "apiEvents": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/view",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/confirm",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/cancel",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/context/clear",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ],
+  "cleanup": {
+    "status": "CORRELATION_INVALID"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "Spec": "007",
+  "Task": "T014",
+  "Producer": "Developer",
+  "Scope": "SELF_TEST_SERVIDOR_ESTATICO_NO_BROWSER",
+  "RecordedAt": "2026-12-07T17:35:44",
+  "Zone": "America/Mexico_City",
+  "RunnerHttp": 200,
+  "HarnessRouteHttp": 200,
+  "ForbiddenBusinessRouteOnOwnServerHttp": 403,
+  "CspSelfOnly": true,
+  "CspHeader": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'",
+  "BrowserExecuted": false,
+  "ApiOrSqlConnected": false,
+  "SourceScriptHash": "D30D4071218E3F45B0EBD1AFB689B1E4B8D4B12FEEAC16F622DF7A0CA0829DA3",
+  "BuildDirectory": "MarVirtualWeb\\.angular\\spec007-ui-build\\spec007-ui-2026-12-07T23-35-04-858Z-4eb62e3b\\browser",
+  "ServerStopped": true
+}

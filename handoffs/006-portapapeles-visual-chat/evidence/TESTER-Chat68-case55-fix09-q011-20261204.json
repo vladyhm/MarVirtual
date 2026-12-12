@@ -1,0 +1,125 @@
+{
+  "startedAt": "2026-12-04T23:19:04.059Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API Mantarraya DEV fix09→MarVirtualDb_Dev",
+  "candidatePackageSha256": "A7AD21BF332A7F4D86C8DA180DDBB9F4682E8179629947EC698DEAD8C2FACEE5",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "A7AD21BF332A7F4D86C8DA180DDBB9F4682E8179629947EC698DEAD8C2FACEE5",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "A7AD21BF332A7F4D86C8DA180DDBB9F4682E8179629947EC698DEAD8C2FACEE5",
+      "queryHmac": "972B290D0FE6819D4DD8F77D4D787476FD9CA19AA0182A27052908B4C9FAC829",
+      "selectableUi": {
+        "count": 2,
+        "allUser": true,
+        "allKeyboard": true,
+        "distinctIds": true,
+        "fixture01": true,
+        "fixture02": true,
+        "noRawEmail": true,
+        "firstSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true,
+          "cardEmailOnly": false,
+          "matchEmailOnly": false,
+          "insertedHasUsername": true
+        },
+        "secondSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true,
+          "cardEmailOnly": false,
+          "matchEmailOnly": false,
+          "insertedHasUsername": true
+        },
+        "boxReplacement": {
+          "oneUserBox": true,
+          "showsSecond": true,
+          "doesNotShowFirst": true
+        },
+        "zeroExtraChatRequests": true
+      },
+      "q011UserDisplayInsertion": {
+        "structuredDisplayEmailOnly": false,
+        "structuredInsertionEmailOnly": false,
+        "user01CardEmailOnly": false,
+        "user01MatchEmailOnly": false,
+        "user01InsertedHasUsername": true,
+        "user02CardEmailOnly": false,
+        "user02MatchEmailOnly": false,
+        "user02InsertedHasUsername": true
+      },
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "6310BA72BE5628A3DA3807966EB9636C13A084833EEAE23DA3678411E6F76D50",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_USER01 (Spec006 Chat68 Homonimo)",
+          "syntheticInsertion": "SPEC006CHAT68QA_USER01",
+          "valueHmac": "FCC91A2FDAA7C6EF92E73F91C6D483510414A4DBACAE36D1460533CE80E77F80"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": "SPEC006CHAT68QA_USER02 (Spec006 Chat68 Homonimo)",
+          "syntheticInsertion": "SPEC006CHAT68QA_USER02",
+          "valueHmac": "66289BB1C95DFF00090AB465FCAD70F2E6F52139D6FE7DFE5421CD41EA22DAE6"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected clarification and no-send selection; Q-011 also requires USER card and insertion to show email only.",
+      "clarificationAndSelectionStatus": "PASS",
+      "q011DisplayInsertionStatus": "FAIL",
+      "overallFocalStatus": "FAIL"
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "CASE55_FAIL_Q011_EMAIL_ONLY",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-04T23:19:07.332Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

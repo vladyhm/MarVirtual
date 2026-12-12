@@ -1,0 +1,240 @@
+{
+  "Spec": "007",
+  "Tasks": [
+    "T008"
+  ],
+  "Producer": "Developer",
+  "Mode": "CHAT_FOCAL_LOCALDB",
+  "RecordedAt": "2026-12-07T22:44:22.9357261-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_637af095a81241be8708a2a3759dc071",
+  "DatabaseDropped": true,
+  "MigrationSha256": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+  "ApiAssemblySha256": "3AD46567A0FB369452849DA50AB693F555AED888DE311733542DEE0827E7C3CC",
+  "MigrationExecuted": true,
+  "FailedBatch": null,
+  "SetupError": null,
+  "Cases": [
+    {
+      "Id": "P001-MIGRATION-COMPILES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P024-CHAT-CAPTURE-GRAMMAR-AND-ROUTING",
+      "Status": "FAIL",
+      "Error": "CHAT_C017_HTTP_200;CHAT_C017_ERROR_CODE;CHAT_INVALID_METADATA_MUTATED_OPERATIONS"
+    }
+  ],
+  "Observations": {
+    "ChatHttpContract": [
+      {
+        "Id": "C001",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C002",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C003",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200,
+          422,
+          400
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C004",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200,
+          422,
+          400
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C005",
+        "Status": 422,
+        "Code": "FIELD_REQUIRED",
+        "Expected": [
+          422
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C006",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C007",
+        "Status": 422,
+        "Code": "FIELD_TOO_LONG",
+        "Expected": [
+          422
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C008",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C009",
+        "Status": 422,
+        "Code": "FIELD_TOO_LONG",
+        "Expected": [
+          422
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C010",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C011",
+        "Status": 409,
+        "Code": "CODE_EXISTS",
+        "Expected": [
+          409
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C011R",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C012",
+        "Status": 409,
+        "Code": "NAME_EXISTS",
+        "Expected": [
+          409
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C012R",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C013",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C014",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          200
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C015",
+        "Status": 400,
+        "Code": "UNSUPPORTED_VERSION",
+        "Expected": [
+          400
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C016",
+        "Status": 400,
+        "Code": "INVALID_REQUEST",
+        "Expected": [
+          400
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      },
+      {
+        "Id": "C017",
+        "Status": 200,
+        "Code": null,
+        "Expected": [
+          400
+        ],
+        "StatusPass": false,
+        "CodePass": false
+      },
+      {
+        "Id": "C018",
+        "Status": 503,
+        "Code": "FOUNDRY_UNAVAILABLE",
+        "Expected": [
+          503
+        ],
+        "StatusPass": true,
+        "CodePass": true
+      }
+    ],
+    "CaptureClassifierCallsBeforeOrdinary": 0,
+    "OrdinaryRoutingSpyCalls": 1
+  },
+  "Limitation": "SQL and typed HTTP provider real in isolated loopback testhost; synthetic authentication is confined to test assembly and normal policy plus real SQL assertion are exercised. Not Google, QA identities, browser or shared DEV migration."
+}

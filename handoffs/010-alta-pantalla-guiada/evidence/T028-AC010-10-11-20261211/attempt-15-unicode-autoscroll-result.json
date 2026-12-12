@@ -1,0 +1,62 @@
+{
+  "case": "T028 / AC-010-10/11 attempt-15",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "selector": {
+    "itemCount": 2,
+    "exactNameCodeCount": 1,
+    "applicationIdPresent": true,
+    "applicationIdType": "string",
+    "applicationIdGuidValid": true
+  },
+  "checks": {
+    "unicode": "NOT_RUN",
+    "autoscroll": "NOT_RUN",
+    "composer": "PASS_FOCAL",
+    "cancel": "PASS_FOCAL",
+    "postcheck": "PASS_FOCAL"
+  },
+  "scroll": [
+    {
+      "event": "APPLICATION_SELECTED_REPLY",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "atBottom": true,
+      "hasOverflow": true,
+      "lastMessageVisible": false,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0
+    }
+  ],
+  "apiStatus": {
+    "open": 200,
+    "search": 200,
+    "selectApplication": 200,
+    "cancel": 200
+  },
+  "cleanup": {
+    "status": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "failureCode": "AUTOSCROLL_APPLICATION_SELECTION_FAIL",
+  "stage": "CANCEL",
+  "postcheckSummary": {
+    "oneCancelledOperation": true,
+    "screenCount": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  },
+  "outcome": "PARTIAL"
+}

@@ -1,0 +1,19 @@
+{
+  "testId": "TEST-006-066-case57-metadata-adjudication",
+  "timestamp": "2026-12-05",
+  "firstAttemptAt": "2026-12-05T18:51:25.518Z",
+  "firstAttemptDisposition": "EXCLUDED_CANDIDATE_METADATA_MISMATCH",
+  "firstAttemptCandidateLabel": "fix23",
+  "firstAttemptCandidateShaClaimed": "2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115",
+  "firstAttemptResponse": {
+    "httpStatus": 200,
+    "intent": "APPLICATION_USER",
+    "foundryCalls": 0,
+    "itemCount": 2,
+    "exactMatch": true
+  },
+  "rawFirstAttemptRetained": false,
+  "reason": "Runner llevaba SHA fix21 aunque se ejecutó después del handoff fix23. La salida compartida fue sobrescrita por el retest con metadatos corregidos; solo se conserva y acredita la evidencia final.",
+  "correctedRetestEvidence": "TESTER-Chat68-case57-fix23-20261205.json",
+  "qaGlobal": false
+}

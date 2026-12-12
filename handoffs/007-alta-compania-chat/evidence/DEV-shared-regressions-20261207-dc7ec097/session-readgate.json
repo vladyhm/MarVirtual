@@ -1,0 +1,10 @@
+{
+  "Filter": "Login overlaps",
+  "StartedAt": "2026-12-07T22:57:25.6901930-06:00",
+  "FinishedAt": "2026-12-07T22:57:27.1571159-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 0,
+  "Pass": 1,
+  "Fail": 0,
+  "Failures": []
+}

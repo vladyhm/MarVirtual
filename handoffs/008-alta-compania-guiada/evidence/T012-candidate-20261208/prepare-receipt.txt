@@ -1,0 +1,12 @@
+SPEC 008 — Preparar candidato Mantarraya DEV
+Fecha: 2026-12-08 · America/Mexico_City
+Paquete: D:\Proyectos\API_dev\packages\SPEC-008-candidate-20261208-r2.tar.gz
+SHA-256: 81E8714D40CBEEC2E635D23C96724F87C115DAFEB97246F24E5546CCDF8570E8
+Salida final observada: Imagen preparada, API sin cambios: 81e8714d40cbeec2e635d23c96724f87c115dafeb97246f24e5546ccdf8570e8
+Tag: mantarraya-dev:rel-81e8714d40cbeec2e635d23c96724f87c115dafeb97246f24e5546ccdf8570e8
+Manifest-list: sha256:0307f34fc228791395f4424fe847d18197125e14708d9c12acd1712510147f5d
+Platform manifest: sha256:304cbfa60e8f8fa82d1f7b1c9386dc3c9cc01f1914e5db2ab1d862e020edb97d
+Image config: sha256:99d649617138d780239b1926c3a681d73a6549d70cb4f30c8add76d17a205c56
+Build attestation: sha256:01f75a9fd759acf8604044d54f813bac6aa4169d06a42520b040d77e7d4b6ad4
+No Enviar/deploy, SQL, API runtime o smoke ejecutados. El contenedor activo no fue reemplazado.
+El wrapper rechazó dos paquetes previos por rutas disallowed: primero por entradas de directorio padre; después por siete rutas de perfiles de publicación con espacios. Se generó r2 con 129 rutas de archivo permitidas, excluyendo esas siete rutas de publicación; el tercer Prepare produjo la salida exitosa anterior.

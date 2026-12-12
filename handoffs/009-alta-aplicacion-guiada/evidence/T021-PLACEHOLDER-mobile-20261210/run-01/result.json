@@ -1,0 +1,54 @@
+{
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "before": {
+    "placeholder": "Escribe tu consulta sobre accesos…",
+    "ariaLabel": "Consulta para el asistente",
+    "placeholderColor": "rgb(108, 118, 136)",
+    "placeholderOpacity": "1"
+  },
+  "after": {
+    "placeholder": "Escribe tu consulta…",
+    "ariaLabel": "Consulta para el asistente",
+    "valueEmpty": true,
+    "width": 225,
+    "height": 38,
+    "inputColor": "rgb(108, 118, 136)",
+    "inputBackground": "rgb(255, 255, 255)",
+    "inputFontSize": "14px",
+    "inputLineHeight": "21px",
+    "placeholderColor": "rgb(108, 118, 136)",
+    "placeholderOpacity": "1"
+  },
+  "apiEvents": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/context/clear",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ]
+}

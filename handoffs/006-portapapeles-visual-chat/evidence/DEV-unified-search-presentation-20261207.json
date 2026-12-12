@@ -1,0 +1,47 @@
+{
+  "task": "SPEC006-unified-search-presentation",
+  "fecha": "2026-12-07 America/Mexico_City",
+  "causa": "Angular renderizaba el texto answer completo y también selectableContent, duplicando las mismas filas.",
+  "solucion": [
+    "Render único: usa selectableContent cuando selectionVersion=1 y answer como fallback legacy.",
+    "Las filas visibles se enlazan por referencias estructuradas e identidad; no por texto ni posición.",
+    "Se conserva texto visible/detalle; la metadata de selección conserva entityType y entityId opaco; USER mantiene su regla email-only para ficha/inserción.",
+    "Filas sin referencia quedan como texto; duplicados de nombre no se eliminan; controles siguen seleccionables con mouse/teclado."
+  ],
+  "candidataDesplegadaEnDEV": {
+    "packageSha256": "0F13A36099DF2EE3F40B9EFDA8CB2DC2CD5A18148DD23BBD8C5482DD99745A7D",
+    "tag": "mantarraya-dev:rel-0f13a36099df2ee3f40b9efda8cb2dc2cd5a18148dd23bbd8c5482dd99745a7d",
+    "manifestPreparar": "sha256:6e4522b73c66356daeed04e56a5d733e85932669554c2a4902982f524e0126bd",
+    "manifestEnviar": "sha256:c6b319a50f4d6a0269d6e9be0496a9c754797ac74b0427d4bf6d30e7b7ad08dd",
+    "envioDEV": "Swagger PASS en runbook Enviar"
+  },
+  "verificacionActual": {
+    "estadoRunbook": "Swagger responde; Estado no expone imagen/tag",
+    "sourcePullSha256": "5DAA523ACC35F895069EB79078023E57F4D299A8C45B9F059A5851F92386510B",
+    "presentationControllerFileSha256": "701A5EAA5F6D942F39D281095837084628D31F9702164D0C28F12207F4B17192",
+    "selectablePresentationFileSha256": "EE3FFFB6B957DAD4ED1F39E6661C68E159F0E0C06029A363C6B11C0EBB6E477B",
+    "relevantSourceMatches": true,
+    "currentFullPackageIdentityVerified": false
+  },
+  "pruebasDeveloper": {
+    "angularUnit": "20/20 PASS",
+    "apiSelectableFocused": "10/10 PASS",
+    "apiQ011Focused": "1/1 PASS",
+    "apiReleaseBuild": "0 errores; 64 warnings",
+    "angularBuild": "PASS; avisos de presupuesto de bundle inicial y SCSS"
+  },
+  "sha": {
+    "angularHtml": "AB269FF245B0C783DBD01B060D174903690C80A82683EE8A8EA69E410ED0A252",
+    "angularTs": "50CF8617516169766B6DAD54D30166909402583650BEFDE51C89A4214FE9D1D0",
+    "angularScss": "6479AC61D10F6FA3CE2546178EBBB729F144577357E2F4C017A38DC43A1D9360",
+    "angularSpec": "A496241C7808A25327BEC7AE4C2F8AD8447A36924CDD15D0A77CAD388198773F",
+    "angularTestsLog": "A37681FEB079941C47BE035E15C7E1FFAACB653D653BC321F457F76846B4D854",
+    "apiSelectableLog": "FBCF94C652D5140ACE7C998FF026E18F8420EBBCBC6C6E86DA45FF013298D80A",
+    "apiQ011Log": "96203719FD0F335B923D5323FD8E28DA9256FC2FB67510B761715EE4DE8B423E"
+  },
+  "qaTester": "No adjudicada. La pestaña Angular muestra actualmente un listado HINEBA una sola vez, pero no se ejecutó la matriz de seis entidades ni se verificó una identidad completa de release tras cambios posteriores.",
+  "limites": [
+    "No se cambiaron búsqueda, permisos, SQL/SP, Foundry, fixtures ni producción.",
+    "La selección/follow-up y filas iguales por nombre están cubiertas por pruebas técnicas locales, pendientes de QA independiente por entidad y SHA."
+  ]
+}

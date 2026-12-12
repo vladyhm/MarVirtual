@@ -1,0 +1,210 @@
+{
+  "task": "AC-008-10 UI focal: synthetic local-browser 503 on Save; no backend confirm",
+  "observedAt": "2026-12-09T22:28:28.345Z",
+  "environment": "Angular localhost:4200 + Mantarraya DEV; UI observed in DEV, confirm response simulated locally; OCI image identity not attributed",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "barrier": {
+    "installedBeforeFlow": true,
+    "exactConfirmRoute": "/api/rag-marvirtual/company-registration/v1/confirm",
+    "interceptHits": 1,
+    "simulatedStatus": 503,
+    "responseSource": "SIMULATED_LOCAL_BROWSER",
+    "routeContinuedForConfirm": false,
+    "unexpectedApiBlocked": 1,
+    "guardFailure": false,
+    "blockedApiRequests": [
+      {
+        "key": "POST /api/rag-marvirtual/conversations/list NOT_ALLOWLISTED",
+        "method": "POST",
+        "path": "/api/rag-marvirtual/conversations/list",
+        "reason": "NOT_ALLOWLISTED",
+        "count": 1
+      }
+    ],
+    "intercept": {
+      "state": "FULFILLED_LOCAL",
+      "status": 503,
+      "durationMs": 8
+    },
+    "noRetryAfterWaitMs": 500
+  },
+  "operations": [
+    {
+      "operation": "chat",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/chat",
+      "status": 200
+    },
+    {
+      "operation": "view",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/view",
+      "status": 200
+    },
+    {
+      "operation": "capture-name",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "operation": "capture-code",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "operation": "status-after-simulated-503",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/status",
+      "status": 200
+    },
+    {
+      "operation": "cancel-reject",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/reject",
+      "status": 200
+    }
+  ],
+  "beforeSave": {
+    "summaryVisible": true,
+    "nameRetained": true,
+    "codeRetained": true,
+    "savePresent": true,
+    "saveEnabled": true,
+    "successAlertClass": "alert py-2 px-3 mb-0 alert-success"
+  },
+  "afterSimulatedFailure": {
+    "summaryVisible": true,
+    "nameRetained": true,
+    "codeRetained": true,
+    "savePresent": true,
+    "errorDangerPresent": true,
+    "errorDangerTextNonEmpty": true,
+    "separateStatusPresent": true,
+    "failureNoticeVisible": true,
+    "internalSyntheticErrorLeaked": false,
+    "headerAlertClass": "alert py-2 px-3 mb-0 alert-success",
+    "headerSuccessGreen": true,
+    "companySuccessShown": false
+  },
+  "afterCancel": {
+    "registrationPanelClosed": true,
+    "infoAlert": true,
+    "infoColor": "rgb(40, 109, 201)",
+    "composerVisible": true
+  },
+  "counts": {
+    "chat": 1,
+    "view": 1,
+    "capture": 2,
+    "status": 1,
+    "simulatedConfirm": 1,
+    "reject": 1,
+    "confirmBackend": 0
+  },
+  "stoppedAt": "FOCAL_COMPLETED",
+  "cleanup": "runLocalQaCase closes only this QA context in finally",
+  "saveClicks": 1,
+  "events": [
+    {
+      "operation": "chat",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/chat",
+      "status": 200,
+      "durationMs": 43,
+      "correlationId": null,
+      "responseSource": "DEV"
+    },
+    {
+      "operation": "view",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/view",
+      "status": 200,
+      "durationMs": 20,
+      "correlationId": null,
+      "responseSource": "DEV"
+    },
+    {
+      "operation": "capture",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/capture",
+      "status": 200,
+      "durationMs": 26,
+      "correlationId": null,
+      "responseSource": "DEV"
+    },
+    {
+      "operation": "capture",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/capture",
+      "status": 200,
+      "durationMs": 29,
+      "correlationId": null,
+      "responseSource": "DEV"
+    },
+    {
+      "operation": "confirm-simulated-local",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/confirm",
+      "status": 503,
+      "durationMs": 10,
+      "correlationId": null,
+      "responseSource": "SIMULATED_LOCAL_BROWSER"
+    },
+    {
+      "operation": "status",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/status",
+      "status": 200,
+      "durationMs": 34,
+      "correlationId": null,
+      "responseSource": "DEV"
+    },
+    {
+      "operation": "reject",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/company-registration/v1/reject",
+      "status": 200,
+      "durationMs": 46,
+      "correlationId": null,
+      "responseSource": "DEV"
+    },
+    {
+      "operation": "openConversation",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/conversations/open",
+      "status": 200,
+      "durationMs": 30,
+      "correlationId": null,
+      "responseSource": "DEV"
+    },
+    {
+      "operation": "contextClear",
+      "method": "POST",
+      "path": "/api/rag-marvirtual/context/clear",
+      "status": 204,
+      "durationMs": 19,
+      "correlationId": null,
+      "responseSource": "DEV"
+    },
+    {
+      "operation": "logout",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200,
+      "durationMs": 27,
+      "correlationId": null,
+      "responseSource": "DEV"
+    }
+  ],
+  "sessionCleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  }
+}

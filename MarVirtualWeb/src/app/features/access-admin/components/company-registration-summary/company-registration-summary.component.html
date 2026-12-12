@@ -1,0 +1,21 @@
+<section class="bg-light rounded-3 p-3 mb-3" aria-label="Alta de compañía" [attr.aria-busy]="busy">
+  @if (summary.operationId && (summary.state === 'CAPTURING' || summary.state === 'READY')) {
+    <h3 class="fs-14 mb-2">Alta de compañía</h3>
+    <dl class="mb-2">
+      <dt>Código</dt>
+      <dd>{{ summary.code ?? 'Pendiente' }}</dd>
+      <dt>Nombre</dt>
+      <dd>{{ summary.name ?? 'Pendiente' }}</dd>
+    </dl>
+    @for (error of summary.errors; track $index) {
+      <div class="alert alert-danger mb-2" role="alert">{{ error.message }}</div>
+    }
+    @if (summary.state === 'READY' && !expired) {
+      <p class="mb-2">Vas a registrar {{ summary.name }} con el código {{ summary.code }}. ¿Confirmas el alta?</p>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-success" [disabled]="busy || !canConfirm" (click)="requestAccept()">Aceptar alta</button>
+        <button type="button" class="btn btn-outline-primary" [disabled]="busy || !canCancel" (click)="requestCancel()">Cancelar</button>
+      </div>
+    }
+  }
+</section>

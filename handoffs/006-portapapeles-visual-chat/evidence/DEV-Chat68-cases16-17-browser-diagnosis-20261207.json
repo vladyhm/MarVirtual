@@ -1,0 +1,40 @@
+{
+  "spec": "SPEC006",
+  "casos": ["16", "17"],
+  "fecha": "2026-12-07",
+  "developerDisposition": "NO_PRODUCT_PATCH; el runtime browser no acredita el dataset sintético autorizado",
+  "browserTesterEvidence": {
+    "file": "evidence/TESTER-Chat68-cases16-17-browser-20261207.json",
+    "sha256": "D5CA120177FD3D547376E67547B63FA95570708515A33C618A7F0E2F52CDA3B3",
+    "observed": "caso16 devolvió User · TPRefacciones; ambos filtros caso17 devolvieron cero",
+    "candidateSha": "NO_VERIFICABLE",
+    "httpStatus": "NO_OBSERVADO",
+    "foundryHeader": "NO_OBSERVADO"
+  },
+  "sourceAudit": {
+    "file": "D:/Proyectos/API_dev/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+    "method": "TryResolveRoleDescriptionQuestion",
+    "finding": "ROLE_DESCRIPTION/LEFT_TO_RIGHT; SubjectQuery conserva User; EL FARO y ELFARO se canonicalizan a ApplicationQuery=ELFARO"
+  },
+  "isolatedHarness": {
+    "file": "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Spec005LocalChatTests.cs",
+    "database": "LocalDB efímera FaroSpec005_<GUID>; se crea por corrida y se limpia por el harness",
+    "seed": "dos roles User con descripciones distintas, uno ELFARO y otro SPEC005PQA_ROLE_OTHER",
+    "addedRegressions": [
+      "Caso16 sin filtro: dos descripciones de User separadas por app; Foundry=0",
+      "Caso17 exacto EL FARO: solo la descripción de ELFARO; Foundry=0",
+      "Caso17 exacto ELFARO: solo la descripción de ELFARO; Foundry=0"
+    ],
+    "execution": "ambas regresiones PASS; suite completa con un FAIL ajeno: búsqueda por nombre con segundo nombre produce aclaración"
+  },
+  "changes": {
+    "productApiCode": false,
+    "testHarnessOnly": true,
+    "sharedSqlOrFixture": false,
+    "deployment": false,
+    "candidatePackage": null
+  },
+  "blocker": "El tab Angular localhost:4200 apunta al runtime compartido, no al harness LocalDB efímero. No existe en este workspace una API HTTP aislada conectada a esas filas para que Tester valide la ruta browser con candidato identificado.",
+  "nextAction": "Proveer/crear dentro del alcance aprobado un runtime API DEV aislado conectado a ambas filas sintéticas y publicar SHA/manifest; después Tester puede retestar 16/17 desde Angular. No añadir roles a datos compartidos.",
+  "git": "NO_DISPONIBLE en D:/Proyectos/API_dev"
+}

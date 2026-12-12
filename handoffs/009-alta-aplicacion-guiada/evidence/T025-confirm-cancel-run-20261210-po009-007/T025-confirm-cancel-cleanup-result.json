@@ -1,0 +1,21 @@
+{
+  "state": "PASS",
+  "stage": "complete",
+  "preflight": "PASS",
+  "prefixApplications": 1,
+  "candidateCount": 1,
+  "markerState": "COMMITTED",
+  "operationState": "COMMITTED",
+  "ownerMatches": 1,
+  "viewMatches": 1,
+  "operationMatches": 1,
+  "lifecycleMatches": 1,
+  "messageCount": 7,
+  "expectedTitleMatches": 0,
+  "cancellationRows": 0,
+  "ownership": "PASS",
+  "titleVariation": "PASS",
+  "reset": "RESET_OK",
+  "resetSqlChanged": true,
+  "resetSqlSha256": "5DA4D207D09396551BB332A885121358BFD4DCC01C043C708C44A1C0FA62720E"
+}

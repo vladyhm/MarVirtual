@@ -1,0 +1,62 @@
+{
+  "startedAt": "2026-12-06T19:09:07.616Z",
+  "suite": "SPEC006 / Q-022 / T066",
+  "baseUrl": "http://localhost:4200",
+  "candidateSha256DeclaredByCoordinator": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateIndependentlyVerified": true,
+  "testerOwnAngularSession": true,
+  "isolatedEdgeProfile": true,
+  "fixtureReadOnly": true,
+  "mode": "TARGETED:GLOBAL-USER-10",
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "credentialsOrTokensStored": false,
+  "rawPromptsOrAnswersOrRowsStored": false,
+  "hmacKeyStored": false,
+  "agentCallHeader": "X-Faro-Agent-Calls",
+  "cases": [
+    {
+      "id": "GLOBAL-USER-10",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "245014CC5CB4816FDC64B074C8CB1FC514739C1495BA7173401A5D949D5CCCDB",
+      "identityHmac": "3119463E1225A734840E2FED77D8708FF5C808332EDB86D83CC1E0D4A17AD267",
+      "catalogHmac": "F08E68E3729727211208686666D67808E6170C5B9F8366C43AC99D26D848A6F4",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "4DFC3E6747C65D43D4AD3175343C5728A57003A3E1882F60990B0B35BF781EC0",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    }
+  ],
+  "result": "FAIL_Q022_T066",
+  "candidatePackageSha256Observed": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "angularLoginRouteStatus": 200,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "matrix": {
+    "globalFormsPerEntity": 17,
+    "globalEntities": 1,
+    "globalCases": 1,
+    "relationFormsPerOperation": 17,
+    "directedOperations": 0,
+    "relationCases": 0,
+    "focusedCases": 0
+  },
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAt": "2026-12-06T19:09:13.443Z"
+}

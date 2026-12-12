@@ -1,0 +1,16 @@
+{
+  "task": "T019 / AC-010-04 — Aplicación inactiva omitida del selector",
+  "observedAt": "2026-12-12T02:24:53.975Z",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "inactiveApplicationCount": 0,
+  "authentication": "NOT_RUN",
+  "authorization": "NOT_RUN",
+  "selector": {
+    "status": null,
+    "resultCount": null,
+    "inactiveApplicationReturned": null
+  },
+  "chatRequestCount": null,
+  "outcome": "NOT_RUN_NO_INACTIVE_APPLICATION_FIXTURE",
+  "helperSha256": "c794f078cc505ec3d8cdd45aa1ef9524142ce6755f79599f7ab623de2a944c25"
+}

@@ -1,0 +1,87 @@
+{
+  "spec": "SPEC006",
+  "dateUtc": "2026-12-06T19:34:29Z",
+  "status": "PREPARED_NOT_DEPLOYED",
+  "runtimeAtStart": {
+    "candidate": "fix36",
+    "packageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "controllerSha256": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916",
+    "agentVersionPin": 5,
+    "swaggerStatus": 200
+  },
+  "t056Diagnostic": {
+    "temporaryPackageSha256": "2EB9CCFAAAAED4B511646F71E5C7AABEE10A2206FCC6378929FB3F38B3076440",
+    "evidence": "DEV-Q020-T056-fix36-boolean-diagnostic-20261206.json",
+    "evidenceSha256": "23068100057200E4BE80AFA140961E62FEC48F2CDC7740C1B7F9D18B5A370976",
+    "chatRequests": 1,
+    "httpStatus": 200,
+    "agentCalls": 1,
+    "agentAction": "reintentar",
+    "catalogRetry": "ACCEPTED",
+    "resultGroups": 1,
+    "resultItems": 1,
+    "messagePresent": true,
+    "equalsFallback": false,
+    "passesSafetyGuard": false,
+    "fallbackSelected": true,
+    "safetyRejectReason": "FORMAT_CONSTRAINT",
+    "rollbackPackageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "rollbackVerifiedControllerSha256": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916",
+    "rollbackVerifiedAgentVersionPin": 5,
+    "rollbackSwaggerStatus": 200,
+    "rawMessageStored": false,
+    "directAgentCallRepeated": false
+  },
+  "case58Fix37": {
+    "packageSha256": "39D7420A5E18581E61B6D8DD7E734A7C944F8E59F04E1D2722FBC2BBB60C6B88",
+    "controllerSha256": "017CC29D79342CD4E993C1B4312C99FC730AFDA3DB54B212D5EE9958F3B5057F",
+    "postSendManifestList": "sha256:49f9dc70c137f0095c448d1c5a559a1d95d48b579e769e373eacc1de18ee58e1",
+    "imageConfig": "sha256:42c7e416244f3f51f1b90b0d6dbfe0371103adda0bb19b0a8c0f40a13554ab90",
+    "tag": "mantarraya-dev:rel-39d7420a5e18581e61b6d8dd7e734a7c944f8e59f04e1d2722fbc2bbb60c6b88",
+    "smokeEvidence": "DEV-Chat68-case58-fix37-api-smoke-20261206.json",
+    "smokeEvidenceSha256": "B2871302032483C69C102E93B8349F32004DCAECBFDF6B4E16810D6B535C78CB",
+    "smoke": {
+      "setupHttp": 200,
+      "setupFoundryCalls": 0,
+      "syntheticUserReferenceFound": true,
+      "followupHttp": 200,
+      "intent": "ROLE_USER",
+      "followupFoundryCalls": 0,
+      "resultGroups": 1,
+      "resultItems": 1,
+      "expectedRolePresent": true,
+      "expectedApplicationPresent": true,
+      "logoutStatus": 200,
+      "result": "PASS_API_FOCAL"
+    },
+    "activeSourceVerifiedAfterSend": {
+      "controllerSha256": "017CC29D79342CD4E993C1B4312C99FC730AFDA3DB54B212D5EE9958F3B5057F",
+      "agentVersionPin": 5,
+      "swaggerStatus": 200
+    }
+  },
+  "t056Fix38": {
+    "rootCause": "The temporary reason enum isolates rejection to the existing IsSafeNoMatch format predicate. The predicate required a literal leading 'No', although FR-043 requires only a non-empty, plain, bounded, safe message. The diagnostic intentionally did not retain the agent message or distinguish its sub-shape.",
+    "change": "Align the format predicate with FR-043: allow any trimmed single-line plain response up to 300 characters, retaining URL, standalone-number and ungrounded-email rejection. Keep malformed/control text fail-closed through contract validation.",
+    "controllerSha256": "A5BC1C3E4DF50F4D17BEE97FFC463F1E81753E462F577454B898D94AEF297F27",
+    "testSourceSha256": "38571DBBBE359D96CFFAF5E3BDEEABF3417C4284562180E640330228085969AC",
+    "localValidationLog": "DEV-Q020-T056-fix38-local-validation-20261206.txt",
+    "localValidationSha256": "DFC6078D3F4365F047ACF597974C5ADBAC7621A8E29C16D69E3E0E228AA2BEFA",
+    "releaseBuild": "PASS; zero errors",
+    "spec005LocalDbAndQ020Suite": "PASS; 68 pass lines, 0 fail lines",
+    "q023Suite": "PASS; 11/11",
+    "case58Regression": "PASS; 1/1",
+    "packagePath": "D:/Proyectos/API_dev/staging/SPEC006-T056-case58-fix38-20261206.tar.gz",
+    "packageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+    "packageChangedFromFix37Only": [
+      "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs"
+    ],
+    "prepare": "PASS; package SHA stable before and after",
+    "preparedManifestList": "sha256:c217c33f93f5e18e4a4a185f9724096bde939744b6f7b9009d852f20ded35e47",
+    "preparedImageConfig": "sha256:d68233645b6b5150d21833dbef8a2cf3c8ce3d7a39f8008f04f2bb0f2516918a",
+    "runtimeChanged": false,
+    "t056ApiSmoke": "PENDING; not run while Tester preflight/QA occupies DEV runtime",
+    "rollback": "Manual rollback package is fix36 SHA AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE; retain pin5."
+  },
+  "privacy": "No agent message, prompt, token, credential, real email or personal ID persisted in this evidence."
+}

@@ -1,0 +1,50 @@
+{
+  "spec": "SPEC006",
+  "task": "T078",
+  "candidateSha256": "1C834E548647CE9F08EF1CEC31B1E596DD0D480FE5A309A2F302C13133197A81",
+  "manifest": "sha256:e965580181e2940314d41822001c2fb78c3b847b8f2f08aa2c0a353f9a063ec1",
+  "startedUtc": "2026-12-07T19:20:03.7958596+00:00",
+  "target": "Mantarraya DEV normal API",
+  "loginStatus": 200,
+  "requests": [
+    {
+      "agentCalls": "0",
+      "agentAction": "",
+      "placeholderFinal": false,
+      "answerSha256": "819C25CAF0844F8AC5B84D7E88EEF88A34E2EBDB186E5B81A11462E85278D389",
+      "intent": "APPLICATION_USER",
+      "unexpectedEmailCount": 0,
+      "itemCount": 1,
+      "expectedSyntheticReferenceCount": 1,
+      "httpStatus": 200,
+      "userReferenceCount": 1,
+      "outcome": "FAIL",
+      "explicitFilterVisible": true,
+      "name": "direct-singular",
+      "catalogRetry": "",
+      "groupCount": 1,
+      "expectedSyntheticUsernameVisible": true
+    },
+    {
+      "agentCalls": "1",
+      "agentAction": "aclarar",
+      "placeholderFinal": false,
+      "answerSha256": "DDC798A3913F083D31948DE3AA0BACC9A546A6D7281C838AC0F21DD130DB09EC",
+      "intent": "clarify",
+      "unexpectedEmailCount": 0,
+      "itemCount": 0,
+      "expectedSyntheticReferenceCount": 0,
+      "httpStatus": 200,
+      "userReferenceCount": 0,
+      "outcome": "FAIL",
+      "explicitFilterVisible": true,
+      "name": "typo-v5-single-retry",
+      "catalogRetry": "NOT_REQUESTED",
+      "groupCount": 0,
+      "expectedSyntheticUsernameVisible": false
+    }
+  ],
+  "logoutStatus": 200,
+  "outcome": "FAIL_API_SMOKE",
+  "finishedUtc": "2026-12-07T19:20:08.2212375+00:00"
+}

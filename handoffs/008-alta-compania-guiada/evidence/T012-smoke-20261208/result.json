@@ -1,0 +1,52 @@
+{
+  "spec": "008",
+  "task": "T012",
+  "authorization": "PO-008-005 accepted smoke on the deployed DEV identity despite the regenerated manifest-list/attestation.",
+  "date": "2026-12-08 America/Mexico_City",
+  "target": {
+    "angularUrl": "http://localhost:4200/login",
+    "apiProxy": "/api -> http://127.0.0.1:15009 (workflow-configured local tunnel)",
+    "candidate": {
+      "packageSha256": "81E8714D40CBEEC2E635D23C96724F87C115DAFEB97246F24E5546CCDF8570E8",
+      "tag": "mantarraya-dev:rel-81e8714d40cbeec2e635d23c96724f87c115dafeb97246f24e5546ccdf8570e8",
+      "manifestListDigest": "sha256:cfa22820306e887dfa7010bc06ee83dac25381436450d0275ed73be5387d4466",
+      "platformManifestDigest": "sha256:304cbfa60e8f8fa82d1f7b1c9386dc3c9cc01f1914e5db2ab1d862e020edb97d",
+      "configDigest": "sha256:99d649617138d780239b1926c3a681d73a6549d70cb4f30c8add76d17a205c56",
+      "attestationDigest": "sha256:4f87ae006fe2dba2150849b9918e9013c1be6111dcddd2c1c3ed4dd955f043f6",
+      "identityAcceptance": "PO-008-005"
+    }
+  },
+  "qaContext": {
+    "accountAlias": "A-CHAT",
+    "browser": "Playwright Chromium",
+    "browserVersion": "159.0.8154.6",
+    "runtimeAssetCount": 20,
+    "authentication": {
+      "loginStatus": 200,
+      "myScreensStatus": 200,
+      "historyListStatus": 200,
+      "route": "/administracion-accesos"
+    }
+  },
+  "smoke": {
+    "stage": "BLOCKED_NO_IDENTIFIABLE_SYNTHETIC_CONVERSATION",
+    "syntheticConversationCandidates": 0,
+    "openConversationStatus": null,
+    "viewStatus": null,
+    "nameCaptureStatus": null,
+    "codeCaptureStatus": null,
+    "readyState": false,
+    "chatRequests": 0,
+    "confirmRequests": 0,
+    "businessWritesIssued": false,
+    "historyMutationObserved": false,
+    "historyBeforeAfterComparison": "NOT_RUN; stopped before opening a conversation"
+  },
+  "cleanup": {
+    "contextClearStatus": 204,
+    "logoutStatus": 200,
+    "browserContextClosed": true
+  },
+  "secretsOrConversationTitlesLogged": false,
+  "testerQa": false
+}

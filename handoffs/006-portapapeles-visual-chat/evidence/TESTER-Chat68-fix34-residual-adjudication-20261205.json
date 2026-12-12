@@ -1,0 +1,230 @@
+{
+  "testRecord": "TEST-006-100",
+  "date": "2026-12-05",
+  "timezone": "America/Mexico_City",
+  "channel": "Angular localhost:4200 → /api proxy → Mantarraya DEV",
+  "candidate": {
+    "version": "fix34",
+    "packageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+    "tag": "mantarraya-dev:rel-d49eaf7d41eeb865a78ab610c8fe5a017360a49b687286ef7e3ad95efc0573f8",
+    "runtimeSource": "DEV_REPORT + runbook Traer source sin diferencias",
+    "packageSha256ReverifiedByTester": true
+  },
+  "preflight": {
+    "angularLoginPageHttp": 200,
+    "swaggerHttp": 200,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200,
+    "isolatedBrowserProfileCleaned": true
+  },
+  "requestedCases": [
+    "03",
+    "21",
+    "22",
+    "27",
+    "39",
+    "50",
+    "57",
+    "58"
+  ],
+  "performedCases": 8,
+  "dataMutation": "none; no SQL/DML/Load/Reset/Verify",
+  "privacy": {
+    "rawPromptsPersisted": false,
+    "rawResponsesPersisted": false,
+    "syntheticEmailLiteralPersisted": false,
+    "uuidPersisted": false,
+    "secretsPersisted": false,
+    "answerPersisted": false
+  },
+  "evidence": {
+    "run": "evidence/TESTER-Chat68-fix34-residual-20261205.json",
+    "runSha256": "220C6592A9FA238B9625E9393E0A8F5C5E2B7141AA035956DFF66760102ED7CD",
+    "runner": "evidence/TESTER-Chat68-fix34-residual-20261205.mjs",
+    "runnerSha256": "DC1A3F4E30ACE0CFDB861E6487B317857795A6F02FD9B706B97C1A946B76F797"
+  },
+  "results": [
+    {
+      "caseId": "03",
+      "status": "PASS",
+      "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "structuredReferenceCount": 2,
+      "exactMatchRunner": true,
+      "acceptanceChecks": {
+        "oneUser": true,
+        "exactSyntheticIdentity": true,
+        "apiReferenceEmailOnly": true,
+        "answerRenderedFromApi": true,
+        "foundryZero": true,
+        "selectable": true,
+        "insertedEmailOnly": true,
+        "clipboardBoxEmailOnly": true,
+        "entityIdPreserved": true,
+        "selectionNoSend": true
+      },
+      "adjudication": "Una referencia USER sintética exacta; correo-only en API/ficha/inserción, ID opaco preservado, click sin enviar, answer coincide con UI; Foundry=0."
+    },
+    {
+      "caseId": "21",
+      "status": "PARTIAL",
+      "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "structuredReferenceCount": 4,
+      "exactMatchRunner": false,
+      "acceptanceChecks": {
+        "visibleRoleSet": true,
+        "turnnoFilterVisible": true,
+        "foundryZero": true,
+        "structuredReferenceCount": 4,
+        "presentationItemCount": 0,
+        "exactRoleCountProven": false
+      },
+      "adjudication": "ROLE_DESCRIPTION esperado/observado; cuatro referencias estructuradas en total, set textual esperado y filtro TURNNO visibles, Foundry=0. Sin embargo itemCount=0 y el JSON saneado no conserva el conteo de ROLE por separado; no se acredita con suficiente precisión la cardinalidad exacta del set."
+    },
+    {
+      "caseId": "22",
+      "status": "PARTIAL",
+      "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "structuredReferenceCount": 4,
+      "exactMatchRunner": false,
+      "acceptanceChecks": {
+        "visibleRoleSet": true,
+        "turnnoFilterVisible": true,
+        "foundryZero": true,
+        "structuredReferenceCount": 4,
+        "presentationItemCount": 0,
+        "exactRoleCountProven": false
+      },
+      "adjudication": "ROLE_DESCRIPTION esperado/observado; cuatro referencias estructuradas en total, set textual esperado y filtro TURNNO visibles, Foundry=0. Sin embargo itemCount=0 y el JSON saneado no conserva el conteo de ROLE por separado; no se acredita con suficiente precisión la cardinalidad exacta del set."
+    },
+    {
+      "caseId": "27",
+      "status": "FAIL",
+      "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+      "httpStatus": 200,
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "itemCount": 5,
+      "structuredReferenceCount": 5,
+      "exactMatchRunner": false,
+      "acceptanceChecks": {
+        "companyIntent": false,
+        "fiveCompanies": true,
+        "exactCodeLabelPairs": false,
+        "allFiveVisible": false,
+        "noApplicationOrUserFilter": true,
+        "foundryZero": true
+      },
+      "adjudication": "Listado global de compañías llegó como COMPANY_APPLICATION (relacional), no intención COMPANY; el cotejo código-etiqueta no encontró todos los pares esperados. Hay cinco refs, pero no satisfacen el expected sin filtro."
+    },
+    {
+      "caseId": "39",
+      "status": "FAIL",
+      "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+      "httpStatus": 200,
+      "intent": "COMPANY_APPLICATION",
+      "foundryCalls": "0",
+      "itemCount": 5,
+      "structuredReferenceCount": 5,
+      "exactMatchRunner": false,
+      "acceptanceChecks": {
+        "companyIntent": false,
+        "fiveCompanies": true,
+        "exactCodeLabelPairs": false,
+        "allFiveVisible": false,
+        "noApplicationOrUserFilter": true,
+        "foundryZero": true
+      },
+      "adjudication": "Listado global de compañías llegó como COMPANY_APPLICATION (relacional), no intención COMPANY; el cotejo código-etiqueta no encontró todos los pares esperados. Hay cinco refs, pero no satisfacen el expected sin filtro."
+    },
+    {
+      "caseId": "50",
+      "status": "PARTIAL",
+      "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "itemCount": 6,
+      "structuredReferenceCount": null,
+      "exactMatchRunner": false,
+      "acceptanceChecks": {
+        "userApplicationIntent": true,
+        "expectedCount6": true,
+        "visibleExpectedNameSetExact": true,
+        "visibleExpectedNameCount": 6,
+        "user04IdentityPreserved": true,
+        "userEmailOnlyInsertion": false,
+        "selectionNoChatRequest": true,
+        "foundryZero": true,
+        "typedApplicationReferenceCount": 6,
+        "applicationItemTypeRequired": false
+      },
+      "adjudication": "Seis aplicaciones visibles exactas; USER04 preservado, click no envía, Foundry=0. El runner no acreditó correo-only: llamó al helper sin expectedInsertion y por ello su booleano de coincidencia quedó falso; no se infiere fallo de producto ni PASS."
+    },
+    {
+      "caseId": "57",
+      "status": "FAIL",
+      "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "structuredReferenceCount": 2,
+      "exactMatchRunner": false,
+      "acceptanceChecks": {
+        "applicationUserIntent": true,
+        "expectedTwoUsers": false,
+        "emailOnlyReferences": true,
+        "distinctOpaqueIds": true,
+        "bothCardsAndInsertionsEmailOnly": false,
+        "bothEntityIdsPreserved": true,
+        "noSendOnEitherSelection": true,
+        "noExtraChatRequests": true,
+        "foundryZero": true
+      },
+      "adjudication": "Dos identidades sintéticas exactas, referencias e inserciones email-only, IDs preservados, selección sin envío y Foundry=0; las dos fichas visibles no fueron email-only (Q-011)."
+    },
+    {
+      "caseId": "58",
+      "status": "PASS",
+      "candidatePackageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "structuredReferenceCount": 2,
+      "exactMatchRunner": true,
+      "acceptanceChecks": {
+        "roleUserIntent": true,
+        "exactlyOneAdminRole": true,
+        "user04FilterPreserved": true,
+        "draftContainsApplicationA": true,
+        "draftContainsSyntheticUser": true,
+        "selectedUserAndAppWithoutSend": true,
+        "setupFoundryZero": true,
+        "foundryZero": true
+      },
+      "adjudication": "Setup interactivo App A + USER04 insertado sin envío; follow-up ROLE_USER conservó ambos filtros y devolvió un Admin esperado; setup/final Foundry=0."
+    }
+  ],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 3,
+    "PARTIAL": 3,
+    "BLOCKED": 0,
+    "total": 8
+  },
+  "qaPassed": false,
+  "readyToClose": false
+}

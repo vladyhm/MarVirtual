@@ -1,0 +1,63 @@
+{
+  "test": "TEST-006-133",
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "date": "2026-12-06 America/Mexico_City",
+  "candidate": {
+    "fix": "fix43",
+    "packageSha256": "B65CB3000F9486C6779F6C0C3FA17C3E4AFE8589D6EF82F6C93D44ACC8D9A481",
+    "imageTag": "mantarraya-dev:rel-b65cb3000f9486c6779f6c0c3fa17c3e4afe8589d6ef82f6c93d44acc8d9a481",
+    "manifestSha256": "29c3ff470cc946c4b6447abd94db6c5b74a41d5b3d415e6e25bb2db8c601b3f1",
+    "controllerSha256": "A18FCBAE0E46BA6FBD074ED034335BBA6C6F1043761053A86466EA4384C11324",
+    "activePullTarSha256": "F1BF5D73A3250E6385472C3BE768C036F313A2EF11307382F9A00D00482017C4",
+    "candidateSourceFiles": 127,
+    "activeSourceFiles": 127,
+    "matchingSourceFiles": 127,
+    "sourceDifferences": 0
+  },
+  "preflight": {
+    "angularDevAvailable": true,
+    "newConversation": true,
+    "runbookSwaggerAvailable": true,
+    "packageHashVerified": true,
+    "activeSourceMatchesCandidate": true,
+    "networkRecordingBeforeSubmission": true,
+    "networkFilter": "chat endpoint only",
+    "priorRequestsCleared": true
+  },
+  "preparation": {
+    "exactApprovedPreparationSentCount": 1,
+    "expectedSyntheticUserVisible": true,
+    "unexpectedAdditionalUserOptionVisible": true,
+    "userOptionsCount": 2,
+    "ambiguous": true,
+    "revannchaFilterVisible": false,
+    "httpStatus": 200,
+    "xFaroAgentCalls": 0,
+    "chatPostCount": 1,
+    "totalFetchXhrCount": 2,
+    "retries": 0
+  },
+  "followUp": {
+    "expectedUserSelected": false,
+    "delgadoRequestCount": 0,
+    "result": "BLOCKED_PRECONDITION"
+  },
+  "verdict": "FAIL_PREPARATION_BLOCKED_FOLLOW_UP",
+  "limitations": [
+    "La preparación devolvió dos opciones USER, incluida una adicional fuera del conjunto sintético esperado; no se confirmó REVANNCHA como filtro/contexto visible.",
+    "No se seleccionó ninguna opción ni se envió Delgado.; el seguimiento no se evaluó.",
+    "No se conservaron bodies, texto de la opción adicional, nombres, correos, IDs, tokens ni credenciales."
+  ],
+  "scope": {
+    "case03Reopened": false,
+    "sqlOrDmlUsed": false,
+    "fixturesChanged": false,
+    "productChanged": false,
+    "foundryOrPinChanged": false,
+    "productionTouched": false,
+    "otherCasesRun": false
+  },
+  "qaGlobal": "NO",
+  "readyToClose": "NO"
+}

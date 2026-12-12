@@ -1,0 +1,70 @@
+{
+  "task": "T022 / AC-010-06; only missing Cancel states after Capture Code and at REVIEW",
+  "observedAt": "2026-12-11T19:27:38.094Z",
+  "environment": "Angular localhost:4200 + API DEV proxy",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "scenarios": {
+    "afterCode": {
+      "stage": "CANCEL",
+      "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+      "chatStatus": 200,
+      "listStatus": 200,
+      "historyBeforeOpen": {
+        "loaderHidden": true,
+        "conversationCount": 1,
+        "markerTitleCount": 1,
+        "markerRowCount": 1,
+        "markerMessageCount": 1
+      },
+      "openStatus": 200,
+      "searchStatus": 200,
+      "captureStatuses": [
+        200,
+        200
+      ],
+      "targetReached": true,
+      "targetState": "ROUTE_AFTER_CODE",
+      "priorMarkerBeforeCancel": 0,
+      "priorMarkerAfterCancel": null,
+      "transcriptRestored": null,
+      "priorMarkerClean": true,
+      "checkRestored": "NOT_RUN",
+      "summaryMatches": null,
+      "cancelStatus": 200,
+      "cancelState": "CANCELLED",
+      "operationIdMatch": true,
+      "postcheck": "PASS_FOCAL",
+      "noConfirm": true,
+      "errorCode": null
+    },
+    "review": {
+      "stage": "NOT_STARTED",
+      "preflight": "NOT_RUN",
+      "chatStatus": null,
+      "listStatus": null,
+      "historyBeforeOpen": null,
+      "openStatus": null,
+      "searchStatus": null,
+      "captureStatuses": [],
+      "targetReached": false,
+      "targetState": null,
+      "priorMarkerBeforeCancel": null,
+      "priorMarkerAfterCancel": null,
+      "transcriptRestored": null,
+      "priorMarkerClean": null,
+      "checkRestored": "NOT_RUN",
+      "summaryMatches": null,
+      "cancelStatus": null,
+      "cancelState": null,
+      "operationIdMatch": null,
+      "postcheck": "NOT_RUN",
+      "noConfirm": true,
+      "errorCode": null
+    }
+  },
+  "outcome": "PARTIAL"
+}

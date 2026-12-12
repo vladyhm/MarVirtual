@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "method": "Normal API on 127.0.0.1:15009 using dedicated QA login; no personal browser/session",
+  "runbook": {
+    "Estado": "PASS; Swagger responds",
+    "TraerArchiveSha256": "85026C98D40F7185EC279AD37E180AA2D8EE271332677F65628101D4849486F3",
+    "activeControllerSha256": "CFA41E2086F5A1F66FBD16EDAEB651C48007CE1C74785F92194EFFB8315F0916",
+    "candidatePackageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+    "imageTag": "mantarraya-dev:rel-ad8386eaa2505a8b1bec770e61ccb8cf58602a623ae3fe3abc4d00e1288473de",
+    "manifestSha256": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+    "configuredAgentVersionPin": 5,
+    "pinSource": "x-agent-version-override literal in pulled runtime source",
+    "runtimeVersionHeaderObserved": false
+  },
+  "loginHttp": 200,
+  "logoutHttp": 200,
+  "deterministic": {
+    "http": 200,
+    "intent": "COMPANY_APPLICATION",
+    "foundryCalls": 0,
+    "itemCount": 2,
+    "appAVisible": true,
+    "appBVisible": true,
+    "result": "PASS"
+  },
+  "t056": {
+    "http": 200,
+    "intent": "ROLE_USER",
+    "foundryCalls": 1,
+    "agentAction": "reintentar",
+    "catalogRetry": "ACCEPTED",
+    "resultItemCount": 0,
+    "presentationKind": "message",
+    "apiMessageMatchesGenericFallback": true,
+    "messageNonEmpty": true,
+    "messageBoundedPlain": true,
+    "messageVisibleInPresentation": true,
+    "acceptedNaturalNoMatch": false,
+    "result": "FAIL"
+  },
+  "diagnosis": {
+    "codePath": "Controller copies agent.MensajeAlUsuario to intent.NoMatchText, then uses it only when IsSafeNoMatch returns true; otherwise it serializes the generic fallback.",
+    "observed": "API response is the generic fallback after one accepted retry and zero result items.",
+    "exactCause": "Not proven: available output cannot distinguish provider already returned fallback from IsSafeNoMatch rejecting the provider message. Do not attribute to the starts-with-No predicate without boolean-only runtime evidence.",
+    "utilityReportedEarlier": "Direct-agent utility had mensajeGenerico=false and fraseSeguraDeclarativa=false, but it was a separate earlier call and its aggregate boolean has no rejection subreason."
+  },
+  "testRun": {
+    "command": "dotnet run --no-build --project D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api.Tests\\Mantarraya.Auth.Api.Tests.csproj -- --filter Q020",
+    "result": "19/19 PASS",
+    "scope": "Q020 contract/error tests; did not prove the live zero-result message branch"
+  },
+  "rawQuestionPersisted": false,
+  "rawAnswerPersisted": false,
+  "tokensPersisted": false,
+  "piiPersisted": false,
+  "runtimeOrConfigChanged": false
+}

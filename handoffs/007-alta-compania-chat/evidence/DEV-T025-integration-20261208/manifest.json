@@ -1,0 +1,196 @@
+{
+  "producer": "Developer frontend",
+  "recordedAt": "2026-12-08T01:05:03-06:00",
+  "timezone": "America/Mexico_City",
+  "proposalSha": "EA7654EB91BF60227362E3D9F61C7B399D18E44487902449CB8B0B4C154CDB10",
+  "state": "PREPARADO_TECNICAMENTE_PARA_REVISION_COORDINATOR",
+  "sourceHashes": {
+    "MarVirtualWeb/src/app/app.routes.ts": "F924435772944BAE5990994AFC6D2D42B9406B030C459ED15A05C81DAD879655",
+    "MarVirtualWeb/src/test-harness/spec007-integration/integration.routes.ts": "3402431787D6B176136427B3DDBB355B847C36184C2A704A5E07F1F7E0E986B3",
+    "MarVirtualWeb/src/test-harness/spec007-integration/integration-page.ts": "88A73EA85BFA7DA733811ED4BD55B0A5EBE9E91B173059AE0F4063EF5ADFAAA5",
+    "MarVirtualWeb/src/test-harness/spec007-integration/integration-probe.ts": "82777B3F551F9DC85BED8098DDD6F0A077E01765BD029853C55F0CB846B063BC",
+    "MarVirtualWeb/src/test-harness/spec007-integration/integration.interceptor.ts": "EF65D13DB93FBE393627EEE6CF154D7DCEFCFD2C04C12EE582D0806E9842FB2E",
+    "MarVirtualWeb/src/test-harness/spec007-integration/integration-probe.spec.ts": "965A7692F586CEC1D6719F336A6277259921EC15B7965F9A3F30F302925A75AA",
+    "MarVirtualWeb/src/test-harness/spec007-integration/integration-scope.spec.ts": "631FEFDBF8920B5EA644FA3323E5B278291CACB60240CC7941B55795B443F9DA"
+  },
+  "unchangedSources": {
+    "MarVirtualWeb/angular.json": {
+      "sha256": "62A3E9D359D9A8C036BFD5F73A25C45AD6AF06A7B79484257A2E584AA92696B9",
+      "matchesBefore": true
+    },
+    "MarVirtualWeb/src/main.ts": {
+      "sha256": "ECC610FB7D56C95A01A8AA6C274A63210D45B2944DD6B9A88B2C8F70B6351037",
+      "matchesBefore": true
+    },
+    "MarVirtualWeb/src/app/app.config.ts": {
+      "sha256": "289487BBC842B206200A3DFF4C22CA13F0F03D20C39F0F6ED3C1B54B9B76B48E",
+      "matchesBefore": true
+    },
+    "MarVirtualWeb/src/app/core/auth/auth-token.interceptor.ts": {
+      "sha256": "7891545018634E76BE76703FB86EEA64E7B5B8FADD33A9D78802F20795BC5C9F",
+      "matchesBefore": true
+    },
+    "MarVirtualWeb/src/app/core/config/environment.development.ts": {
+      "sha256": "1FC877F887916BC97E0318017FCD4375C0DE361AF679E7F51E465E638DD470EE",
+      "matchesBefore": true
+    },
+    "MarVirtualWeb/src/app/features/access-admin/services/access-admin-chat.service.ts": {
+      "sha256": "C3B3A30BA5805F330F4DB553CCD0C0CAE125B2B54399E6E97D81AE35C862D7B0",
+      "matchesBefore": true
+    },
+    "MarVirtualWeb/src/app/features/access-admin/services/company-registration-flow.ts": {
+      "sha256": "D90D5FD24E7932ABD0A1C4EF61FA3A60ABE03D11F98A1F51D5235CDC8A12DC46",
+      "matchesBefore": true
+    },
+    "MarVirtualWeb/src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.ts": {
+      "sha256": "E6BF8AA1B973CBF35C2D7278330892844953E0697A4791F1309778BB344F72D2",
+      "matchesBefore": true
+    },
+    "MarVirtualWeb/src/assets/template/company-registration-preclinic.scss": {
+      "sha256": "C8AB2C68DB6CF10D51E6ABE211F3BAEA3AA7E0588A74B8A4AD115B6966A66AA0",
+      "matchesBefore": true
+    }
+  },
+  "tests": {
+    "previousIterations": {
+      "lifecycle": 23,
+      "finalApprovedPatterns": 24,
+      "initial": 22
+    },
+    "network": "HttpTestingController; no requests reales",
+    "exitCode": 0,
+    "files": 2,
+    "passed": 24,
+    "command": "npm test -- --watch=false --include=src/test-harness/spec007-integration/*.spec.ts"
+  },
+  "development": {
+    "command": "npm run build -- --configuration development --output-path .angular/spec007-integration-dev-20261208-r2",
+    "exitCode": 0,
+    "directory": "MarVirtualWeb/.angular/spec007-integration-dev-20261208-r2/browser",
+    "integrationMarkerPresent": true,
+    "files": {
+      "access-admin-page.css.map": "DBBB97574475CE46A75B3CEAC93DC8BA93B8D3D1B8623AE2179E5430D333835C",
+      "assets/branding/elfaro.png": "E850BCA52FD46CF72D195E07F546AB0B9A4D78F2863D0A0A3E4684984FAFDA59",
+      "assets/branding/logo.png": "8337D27D903F3FC4FCA841662021187655A0C12795A2C5FA6185149E40FB37E8",
+      "assets/branding/logo2.png": "3740E00B8FC368F1ECF0A823D4ECE5ACA02F77953228BB381163272881FC1472",
+      "assets/figma/login/email.svg": "942F5DBC8FF4F686175B53FD7E89BC5064444151D8FFF3E19D6F1D7EF9B6D584",
+      "assets/figma/login/external-link.svg": "F4D6FAC353D66D5FE9156CFA2BB5385364608871B6993920D3C47D70636DAAC7",
+      "assets/figma/login/password-eye.svg": "148196490FF9584EDA0CB804456C7994BF2990427D19728F9299E6BD14EDFE31",
+      "assets/figma/login/password-lock.svg": "AE91565B004E20F39CF0D338C8DF32C09FA1D47D204FC120A3280D234C6B8941",
+      "assets/figma/login/submit-arrow.svg": "72BE58003413352F98CC4595F78C9DFFB624CE7672CE04D79CF2C6A557975B29",
+      "assets/figma/login/support-shield.svg": "1055D44411AB9E58468E460FBEEBEBC938BCADD33708FCB4C4492DECD9EAFB68",
+      "assets/template/bootstrap.min.css": "4F6C98CB884CB70E6CDD04297FC286A4298236E709B573F420145AE12E2B3F73",
+      "assets/template/company-registration-preclinic.scss": "C8AB2C68DB6CF10D51E6ABE211F3BAEA3AA7E0588A74B8A4AD115B6966A66AA0",
+      "assets/template/fonts/tabler-icons.woff2": "C9DF3377CC2F7B2196C57A240FF01BAD34D7039ABBAF7380FCFB21F6D7D8EEE7",
+      "assets/template/icons/google-logo.svg": "8A9C766EC7400DFC5CB0EEBD26084E0CFB8C006B14E5D75D0640267789661BB3",
+      "assets/template/tabler-icons.css": "586A0101A0B1F1C44D6272B9EA18B12AC04328563E73F2283E740E148EF0D7E8",
+      "assets/template/users/user-01.jpg": "1FAFE2C5ABD0E266069781D8D0E8ED9BB1B6BF30EBF198335A2A28ECAF5E178A",
+      "chunk-3CJLDLUW.js": "6321528A864D2E250062DA0AF6932022799337BB52F156FCA0D2BD96C8C8126E",
+      "chunk-3CJLDLUW.js.map": "125030CB67000431AC5D80BCE3D6D90F4670DBD4670EF207BCD88D422C4F1B09",
+      "chunk-4EFGSCVC.js": "72C2AF9470CA4903E6E37328D67B4AAC111E67E8839207549364B262375EAFDF",
+      "chunk-4EFGSCVC.js.map": "1D73BB268E79FD8DD114EE189BCC2BD6068DA23CD3E3098A52A629A8BC21EDFD",
+      "chunk-5RPGGNGZ.js": "1B10A5FF29D74AB3FFCB3EB32B45AD0195EBB805F11281548D95B34E3B7056C2",
+      "chunk-5RPGGNGZ.js.map": "FB39E963FF0D423A3FD8249795AFC821CF6E5FEBDC636EEC056600D8EBFCC114",
+      "chunk-5YODAK4H.js": "4B44E936F76013A3B3BEE07BD1813FD4DBA29C89F8FFFD895876CECC39C75D53",
+      "chunk-5YODAK4H.js.map": "0B8EE43019B1589F981487ED2BDC06146996937FBFA1ED2DC8D3D52535C1D052",
+      "chunk-6FJ5VU6K.js": "3FDC08D3E0D663EEB80569FE73A0B3E3CEEE9F70D938B5F3A10410F2E5005239",
+      "chunk-6FJ5VU6K.js.map": "0E843EB3C3FC3DD9ECC3AE6031817B51A0E75AAC95AE8879F10488A887A99095",
+      "chunk-GHBMAQ4N.js": "9EBB6DA4A8270160E4CEF0F9D22882AC1D568AAC8238DD69417E1CE7CA115320",
+      "chunk-GHBMAQ4N.js.map": "1CAE2F98F13D5865025BE23037C3FCEC376961B40FC982D4DC9D8B3B04F94533",
+      "chunk-HDLL6MKW.js": "097D09C9B291AAEDE5240060B55C44D727BF4AB5DC92B3BE60E4DCFB8F858471",
+      "chunk-HDLL6MKW.js.map": "6ABE0FB1A5BB378DC93E932077FABF08B46DE733D5D8DA85BB3C9A24AB995CEB",
+      "chunk-HGTE7EQA.js": "10BAA64989588F2DF25AAC8A9EB2BE71EFCCCC495BEC4AD98DB32E1C55447A8D",
+      "chunk-HGTE7EQA.js.map": "C5682DB4E3B864C0297E5000008317C2E17D423057CA0A8D6EC7D418D3931870",
+      "chunk-PRMD63BV.js": "036B3C92519F51699B60A651846EC9238DD0D696777778F1CB7E2D0E2FB31501",
+      "chunk-PRMD63BV.js.map": "A0C63D0FC8FCEA7D5BAB545E053A3E74E666D4CC6921A48D5EE2F28753AAA300",
+      "chunk-QUW3PLSQ.js": "230BCE9E4224097A2D21CD72CF487291F8E5AAD3C4D67EBBC9A76FE0425AC987",
+      "chunk-QUW3PLSQ.js.map": "BDF2586E062B0BC75BBCBA3B63D54C80904CDFB5232FBF7FFAEA3DBAFFA85653",
+      "company-registration-summary.component.css.map": "C87BEA65124EA021F6AB3F1D784360D9ADA994B21F68A36BACDA415040F81530",
+      "entity-relationships.component.css.map": "399FEE3920B7E9CC1287A2A2D4D77F94E3A6A9A700C90C769D99E7A1386A25CF",
+      "index.html": "53307F62863A7E0B44744A021179B94AE171402B8CBF27EA2C5342F5B14BA740",
+      "login-page.css.map": "530A71883DF0719AB96CFF4096B25C8AC914F1235CAE9FAF977CE346E5022372",
+      "main.js": "40E17EF756A1B6DA53705314A6B0233EF8983CF04559528987D48B026CD4E2DA",
+      "main.js.map": "978DA8C42376E8F4942B6F42624B8F453F971D40E2CF9E34417A7487A10EC288",
+      "media/tabler-icons.woff2": "C9DF3377CC2F7B2196C57A240FF01BAD34D7039ABBAF7380FCFB21F6D7D8EEE7",
+      "styles.css": "1B4852328FBBB28ECAF73A5685297F688C44FD7A895F7747321F9AC4F3CB70EE",
+      "styles.css.map": "66DEEB0B353B985764CB2A2EB1C240CB8E4F33E4C282416B4A1D66325A25BD32"
+    }
+  },
+  "production": {
+    "googleLoginPresent": true,
+    "allAssetsByteIdenticalToR9": true,
+    "excludedMarkers": {
+      "spec007-integration": true,
+      "SPEC007_DEV_INTEGRATION": true,
+      "SPEC007_QA_RESPONSE_LOST": true,
+      "spec007-arm-loss": true,
+      "spec007-integration-trace": true,
+      "prior_synthetic_request": true,
+      "DevLoginSessionService": true,
+      "login-user": true,
+      "login-password": true,
+      "signInDev": true
+    },
+    "assetDifferences": 0,
+    "exitCode": 0,
+    "command": "npm run build -- --configuration production --output-path .angular/spec007-integration-production-exclusion-20261208-r2",
+    "files": {
+      "assets/branding/elfaro.png": "E850BCA52FD46CF72D195E07F546AB0B9A4D78F2863D0A0A3E4684984FAFDA59",
+      "assets/branding/logo.png": "8337D27D903F3FC4FCA841662021187655A0C12795A2C5FA6185149E40FB37E8",
+      "assets/branding/logo2.png": "3740E00B8FC368F1ECF0A823D4ECE5ACA02F77953228BB381163272881FC1472",
+      "assets/figma/login/email.svg": "942F5DBC8FF4F686175B53FD7E89BC5064444151D8FFF3E19D6F1D7EF9B6D584",
+      "assets/figma/login/external-link.svg": "F4D6FAC353D66D5FE9156CFA2BB5385364608871B6993920D3C47D70636DAAC7",
+      "assets/figma/login/password-eye.svg": "148196490FF9584EDA0CB804456C7994BF2990427D19728F9299E6BD14EDFE31",
+      "assets/figma/login/password-lock.svg": "AE91565B004E20F39CF0D338C8DF32C09FA1D47D204FC120A3280D234C6B8941",
+      "assets/figma/login/submit-arrow.svg": "72BE58003413352F98CC4595F78C9DFFB624CE7672CE04D79CF2C6A557975B29",
+      "assets/figma/login/support-shield.svg": "1055D44411AB9E58468E460FBEEBEBC938BCADD33708FCB4C4492DECD9EAFB68",
+      "assets/template/bootstrap.min.css": "4F6C98CB884CB70E6CDD04297FC286A4298236E709B573F420145AE12E2B3F73",
+      "assets/template/company-registration-preclinic.scss": "C8AB2C68DB6CF10D51E6ABE211F3BAEA3AA7E0588A74B8A4AD115B6966A66AA0",
+      "assets/template/fonts/tabler-icons.woff2": "C9DF3377CC2F7B2196C57A240FF01BAD34D7039ABBAF7380FCFB21F6D7D8EEE7",
+      "assets/template/icons/google-logo.svg": "8A9C766EC7400DFC5CB0EEBD26084E0CFB8C006B14E5D75D0640267789661BB3",
+      "assets/template/tabler-icons.css": "586A0101A0B1F1C44D6272B9EA18B12AC04328563E73F2283E740E148EF0D7E8",
+      "assets/template/users/user-01.jpg": "1FAFE2C5ABD0E266069781D8D0E8ED9BB1B6BF30EBF198335A2A28ECAF5E178A",
+      "chunk-DYN7VPYW.js": "E14B9AF6691ACF4889F61333D18C08611FB4090E6E6BEA09ACA04B60E39B031F",
+      "chunk-QNCGTZRC.js": "9CF8F14D65E96BBF564A3772E449E0271593A26C89824B08AB1653930EC9FDCC",
+      "chunk-TL6WMBA5.js": "80C328161A91CEFECB7EBEDFBB354A35AE32A569E0541EA1070A35FBDBF45B2E",
+      "index.html": "EAD92EDF24FCC0EDC6EFE747A19A5F4A8C3247099930E1E1D3BF3604CBF706C4",
+      "main-JGIQYR66.js": "2EA46C925580928C9831DFE0FCC9B7582259629394B5F7633D14359AC8CF9F22",
+      "media/tabler-icons-U72NZS6W.woff2": "C9DF3377CC2F7B2196C57A240FF01BAD34D7039ABBAF7380FCFB21F6D7D8EEE7",
+      "styles-CO3CFPTE.css": "CDE52F9155EA6FDFAEF54A7717B155718C9699EF10F3EFDB8E30F9D71F99DD42"
+    },
+    "directory": "MarVirtualWeb/.angular/spec007-integration-production-exclusion-20261208-r2/browser"
+  },
+  "route": "http://localhost:4200/spec007-integration",
+  "runtime": {
+    "normalDevRestarted": false,
+    "r9Listener": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 4221,
+        "OwningProcess": 2136
+      }
+    ],
+    "normalDevListener": [
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 4200,
+        "OwningProcess": 18948
+      }
+    ]
+  },
+  "privacy": {
+    "observerHttpClientDependency": false,
+    "credentialsRead": false,
+    "browserOpenedByDeveloper": false,
+    "requestHeadersReadByObserver": false,
+    "httpApiOrSqlCalledByDeveloper": false,
+    "recordsRetained": false,
+    "authObserved": false
+  },
+  "qa": "PENDING_TESTER_ROOT_SAME_IAB",
+  "git": {
+    "branch": "main",
+    "commitOrPush": false,
+    "head": "469a8b19274cc729180b4f3e11f6936b812d645d"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "StartedUtc": "2026-12-05T01:30:36.5803797+00:00",
+  "ApiCandidatePackageSha256": "573F15492BF74161A756441BF43ABCFE2C36138081885339885134A3FDAD3A76",
+  "Question": "¿Qué pantallas tiene HINEBA?",
+  "Database": null,
+  "SqlUser": null,
+  "ProcedureModifyDate": null,
+  "ProcedureDefinitionSha256": null,
+  "SqlQuerySha256": "2E7BBECDD130C9DCB13EB39A740E56D16D34193237B27231B3A4BDDB72C26BF9",
+  "ExpectedActiveScreenCount": 0,
+  "ExpectedScreenCodes": [],
+  "ExpectedMarkerCodePresent": false,
+  "HttpStatus": null,
+  "Intent": null,
+  "AgentCalls": null,
+  "GroupCount": 0,
+  "ItemCount": 0,
+  "AllFourExpectedLabelsPresent": false,
+  "MarkerLabelPresent": false,
+  "ExtraItems": false,
+  "ExactMatch": false,
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "BLOCKED",
+  "SqlErrorNumbers": [],
+  "SqlOutputClasses": [
+    "OTHER"
+  ],
+  "SqlOutputSummary": [
+    "PREFLIGHT|MarVirtualDb_Dev|marvirtual_dev|2026-12-04T19:06:20.570|EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916",
+    "HResult 0x1FB2, Level 16, State 1",
+    "Error converting data type nvarchar to uniqueidentifier."
+  ],
+  "SqlExitCode": 1,
+  "FailureType": "RuntimeException",
+  "FailureId": "SQL_READONLY_EXECUTION_FAILED",
+  "FinishedUtc": "2026-12-05T01:30:37.0357497+00:00"
+}

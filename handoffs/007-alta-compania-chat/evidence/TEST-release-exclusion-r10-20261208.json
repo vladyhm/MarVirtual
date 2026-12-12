@@ -1,0 +1,25 @@
+{
+  "Producer": "Tester raíz",
+  "RecordedAt": "2026-12-08T02:14:34.0695340-06:00",
+  "Result": "PASS",
+  "ManifestSha256": "838AC115F626073525294FB96A7243DB51305ADA63F08DD987F7186FBEDD2D22",
+  "ProductionAssetsChecked": 22,
+  "DevelopmentAssetsChecked": 45,
+  "HashMismatches": 0,
+  "MarkersExcluded": [
+    "SPEC007 UI sintética",
+    "session-denied",
+    "INVALID_SESSION",
+    "__SPEC007_HARNESS__",
+    "spec007-integration",
+    "spec007-arm-loss",
+    "spec007-integration-trace",
+    "response_lost",
+    "dev-faro-login",
+    "DEV invitado"
+  ],
+  "GoogleMarkerPresent": true,
+  "ReleaseByteEqualityToR4": "Declarada por Developer; propios archivos cotejados por SHA del manifiesto",
+  "ApiCalled": false,
+  "SecretRead": false
+}

@@ -1,0 +1,4 @@
+"caseId","mode","result","check","candidateId"
+"S006-01","Preflight","PASS","six empty boxes and headings","spec006-angular-20261202-181440"
+"S006-02","Preflight","PASS","result list → application selection → box, with result retained","spec006-angular-20261202-181440"
+"S006-03","Preflight","PASS","preflight list → selection → box → insertion without sending","spec006-angular-20261202-181440"

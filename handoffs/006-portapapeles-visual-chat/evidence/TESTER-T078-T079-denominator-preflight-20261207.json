@@ -1,0 +1,119 @@
+{
+  "recordType": "TESTER_QA_DENOMINATOR_AND_PREFLIGHT_ADDENDUM",
+  "date": "2026-12-07 America/Mexico_City",
+  "spec": "SPEC006",
+  "qaQueriesExecuted": 0,
+  "denominator": {
+    "t079Global": {
+      "calculation": "22 approved forms × 6 catalog boxes",
+      "rows": 132
+    },
+    "t079Relations": {
+      "calculation": "22 approved forms × 13 approved directed operations",
+      "rows": 286
+    },
+    "t079Core": {
+      "rows": 418
+    },
+    "directLookup": {
+      "minimumRows": 12,
+      "calculation": "Búscame/Buscame × 6 boxes, each with a synthetic term and its direct-search oracle; these are distinct from global-list rows because query type/term differs."
+    },
+    "t078": {
+      "plannedFunctionalSubmits": 15,
+      "includesTypos": [
+        "ussuario",
+        "ususario"
+      ],
+      "note": "Typos are already included in the 15; do not count them again."
+    },
+    "turnno": {
+      "requiredPrompts": 3,
+      "control": 1,
+      "note": "The two filtered synonym prompts may be identical to rows in the 418 only if generated literally with same box/direction/anchor; canonical `¿Qué pantallas tiene TURNNO?` is a specific extra row. Positive control is extra."
+    },
+    "uniqueTotal": {
+      "status": "NOT_FINALIZABLE_FROM_APPROVED_MATRIX_YET",
+      "upperBound": "418 + 12 + 15 + 4 = 449 planned rows, before deduplication; do not report 449 as actual execution requirement until Developer supplies literal rows and expected anchors.",
+      "dedupeKey": [
+        "normalized literal prompt",
+        "box",
+        "query type/operation",
+        "direction",
+        "anchor/filter"
+      ],
+      "minimumKnown": 434,
+      "unknown": "No approved case table enumerates direct-search query forms/anchors for all six boxes or operation-specific literal templates, so the unique total after overlap cannot be calculated faithfully."
+    }
+  },
+  "patterns22": [
+    "Tráeme",
+    "Traime",
+    "Dame",
+    "Dime",
+    "Pásame",
+    "Muéstrame",
+    "Enséñame",
+    "Lístame",
+    "Enumérame",
+    "Quiero ver",
+    "¿Qué ... tenemos?",
+    "¿Cuáles son ...?",
+    "¿Con qué ... contamos?",
+    "Lista de",
+    "Catálogo de",
+    "... disponibles",
+    "alias plural",
+    "Busca",
+    "Búscame",
+    "Buscame",
+    "Encuentra",
+    "Localiza"
+  ],
+  "boxes": [
+    "COMPANY",
+    "APPLICATION",
+    "SCREEN",
+    "ROLE",
+    "USER (synthetic only)",
+    "DEVICE (synthetic only)"
+  ],
+  "relationDirections": [
+    "COMPANY_APPLICATION LTR",
+    "COMPANY_APPLICATION RTL",
+    "APPLICATION_SCREEN LTR",
+    "APPLICATION_SCREEN RTL",
+    "SCREEN_ROLE LTR",
+    "SCREEN_ROLE RTL",
+    "ROLE_USER LTR",
+    "ROLE_USER RTL",
+    "APPLICATION_USER LTR",
+    "APPLICATION_USER RTL",
+    "USER_DEVICE LTR",
+    "USER_DEVICE RTL (Q023 disallows query; local explanation only)",
+    "USER_VISIBLE_SCREENS LTR"
+  ],
+  "directSearchUndefined": "The approved test-plan defines detailed direct-search examples for USER in T078, but does not enumerate the literal direct-search phrase + synthetic anchor for each of the other five boxes. T079 says to exercise direct searches where applicable, but requires Developer-generated matrix. Until that exact matrix is delivered, those cells are BLOCKED/NO APLICA only when justified semantically; do not invent query forms or count them as executed.",
+  "browserPreflight": {
+    "surface": "CUA browser inventory showed existing Faro tab at http://localhost:4200/administracion-accesos on Chrome extension profile `vladimir`",
+    "poAuthorization": "PO/root explicitly authorizes this current @Browser surface for the Faro tests; do not claim isolated Tester profile.",
+    "inspection": "Only browser inventory read; no tab DOM, old conversation, chat contents, or credentials were accessed.",
+    "gate": "No chat started and no query sent before Developer registers fix65 post-deploy smoke PASS and Coordinator confirms candidate identity.",
+    "note": "If a fresh conversation cannot be opened via visible control without inspecting old history, stop and report blocked."
+  },
+  "candidateGate": {
+    "reported": "fix65 source pull 126/126 files and source hashes coincide; current short package notation C633…2451 only",
+    "workflowCheck": "insufficient by itself: WORKFLOW §Preparación verificable requires immutable accessible candidate identity and same-candidate smoke. Swagger/Estado alone confirms availability, not active image identity or behavior.",
+    "missing": [
+      "full package SHA-256 and manifest/image digest/tag tied to Enviar/deployment record",
+      "Development post-deploy smoke PASS on that same candidate",
+      "Coordinator acknowledgment of exact candidate/smoke before IN_QA"
+    ]
+  },
+  "evidenceCounts": {
+    "historicalT066Observations": 329,
+    "offlineEvidenceReviewed": 329,
+    "newQueries": 0,
+    "newSmoke": 0
+  }
+}

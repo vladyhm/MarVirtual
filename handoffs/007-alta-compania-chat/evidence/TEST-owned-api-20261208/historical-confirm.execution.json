@@ -1,0 +1,9 @@
+{
+  "Producer": "Tester",
+  "Mode": "HistoricalConfirm",
+  "RecordedAt": "2026-12-08T01:02:08.3312134-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 0,
+  "HelperSha256": "EC0E6ACA760B12F12D2F993B702AEE96ADB61E9A34F83717CF95BCDEB5F9E903",
+  "RequestedRevision": 2
+}

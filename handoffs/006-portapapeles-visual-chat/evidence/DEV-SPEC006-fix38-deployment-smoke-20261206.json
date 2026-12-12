@@ -1,0 +1,61 @@
+{
+  "spec": "SPEC006",
+  "dateUtc": "2026-12-06T19:38:05Z",
+  "result": "PASS_API_SMOKE_ONLY",
+  "candidate": {
+    "name": "fix38",
+    "packagePath": "D:/Proyectos/API_dev/staging/SPEC006-T056-case58-fix38-20261206.tar.gz",
+    "packageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+    "preparedManifestList": "sha256:c217c33f93f5e18e4a4a185f9724096bde939744b6f7b9009d852f20ded35e47",
+    "postSendManifestList": "sha256:be9a3a8a72340ee8f45e1b0a3ff704b15e772f8bcf45db3fe84a43072fe37c0b",
+    "imageConfig": "sha256:d68233645b6b5150d21833dbef8a2cf3c8ce3d7a39f8008f04f2bb0f2516918a",
+    "tag": "mantarraya-dev:rel-5a95eeb937a2a33900267088a71b9225cdc43cf49b7ea644f82038fb23fe853e",
+    "runtimeControllerSha256": "A5BC1C3E4DF50F4D17BEE97FFC463F1E81753E462F577454B898D94AEF297F27",
+    "agentVersionPin": 5,
+    "stateSwaggerStatus": 200,
+    "packageShaRecheckedAfterSend": true
+  },
+  "smoke": {
+    "script": "tools/Invoke-Q020-T056-fix38-smoke.ps1",
+    "scriptSha256": "0398072124C2116E2DD228AE49B41F39AD918742565E68A6DC7F815B9471898D",
+    "evidence": "DEV-Q020-T056-fix38-api-smoke-20261206.json",
+    "evidenceSha256": "0C4085C9E9CB0FE7374748799548FE330A48971EB7D1436788EAFC045E622998",
+    "directCatalog": {
+      "httpStatus": 200,
+      "foundryCalls": 0,
+      "intent": "COMPANY_APPLICATION",
+      "groupCount": 1,
+      "itemCount": 2,
+      "result": "PASS"
+    },
+    "t056NoMatch": {
+      "httpStatus": 200,
+      "foundryCalls": 1,
+      "agentAction": "reintentar",
+      "catalogRetry": "ACCEPTED",
+      "intent": "ROLE_USER",
+      "groupCount": 0,
+      "itemCount": 0,
+      "messagePresent": true,
+      "messageIsGenericFallback": false,
+      "messageLength": 53,
+      "plainBoundedUrlNumberEmailChecks": true,
+      "result": "PASS"
+    },
+    "loginStatus": 200,
+    "logoutStatus": 200,
+    "rawTextStored": false
+  },
+  "case58Impact": {
+    "conclusion": "The fix38 delta is isolated to IsSafeNoMatch, reached only after a retried catalog query returns zero rows. Case58 returns one role row, so the guard is not reached. Parser/resolver, deterministic ROLE_USER filters, Foundry=0 and selectable reference behavior remain the same as fix37.",
+    "fix37ApiSmokeEvidence": "DEV-Chat68-case58-fix37-api-smoke-20261206.json",
+    "fix37ApiSmokeSha256": "B2871302032483C69C102E93B8349F32004DCAECBFDF6B4E16810D6B535C78CB",
+    "qaStatus": "Tester owns independent Angular retest; no QA PASS inferred from API smoke."
+  },
+  "rollback": {
+    "target": "fix37 only",
+    "packageSha256": "39D7420A5E18581E61B6D8DD7E734A7C944F8E59F04E1D2722FBC2BBB60C6B88",
+    "procedure": "Mantarraya-Dev.ps1 Preparar/Enviar/Estado on Mantarraya DEV only"
+  },
+  "scope": "No Foundry/model/pin, SQL/SP/data/fixture, permissions, Angular or production changes."
+}

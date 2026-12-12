@@ -1,0 +1,9 @@
+{
+  "Producer": "Tester",
+  "Mode": "ForbiddenPayloads",
+  "RecordedAt": "2026-12-08T00:43:23.4771324-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 0,
+  "HelperSha256": "2E84BAF37DE3A0B085B47D4784F21DC5F3FB5FBDED32407FA067F4FB987A4A09",
+  "RequestedRevision": 4
+}

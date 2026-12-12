@@ -1,0 +1,74 @@
+{
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "route": "/administracion-accesos",
+  "viewports": {
+    "desktop-1440x900": {
+      "placeholder": "Escribe tu consulta sobre accesos…",
+      "ariaLabel": "Consulta para el asistente",
+      "valueEmpty": true,
+      "inputColor": "rgb(108, 118, 136)",
+      "inputBackground": "rgb(255, 255, 255)",
+      "inputFontSize": "14px",
+      "inputLineHeight": "21px",
+      "inputBorderColor": "rgb(231, 232, 235)",
+      "placeholderColor": "rgb(108, 118, 136)",
+      "placeholderOpacity": "1",
+      "helperText": "Escribe una consulta sobre usuarios, roles o pantallas de acceso.",
+      "helperHasTextMuted": true,
+      "helperColor": "rgb(108, 118, 136)",
+      "helperFontSize": "14px",
+      "helperLineHeight": "21px",
+      "helperVisible": true
+    },
+    "mobile-390x844": {
+      "placeholder": "Escribe tu consulta sobre accesos…",
+      "ariaLabel": "Consulta para el asistente",
+      "valueEmpty": true,
+      "inputColor": "rgb(108, 118, 136)",
+      "inputBackground": "rgb(255, 255, 255)",
+      "inputFontSize": "14px",
+      "inputLineHeight": "21px",
+      "inputBorderColor": "rgb(231, 232, 235)",
+      "placeholderColor": "rgb(108, 118, 136)",
+      "placeholderOpacity": "1",
+      "helperText": "Escribe una consulta sobre usuarios, roles o pantallas de acceso.",
+      "helperHasTextMuted": true,
+      "helperColor": "rgb(108, 118, 136)",
+      "helperFontSize": "14px",
+      "helperLineHeight": "21px",
+      "helperVisible": true
+    }
+  },
+  "apiEvents": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/context/clear",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ],
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "HISTORY_ALLOWED"
+  }
+}

@@ -1,0 +1,25 @@
+{
+    "Spec":  "007",
+    "Producer":  "Developer",
+    "RecordedAt":  "2026-12-07T22:19:21.7115064-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Database":  "FaroSpec007_6ac52d0ef6104797a4e18308ece2cc9d",
+    "LocalDbOnly":  true,
+    "DatabaseRemoved":  true,
+    "Cases":  [
+                  {
+                      "Id":  "F001-target-guard",
+                      "Status":  "PASS"
+                  },
+                  {
+                      "Id":  "F002-load-verify-boundaries",
+                      "Status":  "FAIL",
+                      "Error":  "SPEC007_FIXTURE_EXECUTION_FAILED_ArgumentException_LINE_93"
+                  }
+              ],
+    "Scope":  "Fixture with representative company/index/operation schema, not API/provider end-to-end or DEV migration",
+    "Files":  {
+                  "FixtureScript":  "360C21F4A6B64670B986F848BB9518CC41FDFDF250615E6C8100EEF189DB7E2B",
+                  "FixtureSql":  "DC1A264AB4A6E0C7FC2199CC1902BEC1692898F6B9345F937D436A17505E74C6"
+              }
+}

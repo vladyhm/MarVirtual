@@ -1,0 +1,451 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text.RegularExpressions;
+using Mantarraya.Auth.Api.Controllers.Rag;
+using Mantarraya.Auth.Api.Data;
+using Mantarraya.Auth.Api.Models.RagMarVirtual;
+using Mantarraya.Auth.Api.Services;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging.Abstractions;
+
+internal static class Spec005LocalChatTests
+{
+    public static async Task<int> RunAsync(string source)
+    {
+        var dir = Path.Combine(Path.GetFullPath(source), "DataBase");
+        var name = "FaroSpec005_" + Guid.NewGuid().ToString("N");
+        var connection = new SqlConnectionStringBuilder
+        {
+            DataSource = @"(localdb)\MSSQLLocalDB", InitialCatalog = "master", IntegratedSecurity = true,
+            TrustServerCertificate = true, ConnectTimeout = 8, Pooling = false
+        };
+        var failures = 0;
+        await using var master = new SqlConnection(connection.ConnectionString);
+        var created = false;
+        try
+        {
+            await master.OpenAsync();
+            await Exec(master, $"CREATE DATABASE [{name}]");
+            created = true;
+            connection.InitialCatalog = name;
+            await using var db = new SqlConnection(connection.ConnectionString);
+            await db.OpenAsync();
+            await Exec(db, """
+                EXEC('CREATE SCHEMA security');
+                EXEC('CREATE SCHEMA REFA');
+                CREATE TABLE REFA.Companies(id int PRIMARY KEY);
+                CREATE TABLE security.GeneralCompanies(Id uniqueidentifier PRIMARY KEY, Code nvarchar(50) UNIQUE, Name nvarchar(100), IsActive bit, CreatedAt datetime2);
+                CREATE TABLE security.CompanyApplications(GeneralCompanyId uniqueidentifier, ApplicationId uniqueidentifier, IsActive bit, EnabledAt datetime2, PRIMARY KEY(GeneralCompanyId,ApplicationId));
+                """);
+            foreach (var entity in new[] { "Users", "Applications", "ApplicationUsers", "Roles", "Screens", "RoleScreens", "UserRoles", "DeviceRegistrations" })
+                await Apply(db, Path.Combine(dir, $"security.{entity}.Table.sql"), name);
+            foreach (var file in new[] { "001_RAGMarVirtual_ChatTables.sql", "002_RAGMarVirtual_ChatProcedures.sql",
+                "003_RAGMarVirtual_Explorer.sql", "004_SPEC005_LikePatternEscaping.sql",
+                "005_SPEC005_RemoveLegacyUserAccess.sql", "006_SPEC005_Presentation.sql",
+                "007_SPEC005_RoleDescriptions.sql", "008_SPEC005_UserContactDetails.sql" })
+                await Apply(db, Path.Combine(dir, "RAG-MarVirtual", file), name);
+            var app = Guid.NewGuid();
+            var admin = Guid.NewGuid();
+            await Exec(db, $"""
+                INSERT security.Applications(Id,Code,Name,IsActive,CreatedAt) VALUES('{app}',N'ELFARO',N'Faro QA',1,SYSUTCDATETIME());
+                INSERT security.Users(Id,UserName,Email,PasswordHash,PasswordSalt,IsActive,MustChangePass,CreatedAt,Name,SalesActivationStatus,EmailActivated,IsBlocked,IsDeleted)
+                 VALUES('{admin}',N'faro-test-operator',N'operator@example.test',0x01,0x02,1,1,SYSUTCDATETIME(),N'Admin sintético',1,1,0,0);
+                INSERT security.ApplicationUsers(ApplicationId,UserId,IsActive,JoinedAt) VALUES('{app}','{admin}',1,SYSUTCDATETIME());
+                INSERT security.Roles(Name,Description,ApplicationId) VALUES(N'FARO_ADMIN',N'Sintético','{app}');
+                INSERT security.UserRoles(UserId,RoleId,AssignedAt,ApplicationId)
+                 SELECT '{admin}',Id,SYSUTCDATETIME(),'{app}' FROM security.Roles WHERE ApplicationId='{app}' AND Name=N'FARO_ADMIN';
+                """);
+            foreach (var file in new[] { "902_SPEC005_PresentationReset.sql", "902_SPEC005_PresentationSeed.sql",
+                "902_SPEC005_PresentationReset.sql", "902_SPEC005_PresentationSeed.sql" })
+                await Apply(db, Path.Combine(dir, "RAG-MarVirtual", file), name);
+            await Exec(db, """
+                DECLARE @ExactUser UNIQUEIDENTIFIER=NEWID(), @EmailMatch UNIQUEIDENTIFIER=NEWID(),
+                        @ExactAppA UNIQUEIDENTIFIER=NEWID(), @ExactAppB UNIQUEIDENTIFIER=NEWID();
+                INSERT security.Applications(Id,Code,Name,IsActive,CreatedAt)
+                VALUES(@ExactAppA,N'SPEC005PQA_EXACT_A',N'SPEC005PQA Aplicación exacta A',1,SYSUTCDATETIME()),
+                      (@ExactAppB,N'SPEC005PQA_EXACT_B',N'SPEC005PQA Aplicación exacta B',1,SYSUTCDATETIME());
+                INSERT security.Users(Id,UserName,Email,PasswordHash,PasswordSalt,IsActive,MustChangePass,CreatedAt,Name,SalesActivationStatus,EmailActivated,IsBlocked,IsDeleted)
+                VALUES(@ExactUser,N'vladyhm',N'vladyhm@gmail.com',0x01,0x02,1,1,SYSUTCDATETIME(),N'Cuenta exacta sintética',1,1,0,0),
+                      (@EmailMatch,N'testdeusuario',N'vladyhm@hotmail.com',0x01,0x02,1,1,SYSUTCDATETIME(),N'Coincidencia parcial sintética',1,1,0,0);
+                UPDATE security.Users SET Phone=N'+52 555 010 2020' WHERE Id=@ExactUser;
+                UPDATE security.Users SET Phone=N'+52 555 010 3030' WHERE Id=@EmailMatch;
+                INSERT security.ApplicationUsers(ApplicationId,UserId,IsActive,JoinedAt)
+                VALUES(@ExactAppA,@ExactUser,1,SYSUTCDATETIME()),(@ExactAppA,@EmailMatch,1,SYSUTCDATETIME()),
+                      (@ExactAppB,@ExactUser,1,SYSUTCDATETIME());
+                """);
+            await Exec(db, """
+                DECLARE @RoleLookupUser UNIQUEIDENTIFIER=NEWID(), @OtherRoleApp UNIQUEIDENTIFIER=NEWID(),
+                        @FaroApp UNIQUEIDENTIFIER=(SELECT Id FROM security.Applications WHERE Code=N'ELFARO');
+                INSERT security.Applications(Id,Code,Name,IsActive,CreatedAt)
+                VALUES(@OtherRoleApp,N'SPEC005PQA_ROLE_OTHER',N'SPEC005PQA Otro sistema',1,SYSUTCDATETIME());
+                INSERT security.Users(Id,UserName,Email,PasswordHash,PasswordSalt,IsActive,MustChangePass,CreatedAt,Name,SalesActivationStatus,EmailActivated,IsBlocked,IsDeleted)
+                VALUES(@RoleLookupUser,N'vladyhm.roles',N'vladyhm.roles@gmail.com',0x01,0x02,1,1,SYSUTCDATETIME(),N'Vladimir QA',1,1,0,0);
+                INSERT security.ApplicationUsers(ApplicationId,UserId,IsActive,JoinedAt)
+                VALUES(@FaroApp,@RoleLookupUser,1,SYSUTCDATETIME()),(@OtherRoleApp,@RoleLookupUser,1,SYSUTCDATETIME());
+                INSERT security.Roles(Name,Description,ApplicationId)
+                VALUES(N'FARO_ROLE_QA',N'Synthetic Faro role',@FaroApp),(N'OTHER_APP_ROLE_QA',N'Synthetic other app role',@OtherRoleApp);
+                INSERT security.Roles(Name,Description,ApplicationId)
+                SELECT N'User',N'Rol para uso del público de la aplicación',@FaroApp
+                UNION ALL SELECT N'User',N'Descripción sintética de otra aplicación',@OtherRoleApp;
+                INSERT security.UserRoles(UserId,RoleId,AssignedAt,ApplicationId)
+                SELECT @RoleLookupUser,Id,SYSUTCDATETIME(),ApplicationId
+                FROM security.Roles WHERE Name IN (N'FARO_ROLE_QA',N'OTHER_APP_ROLE_QA');
+                """);
+            Console.WriteLine("PASS T005-27 preflight SQL aislado y fixture SPEC005PQA reiniciable");
+
+            var repo = new RagMarVirtualRepository(new ConfigurationBuilder().AddInMemoryCollection(
+                new Dictionary<string, string?> { ["Sql:ConnectionString"] = connection.ConnectionString }).Build());
+            var model = new StubClassifier();
+            var ctrl = Controller(repo, model, admin, app);
+            foreach (var relation in new[] { "COMPANY_APPLICATION", "APPLICATION_SCREEN", "SCREEN_ROLE", "ROLE_USER", "APPLICATION_USER", "USER_DEVICE" })
+            foreach (var direction in new[] { "LEFT_TO_RIGHT", "RIGHT_TO_LEFT" })
+            {
+                var r = relation;
+                var d = direction;
+                await Case($"T005-27 {r} {d}", async () =>
+                {
+                    model.Intent = new("query", null, null, null) { RelationCode = r, DirectionCode = d };
+                    var result = await Ask(ctrl);
+                    Check(result.Presentation?.Groups is { Count: > 0 }, "Se esperaban resultados agrupados.");
+                });
+            }
+
+            foreach (var scenario in new (string Relation, string Left, string Right)[]
+            {
+                ("COMPANY_APPLICATION", "SPEC005PQA_CO_A", "SPEC005PQA_APP_A"),
+                ("APPLICATION_SCREEN", "SPEC005PQA_APP_A", "SPEC005PQA_SCREEN_A"),
+                ("SCREEN_ROLE", "SPEC005PQA_SCREEN_A", "SPEC005PQA_ROLE_A"),
+                ("ROLE_USER", "SPEC005PQA_ROLE_SECOND", "spec005pqa.vladimir.a"),
+                ("APPLICATION_USER", "SPEC005PQA_APP_A", "spec005pqa.vladimir.a"),
+                ("USER_DEVICE", "spec005pqa.vladimir.a", "5.0.0-test"),
+            })
+            foreach (var forward in new[] { true, false })
+            {
+                var direction = forward ? "LEFT_TO_RIGHT" : "RIGHT_TO_LEFT";
+                var selection = forward ? scenario.Left : scenario.Right;
+                await Case($"T005-27 seguimiento {scenario.Relation} {direction}", async () =>
+                {
+                    model.Intent = new("query", null, null, null)
+                    {
+                        RelationCode = scenario.Relation, DirectionCode = direction, ListEntityOnly = true
+                    };
+                    var first = await Ask(ctrl);
+                    var calls = model.Calls;
+                    var next = await Ask(ctrl, selection, first.ConversationId);
+                    Check(model.Calls == calls, "El seguimiento llamó a Foundry.");
+                    Check(next.Presentation?.Groups is { Count: > 0 } && next.Intent == scenario.Relation,
+                        "El seguimiento no devolvió resultados de la relación seleccionada.");
+                });
+            }
+
+            await Case("T005-28 homónimos con ID distinto y atributos comunes", async () =>
+            {
+                model.Intent = new("query", null, null, null) { RelationCode = "APPLICATION_USER", ApplicationQuery = "SPEC005PQA_APP_A" };
+                var result = await Ask(ctrl);
+                var group = result.Presentation!.Groups!.Single();
+                Check(group.Items.Count == 2 && group.Items.Distinct().Count() == 2 && group.CommonAttributes is null &&
+                    !group.Heading.Contains("Activa", StringComparison.OrdinalIgnoreCase) &&
+                    group.Items.All(item => !item.Contains("Activa", StringComparison.OrdinalIgnoreCase)),
+                    "Se esperaba un grupo con dos nombres distinguibles, sin estado Activa redundante.");
+            });
+
+            await Case("T005-09 seleccionar una cuenta tras coincidencias en consulta de aplicaciones", async () =>
+            {
+                model.Intent = new("query", null, "spec005pqa.vladimir", null)
+                {
+                    RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT"
+                };
+                var first = await Ask(ctrl, "¿A qué aplicaciones tiene acceso spec005pqa.vladimir?");
+                Check(first.ClarificationRequired, "Se debía pedir una cuenta al detectar dos coincidencias.");
+                var callsBeforeSelection = model.Calls;
+                var next = await Ask(ctrl, "spec005pqa.vladimir.a", first.ConversationId);
+                Check(model.Calls == callsBeforeSelection, "La elección exacta llamó de nuevo a Foundry.");
+                Check(!next.ClarificationRequired && next.Intent == "APPLICATION_USER" &&
+                    next.Presentation?.Groups?.Single().Items.Count == 2,
+                    "Al elegir una cuenta el turno no conservó la consulta y las dos aplicaciones esperadas.");
+            });
+
+            await Case("T005-31 nombre de usuario exacto prevalece sobre coincidencia parcial de correo", async () =>
+            {
+                model.Intent = new("query", null, "vladyhm", null)
+                {
+                    RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT"
+                };
+                var result = await Ask(ctrl, "¿A qué aplicaciones tiene acceso vladyhm?");
+                Check(!result.ClarificationRequired && result.Presentation?.Groups?.Count == 1 &&
+                    result.Presentation.Groups[0].Items.Count == 2 &&
+                    result.Answer.Contains("vladyhm (Cuenta exacta sintética)") && !result.Answer.Contains("Coincidencia parcial sintética"),
+                    $"La búsqueda exacta debía listar sólo vladyhm. Respuesta sintética: {result.Answer}");
+            });
+
+            await Case("consulta de roles por correo filtra la aplicación ELFARO", async () =>
+            {
+                model.Intent = new("query", null, null, null)
+                {
+                    RelationCode = "ROLE_USER", DirectionCode = "LEFT_TO_RIGHT"
+                };
+                var result = await Ask(ctrl, "Del usuario vladyhm.roles@gmail.com que roles tiene en la aplicacion EL FARO");
+                Check(!result.ClarificationRequired && result.Presentation?.Groups?.Count == 1 &&
+                    result.Answer.Contains("FARO_ROLE_QA") && !result.Answer.Contains("OTHER_APP_ROLE_QA"),
+                    $"La consulta debía resolver el correo y acotar a ELFARO. Respuesta sintética: {result.Answer}");
+            });
+
+            await Case("descripción de rol User se consulta directamente y se filtra por ELFARO", async () =>
+            {
+                var before = model.Calls;
+                model.Intent = new("query", null, null, null) { RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT" };
+                var result = await Ask(ctrl, "Dame la descripcion del ROL User en la aplicacion EL FARO");
+                Check(model.Calls == before, "La descripción de rol conocida debe resolver sin una llamada a Foundry.");
+                Check(!result.ClarificationRequired && result.Presentation?.Heading == "Descripciones de roles" &&
+                    result.Presentation.Groups is { Count: 1 } groups &&
+                    groups[0].Heading.Contains("Faro QA", StringComparison.Ordinal) &&
+                    groups[0].CommonAttributes == "Descripción: Rol para uso del público de la aplicación" &&
+                    !result.Answer.Contains("otra aplicación", StringComparison.OrdinalIgnoreCase),
+                    $"Se esperaba la descripción de User en ELFARO, no una búsqueda de usuarios. Respuesta: {result.Answer}");
+            });
+
+            await Case("T005-34 contacto solicita campo concreto, resuelve homónimo y evita Foundry", async () =>
+            {
+                var before = model.Calls;
+                var phone = await Ask(ctrl, "Dame el teléfono de vladyhm");
+                Check(phone.ClarificationRequired && phone.Answer.Contains("vladyhm (Cuenta exacta sintética)") &&
+                    phone.Answer.Contains("testdeusuario (Coincidencia parcial sintética)"),
+                    "La consulta por username parcial debía pedir elegir entre las dos cuentas.");
+                Check(model.Calls == before, "La pregunta de teléfono envió una llamada a Foundry.");
+
+                var chosen = await Ask(ctrl, "vladyhm", phone.ConversationId);
+                Check(!chosen.ClarificationRequired && chosen.Answer.Contains("Teléfono: +52 555 010 2020") &&
+                    !chosen.Answer.Contains("+52 555 010 3030") && chosen.Answer.Contains("vladyhm (Cuenta exacta sintética)"),
+                    "La elección no devolvió únicamente el teléfono de la cuenta elegida.");
+                Check(model.Calls == before, "El seguimiento de selección volvió a llamar a Foundry.");
+
+                var email = await Ask(ctrl, "Dame el email de vladyhm@gmail.com");
+                Check(!email.ClarificationRequired && email.Answer.Contains("Correo electrónico: vladyhm@gmail.com") &&
+                    !email.Answer.Contains("vladyhm@hotmail.com"),
+                    "La consulta de email no quedó limitada a la cuenta explícita.");
+                Check(model.Calls == before, "La pregunta de email envió una llamada a Foundry.");
+            });
+
+            await Case("T005-29 cero resultados y detalle solo bajo pedido", async () =>
+            {
+                model.Intent = new("query", null, null, null) { RelationCode = "APPLICATION_SCREEN", ApplicationQuery = "APP_QA_INEXISTENTE" };
+                Check((await Ask(ctrl)).Presentation is { Kind: "empty", Groups: null }, "Respuesta vacía incorrecta.");
+                model.Intent = model.Intent with { ApplicationQuery = "SPEC005PQA_APP_A" };
+                Check(!(await Ask(ctrl)).Answer.Contains("/spec005pqa/"), "Se expuso una ruta por defecto.");
+                Check((await Ask(ctrl, "Consulta sintética con sus rutas")).Answer.Contains("/spec005pqa/"), "Faltó la ruta solicitada.");
+            });
+
+            await Case("T005-26/30 seguimiento sin Foundry y reapertura estructurada", async () =>
+            {
+                model.Intent = new("query", null, "spec005pqa.vladimir.a", null) { RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT" };
+                var first = await Ask(ctrl);
+                var before = model.Calls;
+                var second = await Ask(ctrl, "Roles", first.ConversationId);
+                Check(model.Calls == before && second.Intent == "ROLE_USER", "El seguimiento no conservó el sujeto o volvió a llamar a Foundry.");
+                var history = await repo.GetConversationAsync(admin, app, first.ConversationId, CancellationToken.None);
+                Check(history?.Messages.Last().Presentation?.Heading == second.Presentation?.Heading, "No se conservó la presentación.");
+            });
+
+            await Case("SPEC006 T038 genéricos preservan seguimientos contextuales y catálogo sin contexto", async () =>
+            {
+                foreach (var (followUp, expectedRelation) in new[]
+                {
+                    ("Roles", "ROLE_USER"),
+                    ("Aplicaciones", "APPLICATION_USER"),
+                    ("Dispositivos", "USER_DEVICE")
+                })
+                {
+                    model.Intent = new("query", null, "spec005pqa.vladimir.a", null)
+                    {
+                        RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT"
+                    };
+                    var first = await Ask(ctrl, "¿Qué aplicaciones tiene acceso spec005pqa.vladimir.a?");
+                    var calls = model.Calls;
+                    var second = await Ask(ctrl, followUp, first.ConversationId);
+                    Check(model.Calls == calls, $"El seguimiento {followUp} llamó a Foundry.");
+                    Check(second.Intent == expectedRelation && second.Presentation?.Groups is { Count: > 0 },
+                        $"El seguimiento {followUp} no preservó la relación/sujeto ni devolvió los registros esperados.");
+                }
+
+                var beforeUnscoped = model.Calls;
+                var unscoped = await Ask(ctrl, "Roles");
+                Check(model.Calls == beforeUnscoped && unscoped.Intent == "ROLE_DESCRIPTION" &&
+                    unscoped.Presentation?.Groups is { Count: > 0 },
+                    "Sin contexto, Roles debe listar el catálogo sin pedir una llamada al clasificador.");
+            });
+
+            await Case("SPEC006 T041 Todas conserva filtros vigentes y contexto vencido pide nueva selección", async () =>
+            {
+                model.Intent = new("query", null, null, null)
+                {
+                    RelationCode = "APPLICATION_USER", DirectionCode = "LEFT_TO_RIGHT",
+                    ApplicationQuery = "SPEC005PQA_APP_A", ListEntityOnly = true
+                };
+                var first = await Ask(ctrl, "Consulta sintética filtrada");
+                var calls = model.Calls;
+                var all = await Ask(ctrl, "Todas", first.ConversationId);
+                Check(model.Calls == calls, "El seguimiento Todas llamó a Foundry.");
+                Check(all.Intent == "APPLICATION_USER" && all.Presentation?.Groups?.Count == 1 &&
+                    all.Presentation.Groups[0].Items.Count == 2 && all.Answer.Contains("SPEC005PQA Aplicación A"),
+                    $"Todas no conservó relación/filtro: intent={all.Intent}; grupos={all.Presentation?.Groups?.Count}; elementos={all.Presentation?.Groups?.FirstOrDefault()?.Items.Count}; respuesta={all.Answer}");
+
+                var callsWithoutContext = model.Calls;
+                var unscoped = await Ask(ctrl, "Todas");
+                Check(unscoped.ClarificationRequired && unscoped.Intent == "clarify" &&
+                    model.Calls == callsWithoutContext,
+                    "Todas sin contexto debe aclarar relación sin llamar al clasificador.");
+                var callsAfterUnscopedClarification = model.Calls;
+                var incompleteRelation = await Ask(ctrl, "Roles", unscoped.ConversationId);
+                Check(incompleteRelation.ClarificationRequired && incompleteRelation.Intent == "clarify" &&
+                    model.Calls == callsAfterUnscopedClarification,
+                    "Un nombre de entidad no basta para convertir la aclaración de relación en consulta global.");
+
+                model.Intent = new("query", null, "spec005pqa.vladimir.a", null)
+                {
+                    RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT"
+                };
+                var expiring = await Ask(ctrl, "Consulta con contexto por expirar");
+                await Exec(db, $"UPDATE MARVIRTUAL.ChatConversationContext SET ExpiresAtUtc=DATEADD(minute,-1,SYSUTCDATETIME()) WHERE ConversationId='{expiring.ConversationId}'");
+                var callsBeforeExpiredFollowUp = model.Calls;
+                var expired = await Ask(ctrl, "Roles", expiring.ConversationId);
+                Check(expired.ClarificationRequired && expired.Intent == "clarify" &&
+                    expired.Answer.Contains("caducó", StringComparison.OrdinalIgnoreCase) &&
+                    expired.Presentation?.Groups is null && model.Calls == callsBeforeExpiredFollowUp,
+                    "El contexto expirado no pidió repetir la selección o cayó al catálogo global.");
+            });
+            await Case("T005-12 dos compañías y filtro correcto", async () =>
+            {
+                model.Intent = new("query", null, null, null) { RelationCode = "COMPANY_APPLICATION", CompanyQuery = "SPEC005PQA_CO_A" };
+                Check((await Ask(ctrl)).Presentation?.Groups?.Single().Items.Count == 2, "La primera compañía debe tener dos aplicaciones.");
+                model.Intent = model.Intent with { CompanyQuery = "SPEC005PQA_CO_B" };
+                Check((await Ask(ctrl)).Presentation?.Groups?.Single().Items.Count == 1, "La segunda compañía debe tener una aplicación.");
+            });
+
+            await Case("T005-23 revocación rechaza el siguiente seguimiento", async () =>
+            {
+                model.Intent = new("query", null, "spec005pqa.vladimir.a", null) { RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT" };
+                var session = await Ask(ctrl);
+                await Exec(db, $"UPDATE security.ApplicationUsers SET IsActive=0 WHERE UserId='{admin}' AND ApplicationId='{app}'");
+                try
+                {
+                    var calls = model.Calls;
+                    var result = await ctrl.Chat(new("Roles", session.ConversationId), CancellationToken.None);
+                    Check(result is ObjectResult { StatusCode: 403 } && model.Calls == calls, "La revocación debe detener el seguimiento antes del proveedor.");
+                }
+                finally { await Exec(db, $"UPDATE security.ApplicationUsers SET IsActive=1 WHERE UserId='{admin}' AND ApplicationId='{app}'"); }
+            });
+
+            await Case("T005-24 caducidad y limpieza del contexto", async () =>
+            {
+                model.Intent = new("query", null, "spec005pqa.vladimir.a", null) { RelationCode = "APPLICATION_USER", DirectionCode = "RIGHT_TO_LEFT" };
+                var first = await Ask(ctrl);
+                await Exec(db, $"UPDATE MARVIRTUAL.ChatConversationContext SET ExpiresAtUtc=DATEADD(minute,-1,SYSUTCDATETIME()) WHERE ConversationId='{first.ConversationId}'");
+                Check(await repo.GetContextAsync(admin, app, first.ConversationId, CancellationToken.None) is null, "El contexto vencido siguió disponible.");
+                var second = await Ask(ctrl);
+                Check(await repo.GetContextAsync(admin, app, second.ConversationId, CancellationToken.None) is not null, "No se guardó un contexto vigente.");
+                await ctrl.ClearContext(CancellationToken.None);
+                Check(await repo.GetContextAsync(admin, app, second.ConversationId, CancellationToken.None) is null, "La limpieza dejó un contexto accesible.");
+            });
+
+            await Case("T005-19 historial aislado y máximo de tres", async () =>
+            {
+                var sql = (await File.ReadAllTextAsync(Path.Combine(dir, "RAG-MarVirtual", "901_SPEC005_ContextHistoryHarness.sql")))
+                    .Replace("N'MarVirtualDb_Dev'", $"N'{name}'");
+                await using var command = new SqlCommand(sql, db);
+                await using var reader = await command.ExecuteReaderAsync();
+                var count = 0;
+                while (await reader.ReadAsync()) count++;
+                Check(count == 15, "El harness de historial y contexto no generó sus quince aserciones.");
+            });
+
+            await Case("T005-14 registro de dispositivo sin secretos", async () =>
+            {
+                model.Intent = new("query", null, "spec005pqa.vladimir.a", null) { RelationCode = "USER_DEVICE" };
+                var display = (await Ask(ctrl)).Answer;
+                Check(display.Contains("5.0.0-test") && display.Contains("Último registro") &&
+                    !display.Contains("SYNTHETIC_TOKEN") && !display.Contains("INSTALL_A"),
+                    "La presentación perdió detalle permitido o expuso identificadores privados.");
+            });
+
+            await Case("T005-17 permiso denegado antes de Foundry", async () =>
+            {
+                var before = model.Calls;
+                var denied = await Controller(repo, model, Guid.NewGuid(), app).Chat(new("Consulta sintética", null), CancellationToken.None);
+                Check(denied is ObjectResult { StatusCode: 403 } && model.Calls == before, "La consulta sin permiso alcanzó Foundry o no devolvió 403.");
+            });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"BLOCKED SPEC005 entorno SQL aislado: {ex.GetType().Name}: {ex.Message}");
+            failures++;
+        }
+        finally
+        {
+            if (created)
+            {
+                try { await Exec(master, $"ALTER DATABASE [{name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [{name}]"); }
+                catch (Exception ex) { Console.WriteLine($"FAIL SPEC005 limpieza de {name}: {ex.Message}"); failures++; }
+            }
+        }
+        return failures == 0 ? 0 : 1;
+
+        async Task Case(string title, Func<Task> check)
+        {
+            try { await check(); Console.WriteLine($"PASS {title}"); }
+            catch (Exception ex) { Console.WriteLine($"FAIL {title}: {ex.Message}"); failures++; }
+        }
+    }
+
+    private static async Task Apply(SqlConnection db, string file, string name)
+    {
+        var text = (await File.ReadAllTextAsync(file)).Replace("N'MarVirtualDb_Dev'", $"N'{name}'");
+        foreach (var batch in Regex.Split(text, @"(?mi)^[ \t]*GO[ \t]*\r?$"))
+            if (!string.IsNullOrWhiteSpace(batch)) await Exec(db, batch);
+    }
+
+    private static async Task Exec(SqlConnection db, string sql)
+    {
+        await using var command = new SqlCommand(sql, db);
+        await command.ExecuteNonQueryAsync();
+    }
+
+    private static RagMarVirtualController Controller(RagMarVirtualRepository repo, StubClassifier classifier, Guid admin, Guid app)
+    {
+        var principal = new ClaimsPrincipal(new ClaimsIdentity([
+            new Claim(JwtRegisteredClaimNames.Sub, admin.ToString()),
+            new Claim("applicationId", app.ToString()),
+            new Claim(JwtRegisteredClaimNames.Exp, DateTimeOffset.UtcNow.AddMinutes(20).ToUnixTimeSeconds().ToString())
+        ], "Spec005Fixture"));
+        return new(repo, classifier, NullLogger<RagMarVirtualController>.Instance)
+        {
+            ControllerContext = new() { HttpContext = new DefaultHttpContext { User = principal } }
+        };
+    }
+
+    private static async Task<RagChatResponse> Ask(RagMarVirtualController ctrl, string question = "Consulta sintética", Guid? id = null)
+    {
+        var response = await ctrl.Chat(new(question, id), CancellationToken.None);
+        return response is OkObjectResult { Value: RagChatResponse result }
+            ? result : throw new Exception($"Respuesta inesperada: {(response as ObjectResult)?.StatusCode}.");
+    }
+
+    private static void Check(bool ok, string message)
+    {
+        if (!ok) throw new Exception(message);
+    }
+
+    private sealed class StubClassifier : IRagChatIntentClassifier
+    {
+        public bool IsConfigured => true;
+        public int Calls { get; private set; }
+        public RagChatIntent Intent { get; set; } = new("query", null, null, null);
+        public Task<RagChatIntent> ClassifyAsync(string question, CancellationToken ct)
+        {
+            Calls++;
+            return Task.FromResult(Intent);
+        }
+    }
+}

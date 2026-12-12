@@ -1,0 +1,36 @@
+﻿{
+    "productor":  "Developer tecnico",
+    "alias":  "A-SIN-CHAT",
+    "fecha":  "2026-12-07T22:56:42-06:00",
+    "zona":  "America/Mexico_City",
+    "operacion":  "Preview exclusivamente de lectura; NO hay modo Apply ni escritura implementada",
+    "etapa":  "COMPLETADA",
+    "dictamen":  "PREVIEW_READONLY_COMPLETADO_NO_APPLY_IMPLEMENTADO",
+    "destinoVerificado":  true,
+    "principalVerificado":  true,
+    "lecturaQaPassword":  false,
+    "valoresEmitidos":  false,
+    "querySha256":  "5B84B02AEBF4F0060FD04A7F600357D308663D3701F33B746543296CEBE06C74",
+    "permisos":  {
+                     "UsersSelect":  1,
+                     "ApplicationsSelect":  1,
+                     "ApplicationUsersSelect":  1,
+                     "UserRolesSelect":  1,
+                     "RolesSelect":  1
+                 },
+    "conteos":  {
+                    "UserNameMatches":  1,
+                    "ReadyAccountStates":  1,
+                    "ActiveApplicationMatches":  1,
+                    "ExistingMemberships":  0,
+                    "ExistingApplicationRoleLinks":  0,
+                    "CurrentPrincipalCanInsertMembership":  1,
+                    "CurrentPrincipalCanDeleteMembership":  1
+                },
+    "condicion":  "READY_FOR_EXPLICIT_PO_APPROVAL_ONLY_NOT_APPLIED",
+    "sqlErrorNumber":  null,
+    "escrituras":  false,
+    "cuentasModificadas":  false,
+    "permisosModificados":  false,
+    "loginReintentado":  false
+}

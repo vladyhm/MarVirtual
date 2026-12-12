@@ -1,0 +1,11 @@
+{
+  "code": "QA010_c9a6317dd1ac4fa89eb2851c75679490",
+  "route": "/__qa/spec010/0a2e66bde7d845a69559c7868df46fa2",
+  "appCode": "HINEBA",
+  "phases": [],
+  "endpoints": [],
+  "screenshots": [],
+  "cleanup": null,
+  "outcome": "PARTIAL",
+  "failure": "QA_CASE_SETUP_FAILED"
+}

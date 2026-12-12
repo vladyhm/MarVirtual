@@ -1,0 +1,29 @@
+{
+  "spec":"SPEC006",
+  "coordinacion":"COORD-006-249",
+  "task":"T077",
+  "fecha":"2026-12-07",
+  "candidatoBase":"fix62",
+  "candidatoBasePackageSha256":"036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D",
+  "casos":{
+    "66":{"estado":"PASS_REGRESION_LOCAL_RESOLVER; QA_ENDPOINT_PENDIENTE","resultado":"La frase ambigua produce NeedsClarification y una aclaración con opciones concretas. El flujo del controller retorna antes de ListEntitiesAsync/ExploreAsync. No se midió conteo del handler ni se ejecutó HTTP.","shaFuente":"AEFABD019E688353FC9C5F985D214D0B10170AD84AAD77415B7E1CA68BDC6A1D"},
+    "67":{"estado":"PASS_REGRESION_LOCAL_RESOLVER; QA_ENDPOINT_PENDIENTE","resultado":"La frase ambigua con HINEBA produce NeedsClarification; ApplicationQuery=HINEBA se conserva y se menciona en la aclaración. El flujo retorna antes de ListEntitiesAsync/ExploreAsync. No se midió conteo del handler ni se ejecutó HTTP.","shaFuente":"AEFABD019E688353FC9C5F985D214D0B10170AD84AAD77415B7E1CA68BDC6A1D"},
+    "membresiaExplicita":{"estado":"PARTIAL","resultado":"El resolver conserva APPLICATION_USER/LEFT_TO_RIGHT, HINEBA y NeedsClarification=false. No se llamó al handler/repository con resultado sintético; funcionamiento de extremo a extremo no demostrado.","shaTest":"71C5592248C4E76CFFF4273D475F26C61046BF59DA5C3C1CCFCF50BA057878DD"},
+    "68":{"estado":"RETIRO VERIFICADO POR AUDITORÍA","candidato":"fix62","packageSha256":"036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D","auditEvidenceSha256":"D1309B21081A48E6D42562C6A11E2BCE348DA64089C91D3322D9FC7AF72DDC9E","resultado":"Guard out_of_scope preservado; no se reintrodujo diagnóstico ni se consultaron datos."}
+  },
+  "desarrollo":{
+    "resultado":"build PASS, 0 errores; pruebas focales T077 4/4 PASS y suites relacionadas reportadas PASS",
+    "devEvidencePath":"D:/Proyectos/API_dev/comparaciones/20261207-case66-67-T077-local/evidence/DEV-Chat68-cases66-67-T077-local-regressions-20261207.json",
+    "devEvidenceSha256":"D68838DD37ACF15A842DCEDE9556EFE0D235AD2FC4A7E47EDDC1BECE740755EA",
+    "devReportPath":"D:/Proyectos/API_dev/DEV_REPORT.md",
+    "devReportSha256":"07011856A409D748331C6053B3A4FE7A2C364C021E90958BDA42DCBC7320D4D6",
+    "sourceControllerSha256":"AEFABD019E688353FC9C5F985D214D0B10170AD84AAD77415B7E1CA68BDC6A1D",
+    "testSourceSha256":"71C5592248C4E76CFFF4273D475F26C61046BF59DA5C3C1CCFCF50BA057878DD",
+    "deployed":false,
+    "testerQa":false,
+    "runtimeDataCallsMeasured":false,
+    "knownLimit":"El harness depende del repository SQL concreto, sealed y no virtual. Sin un seam aprobado o almacenamiento de prueba, no ejecuta Chat end-to-end. No se conectó SQL ni se expandió arquitectura/DI."
+  },
+  "coordinatorDisposition":"Los PASS son del resolver local de Development, no PASS funcional de endpoint ni QA de Tester. Casos66/67 permanecen abiertos a retest sobre una candidata DEV identificada. Membresía explícita PARTIAL hasta una prueba sintética de handler/resultado. Caso68 permanece retirado verificado en fix62.",
+  "global":{"QA_PASSED":"NO","READY_TO_CLOSE":"NO","spec":"OPEN"}
+}

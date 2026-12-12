@@ -1,0 +1,32 @@
+{
+  "StartedUtc": "2026-12-06T01:37:53.5776729+00:00",
+  "CandidateSha256": "1C58E93BEE651172B5985D5FF734B6EBF2CAA0CC9473A0C012486F6951505F89",
+  "RuntimeTag": "mantarraya-dev:rel-1c58e93bee651172b5985d5ff734b6ebf2caa0cc9473a0c012486f6951505f89",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Direct": {
+    "HttpStatus": 200,
+    "AgentCalls": "0",
+    "Intent": "COMPANY_APPLICATION",
+    "GroupCount": 1,
+    "ItemCount": 2,
+    "SyntheticMarkers": true,
+    "Result": "PASS"
+  },
+  "ZeroRows": {
+    "HttpStatus": 200,
+    "AgentCalls": "1",
+    "AgentAction": "reintentar",
+    "CatalogRetry": "ACCEPTED",
+    "Intent": "ROLE_USER",
+    "GroupCount": 0,
+    "ItemCount": 0,
+    "MessageValid": true,
+    "GenericMessage": true,
+    "SafeNaturalMessage": false,
+    "SyntheticMarkerVisible": false,
+    "Result": "FAIL"
+  },
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-06T01:37:57.4136174+00:00"
+}

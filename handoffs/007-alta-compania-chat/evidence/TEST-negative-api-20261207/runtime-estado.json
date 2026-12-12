@@ -1,0 +1,15 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:47:08.4562669-06:00",
+  "StartedAt": "2026-12-07T23:47:06.4262972-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Command": "C:/Users/vlady/Mantarraya-Dev-Acceso/Mantarraya-Dev.ps1 -Accion Estado",
+  "ExitCode": 0,
+  "ScriptSha256": "4D8F65324DA870AE3F5CAFF4B34DBB2A44B4695F37F344B3CE0C0B2EB899CF27",
+  "RunbookSha256": "0C2955334689DCAA34D74670883079F1A7CE8FB4D3C6E1C067DB29741A7CF70D",
+  "WrapperSourceSha256": "B535793AE0B6F8DFCEE77D38AA96BDBFB11C7E5D113DF6A741CBE3FD7F1DEA09",
+  "Operation": "Solo status: check_live y Swagger; sin Preparar/Enviar/SQL/login",
+  "ObservedImageTag": "NO_DISPONIBLE",
+  "ObservedImageDigest": "NO_DISPONIBLE",
+  "VersionLimitation": "Estado no publica tag/digest; no se exploró otro mecanismo ni se infiere imagen durante login previo"
+}

@@ -1,0 +1,2 @@
+AC-009-23-NEG preflight Web oficial: `FORM_HTTP=200 FORM_VISIBLE=true` (exit 0). No se requiere ni ejecuta preflight SQL porque el caso no consulta SQL.
+La única ejecución efectiva es `run-02`; `run-01` conserva un intento local cuyo allowlist abortó antes de enviar Open (OPEN_COUNT=0), sin petición de negocio ni persistencia.

@@ -1,0 +1,14 @@
+{
+  "mode": "Preflight",
+  "result": "PASS",
+  "candidateId": "spec006-angular-20261202-181440",
+  "manifestSha256": "2F13F6E6061937165DFF0FD8886F211FBB6237128ED9135B58A70398893C06C4",
+  "candidatePath": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-Preflight-20261202-181440\\candidate.json",
+  "evidencePath": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-Preflight-20261202-181440\\Preflight-evidence.json",
+  "casesJson": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-Preflight-20261202-181440\\cases.json",
+  "casesCsv": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\006-portapapeles-visual-chat\\evidence\\suite-Preflight-20261202-181440\\cases.csv",
+  "browserVersion": "Edg/158.0.4370.45",
+  "checkCount": 3,
+  "computedStyles": null,
+  "screenshots": []
+}

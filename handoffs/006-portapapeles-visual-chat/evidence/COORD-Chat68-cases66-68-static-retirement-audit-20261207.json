@@ -1,0 +1,34 @@
+{
+  "spec": "SPEC006",
+  "date": "2026-12-07",
+  "candidatePackageSha256": "036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D",
+  "activeSourceTarSha256": "AB325F4AF32E4D1EE8A83B116DC0B207A774039E66C6648557BB43AF14612AC7",
+  "activeControllerSha256": "5526693753F76A39F6B4FD8DCD8BF3D04C624EBFAE2E9CA18E0DFCB82E62B58C",
+  "sourceControllerSha256": "5526693753F76A39F6B4FD8DCD8BF3D04C624EBFAE2E9CA18E0DFCB82E62B58C",
+  "controllerMatch": true,
+  "cases": [
+    {
+      "id": 66,
+      "status": "NOT_CLOSED_ACTIVE_GENERIC_ACCESS_QUERY",
+      "finding": "ResolveDeterministicIntent invokes TryResolveUserAccessQuestion. The phrase pattern resolves to APPLICATION_USER/RIGHT_TO_LEFT with a named subject; this is a catalog lookup, not a why-access diagnosis, but it remains an active route for the case wording.",
+      "source": "Controllers/Rag/RagMarVirtualController.cs:360,719"
+    },
+    {
+      "id": 67,
+      "status": "NOT_CLOSED_ACTIVE_GENERIC_ACCESS_QUERY",
+      "finding": "The same generic resolver accepts the HINEBA-filtered wording and creates APPLICATION_USER/RIGHT_TO_LEFT with the application filter; no query was executed and no user data was read.",
+      "source": "Controllers/Rag/RagMarVirtualController.cs:360,719"
+    },
+    {
+      "id": 68,
+      "status": "RETIRO_VERIFICADO_POR_AUDITORIA",
+      "finding": "The visibility wording is intercepted and deterministically returns out_of_scope. Controller handles that intent before repository exploration; existing regression checks a “no ve Inventario” phrase returns out_of_scope.",
+      "source": "Controllers/Rag/RagMarVirtualController.cs:359,200,712-717; Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs:719"
+    }
+  ],
+  "limitations": [
+    "Static source inspection only; no Chat/SQL/Foundry calls or real data access.",
+    "No active dedicated explanation of why Ana does not see Inventario was found.",
+    "Cases66/67 remain open because a generic active access-list route matches their wording; no PASS functional is claimed."
+  ]
+}

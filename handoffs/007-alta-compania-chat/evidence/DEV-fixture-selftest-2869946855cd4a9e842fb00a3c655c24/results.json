@@ -1,0 +1,48 @@
+{
+    "Spec":  "007",
+    "Producer":  "Developer",
+    "RecordedAt":  "2026-12-07T22:21:55.5942936-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Database":  "FaroSpec007_2869946855cd4a9e842fb00a3c655c24",
+    "LocalDbOnly":  true,
+    "DatabaseRemoved":  true,
+    "Cases":  [
+                  {
+                      "Id":  "F001-target-guard",
+                      "Status":  "PASS"
+                  },
+                  {
+                      "Id":  "F002-load-verify-boundaries",
+                      "Status":  "PASS"
+                  },
+                  {
+                      "Id":  "F003-control-content-blocks-reset",
+                      "Status":  "PASS"
+                  },
+                  {
+                      "Id":  "F004-new-company-exact-once-and-no-assignments",
+                      "Status":  "PASS"
+                  },
+                  {
+                      "Id":  "F005-track-owned-operations-refuse-foreign-view",
+                      "Status":  "PASS"
+                  },
+                  {
+                      "Id":  "F006-inbound-foreign-dependency-blocks-atomically",
+                      "Status":  "PASS"
+                  },
+                  {
+                      "Id":  "F007-reset-only-owned-idempotent",
+                      "Status":  "PASS"
+                  },
+                  {
+                      "Id":  "F008-reset-receipt-recovery",
+                      "Status":  "PASS"
+                  }
+              ],
+    "Scope":  "Fixture with representative company/index/operation schema, not API/provider end-to-end or DEV migration",
+    "Files":  {
+                  "FixtureScript":  "2836BC7F34F47B3E790BC7FC598551E8ECCADED8186B805EE164F86527FCAB5D",
+                  "FixtureSql":  "A06FF1E7434F1D1BA601B7510A90E996BCB644421A25ABDC4636F2DCB21B6125"
+              }
+}

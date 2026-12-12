@@ -1,0 +1,25 @@
+{
+  "case": "T019 / AC-010-05 — Route199 ASCII control (Code80 como precondición)",
+  "observedAt": "2026-12-12T03:44:34.402Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "codeLength": 80,
+    "codeSha256": "efa23e676497a31f447d8eee38849d48d6c5ece24a8a74189fb475ae02625218",
+    "routeLength": 199,
+    "routeAsciiOnly": true,
+    "routeSha256": "70616ae9a6f2a2b3d5fabdc01caef22d4024fa52570a3caca8c8adc7d72cdf2d"
+  },
+  "preflight": "NOT_RUN",
+  "baseline": "NOT_RUN",
+  "phases": [],
+  "endpoints": [],
+  "httpEvents": [],
+  "captureProjection": null,
+  "statusProjection": null,
+  "cancel": "NOT_RUN",
+  "postcheck": "NOT_RUN",
+  "outcome": "PARTIAL",
+  "failure": "ROUTE_FIXTURE_INVALID",
+  "failureStage": "SETUP",
+  "helperSha256": "5e31fc3c9cb6d4c005e4923d8aa66bdc2a1b96126e4d7f93ea156da183663bb0"
+}

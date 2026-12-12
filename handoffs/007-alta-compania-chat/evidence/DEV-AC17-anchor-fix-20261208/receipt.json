@@ -1,0 +1,15 @@
+{
+  "RecordedAt": "2026-12-08T01:34:37.1460010-06:00",
+  "TimeZone": "America/Mexico_City",
+  "WrapperSha256": "1EC4D3E60A0FE9A3EFCC169B88DA177E4EA17E1E35ABEC5A82E2A75192FDAF1E",
+  "CoreSha256": "BE9F42B08C2D83D7F607F1D9069979662E62D491514FFB2B969B30FB6EC77DCF",
+  "CoreChanged": false,
+  "FocalChecks": 6,
+  "SelfTest": "PASS",
+  "SelfTestToolChunk": "0b4ded",
+  "FirstFailureToolChunk": "698f0c",
+  "DevExecuted": false,
+  "SecretRead": false,
+  "SqlOpened": false,
+  "ApiCalled": false
+}

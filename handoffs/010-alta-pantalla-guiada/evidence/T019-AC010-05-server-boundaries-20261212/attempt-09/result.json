@@ -1,0 +1,25 @@
+{
+  "case": "T019 / AC-010-05 — Route200 ASCII simple (Code80 como precondición)",
+  "observedAt": "2026-12-12T03:40:10.992Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "codeLength": 80,
+    "codeSha256": "1bc1bed998f71fbc543d189e53621fe7e215b3c453c68e5c22ef40f7272c8671",
+    "routeLength": 200,
+    "routeAsciiOnly": true,
+    "routeSha256": "73150392ddce806253462791b48341a319a1e435e321039d0743eb56833b5c94"
+  },
+  "preflight": "NOT_RUN",
+  "baseline": "NOT_RUN",
+  "phases": [],
+  "endpoints": [],
+  "httpEvents": [],
+  "captureProjection": null,
+  "statusProjection": null,
+  "cancel": "NOT_RUN",
+  "postcheck": "NOT_RUN",
+  "outcome": "PARTIAL",
+  "failure": "UNCLASSIFIED_FAILURE",
+  "failureStage": "SETUP",
+  "helperSha256": "7e6e7da4472036ee856de2c82c4f780997522521ebb8d2e8397a320a81bf1128"
+}

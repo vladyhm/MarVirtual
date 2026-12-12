@@ -1,0 +1,7 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-07T23:43:42.8751937-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 0,
+  "Command": "powershell.exe -NoProfile -File specs/007-alta-compania-chat/tests/Invoke-Spec007NegativeAccountPostSetup.ps1 -Producer Tester -OutputPath handoffs/007-alta-compania-chat/evidence/TEST-negative-api-20261207/result.json"
+}

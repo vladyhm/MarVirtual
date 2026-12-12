@@ -1,0 +1,71 @@
+{
+  "environment": "Angular real AccessAdminPage con spec007-harness y servicios sintéticos in-memory; proxy vacío; sin DEV/API/SQL/SECRET",
+  "route": "/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "alertCountInChat": 1,
+  "alertClasses": [
+    "alert border py-2 px-3 mb-0 alert-success border-success"
+  ],
+  "alertText": [
+    "Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen"
+  ],
+  "duplicateLeftAlertCount": 0,
+  "timelineMarkers": [
+    {
+      "complete": true,
+      "elementLeft": 29,
+      "textLeft": 54,
+      "line": {
+        "x": 29.5,
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(231, 232, 235)"
+      },
+      "circle": {
+        "content": "\"\"",
+        "left": 16,
+        "centerX": 28,
+        "width": "24px",
+        "height": "24px",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(39, 174, 96)",
+        "borderColor": "rgb(39, 174, 96)"
+      },
+      "centerDeltaPx": 1.5
+    },
+    {
+      "complete": false,
+      "elementLeft": 29,
+      "textLeft": 54,
+      "line": {
+        "x": 29.5,
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(231, 232, 235)"
+      },
+      "circle": {
+        "content": "\"\"",
+        "left": 16,
+        "centerX": 28,
+        "width": "24px",
+        "height": "24px",
+        "color": "rgb(206, 209, 215)",
+        "background": "rgb(255, 255, 255)",
+        "borderColor": "rgb(231, 232, 235)"
+      },
+      "centerDeltaPx": 1.5
+    }
+  ],
+  "syntheticCounts": {
+    "history": 1,
+    "open": 1,
+    "send": 0,
+    "view": 1,
+    "capture": 1,
+    "confirm": 0,
+    "reject": 0
+  }
+}

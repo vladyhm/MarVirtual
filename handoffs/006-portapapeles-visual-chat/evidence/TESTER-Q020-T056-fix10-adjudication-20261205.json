@@ -1,0 +1,43 @@
+{
+  "testId": "TEST-006-054",
+  "requirement": "T056 / Q020 independent DEV integration",
+  "candidateApiSha256": "CA427CD47F698CDAFF360218EDBAD2834A26FBA910DAC3516525A29D9E2C2E1E",
+  "angularBuildSha256": "NO_DISPONIBLE",
+  "sqlProcedureSha256": "EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916 (reported in handoff; not independently queried)",
+  "fixture": "SPEC006CHAT68QA; initial/reset/final Verify passed in canonical run",
+  "integrationPath": "isolated Edge -> Angular localhost:4200 -> DEV proxy/API -> DEV SQL and configured Foundry path",
+  "sourceRun": "TESTER-Q020-T056-fix10-20261205.json",
+  "sourceRunSha256": "ABCC2D548049B56B146DC5827CDA891DE3AC412E0BC5A6184178DEADDC88522D",
+  "sourceRunFinishedUtc": "2026-12-05T00:37:27.490Z",
+  "runResult": "PARTIAL_REQUIRES_REVIEW",
+  "scenarios": [
+    {"id":"direct-catalog-no-agent","status":"PASS","http":200,"intent":"COMPANY_APPLICATION","expectedMarker":true,"foundryCalls":0},
+    {"id":"agent-reformulation-catalog-result","status":"FAIL","http":200,"observedIntent":"clarify","observedPresentation":"clarification","expectedPresentation":"results","foundryCalls":1,"note":"Real API/agent request completed, but did not return the expected catalog retry/SQL result. Browser headers did not attest agent version or SP count."},
+    {"id":"agent-clarification","status":"PASS","http":200,"observedPresentation":"clarification","foundryCalls":1},
+    {"id":"agent-out-of-scope","status":"PASS","http":200,"observedPresentation":"message","foundryCalls":1},
+    {"id":"known-deterministic-regression-no-agent","status":"PASS","http":200,"intent":"ROLE_USER","expectedSyntheticMarkers":true,"foundryCalls":0},
+    {"id":"valid-deterministic-zero-rows-no-agent","status":"PASS","http":200,"intent":"ROLE_USER","expectedEmptyResult":true,"foundryCalls":0}
+  ],
+  "notExercised": [
+    {"branch":"retry remains outside catalog / agent message preserved","status":"BLOCKED","requirement":"A safe natural v4 interaction yielding accion=reintentar with a reformulation still outside the catalog; no stubs or direct Foundry manipulation as integration."},
+    {"branch":"Foundry transport failure or invalid JSON, controlled notice","status":"BLOCKED","requirement":"A safe reproducible real-v4/API DEV condition producing transport failure or invalid response without changing deployed agent; unit tests are not Angular integration evidence."},
+    {"branch":"unauthorized operator receives no data after catalogable agent proposal","status":"BLOCKED","requirement":"An existing QA principal authenticated for ELFARO but explicitly unauthorized for this catalog operation, plus a natural agent retry proposal. No such principal was available; no account or permissions were changed."}
+  ],
+  "preflightOnlyAttempt": {
+    "status":"BLOCKED_BEFORE_API_CALL",
+    "evidence":"TESTER-Q020-T056-fix10-retry2-20261205.json",
+    "sha256":"5947075FA7507505DF0DD7C81EEE85382122EBFD57C78EC87F9E0E85BAB49EAA",
+    "reason":"Focused runner mode was pinned to a different reported candidate SHA and rejected fix10 before browser/API execution. Not a functional result."
+  },
+  "securityAndScope": {
+    "secretsOrTokensPersisted": false,
+    "piiOrRawAnswerStored": false,
+    "sqlDirectlyQueried": false,
+    "dataMutationOutsideFixtureResetVerify": false,
+    "agentVersionVerifiedAtRuntime": false,
+    "storedProcedureCountObservedFromBrowser": false,
+    "qaPassed": false,
+    "readyToClose": false
+  },
+  "testerRunnerSha256": "0F5F246E20A65504BB322C83FB0856F4760A1FFE047A01DD313C50F20C6901F4"
+}

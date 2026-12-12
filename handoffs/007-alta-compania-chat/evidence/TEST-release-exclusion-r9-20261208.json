@@ -1,0 +1,84 @@
+{
+  "Producer": "Tester raíz",
+  "RecordedAt": "2026-12-08T00:50:42.3283117-06:00",
+  "Timezone": "America/Mexico_City",
+  "Candidate": "r9",
+  "Files": [
+    {
+      "Name": "chunk-DYN7VPYW.js",
+      "Matches": true
+    },
+    {
+      "Name": "chunk-QNCGTZRC.js",
+      "Matches": true
+    },
+    {
+      "Name": "chunk-TL6WMBA5.js",
+      "Matches": true
+    },
+    {
+      "Name": "index.html",
+      "Matches": true
+    },
+    {
+      "Name": "main-JGIQYR66.js",
+      "Matches": true
+    },
+    {
+      "Name": "styles-CO3CFPTE.css",
+      "Matches": true
+    }
+  ],
+  "Exclusions": [
+    {
+      "Marker": "__SPEC007_HARNESS__",
+      "Absent": true
+    },
+    {
+      "Marker": "SPEC007 UI sintética",
+      "Absent": true
+    },
+    {
+      "Marker": "SyntheticChat",
+      "Absent": true
+    },
+    {
+      "Marker": "spec007-counters",
+      "Absent": true
+    },
+    {
+      "Marker": "spec007-font-status",
+      "Absent": true
+    },
+    {
+      "Marker": "FONT_LOAD_FAILED",
+      "Absent": true
+    },
+    {
+      "Marker": "DevLoginSessionService",
+      "Absent": true
+    },
+    {
+      "Marker": "login-user",
+      "Absent": true
+    },
+    {
+      "Marker": "login-password",
+      "Absent": true
+    },
+    {
+      "Marker": "signInDev",
+      "Absent": true
+    },
+    {
+      "Marker": "spec007-original-disabled",
+      "Absent": true
+    },
+    {
+      "Marker": "spec007-release-confirmation",
+      "Absent": true
+    }
+  ],
+  "GoogleRoutesPresent": true,
+  "AllPassed": true
+}

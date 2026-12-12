@@ -1,0 +1,29 @@
+{
+  "Spec": "SPEC006",
+  "Block": "Q023",
+  "Task": "T072",
+  "CandidateSha256": "8923178E71A80A12E33FE1B5634CD225DDB4D7AC2B275B37D6D293F4A7CEC64D",
+  "Layer": "Mantarraya DEV API; fixture Chat68 sintético ya verificado",
+  "StartedUtc": "2026-12-04T15:58:57.6857814+00:00",
+  "Cases": [
+    {
+      "answerSha256": "4797B6B399CC1A1D64BBDA6C5533B4C6D16AE2C86E9F102928CE4F5EB51C9FD9",
+      "intent": "APPLICATION_ROLE",
+      "result": "PASS",
+      "expectedMarkerVisible": true,
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "caseId": "Q023-06"
+    },
+    {
+      "answerSha256": "C9EB83AF60EDEE93EB431DBB91C3F045D9B58B9202150650E3FC0242F465267B",
+      "intent": "COMPANY_ROLE",
+      "result": "PASS",
+      "expectedMarkerVisible": true,
+      "foundryCalls": "0",
+      "httpStatus": 200,
+      "caseId": "Q023-16"
+    }
+  ],
+  "Result": "PASS_FOCUSED"
+}

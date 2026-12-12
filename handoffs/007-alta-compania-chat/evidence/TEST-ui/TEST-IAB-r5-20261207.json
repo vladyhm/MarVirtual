@@ -1,0 +1,33 @@
+{
+  "spec": "007",
+  "producer": "Tester en runtime raíz del mismo chat",
+  "recordedAt": "2026-12-07T23:24:00-06:00",
+  "timezone": "America/Mexico_City",
+  "environment": "E-UI sintético; sin API/SQL/SECRET",
+  "candidate": "r5",
+  "url": "http://127.0.0.1:4217/__spec007/runner",
+  "browser": "IAB 2, tab 3",
+  "sourceCssSha256": "586A0101A0B1F1C44D6272B9EA18B12AC04328563E73F2283E740E148EF0D7E8",
+  "viewportProfiles": [
+    {"name": "escritorio", "inner": [1440, 900]},
+    {"name": "estrecho en iframe", "inner": [390, 844], "client": [375, 829]}
+  ],
+  "measurements": {
+    "greenFrames": 5, "framePx": [32, 32], "radiusPx": 6,
+    "background": "rgb(236, 253, 245)", "border": "rgb(167, 243, 208)",
+    "color": "rgb(4, 120, 87)", "plusPx": [12, 12], "plusGlyph": "U+EB0B",
+    "plusInsideFrame": true, "deviceUnchangedAmberWithoutPlus": true
+  },
+  "counterBeforeAfterEachAction": {"history":1,"open":0,"send":0,"clearContext":0,"view":0,"status":0,"confirm":0,"reject":0,"writes":0},
+  "results": [
+    {"case":"AC03", "scope":"ratón/Enter/Espacio, ambos tamaños", "result":"PASS E-UI", "command":"Dar de alta una compañía", "focused":true},
+    {"case":"AC04", "scope":"borrador diferente y comando idéntico, ambos tamaños", "result":"PASS E-UI", "draftPreserved":true,"warning":true,"duplicateCommand":false},
+    {"case":"AC05-UI", "scope":"cuatro entidades sin acción, ambos tamaños", "result":"PASS subcaso", "parentResult":"PARTIAL: falta AC05-API"},
+    {"case":"AC01", "result":"PARTIAL", "pending":"font real, referencias y estados completos"},
+    {"case":"AC02", "result":"BLOCKED", "pending":"cotejo original normal/hover/foco/disabled"}
+  ],
+  "defect": {"id":"UI-007-001", "r4":"FAIL: content none, glifo 0x0", "r5":"retest PASS limitado a presencia y geometría"},
+  "captures":"Observadas inline en respuestas CUA; ningún archivo exportado",
+  "currentBlocker":"Native apps: Computer Use was stopped by the user with the physical Escape key. Se respetó parada CUA en este turno.",
+  "noRealCompanyCreated":true
+}

@@ -1,0 +1,53 @@
+{
+  "StartedUtc": "2026-12-04T00:39:15.9446194+00:00",
+  "CandidateSha256": "FF4030A759564A76036DAF5E46E8DD28BE46F93C7FE1BF1809F72C354380E02A",
+  "Layer": "Proxy Angular → API DEV → SQL/Foundry reales",
+  "Cases": [
+    {
+      "Intent": "COMPANY_APPLICATION",
+      "Status": 200,
+      "ExpectedAgentCalls": "0",
+      "Case": "direct-company-apps",
+      "FailureClass": null,
+      "SyntheticMarkerFound": true,
+      "EmptyExpectedSatisfied": true,
+      "IdentityError": "",
+      "AgentCalls": "0",
+      "Result": "PASS",
+      "AnswerSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F",
+      "ErrorCode": null
+    },
+    {
+      "Intent": "ROLE_USER",
+      "Status": 200,
+      "ExpectedAgentCalls": "0",
+      "Case": "direct-empty-no-agent",
+      "FailureClass": null,
+      "SyntheticMarkerFound": true,
+      "EmptyExpectedSatisfied": true,
+      "IdentityError": "",
+      "AgentCalls": "0",
+      "Result": "PASS",
+      "AnswerSha256": "3C994072DDAC0385D87DC703D4FD0F9CB2A23EEDDA38F705BE3CF1BBA5075EA3",
+      "ErrorCode": null
+    },
+    {
+      "Intent": null,
+      "Status": 503,
+      "ExpectedAgentCalls": "1",
+      "Case": "unresolved-agent",
+      "FailureClass": null,
+      "SyntheticMarkerFound": true,
+      "EmptyExpectedSatisfied": true,
+      "IdentityError": "AADSTS700016",
+      "AgentCalls": "0",
+      "Result": "FAIL",
+      "AnswerSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "ErrorCode": "FOUNDRY_IDENTITY_UNAVAILABLE"
+    }
+  ],
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-04T00:39:16.9504741+00:00"
+}

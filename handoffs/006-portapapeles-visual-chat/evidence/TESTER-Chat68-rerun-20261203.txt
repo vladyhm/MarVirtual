@@ -1,0 +1,6 @@
+PASS 22 SPEC006 startup checks
+Evidence: D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\retest-All-20261202-233222\All-evidence.json
+SPEC006 All PASS (22 checks)
+Candidate: D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\suite-All-20261202-224130\candidate.json
+Manifest SHA-256: 604DC4E6A5E423BE0A7CE7F416BF63C4AE6BE5996F3ECA1C9CD53C286459A50C
+Evidence: D:\Proyectos\MarVirtualPlatform\handoffs\006-portapapeles-visual-chat\evidence\retest-All-20261202-233222

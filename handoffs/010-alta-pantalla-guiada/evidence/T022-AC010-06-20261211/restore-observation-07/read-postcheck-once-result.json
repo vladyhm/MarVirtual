@@ -1,0 +1,25 @@
+{
+  "task": "T022 attempt-07 exact bounded read-only postcheck",
+  "timeWindowUtc": [
+    "2026-12-12T01:05:08Z",
+    "2026-12-12T01:09:08Z"
+  ],
+  "applicationCode": "HINEBA",
+  "identity": "A-CHAT",
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "read": "COMPLETE",
+  "outputProjection": "COUNTS_AND_TERMINAL_STATE_ONLY",
+  "querySha256": "1fea3363fe722f872df188d8fc2cb18143965acc7e01a1300e422d0c067c23a6",
+  "summary": {
+    "actorCount": 1,
+    "applicationCount": 1,
+    "exactCandidateCount": 1,
+    "cancelledCurrentStepNullResultNullCount": 0,
+    "operationState": "CANCELLED/REVIEW/NULL",
+    "screenCountForOperationCodeRoute": 0,
+    "roleScreenCountForOperationCodeRoute": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  },
+  "outcome": "EXACT_MATCH_READ_COMPLETE"
+}

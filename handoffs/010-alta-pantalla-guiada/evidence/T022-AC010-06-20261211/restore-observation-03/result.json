@@ -1,0 +1,53 @@
+{
+  "task": "T022 / AC-010-06 — observación focal de restauración visual tras Cancel desde REVIEW",
+  "observedAt": "2026-12-11T23:56:13.133Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "stage": "VISUAL_RESTORE",
+  "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": "PASS activeApplication=1 screen=0 roleScreen=0 operation=0",
+  "applicationMatch": "1F617ABD-…-000D3AFBE155",
+  "historyBefore": {
+    "conversationId": "f22f433e-…-007abd9c3a9b",
+    "messageCount": 2,
+    "markerCount": 1,
+    "transcriptSha256": "70DB601FB722E304719FC7E52A3EB8710435A0CCFB7314310A3719AC26F095CC"
+  },
+  "openStatus": 200,
+  "selectionStatus": 200,
+  "captureStatuses": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "reviewVisible": true,
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED",
+  "operationIdMatch": true,
+  "returnedToChat": false,
+  "composerVisible": true,
+  "composerEnabled": true,
+  "panelClosed": false,
+  "transcriptRestored": false,
+  "priorMarkerVisibleAfter": 0,
+  "postcheck": "NOT_RUN",
+  "outcome": "PARTIAL",
+  "errorCode": "POSTCHECK_FAILED",
+  "searchStatus": 200,
+  "afterTranscriptSha256": "E6951EE062F233858BB2FAD1B693556CA5CB4547E7C9128AA054E2FFFC05041C",
+  "fixture": {
+    "codeLength": 44,
+    "routeLength": 58,
+    "titleLength": 32
+  },
+  "operationCorrelators": {
+    "operationId": "52548a48-…-ba689f441368",
+    "creationRequestId": "d312ec1b-…-6828177468a5",
+    "conversationId": "cea8e536-…-6339fb0e281d",
+    "viewId": "0428a80f-…-557f1fd92d04"
+  }
+}

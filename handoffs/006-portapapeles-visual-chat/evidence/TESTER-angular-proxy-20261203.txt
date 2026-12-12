@@ -1,0 +1,7 @@
+Fecha/zona: 2026-12-03 · America/Mexico_City
+GET http://localhost:4200/administracion-accesos: HTTP 200
+Listener local: ::1:4200 (localhost IPv6). 127.0.0.1:4200 no responde; use localhost.
+GET API RAG directo http://127.0.0.1:15009/swagger/RAG-MarVirtual/swagger.json: HTTP 200 (TEST-019).
+POST http://localhost:4200/api/RAG-MarVirtual/chat con cuerpo {} y sin identidad: HTTP 401.
+Interpretación: el Angular y la ruta proxy alcanzan el endpoint protegido; 401 esperado sin credenciales. No se hizo consulta de datos/SQL.
+Limitación: no identidad QA autorizada ni fixture sintético reiniciable; no se ejecutaron prompts Chat68.

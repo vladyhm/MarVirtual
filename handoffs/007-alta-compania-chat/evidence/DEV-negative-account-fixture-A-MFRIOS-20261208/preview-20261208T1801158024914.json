@@ -1,0 +1,19 @@
+{
+  "productor": "Developer",
+  "alias": "A-MFRIOS",
+  "approval": "PO-007-DEV-026",
+  "mode": "Preview",
+  "fecha": "2026-12-08T12:01:15.4264380-06:00",
+  "zona": "America/Mexico_City",
+  "status": "BLOCKED",
+  "sqlErrorNumber": 8178,
+  "condition": "FIXTURE_SQL_OR_PROCESS_FAILURE_NO_RAW_DETAILS",
+  "rowsChanged": 0,
+  "membershipCount": null,
+  "exactFixtureRowCount": null,
+  "applicationRoleCount": null,
+  "credentialsEmitted": false,
+  "identityValuesEmitted": false,
+  "manifestPath": "evidence/DEV-negative-account-fixture-A-MFRIOS-20261208/fixture-manifest.json",
+  "querySha256": "4DA1D8F3FCE7A00956457D4BA11219E2C306C87901070EBAAF672F7925AA5C43"
+}

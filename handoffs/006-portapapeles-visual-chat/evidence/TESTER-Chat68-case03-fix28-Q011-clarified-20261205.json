@@ -1,0 +1,114 @@
+{
+  "startedAt": "2026-12-05T22:41:13.824Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 case03 Q-011 fix28 clarified acceptance",
+  "candidateVersion": "fix28 (reported by Development)",
+  "candidatePackageSha256": "ECB64EC90C8B89895F098B15534CC081D74E5A31F3C4BBCFF335158511796946",
+  "candidateTag": "mantarraya-dev:rel-ecb64ec90c8b89895f098b15534cc081d74e5a31f3c4bbcff335158511796946",
+  "candidateIndependentlyVerified": false,
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "03"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset o Verify",
+  "candidatePackageSha256Observed": "ECB64EC90C8B89895F098B15534CC081D74E5A31F3C4BBCFF335158511796946",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "03",
+      "candidateSha256": "ECB64EC90C8B89895F098B15534CC081D74E5A31F3C4BBCFF335158511796946",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "oneUser": true,
+        "exactSyntheticIdentity": true,
+        "apiReferenceEmailOnly": true,
+        "answerRenderedFromApi": true,
+        "foundryZero": true,
+        "selectable": true,
+        "insertedEmailOnly": true,
+        "clipboardBoxEmailOnly": true,
+        "entityIdPreserved": true,
+        "selectionNoSend": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "034208424110753CD2FE5811A3E748EAC345325417EBC0A2C885009B61855908",
+      "selectableUi": null,
+      "q011Selection": {
+        "found": true,
+        "entityTypeMatches": true,
+        "entityIdOpaque": true,
+        "apiReferenceEmailOnly": true,
+        "clipboardBoxEmailOnly": true,
+        "insertedEmailOnly": true,
+        "expectedInsertionMatch": true,
+        "entityIdMatchesReference": true,
+        "boxEntityIdMatchesReference": true,
+        "noChatRequest": true,
+        "insertedValueHmac": "548B30B94E8D0A2491E2C93359E386429183FB5600B459C0C1EF02BBFF501D87"
+      },
+      "case49Q011": null,
+      "case48Followup": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "A82F1B1914D4662538C0980F986875F382860E08117545B8CB0304F7B66ECB15",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "A65262D4B142B6752DBD7E7A07524A0890E23F4B8821024C3465B2629A6AAE3C"
+        },
+        {
+          "type": "APPLICATION",
+          "fixtureMarker": false,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "screenCode": null,
+          "valueHmac": "00709049312D2844BC50B791E9F49BA5F9CBA2FE7D1A974F0465E0E8D5DEB75E"
+        }
+      ],
+      "rawEmailFoundInCapture": true,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "APPLICATION_USER",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 1,
+      "groupCount": 1,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX26_CASE49_AND_CASE48_FOLLOWUP_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T22:41:17.820Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

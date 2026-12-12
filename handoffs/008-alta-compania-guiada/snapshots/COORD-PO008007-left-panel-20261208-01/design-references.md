@@ -1,0 +1,20 @@
+# Referencias visuales — SPEC 008
+
+**Estado:** especificación visual derivada de la instrucción del PO y fuentes originales; no es comparación QA.
+
+| Pieza | Fuente HTML | Equivalente Angular original | Clases / estructura | Uso en Faro |
+|---|---|---|---|---|
+| Timeline | `Plantilla/html/html/timeline.html` | `Plantilla/angular/src/app/features/pages/pages/timeline/timeline.component.html` | `.d-flex.align-items-center`; `.border-start.ps-4.py-4.border-circle.position-relative`; texto a la derecha; `timeline-date` solo si se requiere una columna previa | Dos filas Nombre→Código. El valor capturado se presenta en la columna de contenido al lado derecho del círculo. |
+| Círculo aceptado | CSS original `Plantilla/angular/src/assets/css/style.css`, selector `.border-circle::before` | Mismo selector aplicado por el Timeline Angular | Punto 8 px, círculo 24 px, borde/radio y posición originales | Estado pendiente/inválido conserva gris. Solo estado aceptado usa clase de estado solicitada y token Success `var(--bs-success)`; no cambiar geometría. |
+| Alerta Info | `Plantilla/html/html/ui-alerts.html`, «Alerts with Border» | `Plantilla/angular/src/app/features/pages/ui-interface/base-ui/alerts/alerts.component.html` | `alert alert-info border border-info` | «Consultas y alta de compañías · Sin cambios automáticos» en modo normal. |
+| Alerta Success | misma fuente | mismo componente Angular | `alert alert-success border border-success` | «Alta de compañía en curso · No se guardará nada hasta que pulses Guardar» durante captura, resumen y error recuperable. |
+| Botón Guardar | `Plantilla/html/html/ui-buttons.html`, «Outline Buttons» | Clases Bootstrap de PreClinic | `btn btn-outline-success` | Acción positiva en el resumen. Reutilizar focus/hover/disabled originales. |
+| Botón Cancelar | misma fuente | Clases Bootstrap de PreClinic | `btn btn-outline-primary` | En encabezado, alineado a la derecha de «Capturando compañías». Reutilizar estados originales. |
+
+## Límites visuales
+
+- No crear un widget Timeline nuevo ni rehacer desde cero su línea/círculo. Adaptar el markup Angular original al contenedor de conversación de Faro.
+- La plantilla no tiene una variante de círculo verde completado. La solicitud específica del PO en SPEC008 pide ese estado; solo se añade clase de estado sobre el círculo original utilizando el token Success vigente, manteniendo las dimensiones y el glyph.
+- La alerta no lleva cierre manual: su ciclo depende del estado real. Alerta verde significa captura abierta, no confirmación de guardado.
+- El espacio central conserva altura/scroll accesible; el panel de historial de conversaciones se oculta condicionalmente y vuelve con mismo contenido/selección, sin limpiar/reconsultar.
+- Registrar en DEV/QA la captura PreClinic, captura Angular aprobada, resolución 1440×900 y 390×844, computed color/fondo/borde/fuente, teclado/foco y estados.

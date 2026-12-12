@@ -1,0 +1,60 @@
+{
+  "startedAt": "2026-12-03T20:24:44.985Z",
+  "baseUrl": "http://localhost:4200",
+  "target": "Angular→API DEV / MarVirtualDb_Dev",
+  "query": "Dame las aplicaciones de SPEC006CHAT68QA_COMPANY",
+  "isolatedEdgeProfile": true,
+  "loginStatus": 200,
+  "firstApiShape": {
+    "status": 200,
+    "intent": "COMPANY_APPLICATION",
+    "presentationKind": "results",
+    "heading": "Aplicaciones por compañía",
+    "fixtureAppsPresent": true,
+    "fixtureCompanyPresent": true,
+    "fixtureMarkerPresent": true,
+    "itemCount": 2,
+    "groupCount": 1,
+    "answerLength": 97,
+    "emptyResult": false
+  },
+  "firstResponseSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F",
+  "firstResponseCategory": "EXPECTED_FIXTURE_APPS",
+  "firstResponseHasFixtureApps": true,
+  "firstChatStatus": 200,
+  "resetExitCode": 0,
+  "resetPass": true,
+  "verifyExitCode": 0,
+  "verifyPass": true,
+  "secondApiShape": {
+    "status": 200,
+    "intent": "COMPANY_APPLICATION",
+    "presentationKind": "results",
+    "heading": "Aplicaciones por compañía",
+    "fixtureAppsPresent": true,
+    "fixtureCompanyPresent": true,
+    "fixtureMarkerPresent": true,
+    "itemCount": 2,
+    "groupCount": 1,
+    "answerLength": 97,
+    "emptyResult": false
+  },
+  "secondResponseSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F",
+  "secondResponseCategory": "EXPECTED_FIXTURE_APPS",
+  "secondResponseHasFixtureApps": true,
+  "secondChatStatus": 200,
+  "responsesMatch": true,
+  "finishedAt": "2026-12-03T20:24:47.858Z",
+  "result": "PASS_QUERY_RESET_REPEAT",
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "chatResponseStatuses": [
+    {
+      "status": 200
+    },
+    {
+      "status": 200
+    }
+  ]
+}

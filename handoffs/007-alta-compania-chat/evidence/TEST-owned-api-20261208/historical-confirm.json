@@ -1,0 +1,66 @@
+{
+    "Mode":  "HistoricalConfirm",
+    "Identity":  "A-CHAT",
+    "RecordedAt":  "2026-12-08T01:02:08.2819094-06:00",
+    "TimeZone":  "America/Mexico_City",
+    "Result":  "PASS",
+    "FailureCode":  null,
+    "Checks":  {
+                   "TargetMatched":  true,
+                   "SetOptionsMatched":  true,
+                   "MetadataMatched":  true,
+                   "ActorAndApplicationMatched":  true,
+                   "OwnershipMatched":  true,
+                   "ManifestMatched":  true,
+                   "ManifestUnchanged":  true,
+                   "PreconditionMatched":  true,
+                   "HistoricalStepUnchanged":  true,
+                   "OtherConversationAbsent":  true,
+                   "OtherConversationErrorGeneric":  true,
+                   "OperationUnchanged":  true,
+                   "HistoricalCompanyAbsent":  true,
+                   "CandidateCountExpected":  true,
+                   "CandidateHasZeroLinks":  true,
+                   "ResultLinkedToCandidate":  true,
+                   "CompanyCatalogUnchanged":  true,
+                   "CompanyApplicationsUnchanged":  true,
+                   "AccessFingerprintsUnchanged":  true,
+                   "LogoutAttempted":  true,
+                   "LogoutSucceeded":  true
+               },
+    "Http":  [
+                 {
+                     "Step":  "LOGIN",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 },
+                 {
+                     "Step":  "HISTORICAL_CONFIRM",
+                     "Status":  409,
+                     "ExpectedStatus":  409,
+                     "Code":  "VIEW_EXPIRED",
+                     "StatusMatched":  true,
+                     "CodeMatched":  true
+                 },
+                 {
+                     "Step":  "OTHER_CONVERSATION_CONFIRM",
+                     "Status":  404,
+                     "ExpectedStatus":  404,
+                     "Code":  "OPERATION_NOT_FOUND",
+                     "StatusMatched":  true,
+                     "CodeMatched":  true
+                 },
+                 {
+                     "Step":  "LOGOUT",
+                     "Status":  200,
+                     "ExpectedStatus":  200,
+                     "StatusMatched":  true
+                 }
+             ],
+    "CredentialValuesEmitted":  false,
+    "PrivateIdentifiersEmitted":  false,
+    "BodiesEmitted":  false,
+    "SqlDmlExecuted":  false,
+    "LoginAndLogoutAreNormalSessionOperations":  true
+}

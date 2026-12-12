@@ -1,0 +1,4 @@
+Command: powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\Users\vlady\Mantarraya-Dev-Acceso\Mantarraya-Dev.ps1' -Accion Estado
+Output: Mantarraya DEV: Swagger responde en la Mac
+EXIT=0
+Tag/digest active: not exposed by this Estado result.

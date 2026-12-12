@@ -1,0 +1,78 @@
+{
+  "Productor": "Tester",
+  "Fecha": "2026-12-07T19:59:33.4671894-06:00",
+  "Zona": "America/Mexico_City",
+  "Estado": "BLOCKED por limpieza residual",
+  "TEST_REPORT": {
+    "Archivo": "handoffs/007-alta-compania-chat/TEST_REPORT.md",
+    "Sha256": "90EC4E59D2950E2B1180C90A353C80F6FA28F787DBE59F915CB91BF57B9A655D"
+  },
+  "Evidencia": [
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/cleanup-tool-rejection.txt",
+      "Bytes": 1671,
+      "Sha256": "49ADCE438CCA78CA5FF0D7899434BCB8E39C98C81D977F4F1AF3167952BEA733"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/execution-control.json",
+      "Bytes": 944,
+      "Sha256": "39EF108B889865D82B63F9651D823447D637143203CC631EC8231167069EEED4"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/HANDOFF_TESTER.md",
+      "Bytes": 2503,
+      "Sha256": "98BC4237E566159F170674F48CB091B5EA9618A96FD0F5C95E43C60A89CA26B9"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/inspection-manifest.json",
+      "Bytes": 2298,
+      "Sha256": "9374C1762A14714DCD5D6D8279615FFE48C59D1616A9C9C89D32451A6A58867A"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/profile-cleanup-pending.txt",
+      "Bytes": 327,
+      "Sha256": "46723B7B89A3E52EDE1954289F2F00B2CEDDE9B84F655BD4CFD800D95F61565F"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/report.json",
+      "Bytes": 12894,
+      "Sha256": "6F0628B19D7D11B1A4AC9DB93FDD7CA95A4DC0E270996842177C333666CA011B"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/runner.console.log",
+      "Bytes": 1928,
+      "Sha256": "30C76D0688A527C9372796776DA2B598E60F08F34E68AB16B7B9BEEDA0A385D1"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/server.stderr.log",
+      "Bytes": 4517,
+      "Sha256": "9521ED33277BF61A81FECFFC167418413A16E7CE43F6C58C2C985AF013F72B1D"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/server.stdout.log",
+      "Bytes": 0,
+      "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/T028-desktop.png",
+      "Bytes": 58631,
+      "Sha256": "BD91654D0F5714ACBF313EF07107609B724011567BA189BAF36CCFD44AC90401"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/T028-narrow-end.png",
+      "Bytes": 45334,
+      "Sha256": "8A4955701BF06D9ABD53C3D1DCC8A4C5D54E0312BFA95B91D2C2A3BEE188B050"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/T028-narrow.png",
+      "Bytes": 46368,
+      "Sha256": "6B0706F3BF3C053A17FA9D680208C7E78903941C4050D18B1B14CFB8BA96ECE4"
+    },
+    {
+      "Archivo": "handoffs/007-alta-compania-chat/evidence/TESTER-spec005-runner-preflight-20261207-195550/verification.json",
+      "Bytes": 3860,
+      "Sha256": "4CA6521FEA849BEF758C141E41E8901D583B4C29D347C657E227C427F90DF14E"
+    }
+  ],
+  "Limite": "Índice excluye su propia huella; no es QA funcional SPEC007"
+}

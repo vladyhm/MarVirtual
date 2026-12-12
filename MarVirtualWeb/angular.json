@@ -53,10 +53,16 @@
                 "output": "assets"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": ["src/styles.scss", "src/assets/template/company-registration-preclinic.scss"]
           },
           "configurations": {
             "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/app.routes.ts",
+                  "with": "src/app/app.routes.production.ts"
+                }
+              ],
               "optimization": {
                 "scripts": true,
                 "styles": true,
@@ -88,19 +94,68 @@
                   "with": "src/app/core/config/environment.development.ts"
                 }
               ]
+            },
+            "spec005-harness": {
+              "optimization": {
+                "scripts": true,
+                "styles": true,
+                "fonts": { "inline": false }
+              },
+              "extractLicenses": true,
+              "sourceMap": false,
+              "outputPath": "dist/spec005-harness",
+              "fileReplacements": [
+                {
+                  "replace": "src/main.ts",
+                  "with": "src/test-harness/spec005/main.ts"
+                }
+              ]
+            },
+            "spec007-harness": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": false,
+              "outputPath": ".angular/spec007-harness",
+              "fileReplacements": [
+                { "replace": "src/main.ts", "with": "src/test-harness/spec007/main.ts" }
+              ]
+            },
+            "spec006-harness": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": false,
+              "fileReplacements": [
+                {
+                  "replace": "src/main.ts",
+                  "with": "src/test-harness/spec006/main.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
         },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest"
+          }
+        },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.mantarraya-dev.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "marvirtual-faro:build:production"
             },
             "development": {
               "buildTarget": "marvirtual-faro:build:development"
-            }
+            },
+            "spec006-harness": {
+              "buildTarget": "marvirtual-faro:build:spec006-harness"
+            },
           },
           "defaultConfiguration": "development"
         }

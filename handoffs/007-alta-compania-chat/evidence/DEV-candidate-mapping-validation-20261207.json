@@ -1,0 +1,40 @@
+{
+  "Productor": "Developer revisión mapeo",
+  "Fecha": "2026-12-07T22:44:20-06:00",
+  "Zona": "America/Mexico_City",
+  "MacAnteriorContraNueva": {
+    "ArchivosRuntimeNueva": 123,
+    "SoloAnterior": 0,
+    "Diferencias": 0,
+    "SoloNueva": 0,
+    "ArchivosRuntimeAnterior": 123
+  },
+  "XmlCsproj": {
+    "AuthContent": "../Utilerias/*.html",
+    "AuthProjectReference": "Hineba.AlphaInventory con dos rutas condicionales Windows/layout Docker",
+    "EntradasBuildAdicionalesEncontradas": 0,
+    "AlphaImports": 0
+  },
+  "RevalidacionFuenteDuranteAuditoria": {
+    "ArchivosCambiados": 0
+  },
+  "ScanLimitadoSinValores": {
+    "NoGarantiaDeScanExhaustivo": true,
+    "Patrones": [
+      "private key marker",
+      "JWT literal",
+      "password assignment"
+    ],
+    "SinContenidoSecretExpuesto": true,
+    "Hallazgo": "AuthController.cs:669 expresión de variable, no literal"
+  },
+  "Ejecutado": {
+    "Paquete": false,
+    "Sql": false,
+    "SoloLectura": true,
+    "Enviar": false,
+    "Staging": false,
+    "Preparar": false,
+    "Navegador": false
+  }
+}

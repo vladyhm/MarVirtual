@@ -1,0 +1,120 @@
+{
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "HISTORY_ALLOWED",
+    "loginStatus": 200,
+    "historyStatus": 200
+  },
+  "openRequestCount": 2,
+  "initial": {
+    "status": 200,
+    "conversationId": "687e433e-f36b-1410-89c5-007abd9c3a9b",
+    "guidedFlowId": null,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "state": "OPEN",
+    "activeStep": null,
+    "revision": null,
+    "commandId": null,
+    "questionId": null,
+    "panelViewId": null,
+    "panelOperationId": null,
+    "panelState": null,
+    "panelRevision": null
+  },
+  "initialContractComplete": false,
+  "initialPanelVisible": true,
+  "initialQuestionVisibleOnce": false,
+  "captureStatus": 200,
+  "captureActiveStep": null,
+  "replay": {
+    "status": 200,
+    "conversationId": "687e433e-f36b-1410-89c5-007abd9c3a9b",
+    "guidedFlowId": null,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "state": "OPEN",
+    "activeStep": null,
+    "revision": null,
+    "commandId": null,
+    "questionId": null,
+    "panelViewId": null,
+    "panelOperationId": null,
+    "panelState": null,
+    "panelRevision": null,
+    "panelNameMatches": false,
+    "panelCodeEmpty": true,
+    "replayed": true
+  },
+  "replaySameConversationAndFlow": true,
+  "replayCurrentState": false,
+  "replaySameCommandAndQuestion": true,
+  "commandVisibleOnceAfterReplay": false,
+  "questionVisibleOnceAfterReplay": false,
+  "cancelStatus": 200,
+  "cancelState": "CANCELLED_AND_DELETED",
+  "panelClosedAfterCancel": true,
+  "cleanupSql": "PASS",
+  "errorStage": "REPLAY_EXPECTATION_MISMATCH",
+  "safeError": null,
+  "apiEvents": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/view",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/cancel",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/context/clear",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200
+    }
+  ]
+}

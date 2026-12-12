@@ -1,0 +1,14 @@
+{
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "flowKindSent": "SPEC009_UNREGISTERED_FLOW_NEGATIVE",
+  "openRequestCount": 1,
+  "openStatus": 400,
+  "errorCode": "INVALID_REQUEST",
+  "unexpectedCode": false,
+  "responseHasConversationId": false,
+  "visibleHistoryCountBefore": 3,
+  "visibleHistoryCountAfter": 3,
+  "visibleHistoryUnchanged": true,
+  "unexpectedApiRequests": 0
+}

@@ -1,0 +1,24 @@
+{
+  "code": "QA010_fecb8eb21f6a4f1fa62faa442ce0e1fb",
+  "route": "/__qa/spec010/c1445b4d1ff84d0cae9572939a64ad8b",
+  "appCode": "HINEBA",
+  "phases": [
+    "OPEN_STARTED"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    }
+  ],
+  "screenshots": [],
+  "cleanup": null,
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "outcome": "PARTIAL",
+  "failure": "OPEN_NOT_VERIFIABLE_200"
+}

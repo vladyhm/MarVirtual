@@ -1,0 +1,32 @@
+{
+  "StartedUtc": "2026-12-05T01:31:14.9260911+00:00",
+  "ApiCandidatePackageSha256": "573F15492BF74161A756441BF43ABCFE2C36138081885339885134A3FDAD3A76",
+  "Question": "¿Qué pantallas tiene HINEBA?",
+  "Database": "MarVirtualDb_Dev",
+  "SqlUser": "marvirtual_dev",
+  "ProcedureModifyDate": "2026-12-04T19:06:20.570",
+  "ProcedureDefinitionSha256": "EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916",
+  "SqlQuerySha256": "B6115AF4F2F80E9527769A9D2D682781456D86F9E625BF329BDF20C6D394DDE0",
+  "ExpectedActiveScreenCount": 4,
+  "ExpectedScreenCodes": [
+    "CatalogoFamilias",
+    "CatalogoMarca",
+    "ConsultaCatalogo",
+    "SPEC006CHAT68QA_SCREEN"
+  ],
+  "ExpectedMarkerCodePresent": true,
+  "HttpStatus": 200,
+  "Intent": "APPLICATION_SCREEN",
+  "AgentCalls": "0",
+  "GroupCount": 1,
+  "ItemCount": 4,
+  "AllFourExpectedLabelsPresent": true,
+  "MarkerLabelPresent": true,
+  "ExtraItems": false,
+  "ExactMatch": true,
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "PASS_EXACT_MATCH",
+  "OperatorGuidExpressionsValid": true,
+  "FinishedUtc": "2026-12-05T01:31:15.6207915+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "task": "AC-008-10 UI focal: synthetic local-browser 503 on Save; no backend confirm",
+  "observedAt": "2026-12-09T22:23:44.166Z",
+  "environment": "Angular localhost:4200 + Mantarraya DEV; UI observed in DEV, confirm response simulated locally; OCI image identity not attributed",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200
+  },
+  "barrier": {
+    "installedBeforeFlow": true,
+    "exactConfirmRoute": "/api/rag-marvirtual/company-registration/v1/confirm",
+    "interceptHits": 0,
+    "simulatedStatus": null,
+    "responseSource": "SIMULATED_LOCAL_BROWSER",
+    "routeContinuedForConfirm": false,
+    "unexpectedApiBlocked": 4,
+    "guardFailure": false,
+    "blockedApiRequests": [
+      {
+        "key": "POST /api/rag-marvirtual/chat NOT_ALLOWLISTED",
+        "method": "POST",
+        "path": "/api/rag-marvirtual/chat",
+        "reason": "NOT_ALLOWLISTED",
+        "count": 1
+      },
+      {
+        "key": "POST /api/rag-marvirtual/context/clear NOT_ALLOWLISTED",
+        "method": "POST",
+        "path": "/api/rag-marvirtual/context/clear",
+        "reason": "NOT_ALLOWLISTED",
+        "count": 1
+      },
+      {
+        "key": "POST /api/auth/logout NOT_ALLOWLISTED",
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "reason": "NOT_ALLOWLISTED",
+        "count": 2
+      }
+    ]
+  },
+  "operations": [],
+  "beforeSave": null,
+  "afterSimulatedFailure": null,
+  "afterCancel": null,
+  "counts": {
+    "chat": 0,
+    "view": 0,
+    "capture": 0,
+    "status": 0,
+    "simulatedConfirm": 0,
+    "reject": 0,
+    "confirmBackend": 0
+  },
+  "stoppedAt": "CHAT_RESPONSE_NOT_OBSERVED",
+  "cleanup": "runLocalQaCase closes only this QA context in finally",
+  "waitFailure": "chat:WAIT_TIMEOUT",
+  "events": [],
+  "sessionCleanup": {
+    "logoutStatus": null,
+    "contextClearStatus": null,
+    "browserClosed": true,
+    "error": "CLEANUP_UNVERIFIED"
+  }
+}

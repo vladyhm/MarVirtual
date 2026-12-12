@@ -1,0 +1,16 @@
+ 
+-
+TARGET|MarVirtualDb_Dev|marvirtual_dev|marvirtual_dev
+ 
+-
+COMPUTED|1|1|75211432418DE8ECA90374FBE5D3F1ECCCD01C5A41E9204307A995F647D6053A
+ 
+-
+ 
+-
+COMPATIBILITY|CompanyRegistrationOperations|16/16
+COMPATIBILITY|CompanyRegistrationViews|7/7
+ 
+-
+ 
+-

@@ -1,0 +1,20 @@
+{
+  "StartedUtc": "2026-12-05T17:58:23.8273384+00:00",
+  "CandidateSha256": "2AB13ED45F1995C43A5D4E77B57F2813CEBDF40D575729477E68DE5371263115",
+  "RuntimeTag": "mantarraya-dev:rel-2ab13ed45f1995c43a5d4e77b57f2813cebdf40d575729477E68DE5371263115",
+  "Case": "synthetic-absent-user-role-typo",
+  "HttpStatus": 200,
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "AgentCalls": "1",
+  "AgentAction": "reintentar",
+  "CatalogRetry": "ACCEPTED",
+  "Intent": "ROLE_USER",
+  "PresentationKind": "message",
+  "AgentMessageValid": true,
+  "GenericMessage": true,
+  "GroupCount": 0,
+  "ItemCount": 0,
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-05T17:58:25.9252320+00:00"
+}

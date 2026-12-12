@@ -1,0 +1,510 @@
+{
+  "Candidate": "SPEC006-Q020-20261203-r1",
+  "GeneratedUtc": "2026-12-03T23:55:18.5088256+00:00",
+  "Source": "D:\\Proyectos\\API_dev",
+  "Git": "NO_DISPONIBLE",
+  "Package": "SPEC006-Q020-20261203-r1.tar.gz",
+  "Sha256": "5954D9CA720049BBA9A69F74D5815924EF3C2EACDEBA65A673815F9096D22504",
+  "Files": [
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Configure-DevUserSecrets.ps1",
+      "Sha256": "FC5CD112E27C4FC6E50D3E09FCE6B97F67D0412D3E943CBFFD060DD6A5408CDE"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/HinebaCatalogBearerSecurityOperationFilter.cs",
+      "Sha256": "2679AD1AF5038558D783F503CC289AE43F3CFD081B56A70647A2F06229FB5FB0"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/HinebaCatalogRequestSchemaFilter.cs",
+      "Sha256": "D326ED44C096FB9F4587320846584A79AF983FFD46F0D4A9F442733854AAED2A"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/HinebaInventoryAdjustmentOperationFilter.cs",
+      "Sha256": "47FD7D5045B39D6A29C5997B639518DA8989EA0C2B318C0D60238AEA914DFF8F"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj",
+      "Sha256": "7DBA0CACA66AF95CFA0E00B091375D2B5947B2CD31DA24EFA9697692F5BFB966"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Mantarraya.Auth.Api.http",
+      "Sha256": "7284A1BD333A5848F718A64DE735054FF708129486AF58A9046C98F9F294C087"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Program.cs",
+      "Sha256": "73E4937807F5506A688BA884CA5FFD02953048CE733397D6EC93DB852809329F"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Run-Dev.ps1",
+      "Sha256": "76760D99E0AAB6E028069B6C36F93B03ECAA43B22E5B0C7115B0715AF16818C6"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/AuthController.cs",
+      "Sha256": "48887B5D87709217A6691508639F04712BB9D2AE7ACD8F3C67639FF700AB1E09"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/ErrorLogsController.cs",
+      "Sha256": "D8C1B6548DAC48A5AA828AC9000B22BF57B356F0A57F0DCA6BA374B5E52858AA"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/HinebaCatalogController.cs",
+      "Sha256": "7593FAE2D4F065AC28DD5544B14DAE5AE27173F998CAAB700F1F1CB3AEF9F33B"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/SpeechController.cs",
+      "Sha256": "E8C0BFFFF15B82041E00BA2AB4E12A117A3E7125FC27FA20E45C18AED968DD77"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Notifications/ContactController.cs",
+      "Sha256": "BCEF3AD5079DA85B5B542E21067C35B47E84DF6CDC4045C78B15EA66FCF33792"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Notifications/NotificationsController.cs",
+      "Sha256": "B2C5A139BD8E9EF02C2222B5542F3B59259A5CD3897EED2DD9EF6E4BA221EEC3"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/OcrMultipartSizeLimitAttribute.cs",
+      "Sha256": "27AFA5E9831C9895DD4A5865BD2416CAB8B27D1C3A7BBFCB1E7C014E46DC4DEC"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagAlphaInventoryController.cs",
+      "Sha256": "E9EB700D3AC086FE70068D3C116747A5D25911F8EE7B1BBC4FF674459FBA8CEC"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs",
+      "Sha256": "3756BFD4C7FC96839BF15B2625F790759D78FD80332EA07F8EE7B5FEF3AD7128"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagHealthController.cs",
+      "Sha256": "F861BB69109C0127900428A5153E24A0540DB5EB2D5983F57C37F6043817A7E9"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagIndexController.cs",
+      "Sha256": "312A2ED57D439E803235961C5B766B2FDFF70CEF0C63DD0EF22F7E82707F1057"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "Sha256": "015AAC5E330ADB3BC4A885B6CFDF2F8C7338F7B4497F2D370905E9A5D71B8435"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualPresentation.cs",
+      "Sha256": "08127829E87D6BA58089C01C5803B293BCF15AFB8EC7147D32633A758DEC5861"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualSelectablePresentation.cs",
+      "Sha256": "1F9ACB7FE93D16DBB42B0517172D6FCF5AA4D2CA710437E94C92D8C4BBBEDD60"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagSearchController.cs",
+      "Sha256": "97EA16C3A274BB3D2F0A3F800669529645C3CCAA2F0B2760A26296CD49637ECF"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs",
+      "Sha256": "E5F497CD15D20496634E5961CE950AB1896117C62B57D0E431B0B42DD5B8AB4F"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RegisterEmployeePhoneModelStateFilter.cs",
+      "Sha256": "04C0FB683FFD79999AE447161D1CFACFA3F14A72FAB2C3E4B0C77CC69257979B"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/VisionController.cs",
+      "Sha256": "3789FB2F5107E5679012793353F78D398319AE297326FF4DE6AD0312F2806C85"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Turnno/KioskDevicesAdministration.cs",
+      "Sha256": "E8954DCD8A3F292C4A72B341CD6162DD4080988B49F489038A023569A4526CD3"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Turnno/KioskDevicesController.cs",
+      "Sha256": "0A34525EC2AD979C2A47A7033D221834A26E3139CAA3C2027E7490CD90D5D83F"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Turnno/KioskDevicesRegistration.cs",
+      "Sha256": "E23F12FF73A096DE3CED3B62D6A05036088E48DC8E6FC8330FAFA580324E34EF"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/AuthRepository.cs",
+      "Sha256": "95D146BDD301E4D734D2C4815A28E40D8A55B933FB61E493ED36113B85420C4B"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/ErrorLogsRepository.cs",
+      "Sha256": "56BEE2900ED783F514A03C852DB62696226AC578B115BD62273B89CF2107C1A9"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/HinebaCatalogRepository.cs",
+      "Sha256": "7428F6D322E25608C6C8F129ACCEA115E6B18A1B5F6D4C8303DAAFD0BCA7AC05"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/HinebaCatalogSqlErrorMapper.cs",
+      "Sha256": "CCE55CB124A61DDA29ADF57E9E0F2A0658A07E998C40C09495C79402F53E7BD1"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/KioskAdministrationRepository.cs",
+      "Sha256": "C02187AA98DA3D66B8BE38BA2E870CE89CD84358DF9B9C7289D1F2DA26335B3C"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/KioskDeviceAdministrationRepository.cs",
+      "Sha256": "8A22AEA62DDCDE282C0CA7805B6116EA1C7B4F3054B7735AF6E6E1212568C5E3"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/KioskDeviceAuthorizationRepository.cs",
+      "Sha256": "8063290B817799496E90BCA6C538EC9AE72AA2863CC23AA12D88938EAFB597F7"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/KioskDeviceNotificationRepository.cs",
+      "Sha256": "B86E0E9D3012C74FE1EEAE71B4303778B8A21D2D8630622811355CB51938F263"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/KioskDeviceProtectionRepository.cs",
+      "Sha256": "DC629774AF9213A3928AA659C06D45FAA315F6CC3BB926E4769D8547FA3E89A2"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/KioskDeviceRegistrationRepository.cs",
+      "Sha256": "F16AE5E1DFBE88CD2F314FB9789B6B8C927215FB98FD8FDEC9C2C74A56B6E1D8"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/KioskNotificationRecipientsRepository.cs",
+      "Sha256": "39814EA8F5167CF8C671B3137E2852884A3A8ADC7691EB2F6D10D4E8B57CA23F"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/NotificationsRepository.cs",
+      "Sha256": "384C09DACE5FE9B82C897B241CCEA0CC1A4CF3F2B4E79EB87398DEAB0EA857AF"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/PartsRepository.cs",
+      "Sha256": "A47C97728D1A91D65CFD80A8828F1FACF836118B930CEB100A14C7406693E373"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/RagAlphaInventoryRepository.cs",
+      "Sha256": "6A41567148405C7293D17D7B79542939C3C8F6EA27DB239AF825CFEB09D6F0D2"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/RagCartRepository.cs",
+      "Sha256": "978947DDF0CFB435A2B2D8ECC66ABEAD009B66052F3D3CD4D4556831D77F65F8"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/RagInventoryRepository.cs",
+      "Sha256": "2D62702D12C8CACA5E8B667E6D2CB3E36BAD3CDE6B3F0C40ACC7BAE48F53C391"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/RagMarVirtualRepository.cs",
+      "Sha256": "DD567DAF4C7722AF86557CD47AA3F3C737042F6695EEB9EAC4D83BD628C3235C"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/RagPartsRepository.cs",
+      "Sha256": "1E5F14F03C3494B52E0E493C919DA84BC0366DBB7F1915DEDB5C4359AF49D213"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/TurnnoEmployeeAttendanceRepository.cs",
+      "Sha256": "036BD15C2444D1134A6757BBC3493E39907EF7507DD71A8F904EE941141A3353"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/TurnnoEmployeeBiometricsRepository.cs",
+      "Sha256": "880F10A74692DBC4D0914C37BD225E094321404A0BF51F5E04DD2AF3A80479B7"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/TurnnoEmployeesRepository.cs",
+      "Sha256": "88A71064B6DC01F284799E542E6D8B9BBF92F495EA29332581C3334DAE046DE1"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Data/TurnnoKioskDeviceRepository.cs",
+      "Sha256": "3530D3F1972233ACCF4E3F0FFC2ACC5E12C7F56289B0B0281BF5A27C30EC67B7"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/PartDocument.cs",
+      "Sha256": "D289492EBE38A78731F6791FEC1A37363E681A6C29661242EB4A8571B33F827F"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/SearchPartDocument.cs",
+      "Sha256": "F6C88C270390ACDDA0B554E4EE56D43B6FABD231847B68A999019B6B1DB0E101"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Auth/GoogleLoginModels.cs",
+      "Sha256": "29460676C6C02B1861253017FC34362ED8216462D36BAA95452FCECE8BC00BC3"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Contact/SendContactMessageRequest.cs",
+      "Sha256": "D941044DB111D43899B796868DAA1B9412B175B61AAB8D9E009AF55079045B58"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/ErrorLogs/SaveErrorLogRequest.cs",
+      "Sha256": "D7D9A53E6F142D9875E0C73657DC81502E1312AB4AFABB6B3491B1EA221ECDA6"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/HinebaCatalog/CatalogContracts.cs",
+      "Sha256": "C9BB192FDF568FD818B9011B5896AF99418C0C1BBF7E83AF1894A9F048172A83"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Inventory/AlphaInventoryContracts.cs",
+      "Sha256": "9E9505BFD875B826C5C8DBCF3C5DFE238D7A5C8F21EC41F9F2756CF1CDAC0C28"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Inventory/InventoryUpdateRequest.cs",
+      "Sha256": "AAECC18CC9047A9C8C834962539630984B1E13AAAE2189FE8DD39713BD5A83F2"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/RagMarVirtual/RagChatContracts.cs",
+      "Sha256": "2B5E427A9F9EAED62E3233AD386F96D5C0F057F537D9361307403A98227756A2"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/EmployeeAttendanceRecord.cs",
+      "Sha256": "744C1C4E1A35070BEC74DBDCDA8372553DE4AD2EC2AAD91768C986E3688D9B43"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/EmployeeBiometricRecord.cs",
+      "Sha256": "E181BE7B3B82CAB2E42B95B6051BDD87056BC9141A45605B8320890AC8022651"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/EmployeeBiometricStatusRequest.cs",
+      "Sha256": "76B29BC5C694FBB815B2B8FCD9DA5CA65ACEEE0C63D804E6B6BC28F6EA215A7D"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/EmployeeBiometricStatusResponse.cs",
+      "Sha256": "78FEEFD7F6EB74A24FC0998D361FAE355544882ACEE5B88F66E63DAD6ACFEAF3"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/EmployeePhoneJsonConverter.cs",
+      "Sha256": "CB6FF5E67EF286665B3C9DF51A1286DAB6020AB7AC11241DB06D00A73493D424"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/FaceAccessSignedRequest.cs",
+      "Sha256": "68F8D3FA674CB3567555E254292B4BCA66FDEBE707F043C91CBF363E0AF7A687"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/FaceDetectionModels.cs",
+      "Sha256": "C4C79F14BA5FFC2A5A2EA9C833AB193D0256772B2901A9B6D06F2E31FF726BF1"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/FaceEnrollmentOptions.cs",
+      "Sha256": "6254F6E667B6338B16EFC9F39390A08F3FA116EF1DFE963E6BE7D7ADC1163D30"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/FaceEnrollmentResponse.cs",
+      "Sha256": "50103A5CE2FB93299296070D7CA822D194A50CA12ED745A808137D92AA8514AC"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/KioskDeviceAdministrationModels.cs",
+      "Sha256": "4063476855E00F09E2FF12D13D67A4D32244817C1C4B9500407DA8AEA0E6A900"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/KioskDeviceAuthorizationModels.cs",
+      "Sha256": "08E58FB7D9551A3DC319F14E1FEA406C4960B70BAED8DDE0D021EE54E6D1F8CD"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/KioskDeviceModels.cs",
+      "Sha256": "6948F1C39886A2BB24F822F8DEDC1A405E5F2AE019212928FD03C49AF2F9B1A7"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/KioskDeviceNotificationModels.cs",
+      "Sha256": "D61E9CE7D9F6B23A9543A934B00E81D1B9D4DA58008100F7AE43E5A6BA1BBFD8"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/KioskDeviceRegistrationModels.cs",
+      "Sha256": "8BA4284C0E1CE72255425F2CA3D07B07F824D02AB88D0B8BAE8D90B868BB3BA2"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/OcrIneResponse.cs",
+      "Sha256": "8F0001398CD52956DE906105C11EFC60B5F6CCB3514D6126671DB7988C9A5EE6"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/RegisterEmployeeRequest.cs",
+      "Sha256": "132FE0620EC81520855814D4593A66C6747D0D27FD590B645F7178823F459905"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Turnno/RegisterEmployeeResponse.cs",
+      "Sha256": "C33406A9090FA0977FDF124AC7C49622687C16EB05F5B450A1CBAB5417E09FB4"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Vision/AzureOpenAIOptions.cs",
+      "Sha256": "4EB841199FD32EFAA3927D4F6375FFAE7C440A5B152F4FD070DA3608F6E2F9D3"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Vision/IdentifyPartRequest.cs",
+      "Sha256": "38268930FE9D662A24DFE256BD98690B30447F52187C289644B42E31F0034C9C"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/Vision/IdentifyPartResponse.cs",
+      "Sha256": "B5807E5FEB640A3EB2280BB65AB971360D2D8BAC02C5DF3802F87E909F71894A"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/AcsEmailService.cs",
+      "Sha256": "CAF1017B53D48178108DF887910B73C68084A98FFCE025A421B8CF7A0318F10C"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/AzureBlobStorageService.cs",
+      "Sha256": "DC59D143701E95C739EB1CF56FF89AA5B235E4D047A23BE82B79C0CD63F4BCF7"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/AzureFaceIdentificationService.cs",
+      "Sha256": "ECF2B5A7665A4E488EC4371EA20D887DB43859395718B30360B7D7086F01CFBA"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/AzureFaceLivenessService.cs",
+      "Sha256": "D7938A3CBEE0B2774CE30820A4DAF087C917A82F1EBF96848897D733E338EF4C"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/AzureKeyVaultSecretProvider.cs",
+      "Sha256": "68109136A026EFD9506BA9F81013E33FB3024421296403FDE20A47DF289C8C57"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/AzureSearchService.cs",
+      "Sha256": "21843A41646FD2F2730EDDAD653A1303CFB01024C0929F762492C2D24B738479"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/DocumentIntelligenceService.cs",
+      "Sha256": "E3D9A4DAC26CD3EAB9B05D5DE1C69BADF5CFD1910B245D02D4BEAC9AB4840948"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/EmailBackgroundQueue.cs",
+      "Sha256": "3D9CC76FEA4645FD25FF285B6EDA33241BFE4D69761A176A018486992E85B349"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/FaceAccessAttemptCoordinator.cs",
+      "Sha256": "4D464B5A4BA28FCFB76343980DA01DE49F9EB5723C3307724BF83A605D42D887"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/FaceDetectionTelemetry.cs",
+      "Sha256": "0860BB61AB3353AD2EBED213F1F9ABA426C4D6FE9721A67B6B28C29596C72062"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/FaceEnrollmentService.cs",
+      "Sha256": "EDC7A2E18CC9A1217711D16EC5DBC1A500E847F9FE3EAAC66E20995AF072CDBC"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/FirebasePushNotificationService.cs",
+      "Sha256": "D28AC8E9D0588C49714A367415C601D4BF75358B5B0061ACD2DF890128D44B7B"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/FoundryRagChatIntentClassifier.cs",
+      "Sha256": "1A9E1849BB15957062EDBD22EF3F94F7612E50928592B664363DC1060C40E7DA"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/GoogleIdTokenValidator.cs",
+      "Sha256": "643C1C080CFB7EE93AADAEC56AE2045269F76C7C47D54BD267C542BEC0827BB4"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs",
+      "Sha256": "D9EECA734B1C6FBA1457E263283D96B6ECBF8630322A4A75E11CEF11408C29CE"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/IneOcrParser.cs",
+      "Sha256": "39D1185D5C72B4CBDAB210C199841B6BECA19D77352BF57F4788A3CE6311D24C"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/IneOcrService.cs",
+      "Sha256": "979D3F3EAC2DD341FDB278E83BA3287E48074FE9534CE55FBA2358220891D308"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/InventoryContainerValidationGate.cs",
+      "Sha256": "1D4A9400ABEA008EAC4B9F49597AEBFFBEB354E628C99B92F18F6BBBB5281FE8"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/InventoryTiming.cs",
+      "Sha256": "CA52B0BAD4CA6650F4D9DF8990DB6FF5A5DFAD4A56B34D5D0F3D5F342C5A4BBE"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/IRagChatIntentClassifier.cs",
+      "Sha256": "2F67CFC2BB1E0540891F44323DEB617382E12D92A74AC2058779C8666964F364"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/ISecretProvider.cs",
+      "Sha256": "4FF586F519A8080B8683C807DE1E47E4E655FDFA111EBFD858076BCC55203D58"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/IVisionService.cs",
+      "Sha256": "D7CC2F54F5CECC068D6C475DEFDDB3C679CEF13B983EBCE7CBC9FCE23C02602F"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/KioskDeviceAuthorizationResultHandler.cs",
+      "Sha256": "A10B9FAACE0F2E1DB2A0DD7D03AF3802018ABEA5C09BE2D100B8239362D0B8C2"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/KioskDeviceNotificationWorker.cs",
+      "Sha256": "6A61502A16D7882ECFBF6FC58407CBE17C9F5D433EB772AE816F44E195612576"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/KioskDeviceProofValidator.cs",
+      "Sha256": "E7C6E70C188292CF459969E42F86C0EC05C54BBA9B0E821DCF6AE07349E9BC9B"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/KioskDeviceRequestLimits.cs",
+      "Sha256": "962F0258A82EF431444AEB4B8A6B5DE73B9DFE3757A3848927383B265EE3031C"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/LicenseOcrParsers.cs",
+      "Sha256": "77A56E8B35592F126651C76977021056E3EAB259261A2B6B28B26580BCA110A9"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/MichoacanOcrLayout.cs",
+      "Sha256": "2CC89568FA8C02A236B988596593BACF26DE5BFF8F5B633D7A1D003CEC73B9E0"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/NotificationsDispatchService.cs",
+      "Sha256": "98C2DCDC4CBCF6BF0F8ED48083C8BC014127A8AA63E155B45B6797F7DDF0EB75"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/OcrResultFields.cs",
+      "Sha256": "2655862C83EBE1391443A8DAF915E3DD8825A0E18B3A2DB9FBC6D87A6752B59F"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/PasswordHasher.cs",
+      "Sha256": "11577EAF1230456438336FA6C5927C1A92D1BDC56632E4976FEB2A2AE8A7E651"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/RagAlphaInventoryAccessPolicy.cs",
+      "Sha256": "7A09F6BDAC34D5934D39FE5A0839538E9B0B721640A6E7009A903A281C51923A"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/RagMarVirtualAccessPolicy.cs",
+      "Sha256": "E97554B846158D48D89425267974A63491C4190CBC9E6F172BF69EBE0773767B"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/RagTurnnoAccessPolicy.cs",
+      "Sha256": "9267D861E080A741F007856E3581F4BD24ABDA24927B1CC3570EB0FAB0BD7DB0"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/TurnnoDeviceRequestSignatureValidator.cs",
+      "Sha256": "863F6DCB0EF2834BAE570BB4B62A34D2C7C70F1011FFE4A7992BBE09F942CD86"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/UserUrlConfirmationCipher.cs",
+      "Sha256": "798623ED18DF1551E6017E11FF8F7C55D5E01A91FE854D7450D333AB5AF567B5"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Mantarraya.Auth.Api/Services/VisionService.cs",
+      "Sha256": "A605EC56367556C091334D77366F0E7E75566F10D4638541D4F7427B1799E33E"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Utilerias/ContactoMarVirtual.html",
+      "Sha256": "5563FE71A1D1A52B4827691B0EB71DDD5EC355F922645EDCF22515881F02EED7"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Utilerias/LinkExpirado.html",
+      "Sha256": "04CB0931105025768B8E35F7FC183E5385A632B98D787064E0C0CA51962A1F77"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Utilerias/NotificacionEmail.html",
+      "Sha256": "8F6D31A6C6B0F8A358D62D2A4E5BBF9EFF4BEB9E9A93571047C19439167DF0DC"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Utilerias/recuperaContrasena.html",
+      "Sha256": "D15BD1DFDD4AFDBAADDA25810E484A3FA634D6D648D4611DB88D30594A6D7F0D"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Utilerias/RegistroVerificado.html",
+      "Sha256": "BE9D788B1C94E390D267324E1BF93A056355D2BBE7EC020E7A3DC749A798D8D7"
+    },
+    {
+      "Path": "MarVirtualPlatform/API/Utilerias/repueraContrasena.html",
+      "Sha256": "8310F2BFCEA513B0C5555E5C7238FCBBEB6627673E148A1EEF2A4E81B8666070"
+    },
+    {
+      "Path": "Hineba/Shared/Hineba.AlphaInventory/AlphaInventoryLineParser.cs",
+      "Sha256": "E65478A4361648E80E2AD5067D9D8FB397488A7F31CB999A5B87739D78D5E37F"
+    },
+    {
+      "Path": "Hineba/Shared/Hineba.AlphaInventory/Hineba.AlphaInventory.csproj",
+      "Sha256": "DFB15367C50F9BC35FCA38DB93C7EEC37FE6B791CD0EBFA5C578C423FF1805FA"
+    }
+  ]
+}

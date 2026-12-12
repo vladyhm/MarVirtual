@@ -1,0 +1,13 @@
+TestCase|Result|ObservedError|Detail
+--------|------|-------------|------
+different_application_rejected|PASS|51601|wrong application cannot cancel own flow
+different_owner_rejected|PASS|51601|own temporal chat and history unchanged
+marker_absent_rejected_without_delete|PASS|51704|conversation and one synthetic message retained
+mismatched_flow_uses_marker|PASS|NULL|marker-selected Application handler deleted only own temporary chat
+ordinary_preselected_history_preserved|PASS|NULL|one sentinel message and chat retained before fixture reset
+own_fixture_reset|PASS|NULL|0 own rows remain
+repeat_cancel_is_idempotent|PASS|NULL|same request returns prior result
+unsupported_flow_rejected|PASS|51708|no marker or conversation created
+T025_NegativeAndIdempotence
+---------------------------
+PASS

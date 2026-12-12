@@ -1,0 +1,163 @@
+{
+  "startedAt": "2026-12-06T06:41:12.935Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "apiProxyTarget": "http://127.0.0.1:15009",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 fix35 semantic retest cases 21/22/50",
+  "candidateVersion": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateTag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814C17A32D332",
+  "candidatePackagePath": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case27-39-57-fix35-20261206.tar.gz",
+  "candidateManifestSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "candidateSource": "Developer DEV_REPORT and runtime record; local package SHA rechecked by Tester",
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, temporary isolated profile",
+  "casesExpected": 3,
+  "requestedCaseIds": [
+    "21",
+    "22",
+    "50"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset or Verify; expected values from approved synthetic test description, not fixture",
+  "candidatePackageSha256Observed": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "21",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "expectedIntent": true,
+        "roleReferenceCount": 4,
+        "atLeastTwoRoleApplicationReferences": true,
+        "scopedRoleReferenceCount": 4,
+        "approvedRoleApplicationFlags": {
+          "ADMIN": true,
+          "KIOSK": true,
+          "SPEC006CHAT68QA_ADMIN": true,
+          "SYSADMIN": true
+        },
+        "turnnoFilterVisible": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "84E68FE50F181BD72C6DFBE3794A297376B71EFEB354360DAE6A857ECE3B6095",
+      "selectableUi": null,
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "case57Selections": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "0DBC294AF1EAFCC2DE7BEC5917BAA79EE24394E63EDE6AC9D52F7EDD59183502",
+      "structuredReferenceCount": 4,
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_DESCRIPTION",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 4,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    },
+    {
+      "caseId": "22",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": true,
+      "acceptanceChecks": {
+        "expectedIntent": true,
+        "roleReferenceCount": 4,
+        "exactFourApprovedRoleApplicationReferences": true,
+        "approvedRoleApplicationFlags": {
+          "ADMIN": true,
+          "KIOSK": true,
+          "SPEC006CHAT68QA_ADMIN": true,
+          "SYSADMIN": true
+        },
+        "turnnoFilterVisible": true,
+        "foundryZero": true
+      },
+      "fixtureMarkerMatch": null,
+      "queryHmac": "5EBB0B9CCE59ACE512CCF0F0DDB1173B60DC87AC352695E7537A09E954613E23",
+      "selectableUi": null,
+      "q011Selection": null,
+      "case49Q011": null,
+      "case48Followup": null,
+      "case57Selections": null,
+      "interactionRequired": false,
+      "interaction": null,
+      "relationAcceptance": null,
+      "responseVisible": true,
+      "answerHmac": "0DBC294AF1EAFCC2DE7BEC5917BAA79EE24394E63EDE6AC9D52F7EDD59183502",
+      "structuredReferenceCount": 4,
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": true,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "ROLE_DESCRIPTION",
+      "presentationKind": "results",
+      "clarificationRequired": false,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 0,
+      "groupCount": 4,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected relation outputs, selected filters and no-send behavior were checked in memory against the synthetic fixture."
+    },
+    {
+      "caseId": "50",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "contentStatus": "BLOCKED",
+      "transportResult": "PRECONDITION_BLOCKED",
+      "preconditionChecks": {
+        "userReferenceFound": false,
+        "selectionBoxReady": false,
+        "selectionInsertionOccurred": false,
+        "selectedCardEmailOnly": false,
+        "insertedEmailOnly": false,
+        "clipboardBoxEmailOnly": false,
+        "expectedUser04EmailInDraft": false,
+        "deterministicQueryPatternExact": false,
+        "selectionMadeNoChatRequest": true,
+        "requestCountAfterSetupAndSelection": 1,
+        "setupRequestCount": 2,
+        "requestCountUnchangedDuringSelection": false
+      },
+      "setupRequestCount": 2,
+      "requestCountAfterSelection": 1,
+      "finalQuerySent": false
+    }
+  ],
+  "completedCases": 3,
+  "casesWithHttp200": 2,
+  "transportErrors": [],
+  "logoutStatuses": [
+    200
+  ],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX35_CHAT68_FOCAL_RECORDED",
+  "finishedAt": "2026-12-06T06:41:22.991Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

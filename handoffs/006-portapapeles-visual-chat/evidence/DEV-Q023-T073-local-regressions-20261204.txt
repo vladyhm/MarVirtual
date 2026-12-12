@@ -1,0 +1,121 @@
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1902: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-gwg2-r3hj-4w44
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1903: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-j3p4-wp97-rph4
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1903: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-j9gm-c75j-xc9q
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1903: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1903: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-v76p-62qx-wwq2
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj : warning NU1902: El paquete "SixLabors.ImageSharp" 3.1.12 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-wmxv-xphr-5c9g
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\AuthController.cs(387,21): warning CS8604: Posible argumento de referencia nulo para el parámetro "applicationCode" en "string AuthController.GenerateJwtToken(Guid userId, string userName, string email, List<string> roles, Guid applicationId, string applicationCode)". [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagMarVirtualController.cs(693,15): warning CS8602: Desreferencia de una referencia posiblemente NULL. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagMarVirtualController.cs(705,33): warning CS8602: Desreferencia de una referencia posiblemente NULL. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagMarVirtualController.cs(745,15): warning CS8602: Desreferencia de una referencia posiblemente NULL. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1762,34): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1763,30): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1764,34): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1765,32): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1766,36): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1767,33): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1768,40): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1769,40): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1770,29): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1771,32): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1772,32): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1773,29): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1774,34): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1775,35): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1799,37): warning CS8620: El argumento de tipo "Dictionary<string, object?>" no se puede usar para el parámetro "dict" de tipo "IDictionary<string, object>" en "object? RagDataController.GetValue(IDictionary<string, object> dict, string key)" debido a las diferencias en la nulabilidad de los tipos de referencia. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1800,37): warning CS8620: El argumento de tipo "Dictionary<string, object?>" no se puede usar para el parámetro "dict" de tipo "IDictionary<string, object>" en "object? RagDataController.GetValue(IDictionary<string, object> dict, string key)" debido a las diferencias en la nulabilidad de los tipos de referencia. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1801,37): warning CS8620: El argumento de tipo "Dictionary<string, object?>" no se puede usar para el parámetro "dict" de tipo "IDictionary<string, object>" en "object? RagDataController.GetValue(IDictionary<string, object> dict, string key)" debido a las diferencias en la nulabilidad de los tipos de referencia. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1880,24): warning CS8603: Posible tipo de valor devuelto de referencia nulo. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1937,35): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1938,39): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1939,42): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1940,41): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1941,42): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1942,42): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1943,39): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1944,43): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1945,41): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1946,45): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1947,42): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1948,49): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1949,38): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1950,44): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(1951,41): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagMarVirtualController.cs(956,15): warning CS8602: Desreferencia de una referencia posiblemente NULL. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2085,39): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2086,38): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2087,40): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2088,41): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2089,43): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2090,44): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2091,48): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2092,44): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2095,42): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2096,43): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2097,41): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2098,41): warning CS8601: Posible asignación de referencia nula. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2144,41): warning CS8620: El argumento de tipo "Dictionary<string, object?>" no se puede usar para el parámetro "dict" de tipo "IDictionary<string, object>" en "object? RagDataController.GetValue(IDictionary<string, object> dict, string key)" debido a las diferencias en la nulabilidad de los tipos de referencia. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api\Controllers\Rag\RagDataController.cs(2145,41): warning CS8620: El argumento de tipo "Dictionary<string, object?>" no se puede usar para el parámetro "dict" de tipo "IDictionary<string, object>" en "object? RagDataController.GetValue(IDictionary<string, object> dict, string key)" debido a las diferencias en la nulabilidad de los tipos de referencia. [D:\Proyectos\API_dev\Mantarraya.Auth.Api\Mantarraya.Auth.Api.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(49,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(56,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\EmployeeBiometricStatusTests.cs(70,22): warning CS0618: 'RagTurnnoController.GetEmployeeBiometricStatus(long, CancellationToken)' está obsoleto: 'Usar POST employees/biometric-status. GET continúa operativo hasta migrar y verificar todos los consumidores.' [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\MultiApplicationAuthTests.cs(159,113): warning CS8619: La nulabilidad de los tipos de referencia en el valor de tipo "Task<AuthRepository.RefreshTokenRow>" no coincide con el tipo de destino "Task<AuthRepository.RefreshTokenRow?>". [D:\Proyectos\API_dev\Mantarraya.Auth.Api.Tests\Mantarraya.Auth.Api.Tests.csproj]
+PASS SPEC006 catalog search validates and forwards only authenticated scope
+PASS SPEC006 catalog search enforces and reflects the three explicit query modes
+PASS SPEC006 catalog rejects invalid and caller-supplied identity fields
+PASS SPEC006 catalog maps unauthenticated and unauthorized callers
+PASS SPEC006 catalog projects exact groups and facets from seven result sets
+PASS SPEC006 catalog recent searches and Swagger stay in their approved contracts
+PASS SPEC006 Q020 identity diagnostic exposes only allowlisted code in authorized context
+PASS SPEC006 Q020 typed client DI resolves and invokes with registered application credential
+PASS SPEC006 Q020 malformed outer response shapes fail closed
+PASS SPEC006 Q020 invocation counter requires authorized chat context marker
+PASS SPEC006 Q020 identity unavailable makes zero provider calls
+PASS SPEC006 Q020 clarification preserves agent text
+PASS SPEC006 Q020 out of scope preserves agent text
+PASS SPEC006 Q020 rejects unknown action
+PASS SPEC006 Q020 rejects empty retry
+PASS SPEC006 Q020 rejects missing message
+PASS SPEC006 Q020 rejects markup message
+PASS SPEC006 Q020 rejects oversized message
+PASS SPEC006 Q020 rejects direct-model old schema
+PASS SPEC006 Q020 rejects duplicate contract property
+PASS SPEC006 Q020 forbidden controlled with one call
+PASS SPEC006 Q020 server failure controlled with one call
+PASS SPEC006 role searches preserve screen/application scope
+PASS SPEC006 full chat resolver preserves role/app/screen intents and safe diagnostic handling
+PASS SPEC006 application user and role listings resolve deterministically
+PASS SPEC006 homonym clarification provides selectable user references
+PASS SPEC006 Q022 common relation grammar maps 17 request forms across all 13 directed operations
+PASS SPEC006 Q022 common list grammar maps 17 request forms across all six global catalogs
+PASS SPEC006 Q022 relation grammar preserves exact anchors, app filters, and rejects unsupported pairs
+PASS SPEC006 catalog returns selectable application references
+PASS SPEC006 catalog maps all six entity types
+PASS SPEC006 catalog prompts resolve all six entity listings deterministically
+PASS SPEC006 filtered catalog prompts are not captured by generic listing
+PASS SPEC006 users by role preserve exact role and application
+PASS SPEC006 role labels split role and application from structured text
+PASS SPEC006 role lookup by email works across application groups
+PASS SPEC006 resolved role intents project the expected results
+PASS SPEC006 role-user grouping header and role rows remain independently selectable
+PASS SPEC006 catalog preserves homonymous result identity
+PASS SPEC006 catalog hides source keys and sensitive device identifiers
+PASS SPEC006 catalog keeps old responses compatible
+PASS SPEC006 catalog serializes and reopens selectable metadata
+PASS SPEC006 catalog serializes and reopens legacy history
+PASS SPEC006 Q021 common patterns and aliases map six explicit global catalogs
+PASS SPEC006 Q021 catalog aliases have whole-word boundaries and preserve filters
+PASS SPEC006 Q021 explicit catalogs outrank contextual selection without losing approved followups
+PASS SPEC006 Q021 general catalogs project all six typed selectable entities
+PASS SPEC006 Q021 global homonyms preserve application scope and hide source IDs
+PASS SPEC006 Q023 unified relations preserve direction, entity types and filters
+PASS SPEC006 Q023 common request forms preserve the same operation across relationships
+PASS SPEC006 Q023 company transit relations and explicit enabled-user alternative
+PASS SPEC006 Q023 asks for required application and rejects unsupported relationships locally
+PASS SPEC006 Q023 groups enabled users by application with selectable typed references
+PASS SPEC006 Q023 Dapper maps the exact Chat_ExploreAccess result shape
+PASS SPEC006 Q023 inverse role relations preserve explicit app filter when SQL detail text is not decodable
+PASS SPEC006 Q023 unscoped screens-by-role requests ask for the missing application
+PASS SPEC006 Q023 relation rows emit typed ephemeral selectable references from structured fields
+
+57 test(s) passed.

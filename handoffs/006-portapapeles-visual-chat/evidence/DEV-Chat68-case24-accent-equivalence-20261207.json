@@ -1,0 +1,54 @@
+{
+  "spec": "SPEC006",
+  "caseId": "Chat68-24",
+  "fecha": "2026-12-07 America/Mexico_City",
+  "diagnostico": {
+    "causa": "El resolver clasifica SCREEN_ROLE/LEFT_TO_RIGHT y conserva ApplicationQuery=HINEBA, pero extraía el token acentuado de la pregunta original y lo enviaba como SubjectQuery al catálogo; la variante no acentuada coincidía con el código.",
+    "correccion": "Plegar diacríticos solo en tokens identificadores del sujeto SCREEN_ROLE/LEFT_TO_RIGHT; ApplicationQuery permanece intacto.",
+    "sqlSpModificados": false,
+    "rolesPermisosDatosModificados": false
+  },
+  "fuentes": {
+    "RagChatCatalogLanguage": "ADAB655F879FBA72F226F558E674761E4F2EE0EA7BDB16C1E16A9A54594D6B92",
+    "RagMarVirtualController": "5526693753F76A39F6B4FD8DCD8BF3D04C624EBFAE2E9CA18E0DFCB82E62B58C",
+    "Q023RelationTests": "02A9E05163166B86238D56EB76913E7E03D8DD7663A4D86BB098A9614492E847",
+    "RagMarVirtualExplorerTests": "2DF56B9999A3190062CB994AE89EF8F0E943C2112D6F292B2F1918AC75032990"
+  },
+  "pruebas": {
+    "focal": "PASS 1/1",
+    "spec006": "PASS 82/82",
+    "spec005": "PASS 34/34",
+    "spec004": "PASS 7/7",
+    "build": "PASS; 0 errores",
+    "syntheticExactSet": [
+      "HINADMIN",
+      "HINVENTAS"
+    ],
+    "applicationFilter": "HINEBA",
+    "foundryCalls": 0,
+    "foundryMethod": "resolver determinista + filas sintéticas en memoria"
+  },
+  "candidate": {
+    "packageSha256": "439295A52AEF7341DB11058A615449FF92AEF75A001CD6C422E86385137F4524",
+    "tag": "mantarraya-dev:rel-439295a52aef7341db11058a615449ff92aef75a001cd6c422e86385137f4524",
+    "prepareManifest": "sha256:0c0a8c3086098daf8bd953893086f29e9bed1e4c223fb37565fd807b92e75354",
+    "activeManifest": "sha256:2d4b86755cb56b04f8746e4d836eb71a5bf79b04e2c988fc7844fb8c69714eb2",
+    "activePullSha256": "FB50B3819760D731DD36C85621D4FBD4FA94391B3332AC6D138638B450F3FF3D",
+    "activeFilesCompared": 126,
+    "activeDifferences": 0,
+    "estadoSwagger": "PASS",
+    "previousImagePreserved": true,
+    "rollbackTriggered": false,
+    "runbookObservation": "Preparar imprimió Imagen preparada, API sin cambios; la guarda local detectó LASTEXITCODE nulo y lanzó excepción después de la salida de éxito. Enviar imprimió Despliegue DEV validado por Swagger; el wrapper local no capturó su stream Host y la validación posterior en wrapper lanzó excepción. No se reintentó ni cambió paquete; Estado y Traer posteriores verificaron runtime y fuente activos."
+  },
+  "smoke": {
+    "status": "BLOCKED_AUTH",
+    "requests": 0,
+    "anonymousPost": false,
+    "reason": "Contexto Developer no dispone de lector QA autenticado aprobado y no tiene Microsoft.PowerShell.SecretManagement. No enviar POST anónimo ni usar perfil personal.",
+    "wideQueryExecuted": false,
+    "foundryCalls": "NOT_MEASURED"
+  },
+  "testerQA": "WAITING_FOR_DEVELOPER_SMOKE_PASS",
+  "nextAction": "Habilitar el lector autorizado del vault QA en el contexto Developer sin revelar la credencial. Entonces ejecutar smoke API focal de las dos formulaciones; con PASS, entregar a Tester."
+}

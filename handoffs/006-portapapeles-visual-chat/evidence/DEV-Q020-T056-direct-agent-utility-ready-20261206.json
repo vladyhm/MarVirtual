@@ -1,0 +1,39 @@
+{
+  "prueba": "T056_V5_DIRECT_AGENT_DIAGNOSTIC_UTILITY",
+  "fechaUtc": "2026-12-05T19:44:07.0474335-06:00",
+  "estado": "UTILITY_READY_NOT_EXECUTED",
+  "llamadaFoundryEstaTurno": 0,
+  "version": "5",
+  "header": "x-agent-version-override",
+  "agente": "faro-control-accesos",
+  "soloUnaSolicitud": true,
+  "sinSQL": true,
+  "sinPersistirRespuestaCruda": true,
+  "sinImprimirCredenciales": true,
+  "scriptRelative": "tools/T056-v5-agent-response-diagnostic/T056-v5-agent-response-diagnostic-mac-20261206.sh",
+  "scriptSha256": "A4FAC234785818249FB7C66210D84EA73E6DCD277DB81AF6DB470758222E25DB",
+  "payloadSha256": "593DA19A71EA7F1906A76BE0DBAD8DA50935EAF1168D3E44CE5EFB59B16B8C6F",
+  "programSha256": "0BE7482EC4527B320254244194C4BBDD4BDA3A155DDC9405762A12B793873270",
+  "outputFields": [
+    "resultado",
+    "http",
+    "accion",
+    "mensajeGenerico",
+    "fraseSeguraDeclarativa",
+    "preservaFiltro",
+    "preservaIdentificador",
+    "respuestaSha256"
+  ],
+  "runCommand": "/bin/sh \"$HOME/Downloads/T056-v5-agent-response-diagnostic-mac-20261206.sh\"",
+  "expectedSuccessShape": {
+    "resultado": "COMPLETED",
+    "http": 200,
+    "accion": "reintentar",
+    "mensajeGenerico": false,
+    "fraseSeguraDeclarativa": true,
+    "preservaFiltro": true,
+    "preservaIdentificador": true,
+    "respuestaSha256": "64 caracteres hexadecimales"
+  },
+  "blockedBecause": "La llave SSH restringida impide ejecutar docker exec; el PO ejecutara la utilidad en Terminal de Mac."
+}

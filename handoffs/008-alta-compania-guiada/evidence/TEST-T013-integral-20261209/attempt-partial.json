@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "task": "T013 integral attempted flow; stopped at missing summary",
+  "observedAt": "2026-12-09",
+  "environment": "Angular local localhost:4200 through Mantarraya DEV proxy",
+  "candidateAttribution": "observado en DEV; imagen exacta no verificada",
+  "authentication": "runner propia completó el acceso y cargó la aplicación; estado HTTP no persistido en este intento",
+  "flow": {
+    "plusClicked": true,
+    "newSyntheticConversation": true,
+    "viewReached": true,
+    "nameMALIBUDisplayedAccepted": true,
+    "questionAdvancedToCode": true,
+    "nameCaptureResponseArrived": true,
+    "secondNameAndCodeCaptureResponsesArrived": true,
+    "captureHttpStatuses": "NOT_RECORDED",
+    "summaryVisible": false,
+    "failure": "locator de section[aria-label=Resumen de compañía] agotó el timeout de 15000 ms después de responder a Nombre=Logística del Norte y Código=NORTE",
+    "confirmRequested": false,
+    "companySaveObserved": false,
+    "businessWriteByThisAttempt": false
+  },
+  "observedDefects": [
+    "Después de mostrar MALIBU aceptado, permaneció la alerta Danger 'Falta un dato obligatorio; complétalo.'",
+    "El comando Dar de alta una compañía se mostró dos veces en la secuencia del chat aunque la repetición posterior midió un único POST exacto al endpoint /chat"
+  ],
+  "screenshots": {
+    "01-desktop-name-pending.png": "captura previa a la entrada; contiene solo datos sintéticos",
+    "02-mobile-name-pending.png": "captura previa a la entrada; contiene solo datos sintéticos",
+    "03-desktop-name-accepted.png": "MALIBU visible, círculo Nombre verde, Código pendiente, alerta Danger persistente",
+    "04-mobile-name-accepted.png": "igual en 390x844, sin overflow horizontal de página"
+  },
+  "safeStop": "No se pulsó Guardar, Confirmar, Rechazar ni se repitieron las capturas tras perder el estado HTTP. La sesión se cerró mediante el finally de runLocalQaCase.",
+  "limitation": "No afirmar HTTP de captura, resumen o integración completa; no volver a enviar los valores ambiguos."
+}

@@ -1,0 +1,192 @@
+{
+  "case": "T019 / AC-010-05 — retest focal de Route200 (Code80 solo como precondición)",
+  "observedAt": "2026-12-12T03:32:36.484Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "code80Length": 80,
+    "code80Sha256": "74904d9065df005743440a1c40da3873bb7b37af2653799c666689fce93b00b7",
+    "route200Length": 200,
+    "route200Sha256": "c49c01938f68a10a7d954ecc598d0fe4efa3d66da2a7eadbdf269d84194c2e7c",
+    "route201Length": 201,
+    "route201Sha256": "99ed25d0c39336df16c7bdbf60e4acc060a8d2d2d27006599f1b2c702b4d3bf0",
+    "title120Length": 120,
+    "title120Sha256": "2b1e88989dbf7bb6314332f99b1f6ccc1d8361052a6bb70295dc60e6fd636a7e",
+    "title121Length": 121,
+    "title121Sha256": "c0a54f4bc870da86ccac6c19d4456fd96103ab98c3ddf6ed94e323e41fcd3f67",
+    "sortOrder": 42
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "fixtureScreenCount": 0,
+    "fixtureOperationCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "CALLBACK_FINALLY_CANCEL_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture-code-valid",
+      "status": 200
+    },
+    {
+      "action": "capture-route-valid",
+      "status": 400
+    },
+    {
+      "action": "status-after-validation",
+      "status": 200
+    },
+    {
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "httpEvents": [
+    {
+      "event": "request",
+      "action": "open"
+    },
+    {
+      "event": "response",
+      "action": "open",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "application-search"
+    },
+    {
+      "event": "response",
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 400
+    },
+    {
+      "event": "request",
+      "action": "status"
+    },
+    {
+      "event": "response",
+      "action": "status",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "cancel"
+    },
+    {
+      "event": "response",
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "failureStage": "CAPTURE_ROUTE_VALID",
+  "failureClass": "UNCLASSIFIED_ERROR",
+  "validation": [
+    {
+      "field": "ROUTE",
+      "expectedValid": true,
+      "httpStatus": 400,
+      "callState": "REJECTED",
+      "error": {
+        "code": "INVALID_REQUEST",
+        "field": null,
+        "message": "La solicitud contiene datos inválidos o campos no admitidos.",
+        "snapshot": null
+      },
+      "statusAfterError": {
+        "status": "PENDING",
+        "revision": 3,
+        "currentStep": "ROUTE"
+      },
+      "priorCodePreserved": true,
+      "routeUnchanged": false
+    }
+  ],
+  "accepted": [
+    {
+      "field": "CODE",
+      "httpStatus": 200,
+      "revision": 3,
+      "currentStep": "ROUTE",
+      "codeLength": 80,
+      "codeMatches": true,
+      "routeLength": null,
+      "routeMatches": false,
+      "titleLength": null,
+      "titleMatches": false,
+      "sortOrder": null,
+      "stateMatchesExpectation": true
+    }
+  ],
+  "cancel": {
+    "httpStatus": 200,
+    "callState": "RESOLVED",
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|1|1|0|0|0|0",
+  "outcome": "PARTIAL",
+  "helperSha256": "4b0f51c4923eadb1e2dcf11bee87855612ab6a66562b3e4dda839024e07a4815",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "browser": "159.0.8154.6",
+  "ids": {
+    "creationRequestId": "bd27dc1f-…-00eefd2f1bda",
+    "operationId": "413f1bfa-…-56554cc32108",
+    "conversationId": "ec4e6e97-…-0624de37b7c3",
+    "viewId": "15920f0e-…-f7d9d7ff5969"
+  },
+  "postcheckPass": true,
+  "failure": "VALID_ROUTE_NOT_ACCEPTED"
+}

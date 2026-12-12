@@ -1,0 +1,62 @@
+{
+  "spec": "005",
+  "runAt": "2026-12-02 16:48:09 -06:00",
+  "role": "Development",
+  "browser": "Chrome/158.0.8127.38",
+  "url": "http://127.0.0.1:2103/administracion-accesos",
+  "profile": "temporal, aislado, eliminado al terminar",
+  "visualOnly": true,
+  "buildCommand": "npm run build -- --configuration spec005-harness",
+  "runnerCommand": "pwsh -NoProfile -File specs/005-explorador-accesos/tests/Run-Spec005AngularBrowserTests.ps1",
+  "assetsSha256": {
+    "index.html": "F9040A98B5F5F76DA0286930F9210F47F82F37E3B149842479E82BE5AEF142B8",
+    "styles.css": "C5F62BFA26EE6117CE4A4E58CAF80254A1635491B8A7F5F37AF722C5C93667CB",
+    "main.js": "B1C4B112C67BD48526AAD016C8EC4E89B4A865FCCA75572DED1C92710A866EC4"
+  },
+  "cases": [
+    {
+      "case": "T028-desktop",
+      "result": "CAPTURED",
+      "observed": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "clientWidth": 1440,
+          "scrollWidth": 1440
+        },
+        "diagram": {},
+        "title": null,
+        "relation": null,
+        "entityTitle": null,
+        "entityDetail": null,
+        "instrumentSansLoaded": true,
+        "wixMadeforLoaded": true,
+        "fontResources": []
+      },
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\t028-development-20261202-run2\\T028-desktop.png",
+      "screenshotSha256": "A1CBF8C3C0439D9D53C18486B5252B277BDD1E926E4C8FA5DCE6FB1F7E9DCECB"
+    },
+    {
+      "case": "T028-narrow",
+      "result": "CAPTURED",
+      "observed": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 390,
+          "scrollWidth": 390
+        },
+        "diagram": {},
+        "title": null,
+        "relation": null,
+        "entityTitle": null,
+        "entityDetail": null,
+        "instrumentSansLoaded": true,
+        "wixMadeforLoaded": true,
+        "fontResources": []
+      },
+      "screenshot": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\005-explorador-accesos\\evidence\\t028-development-20261202-run2\\T028-narrow.png",
+      "screenshotSha256": "A728C8F57B72965A1B0F075B460D78195D099B8801FE5242FA8F07033A99561C"
+    }
+  ]
+}

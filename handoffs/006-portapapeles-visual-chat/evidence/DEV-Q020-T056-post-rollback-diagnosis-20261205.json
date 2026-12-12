@@ -1,0 +1,17 @@
+{
+  "FechaUtc": "2026-12-05T15:43:00Z",
+  "Target": "Mantarraya DEV API via 127.0.0.1:15009; fix13/pin4 rollback",
+  "Request": "Dame las aplicaciones de SPEC006CHAT68QA_COMPANY",
+  "HttpStatus": 200,
+  "Intent": "COMPANY_APPLICATION",
+  "FoundryCalls": 0,
+  "GroupCount": 1,
+  "ItemCount": 2,
+  "VisibleSyntheticLabels": [
+    "SPEC006CHAT68QA App A",
+    "SPEC006CHAT68QA App B"
+  ],
+  "ExpectedLabelsPresent": true,
+  "RuntimePin": "4",
+  "Result": "PASS_DIRECT_FIX13"
+}

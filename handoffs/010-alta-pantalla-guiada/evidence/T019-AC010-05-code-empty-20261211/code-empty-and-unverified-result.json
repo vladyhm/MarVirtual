@@ -1,0 +1,67 @@
+{
+  "case": "T019 / AC-010-05 Code vacío + Unicode + corrección desde REVIEW, sin Confirm/Guardar",
+  "observedAt": "2026-12-11T21:57:18.443Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "sqlPreflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "stage": "CANCEL",
+  "outcome": "PASS_FOCAL",
+  "openStatus": 200,
+  "creationRequestId": "6fbbf7c2-…-97d3d73f8631",
+  "ids": {
+    "operationId": "ae4e0110-…-cf4ce83fd069",
+    "conversationId": "b228e818-…-c1e525128651",
+    "viewId": "410ccb03-…-082306458f59"
+  },
+  "applicationSearch": {
+    "matchCount": 1,
+    "responseCount": 2
+  },
+  "applicationSelected": true,
+  "codeEmpty": {
+    "buttonDisabled": true,
+    "correctionText": null,
+    "applicationRetained": true,
+    "captureRequests": 0,
+    "visiblePrompt": "¿Cuál es el código de la pantalla?",
+    "validationFeedback": "El botón de envío permanece deshabilitado al dejar vacío el campo; no aparece un mensaje de error separado."
+  },
+  "unicode": {
+    "code": "Ñandú-84d95165",
+    "codeAccepted": true,
+    "route": "/qa/t019/ñandú/a3c9e392",
+    "routeAccepted": true,
+    "title": "Pantalla Ñandú",
+    "titleAccepted": true,
+    "summaryPass": true
+  },
+  "reviewCorrection": {
+    "routeCorrected": true,
+    "otherValuesRetained": true,
+    "reviewRestored": true
+  },
+  "cancel": {
+    "http": 200,
+    "state": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "postcheck": {
+    "preflight": "PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+    "result": "PASS_FOCAL",
+    "oneCancelledOperation": "1",
+    "state": "CANCELLED",
+    "resultScreenIdNull": true,
+    "screenCount": "0",
+    "temporaryConversationCount": "0",
+    "temporaryMessageCount": "0"
+  },
+  "captureRequests": 6,
+  "chatRequests": 0,
+  "confirmOrSaveRequests": 0,
+  "noConfirmOrSave": true,
+  "errorCode": null,
+  "backendEmptyValidation": "NOT_RUN; la UI no envió Capture para el valor vacío."
+}

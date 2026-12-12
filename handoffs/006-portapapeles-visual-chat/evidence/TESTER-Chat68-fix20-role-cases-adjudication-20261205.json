@@ -1,0 +1,56 @@
+{
+  "testId": "TEST-006-060",
+  "scope": "Chat68 independent base cases with synthetic role expectations",
+  "dateTimezone": "2026-12-05 America/Mexico_City",
+  "candidate": {
+    "version": "fix20 / pin5",
+    "packageSha256": "7F820D6C8FEE39DAB55E15484F60DCC0AAB8B45CEBCF91747DF6B899C5DC3A3D",
+    "packageRehashedByTester": true,
+    "runtimeDigestIndependentlyObserved": false,
+    "source": "DEV_REPORT/current assignment and fix20 T056 smoke"
+  },
+  "rawRunnerMetadataCorrection": {
+    "rawEvidence": "TESTER-Chat68-fix20-role-cases-20261205.json",
+    "rawEvidenceSha256": "6F789EEDA889542A233212C673BA76288BD244F076BAC4D9D9F9B0A015D6A035",
+    "issue": "Copied runner had duplicate JSON object keys; candidateSha256DeclaredByDevelopment correctly identifies fix20, while later inherited candidateVersionLabel/candidatePackageSha256 fields incorrectly say fix13/pin4.",
+    "treatment": "Preserve raw evidence unchanged; attribute this run to fix20 only through the assignment and Development deployment record. The API runtime digest was not independently exposed. Corrected the new runner source; no queries were repeated for this metadata issue."
+  },
+  "preflight": {
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "chatRoutePresent": true,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200,
+    "isolatedEdgeProfile": true,
+    "profileCleaned": true
+  },
+  "results": {
+    "caseIds": [11, 12, 13, 14, 36, 37, 38],
+    "submissions": 14,
+    "pass": 13,
+    "fail": 1,
+    "foundryCallsForExpectedDeterministicForms": 13,
+    "case14Formulation2": {
+      "status": "FAIL",
+      "http": 200,
+      "intent": "ROLE_USER",
+      "roleReferenceCount": 1,
+      "targetApplicationMatch": true,
+      "foundryCalls": 1,
+      "expectedFoundryCalls": 0,
+      "sameVisibleResultHmacAsFormulation1": true,
+      "reason": "The result matched, but the deterministic wording unexpectedly invoked Foundry."
+    }
+  },
+  "dataAndPrivacy": {
+    "sqlDirectlyQueried": false,
+    "fixtureLoadResetVerifyOrDml": false,
+    "rawAnswersOrSyntheticEmailsPersisted": false,
+    "credentialsOrTokensPersisted": false,
+    "hiddenFilterKeysObserved": [],
+    "allChatRequestsSentThroughAngular": true
+  },
+  "overall": "PARTIAL",
+  "qaPassedGlobal": false,
+  "readyToClose": false
+}

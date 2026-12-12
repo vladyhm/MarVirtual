@@ -1,0 +1,26 @@
+{
+  "task": "T004-A-SIN-CHAT",
+  "state": "BLOCKED_UNKNOWN_HELPER_RESULT",
+  "helper": "runLocalQaCase/openDevQaSession",
+  "alias": "A-SIN-CHAT",
+  "authorization": "PO authorized the helper probe pair",
+  "allowedProbes": [
+    "POST /api/RAG-MarVirtual/conversations/list",
+    "POST /api/RAG-MarVirtual/company-registration/v1/confirm"
+  ],
+  "probeAttemptStarted": true,
+  "requestsMayHaveBeenSent": true,
+  "statuses": {
+    "history": null,
+    "companyConfirm": null
+  },
+  "codes": {
+    "history": null,
+    "companyConfirm": null
+  },
+  "responseBodiesRead": false,
+  "sqlOrFixtureRead": false,
+  "businessMutationConfirmed": false,
+  "retryPerformed": false,
+  "failure": "Wrapper received only sanitized RUNNER_FAILED_SANITIZED; structured helper result was not returned, so stage/statuses cannot be determined."
+}

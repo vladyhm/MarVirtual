@@ -1,0 +1,15 @@
+{
+  "spec": "SPEC006",
+  "caso": "Chat68-62",
+  "fecha": "2026-12-07",
+  "diagnostico": "La aclaración APPLICATION_SCREEN/LEFT_TO_RIGHT no persistía ListEntityOnly; TryFollowUp solo acepta un valor de aplicación aislado cuando ese flag está activo.",
+  "correccion": "Marcar ListEntityOnly en la aclaración que solicita la aplicación faltante para APPLICATION_SCREEN/LEFT_TO_RIGHT.",
+  "regresion": "Primera formulación produce aclaración con contexto pendiente; HINEBA. resuelve a APPLICATION_SCREEN/LEFT_TO_RIGHT, ApplicationQuery=HINEBA, sin aclaración.",
+  "estado": "LOCAL_PASS_FOCAL; sin despliegue ni QA Angular independiente posterior a la corrección",
+  "validacion": "dotnet run --project Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj --no-restore -- --filter case62",
+  "resultado": "PASS 1/1",
+  "sql": "no ejecutado",
+  "foundry": "no ejecutado",
+  "fuenteSha": "8B4F1CDE3582B72921EE713A7F028770488A2845F6FB5B10CE9F7131BE85232F",
+  "regresionSha": "64D2557D833F615FFAA8BFBF3A46ECDCAA27642183F0E271000D793F37350967"
+}

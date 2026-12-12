@@ -1,0 +1,22 @@
+{
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "loginStatus": 200,
+  "myScreensStatus": 200,
+  "historyStatus": 200,
+  "route": "/administracion-accesos",
+  "eventStatuses": [
+    {
+      "endpoint": "login",
+      "status": 200
+    },
+    {
+      "endpoint": "my-screens",
+      "status": 200
+    },
+    {
+      "endpoint": "history",
+      "status": 200
+    }
+  ]
+}

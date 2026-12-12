@@ -1,0 +1,26 @@
+{
+  "StartedUtc": "2026-12-05T01:27:09.3987628+00:00",
+  "CandidatePackageSha256": "573F15492BF74161A756441BF43ABCFE2C36138081885339885134A3FDAD3A76",
+  "Question": "¿Qué pantallas tiene HINEBA?",
+  "HttpStatus": 200,
+  "Intent": "APPLICATION_SCREEN",
+  "AgentCalls": "0",
+  "GroupCount": 1,
+  "ItemCount": 4,
+  "ExpectedActiveCodes": [
+    "CatalogoFamilias",
+    "CatalogoMarca",
+    "ConsultaCatalogo",
+    "SPEC006CHAT68QA_SCREEN"
+  ],
+  "ExpectedCodeTokensTextuallyPresent": [
+    "ConsultaCatalogo"
+  ],
+  "AllExpectedTokensTextuallyPresent": false,
+  "FixtureMarkerTextVisible": false,
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "PARTIAL_MARKER_NOT_TEXTUALLY_VISIBLE",
+  "Limit": "Canonical query does not request codes; token presence is a visibility check only, not exact set comparison",
+  "FinishedUtc": "2026-12-05T01:27:10.1234142+00:00"
+}

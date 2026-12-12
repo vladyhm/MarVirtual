@@ -1,0 +1,66 @@
+{
+  "testId": "TEST-006-T056-fix38-angular",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "packageSha256": "5A95EEB937A2A33900267088A71B9225CDC43CF49B7EA644F82038FB23FE853E",
+    "controllerSha256": "A5BC1C3E4DF50F4D17BEE97FFC463F1E81753E462F577454B898D94AEF297F27",
+    "manifestList": "sha256:be9a3a8a72340ee8f45e1b0a3ff704b15e772f8bcf45db3fe84a43072fe37c0b",
+    "agentVersionPin": 5,
+    "activeSourceVerification": "runbook Estado + Traer (read-only), 127/127 source file hashes match package",
+    "activeSourceSnapshotSha256": "2F8A99EBB662BADD24ED6ACB7135D19840A07C39BA445D602AE74939110D2642"
+  },
+  "preflight": {
+    "packageShaMatch": true,
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "chatRoutePresent": true,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200,
+    "angularProxyRoute": "localhost:4200/api/RAG-MarVirtual/chat",
+    "usedAuthorizedFaroTab": true
+  },
+  "angularObservation": {
+    "newSyntheticNoMatchConversationVisible": true,
+    "userMessagesInConversation": 1,
+    "assistantMessagesInConversation": 1,
+    "answerLength": 53,
+    "answerMatchesApprovedNaturalMessage": true,
+    "answerNonGeneric": true,
+    "answerSafeAndBounded": true,
+    "visibleSelectableResults": 0,
+    "queryQuestionTextPersistedInTesterEvidence": false,
+    "answerTextPersistedInTesterEvidence": false,
+    "emailsIdsOrSecretsPersistedInTesterEvidence": false
+  },
+  "sameCandidateApiSmoke": {
+    "evidence": "DEV-Q020-T056-fix38-api-smoke-20261206.json",
+    "evidenceSha256": "0C4085C9E9CB0FE7374748799548FE330A48971EB7D1436788EAFC045E622998",
+    "agentCalls": 1,
+    "agentAction": "reintentar",
+    "catalogRetry": "ACCEPTED",
+    "intent": "ROLE_USER",
+    "groups": 0,
+    "items": 0,
+    "messagePresent": true,
+    "messageNonGeneric": true,
+    "messageLength": 53,
+    "safetyChecks": true
+  },
+  "perAngularRequestTelemetry": {
+    "foundryCallCountCaptured": false,
+    "agentActionCaptured": false,
+    "catalogRetryCaptured": false,
+    "apiAnswerHashCaptured": false,
+    "filterValuesAfterFoundryReformulationCaptured": false,
+    "note": "Chrome rendered the API answer, but this UI channel did not expose response headers/body instrumentation; same-candidate API smoke supplies these branch flags, not per-request correlation."
+  },
+  "result": {
+    "uiDisplaySubresult": "PASS",
+    "overallFocalVerdict": "PARTIAL",
+    "reason": "The expected safe non-generic 53-character message is visibly rendered and the same-candidate API smoke passes the v5/retry/empty-result branch. Tester could not independently correlate Angular request headers/answer hash or inspect post-Foundry filter-preservation flags for this UI request.",
+    "qaPassedGlobal": false,
+    "readyToClose": false,
+    "sqlFixtureDmlLoadResetVerify": false
+  }
+}

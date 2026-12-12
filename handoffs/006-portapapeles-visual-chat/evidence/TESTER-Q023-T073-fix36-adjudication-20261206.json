@@ -1,0 +1,2193 @@
+{
+  "spec": "SPEC006",
+  "task": "T073",
+  "version": "fix36",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidatePackageSha256": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateManifest": "ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "preflightEvidence": "TESTER-Q023-T073-preflight-fix36-20261206.json",
+  "preflightResult": "PASS_T073_INDEPENDENT_PREFLIGHT",
+  "mainEvidence": "TESTER-Q023-T073-fullset-Angular-fix36-20261206.json",
+  "mainSubmissions": 60,
+  "initialRawResult": "FAIL_Q023_T073_ANGULAR_MATRIX",
+  "initialRawCounts": {
+    "casePairs": 30,
+    "angularSubmissions": 60,
+    "passed": 22,
+    "failed": 38
+  },
+  "supplementEvidence": "TESTER-Q023-T073-targeted-render-gaps-fix36-20261206.json",
+  "supplementSubmissions": 10,
+  "supplementCounts": {
+    "casePairs": 30,
+    "angularSubmissions": 60,
+    "passed": 10,
+    "failed": 0
+  },
+  "runner": "TESTER-Q023-T073-fullset-Angular-fix36-20261206.mjs",
+  "runnerSha256": "6F913D817AC5B5057325BE3EBA05670D698203F1888AABEE72558DC182E50D34",
+  "supplementRunner": "TESTER-Q023-T073-targeted-render-gaps-fix36-20261206.mjs",
+  "supplementRunnerSha256": "4B99C0F965BCB9BAA7440E2ACFBE0D3E632B4910BC2A5107472CDDC0B1C0AE7D",
+  "legacyComparatorDefects": [
+    "Nullable expectedGroupCount was treated as a required group count for cases without grouping.",
+    "Q023-07/11/19 answer was compared with the entire assistant bubble rather than the dedicated answer paragraph.",
+    "Q023-15/17 group items are strings; the initial extractor omitted their contents and did not verify each app group and child in Angular DOM."
+  ],
+  "summary": "The original 60-row JSON remains immutable. The initial raw verdict 22 PASS/38 FAIL reflected comparator defects; results were re-adjudicated offline from preserved boolean/member/HMAC signals. Ten additional Angular requests were made only for Q023-07/11/15/17/19 to capture missing dedicated answer/group DOM observations. No product defect was inferred from comparator-only failures.",
+  "caseResults": [
+    {
+      "caseId": "Q023-01",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_APPLICATION",
+      "expectedDirection": "COMPANY_TO_APPLICATION",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "COMPANY_APPLICATION",
+      "referenceCount": 2,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "35ECAD59DFBE1AAFB38016540972B2641E6FD005407E12B3AB1004DEF665DE59",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-01",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_APPLICATION",
+      "expectedDirection": "COMPANY_TO_APPLICATION",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "COMPANY_APPLICATION",
+      "referenceCount": 2,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "35ECAD59DFBE1AAFB38016540972B2641E6FD005407E12B3AB1004DEF665DE59",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-02",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_APPLICATION",
+      "expectedDirection": "APPLICATION_TO_COMPANY",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "COMPANY_APPLICATION",
+      "referenceCount": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "114735049603BBD17C4E2D2EAD8252D4062A66950900189C5DCC6395F25DAA31",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-02",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_APPLICATION",
+      "expectedDirection": "APPLICATION_TO_COMPANY",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "COMPANY_APPLICATION",
+      "referenceCount": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "114735049603BBD17C4E2D2EAD8252D4062A66950900189C5DCC6395F25DAA31",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-03",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_SCREEN",
+      "expectedDirection": "APPLICATION_TO_SCREEN",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "APPLICATION_SCREEN",
+      "referenceCount": 1,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "FC876AE9ED91118D6D6E7849A20AB8FCF369871FE5EE4F9C1E9E91211F7ECA40",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-03",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_SCREEN",
+      "expectedDirection": "APPLICATION_TO_SCREEN",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "APPLICATION_SCREEN",
+      "referenceCount": 1,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "FC876AE9ED91118D6D6E7849A20AB8FCF369871FE5EE4F9C1E9E91211F7ECA40",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-04",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_SCREEN",
+      "expectedDirection": "SCREEN_TO_APPLICATION",
+      "expectedFilterClasses": [
+        "SCREEN_A"
+      ],
+      "observedIntent": "APPLICATION_SCREEN",
+      "referenceCount": 1,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "CF5AB1C2811133DFB68235EF3C91F18CCF51BAD1623702EAD65F3E3B8048A770",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-04",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_SCREEN",
+      "expectedDirection": "SCREEN_TO_APPLICATION",
+      "expectedFilterClasses": [
+        "SCREEN_A"
+      ],
+      "observedIntent": "APPLICATION_SCREEN",
+      "referenceCount": 1,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "CF5AB1C2811133DFB68235EF3C91F18CCF51BAD1623702EAD65F3E3B8048A770",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-05",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_ROLE",
+      "expectedDirection": "APPLICATION_TO_ROLE",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "APPLICATION_ROLE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "DD6E6417E20F090DC15455B75D3826EBE372F0CF79FEC5EEECDB0D1555BE056D",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-05",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_ROLE",
+      "expectedDirection": "APPLICATION_TO_ROLE",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "APPLICATION_ROLE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "DD6E6417E20F090DC15455B75D3826EBE372F0CF79FEC5EEECDB0D1555BE056D",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-06",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_ROLE",
+      "expectedDirection": "ROLE_TO_APPLICATION",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "APPLICATION_ROLE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "4AF4DB5D6BC2ADD14ED3E980635EF1FBDEEDCDAFBF00C9E412883FA8C670607D",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-06",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_ROLE",
+      "expectedDirection": "ROLE_TO_APPLICATION",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "APPLICATION_ROLE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "4AF4DB5D6BC2ADD14ED3E980635EF1FBDEEDCDAFBF00C9E412883FA8C670607D",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-07",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_USER",
+      "expectedDirection": "APPLICATION_TO_USER",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "APPLICATION_USER",
+      "referenceCount": 2,
+      "entityTypes": [
+        "USER"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "74AE010B42797BD0D22EBEFB80BA9FC8627751A6AD133DE4C1EA5BFBA2B25D1C",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "answerMatchesDedicatedParagraph": true,
+        "userReferencesEmailOnly": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-07",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_USER",
+      "expectedDirection": "APPLICATION_TO_USER",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "APPLICATION_USER",
+      "referenceCount": 2,
+      "entityTypes": [
+        "USER"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "74AE010B42797BD0D22EBEFB80BA9FC8627751A6AD133DE4C1EA5BFBA2B25D1C",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "answerMatchesDedicatedParagraph": true,
+        "userReferencesEmailOnly": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-08",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_USER",
+      "expectedDirection": "USER_TO_APPLICATION",
+      "expectedFilterClasses": [
+        "USER04_EMAIL"
+      ],
+      "observedIntent": "APPLICATION_USER",
+      "referenceCount": 6,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "79A5C2BC0A834234D8F62F3DF43A9A1069DDF60478A3C00C1532060279DB71D7",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-08",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "APPLICATION_USER",
+      "expectedDirection": "USER_TO_APPLICATION",
+      "expectedFilterClasses": [
+        "USER04_EMAIL"
+      ],
+      "observedIntent": "APPLICATION_USER",
+      "referenceCount": 6,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "79A5C2BC0A834234D8F62F3DF43A9A1069DDF60478A3C00C1532060279DB71D7",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-09",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "SCREEN_ROLE",
+      "expectedDirection": "SCREEN_TO_ROLE",
+      "expectedFilterClasses": [
+        "SCREEN_A",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "SCREEN_ROLE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "FB059AE4BB6825511F9452093BC26ADDC5CC6298763EC747BF9D8CC75A588A4B",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-09",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "SCREEN_ROLE",
+      "expectedDirection": "SCREEN_TO_ROLE",
+      "expectedFilterClasses": [
+        "SCREEN_A",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "SCREEN_ROLE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "FB059AE4BB6825511F9452093BC26ADDC5CC6298763EC747BF9D8CC75A588A4B",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-10",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "SCREEN_ROLE",
+      "expectedDirection": "ROLE_TO_SCREEN",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "SCREEN_ROLE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "9E6E14725079392AB2C6120216511BB8C69B9D7635323189ABEAE9CA74B06D05",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-10",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "SCREEN_ROLE",
+      "expectedDirection": "ROLE_TO_SCREEN",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "SCREEN_ROLE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "9E6E14725079392AB2C6120216511BB8C69B9D7635323189ABEAE9CA74B06D05",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-11",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "ROLE_USER",
+      "expectedDirection": "ROLE_TO_USER",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "ROLE_USER",
+      "referenceCount": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "7361E94929A4DF89D5AC5163FC33724A910634B03FF9B5BA015BC64F53826B74",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "answerMatchesDedicatedParagraph": true,
+        "userReferencesEmailOnly": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-11",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "ROLE_USER",
+      "expectedDirection": "ROLE_TO_USER",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "ROLE_USER",
+      "referenceCount": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "7361E94929A4DF89D5AC5163FC33724A910634B03FF9B5BA015BC64F53826B74",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "answerMatchesDedicatedParagraph": true,
+        "userReferencesEmailOnly": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-12",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "ROLE_USER",
+      "expectedDirection": "USER_TO_ROLE",
+      "expectedFilterClasses": [
+        "USER04_EMAIL",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "ROLE_USER",
+      "referenceCount": 1,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "E8B6DD7A9D552FF5B9478CE7EFF549482E45D11532644E27BBAEE0F9D26F3167",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-12",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "ROLE_USER",
+      "expectedDirection": "USER_TO_ROLE",
+      "expectedFilterClasses": [
+        "USER04_EMAIL",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "ROLE_USER",
+      "referenceCount": 1,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "E8B6DD7A9D552FF5B9478CE7EFF549482E45D11532644E27BBAEE0F9D26F3167",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-13",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "USER_DEVICE",
+      "expectedDirection": "USER_TO_DEVICE",
+      "expectedFilterClasses": [
+        "USER01_EMAIL"
+      ],
+      "observedIntent": "USER_DEVICE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "DEVICE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "C4B6538F8DAA1D28A9771CFDCD48F56CD15F18A877730E0EE6EF9E5504C96F39",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-13",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "USER_DEVICE",
+      "expectedDirection": "USER_TO_DEVICE",
+      "expectedFilterClasses": [
+        "USER01_EMAIL"
+      ],
+      "observedIntent": "USER_DEVICE",
+      "referenceCount": 1,
+      "entityTypes": [
+        "DEVICE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "C4B6538F8DAA1D28A9771CFDCD48F56CD15F18A877730E0EE6EF9E5504C96F39",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-14",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_SCREEN",
+      "expectedDirection": "SCREEN_TO_COMPANY_VIA_APPLICATION",
+      "expectedFilterClasses": [
+        "SCREEN_A"
+      ],
+      "observedIntent": "COMPANY_SCREEN",
+      "referenceCount": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "1E340AE1B4586F21EE6F32ECA5E1459B31303861859AF68BF41E5116074B3487",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-14",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_SCREEN",
+      "expectedDirection": "SCREEN_TO_COMPANY_VIA_APPLICATION",
+      "expectedFilterClasses": [
+        "SCREEN_A"
+      ],
+      "observedIntent": "COMPANY_SCREEN",
+      "referenceCount": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "1E340AE1B4586F21EE6F32ECA5E1459B31303861859AF68BF41E5116074B3487",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-15",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_SCREEN",
+      "expectedDirection": "COMPANY_TO_SCREEN_VIA_APPLICATIONS",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "COMPANY_SCREEN",
+      "referenceCount": 2,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "05C1E7936972F3F600137063D7F0956016A3230950DC554541E83704EAE3E702",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "applicationGroupDomAndChild": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-15",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_SCREEN",
+      "expectedDirection": "COMPANY_TO_SCREEN_VIA_APPLICATIONS",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "COMPANY_SCREEN",
+      "referenceCount": 2,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "05C1E7936972F3F600137063D7F0956016A3230950DC554541E83704EAE3E702",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "applicationGroupDomAndChild": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-16",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_ROLE",
+      "expectedDirection": "ROLE_TO_COMPANY_VIA_APPLICATION",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "COMPANY_ROLE",
+      "referenceCount": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "F74695152AF0879E6F3E559E0FA96B5D15C549805AD2E347A6AB5841A618F71E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-16",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_ROLE",
+      "expectedDirection": "ROLE_TO_COMPANY_VIA_APPLICATION",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "COMPANY_ROLE",
+      "referenceCount": 2,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "F74695152AF0879E6F3E559E0FA96B5D15C549805AD2E347A6AB5841A618F71E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-17",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_ROLE",
+      "expectedDirection": "COMPANY_TO_ROLE_VIA_APPLICATIONS",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "COMPANY_ROLE",
+      "referenceCount": 2,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "ABAC9DDB75CE88F1059289152AE6F38042C8A3E1A25B0977A9A077ED50D82258",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "applicationGroupDomAndChild": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-17",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "COMPANY_ROLE",
+      "expectedDirection": "COMPANY_TO_ROLE_VIA_APPLICATIONS",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "COMPANY_ROLE",
+      "referenceCount": 2,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "ABAC9DDB75CE88F1059289152AE6F38042C8A3E1A25B0977A9A077ED50D82258",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "applicationGroupDomAndChild": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-18",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "USER_VISIBLE_SCREENS",
+      "expectedDirection": "USER_TO_VISIBLE_SCREEN",
+      "expectedFilterClasses": [
+        "USER04_EMAIL",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "USER_VISIBLE_SCREENS",
+      "referenceCount": 1,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "1B26741CD66FEF872D111CEF15B8066FC4867134F2C1AFDB1608649386772ACE",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-18",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "USER_VISIBLE_SCREENS",
+      "expectedDirection": "USER_TO_VISIBLE_SCREEN",
+      "expectedFilterClasses": [
+        "USER04_EMAIL",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "USER_VISIBLE_SCREENS",
+      "referenceCount": 1,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "1B26741CD66FEF872D111CEF15B8066FC4867134F2C1AFDB1608649386772ACE",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-19",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "USER_VISIBLE_SCREENS",
+      "expectedDirection": "SCREEN_TO_VISIBLE_USER",
+      "expectedFilterClasses": [
+        "SCREEN_A",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "USER_VISIBLE_SCREENS",
+      "referenceCount": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "EEA6EEFA4F0765F83C2A41269DA7ADEFCABAB7DD1BBA8A58F0F40BDCC6E7F2AF",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "answerMatchesDedicatedParagraph": true,
+        "userReferencesEmailOnly": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-19",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "USER_VISIBLE_SCREENS",
+      "expectedDirection": "SCREEN_TO_VISIBLE_USER",
+      "expectedFilterClasses": [
+        "SCREEN_A",
+        "APPLICATION_A"
+      ],
+      "observedIntent": "USER_VISIBLE_SCREENS",
+      "referenceCount": 1,
+      "entityTypes": [
+        "USER"
+      ],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "EEA6EEFA4F0765F83C2A41269DA7ADEFCABAB7DD1BBA8A58F0F40BDCC6E7F2AF",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true,
+        "answerMatchesDedicatedParagraph": true,
+        "userReferencesEmailOnly": true
+      },
+      "adjudicationSource": "fullset+targeted-render-supplement"
+    },
+    {
+      "caseId": "Q023-20",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "USER_TO_COMPANY_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "USER01_EMAIL"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "563D19405794F587F83E88046481546872F3CBE28A065FC32BA09B2308507A87",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-20",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "USER_TO_COMPANY_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "USER01_EMAIL"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "563D19405794F587F83E88046481546872F3CBE28A065FC32BA09B2308507A87",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-21",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "COMPANY_TO_USER_MEMBERSHIP_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "563D19405794F587F83E88046481546872F3CBE28A065FC32BA09B2308507A87",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-21",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "COMPANY_TO_USER_MEMBERSHIP_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "563D19405794F587F83E88046481546872F3CBE28A065FC32BA09B2308507A87",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-22",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "COMPANY_TO_DEVICE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "FD145F679F5CD1B9FB83A542631A7D12054CB04B6E9A93DB640FFB6AE32B4E8E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-22",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "COMPANY_TO_DEVICE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "COMPANY"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "FD145F679F5CD1B9FB83A542631A7D12054CB04B6E9A93DB640FFB6AE32B4E8E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-23",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_COMPANY_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "FD145F679F5CD1B9FB83A542631A7D12054CB04B6E9A93DB640FFB6AE32B4E8E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-23",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_COMPANY_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "FD145F679F5CD1B9FB83A542631A7D12054CB04B6E9A93DB640FFB6AE32B4E8E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-24",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_USER_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "0E61C9F13E4FFA8FD90F77625824360A62E2079EADF019E23007BE7B343C24F9",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-24",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_USER_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "0E61C9F13E4FFA8FD90F77625824360A62E2079EADF019E23007BE7B343C24F9",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-25",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_APPLICATION_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "831ACCBF994245B1299E50C5E56F6182F7AB843ED1428EEFD4CFDF9599E559E8",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-25",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_APPLICATION_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "831ACCBF994245B1299E50C5E56F6182F7AB843ED1428EEFD4CFDF9599E559E8",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-26",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "APPLICATION_TO_DEVICE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "831ACCBF994245B1299E50C5E56F6182F7AB843ED1428EEFD4CFDF9599E559E8",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-26",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "APPLICATION_TO_DEVICE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "APPLICATION_A"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "831ACCBF994245B1299E50C5E56F6182F7AB843ED1428EEFD4CFDF9599E559E8",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-27",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_SCREEN_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "53F48C49D2CF5DD0F3CDBE71865442DE1C2F05F828787DBE3437E3AD0FCA6C3E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-27",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_SCREEN_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "53F48C49D2CF5DD0F3CDBE71865442DE1C2F05F828787DBE3437E3AD0FCA6C3E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-28",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "SCREEN_TO_DEVICE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "SCREEN_A"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "53F48C49D2CF5DD0F3CDBE71865442DE1C2F05F828787DBE3437E3AD0FCA6C3E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-28",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "SCREEN_TO_DEVICE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "SCREEN_A"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "53F48C49D2CF5DD0F3CDBE71865442DE1C2F05F828787DBE3437E3AD0FCA6C3E",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-29",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_ROLE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "A2F6E43E08C68DB06F3E6BDD2F9B6291BB56D08F6DFA1D3F7C5AF5F5F687F504",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-29",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "DEVICE_TO_ROLE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "DEVICE_VERSION"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "A2F6E43E08C68DB06F3E6BDD2F9B6291BB56D08F6DFA1D3F7C5AF5F5F687F504",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-30",
+      "formulation": 1,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "ROLE_TO_DEVICE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "A2F6E43E08C68DB06F3E6BDD2F9B6291BB56D08F6DFA1D3F7C5AF5F5F687F504",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    },
+    {
+      "caseId": "Q023-30",
+      "formulation": 2,
+      "verdict": "PASS",
+      "expectedOperation": "clarify",
+      "expectedDirection": "ROLE_TO_DEVICE_UNSUPPORTED",
+      "expectedFilterClasses": [
+        "ROLE_ADMIN"
+      ],
+      "observedIntent": "clarify",
+      "referenceCount": 0,
+      "entityTypes": [],
+      "foundryCalls": "0",
+      "pairEquivalent": true,
+      "resultHmac": "A2F6E43E08C68DB06F3E6BDD2F9B6291BB56D08F6DFA1D3F7C5AF5F5F687F504",
+      "checks": {
+        "http200": true,
+        "expectedIntent": true,
+        "foundryZero": true,
+        "requestMatchesForm": true,
+        "noHiddenFilters": true,
+        "operationCorrect": true,
+        "directionValidated": true,
+        "explicitFiltersPreserved": true,
+        "expectedCardinalityAndMembers": true,
+        "expectedType": true,
+        "expectedMarker": true,
+        "explanation": true,
+        "noForbiddenContent": true,
+        "renderedResponsePresent": true,
+        "formulationPairEquivalent": true
+      },
+      "adjudicationSource": "fullset-offline-comparator-correction"
+    }
+  ],
+  "formulationCount": 60,
+  "passCount": 60,
+  "failCount": 0,
+  "pairCount": 30,
+  "result": "PASS_T073_60_OF_60"
+}

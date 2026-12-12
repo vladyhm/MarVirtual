@@ -1,0 +1,10 @@
+{
+  "CandidateSha256": "443DD82849F458EFFED0A5D69530042B208943BAC15422022A12D8FEB443DEC0",
+  "Layer": "Angular proxy → Mantarraya DEV → SQL DEV",
+  "LoginStatus": null,
+  "LogoutStatus": null,
+  "Cases": [],
+  "Result": "BLOCKED",
+  "FailureType": "HttpRequestException",
+  "FinishedUtc": "2026-12-04T02:01:41.7782344+00:00"
+}

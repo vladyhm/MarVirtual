@@ -1,0 +1,24 @@
+{
+  "spec":"SPEC006",
+  "task":"TEST-006-119",
+  "date":"2026-12-06",
+  "timezone":"America/Mexico_City",
+  "candidate":"fix36",
+  "candidatePackageSha256":"AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateManifestSha256":"ab43debf9605e40738a64c9253aa2bdd15a061a753c12aadc4b890e261e5bab6",
+  "cases":[
+    {"caseId":"03","verdict":"PASS_FOCAL","basis":["TEST-006-115 dedicated answer comparison true","TEST-006-113 same-SHA standard selector evidence: reference/card/box/insertion email-only, ID preserved, no-send and Foundry=0 true"],"note":"The conflicting 03 selection flags in TEST-006-115 came from its custom focal selector/comparator; the same-candidate standard-selector evidence in TEST-006-113 is complete and agrees with the new answer check. No new query needed."},
+    {"caseId":"57","verdict":"PASS_FOCAL","basis":["TEST-006-115 dedicated answer comparison true","TEST-006-113 same-SHA standard selector evidence: two expected USER refs, both cards/inserts email-only, IDs preserved, no-send and Foundry=0 true"],"note":"The prior false flag compared answer to the entire chat bubble; new answer-to-dedicated-paragraph comparison passes. Same-candidate standard-selector evidence resolves selection discrepancy offline."},
+    {"caseId":"55","verdict":"PASS_FOCAL","evidence":"TESTER-Chat68-case55-fix36-standard-selector-corrected-20261206.json","checks":{"clarification":true,"twoUserReferences":true,"expectedUser01And02":true,"distinctOpaqueIds":true,"eachCardEmailOnly":true,"eachInsertionEmailOnly":true,"eachInsertedExpectedEmail":true,"eachSelectedIdPreserved":true,"selectionNoSend":true,"extraChatRequests":false,"foundryCalls":0},"note":"Corrected runner uses the existing selectAndInsert helper, searches by the expected USER01/USER02 emails, and compares IDs with the API refs. It removes the second, obsolete selector block that searched hidden USER codes. The broader `apiRefsEmailOnly` field is not an acceptance criterion here; the visible card and insertion values are email-only and match expected."}
+  ],
+  "sourceEvidenceSha256":{
+    "TESTER-Chat68-case55-fix36-standard-selector-corrected-20261206.json":"D6EA258DC37C20A25CD0A1097B3A85B7AFFEDDFC5CC5592A5210248D2CBF6928",
+    "TESTER-Chat68-fix36-approved-cases-20261206.json":"80BDEAD6DDF8063313E8AF37FF85C6444B55C5791F6F0DA8FDF854804B8467D3",
+    "TESTER-Chat68-fix36-five-partials-focal-20261206.json":"D6873C676A6B472CF8D636A33084C3A4B18F184F19697CA1E647B7F40C6A84DB",
+    "TESTER-Chat68-fix36-focal-adjudication-20261206.json":"641DC900DF2C3355E0E2F06EBF1B4C74148F0BA47FE08D8C575A454F4DC364FA"
+  },
+  "correctedRunnerSha256":"01F9DC33095ABB5CE89DAF998A8C4739F5A31C740C3AF4E581C2C31A6C593E76",
+  "privacy":"No raw user emails, names, IDs, questions, answers, credentials or tokens persisted in this adjudication. Results are boolean/count based.",
+  "qaGlobal":"NO",
+  "readyToClose":"NO"
+}

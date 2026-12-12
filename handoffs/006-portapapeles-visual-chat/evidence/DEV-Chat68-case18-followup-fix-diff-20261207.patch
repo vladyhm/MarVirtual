@@ -1,0 +1,19 @@
+diff --git a/handoffs/006-portapapeles-visual-chat/evidence/T075-existing-DEV-active-pull-20261207/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualPresentation.cs "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Controllers\\Rag\\RagMarVirtualPresentation.cs"
+index 15ae8b0..77d1862 100644
+--- a/handoffs/006-portapapeles-visual-chat/evidence/T075-existing-DEV-active-pull-20261207/MarVirtualPlatform/API/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualPresentation.cs
++++ "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Controllers\\Rag\\RagMarVirtualPresentation.cs"
+@@ -96,9 +96,13 @@ public sealed partial class RagMarVirtualController
+             var list = rows.DistinctBy(row => listOnRight
+                 ? EntityKey(row.RightIdentity, row.RightCode, row.RightName)
+                 : EntityKey(row.LeftIdentity, row.LeftCode, row.LeftName));
++            var applicationUserListHasScope = intent.RelationCode == "APPLICATION_USER" &&
++                intent.DirectionCode == "LEFT_TO_RIGHT" &&
++                !string.IsNullOrWhiteSpace(intent.ApplicationQuery);
+             var listPresentation = new RagChatPresentation("results", $"{PluralizeEntity(listEntity)} disponibles",
+                     Items: ProjectItems(list, intent, listEntity, useLeft: !listOnRight),
+-                    Suggestion: intent.RelationCode == "APPLICATION_USER" && intent.DirectionCode == "RIGHT_TO_LEFT"
++                    Suggestion: applicationUserListHasScope ||
++                        intent.RelationCode == "APPLICATION_USER" && intent.DirectionCode == "RIGHT_TO_LEFT"
+                         ? null
+                         : intent.RelationCode is "COMPANY_APPLICATION" or "APPLICATION_SCREEN" or "SCREEN_ROLE"
+                             or "ROLE_USER" or "APPLICATION_USER" or "USER_DEVICE"

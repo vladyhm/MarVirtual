@@ -1,0 +1,10 @@
+{
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T00:55:37.8819908-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Branch": "main",
+  "Head": "469a8b19274cc729180b4f3e11f6936b812d645d",
+  "Feature": "specs/007-alta-compania-chat",
+  "SpecifyVariableCount": 0,
+  "NoCommitOrPush": true
+}

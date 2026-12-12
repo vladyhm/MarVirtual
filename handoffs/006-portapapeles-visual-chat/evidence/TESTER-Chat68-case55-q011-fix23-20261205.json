@@ -1,0 +1,126 @@
+{
+  "startedAt": "2026-12-05T19:37:20.103Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "candidatePackageSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "tester": "Edge headless, perfil temporal aislado",
+  "casesExpected": 1,
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load o Reset",
+  "candidatePackageSha256Observed": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "55",
+      "candidateSha256": "97B4AFDF457DD2708B24A515C5749A3A467FADCFC626AB41052F798A53481813",
+      "queryHmac": "EDA3C2DA0048DBA1DBCA8CE9C52E16CEECF8652414068454ADC419980470DA24",
+      "selectableUi": {
+        "count": 2,
+        "allUser": true,
+        "allKeyboard": true,
+        "distinctIds": true,
+        "fixture01": true,
+        "fixture02": true,
+        "syntheticEmailsOnly": true,
+        "firstSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true,
+          "cardEmailOnly": true,
+          "matchEmailOnly": true,
+          "insertedHasUsername": false
+        },
+        "secondSelection": {
+          "found": true,
+          "type": "USER",
+          "boxReady": true,
+          "inserted": true,
+          "noChatRequest": true,
+          "opaqueId": true,
+          "cardEmailOnly": true,
+          "matchEmailOnly": true,
+          "insertedHasUsername": false
+        },
+        "boxReplacement": {
+          "oneUserBox": true,
+          "showsSecond": true,
+          "doesNotShowFirst": true
+        },
+        "zeroExtraChatRequests": true,
+        "followups": []
+      },
+      "q011UserDisplayInsertion": {
+        "unexpectedEmailPresent": false,
+        "structuredDisplayEmailOnly": true,
+        "structuredInsertionEmailOnly": true,
+        "user01CardEmailOnly": true,
+        "user01MatchEmailOnly": true,
+        "user01InsertedHasUsername": false,
+        "user02CardEmailOnly": true,
+        "user02MatchEmailOnly": true,
+        "user02InsertedHasUsername": false,
+        "followups": []
+      },
+      "interactionRequired": false,
+      "interaction": null,
+      "responseVisible": true,
+      "answerHmac": "F2DD60F9FA91EA0639F7D9DEA223530B5471FA45CF414013E1CB917FC48FDE07",
+      "structuredReferences": [
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "CBA3033011056243F913422AB7FF6C581A97BEE4CBFF821C43DC167ACB3B8995"
+        },
+        {
+          "type": "USER",
+          "fixtureMarker": true,
+          "syntheticLabel": null,
+          "syntheticInsertion": null,
+          "valueHmac": "316563BB9B861C41F40ACB6C4C7434A0EEEADE914ECDADE6D8FDCFCF4565D952"
+        }
+      ],
+      "rawEmailFoundInCapture": false,
+      "fixtureMarkerPresent": false,
+      "fixtureAppA": false,
+      "fixtureAppB": false,
+      "intent": "clarify",
+      "presentationKind": "clarification",
+      "clarificationRequired": true,
+      "httpStatus": 200,
+      "foundryCalls": "0",
+      "itemCount": 2,
+      "groupCount": 0,
+      "empty": false,
+      "transportResult": "OBSERVED",
+      "contentStatus": "PASS",
+      "contentReason": "Expected clarification and no-send selection; Q-011 also requires USER card and insertion to show email only."
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "CASE55_PASS",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-05T19:37:23.432Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "target": "Angular→proxy→Mantarraya DEV; Q-011 homonyms/selection only; fix23",
+  "testId": "TEST-006-075-55"
+}

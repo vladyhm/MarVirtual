@@ -1,0 +1,54 @@
+{
+  "test": "TEST-006-130",
+  "spec": "SPEC006",
+  "case": "Chat68-04",
+  "candidate": {
+    "fix": "fix40",
+    "packageSha256": "B7771B63BE77A732677F15A8CC03389CBA1ABC7EB240E12094B265333C2FC7EA",
+    "manifestSha256": "ff6852e4d4ad1aac3ca3327542aa03b2941380c8615eef4f115d280f9b518bc4",
+    "controllerSha256": "76A2CF224E6115F8EE30C95433FC657C66D17CFB2B8EAC87707151E495FB2B63",
+    "sourcePullSha256": "4E7DFBEFEAA59709ABD67C24B60A5E14E8BDBA304EF9BE94B62C394A2DDE5922",
+    "runtimeFilesCompared": 127,
+    "runtimeFilesMatching": 127,
+    "runtimeDifferences": 0
+  },
+  "preflight": {
+    "angularDevAvailable": true,
+    "runbookSwaggerAvailable": true,
+    "runtimeMatchesCandidate": true,
+    "conversationWasNew": true
+  },
+  "preparation": {
+    "requestSentCount": 1,
+    "expectedSyntheticUserReferenceVisible": true,
+    "unexpectedAdditionalUserReferenceVisible": true,
+    "totalUserReferenceOptions": 2,
+    "ambiguous": true,
+    "expectedApplicationFilterIncluded": true,
+    "applicationFilterConfirmedInAssistantContext": false,
+    "httpStatus": null,
+    "xFaroAgentCalls": null,
+    "networkRequestCount": null,
+    "networkPanelOpenedAfterRequest": true
+  },
+  "followUp": {
+    "userReferenceSelected": false,
+    "delgadoRequestSentCount": 0,
+    "result": "BLOCKED_PRECONDITION"
+  },
+  "verdict": "FAIL_PREPARATION_BLOCKED_FOLLOW_UP",
+  "limitations": [
+    "Preparation returned an ambiguous USER choice instead of a uniquely selectable synthetic user with confirmed application context.",
+    "HTTP status and X-Faro-Agent-Calls were not captured; DevTools Network was opened after the one authorized preparation request.",
+    "No follow-up was sent, no additional query was made, and no raw response, email, name, or entity identifier was retained."
+  ],
+  "scope": {
+    "case03Reopened": false,
+    "sqlOrDmlUsed": false,
+    "fixturesChanged": false,
+    "productChanged": false,
+    "productionTouched": false
+  },
+  "qaGlobal": "NO",
+  "readyToClose": "NO"
+}

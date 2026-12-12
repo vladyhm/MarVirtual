@@ -1,0 +1,7 @@
+PASS SPEC006 Q021 common patterns and aliases map six explicit global catalogs
+PASS SPEC006 Q021 catalog aliases have whole-word boundaries and preserve filters
+PASS SPEC006 Q021 explicit catalogs outrank contextual selection without losing approved followups
+PASS SPEC006 Q021 general catalogs project all six typed selectable entities
+PASS SPEC006 Q021 global homonyms preserve application scope and hide source IDs
+
+5 test(s) passed.

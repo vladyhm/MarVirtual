@@ -1,0 +1,5 @@
+FixtureScope|AppExpireRequest|AppDraftCode
+------------|----------------|------------
+OWNED_FIXTURE_IDS|887D954F-DD66-49F2-8804-5FE23F49B088|S9TAB951FBE6E9049F2B02CDE945DB06AAE
+Msg 1934, Level 16, State 1, Server MSSQLSERVER, Procedure MARVIRTUAL.Chat_GuidedConversationLifecycle, Line 55
+INSERT failed because the following SET options have incorrect settings: 'QUOTED_IDENTIFIER'. Verify that SET options are correct for use with indexed views and/or indexes on computed columns and/or filtered indexes and/or query notifications and/or XML data type methods and/or spatial index operations.

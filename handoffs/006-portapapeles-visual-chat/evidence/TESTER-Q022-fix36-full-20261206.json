@@ -1,0 +1,2029 @@
+{
+  "startedAt": "2026-12-06T19:00:00.214Z",
+  "suite": "SPEC006 / Q-022 / T066",
+  "baseUrl": "http://localhost:4200",
+  "candidateSha256DeclaredByCoordinator": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "candidateIndependentlyVerified": false,
+  "testerOwnAngularSession": true,
+  "isolatedEdgeProfile": true,
+  "fixtureReadOnly": true,
+  "mode": "FULL_MATRIX",
+  "syntheticFixturePrefix": "SPEC006CHAT68QA",
+  "credentialsOrTokensStored": false,
+  "rawPromptsOrAnswersOrRowsStored": false,
+  "hmacKeyStored": false,
+  "agentCallHeader": "X-Faro-Agent-Calls",
+  "cases": [
+    {
+      "id": "GLOBAL-COMPANY-01",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "C82256E484FAE033B477FDA0B433D53122C99888916F9FE950B942836FE2ACFE",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "FD375894E0B699C37908572C3E18CD7D6B74AC804DC64561A73E403CA3C556C5",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-02",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "C4BC3318B8134099F1544D6936DCD8F30109B2917606C2073913675A9424DB0A",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "1B6FCFD1D8049AA356E969B136BF4381A160E8C397635A223A2911B21172152E",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-03",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "2A6BE91D1F081E447FDB9AE272C0F9892C88F3BACB7EF55C8FBD859B4047F2AE",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "18FF34B479E33D7A409B31CAF890C7957558D8BD22E4936B7E3C78234C4596B6",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-04",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "345FF52A140FD344B80FFB97F99CB3A96C3A2FF085A26704CC889EA3EDA074BF",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "75AC590ECE8DCAD1F5AA27EA70315E83FE24AB4EB46821D32885FBA6B6BD9EA5",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-05",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "4290A3F2D6C099400522A77C9AFF3C44B6EDB0BE5EC9815F1EF3BF0202278595",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "91EC902FC47176BE5D663739434D7160C197945F8B575AF341ACC50AECEFA14D",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-06",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "0F40584CDEF0E7F5BF4F4D5C2BC4F34DA20C30D8A9367F6E50326E409ECB8391",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "755F44BBBA6EA12B48AAB466D2001F9ECBC4D6C311E29B7C2566C4413F3C052E",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-07",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "6EB06B68BB5484FFD416A39DF95CB5D288CC83DF2C83A1B6DA96E11C041898C4",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "888A86467FCCD1ACBC558A43F189085F443F8781CC7C6B9C074CCD761CCFF310",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-08",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "01E37B687DA4EB755BB5FB2E66A5AEF1FC29E8BB43A42AF64ECDD9B70EB5DE35",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "E11347555C16B8B3C7404509597CA3D39B1780C92E16D53E84C59E5D6CFC3B35",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-09",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "7960977DDA5351212659306747E070662532076A66105A37A19D8140658C5545",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "1D7339DF51845E524D0E559568C01BA2E63C53BDE9E17795E0E12379BF50864D",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-10",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "A86ADD8851AC3308FFD42899F6F2C4EB52C7B3FC08C40698A6C074E24EE3FCE0",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "C95169029860C0CE50F1C903C64CB573C5B6A10605A2405DC5435F88527C33E3",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-11",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "05801DDF116EEBD169F7E7E82FF4E4B7701B89CDF47F8CEADFC3534103CBBAC7",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "6B4FEC6F14A3D2ECF1E0780C8F9647C90C42B4D629E9F30E30B25E61BA7022B3",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-12",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "C46FE1E5874D950458AE634470354645FC0AA62EE2F2A0752B3D4A4DBE5F179C",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "DE31B0C38CAF5A1DB2340CE31B329189DAE959FFBA7E8177A61CC123FB4C6818",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-13",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "5451BD6E5DEC9DCA8DD16B54B2003732D3C4F21B760DE4E5C6ADC0765DA7E85F",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "8854D61A17B63B342BCF026063E362855D0D5C6DDF60FC6C4436A3C488AC3FDB",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-14",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "08D693BCE640F582093BF9EC18A7C59E92940D0937EBDCB06C267F013748055F",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "0D5913529A99CB4AEEF51834618573095A4A5E37EA311188ED1B9991754E41F4",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-15",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "3A03ADE9AAD733D9436FF2DAEF537F161AEB74ADCA1428786E6B0BD3E74DDB0D",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "43F182FC0DCD1122ACA6AA8E821FBCED297EBFEA8E9C74C169808797C4048DDF",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-16",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "F6C40A25DD5EDDA425F4206A774688E432EA8D978954683CF99D031BD480FCE1",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "686143D3304BD07A24B158859469D822E26B4E6E2D914A9AB3887EEACBDBF44D",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-COMPANY-17",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "COMPANY",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 5,
+      "entityTypes": [
+        "COMPANY"
+      ],
+      "resultHmac": "4E10295C8CA81F52C62499B6AB25403CB29B08281B00208B5E8AF7E28C4197BB",
+      "identityHmac": "B9E34ACAA7A1A94D07135E029ECBEFF575418263B625B2C2B3871BCBFA853EBA",
+      "catalogHmac": "AE7EB058FD67709F2F63B5C06B8C4969A0A1A5DD96370C50CBA48D2B345246D3",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "B254E6C99B7514EF7ADD3C304EF8580D8BBDD1F5FD7E6BD11999B67E45AE6EDF",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-01",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "20A02B0C120D7709BAC4B4A0E9C67B47031A0C6D15974752FC4744ADD2719198",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "A43CADCADF7CFB578AED615B1654BA1CF57AE3A9410F60E71BFCC7DD0CFA0F65",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-02",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "ED6AF73DE0A31D1D84E760F34CF9F51DC748440735EFA3F55B75643B16A96E36",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "9ACB58997F540FBCB703FBA133AF6ADD726CEE773249477AE0E036A12BE36741",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-03",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "873F802244B289C95BF9F6429B4A87DF0C183D51CC049F795E9EC7179F0217A7",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "4A1E8A5840CBF11C1897FD03F0E10A6E3BB5E659028FAC3E74A1EE7A1778CEEF",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-04",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "EA29828DFB591A6DA943FF9AC19153EA61BD2358C1F531A7B532E7D3BDA87C98",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "D723B83F6F3DE49894B843AC19B0811BC7DC8A9F00C7B88D55D12ADD0C637D81",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-05",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "959668A1D9103EE737F56800A65AE9A7B5690FA8DB8866EF1118FF5EC5FF8F8F",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "2DCDE205B566ABB5F94E18D3B640830384964BC30CFB6A6DAE3FFCBD2D87AC4D",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-06",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "B1FF2835BA705D579ADCBFAB9063DA05C14E1811F10F6EF891DCE4CAB30E02A7",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "9A8CA4F313D45BF9A3B24B2CCD981BFE1D53F97A3ECEA5F2A6935ACED26F9413",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-07",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "632E3A1CDFDB3A5A1A4946DB5DDE4DA4CF5813534073DDE053B4BCCC8B3F1D05",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "B9FB98B7986B6933842B74D99FEB05DC3A259B0CBF8217966B5E6712DFAE60C7",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-08",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "CF1AD827476AB77198CB4D2009008F64D8A14D597D324A92C6AD64AFC2330F74",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "9941A67D93D5D534021AFC97EC657FF558ECBA39A5485E955D58699C3B40EBCF",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-09",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "54859B056B16E3C3CEF2E294954424D899B0F1EBA55FE5A0D539669644A22C20",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "FFBA2EF6A5A6034752322C65FCB3A6D72FF35E96ECB05323F1D6D9AF5352E795",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-10",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "A9A77C4352A3D2DE21E9BD0541747BFDE28109C96A55169AA9F4EA4D0D71E2E1",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "47F1168169195D67B83CE23FCF0D9823476C688D1C63C218D5FCB0B3D22F8A07",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-11",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "6C5DF9A03BB08511B03E299448061DAE50046D422000E89CD5E4D0BDDE0C082A",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "A2C2E329784E8397A2DE5C6EE4B58F64761474DB1DB3813981C822F229E3CF06",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-12",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "5E978FF4C75BF12D2835BBFD9C3C46AE42234C3D99C5ACF481EBCAB04876B3FC",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "4FCAB47AD964A16C7C9303E1FCAB3742DF7BA81DAAA66EA2344B3340EA2F960C",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-13",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "D375F87984A1B2C45B9EA1586ABB3F2A524B5831380022175D550E62B6FB49CF",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "FECCC4C8514070798C3237B83F6B7FCB1B5DB087A92B619E11F742007501F681",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-14",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "AF1F947C11C60C83C1E72DF6C62CCCDF9B27F998A632F3FBED12885BA13115CC",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "C60C8E7321E13FFFDC76D058911834D854A8F45093A91528F02282009721AE6D",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-15",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "133E614DB27C4789812A4B948099389DE7102374D3B30872700C521AE8BD3042",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "2110AB0BD129DF2D5566835A2F3D8300C6B6C9C17B20D0BBD669379A97BC8FE5",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-16",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "E8BC2BDD8CEC089A7D01676F99FF2461BF1069CA466873EA0FF78AB6BAEF8ED1",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "30B6EE27D035F362EFB13DE4F2D9637FC38591D47179CC4153C931A370B89DEA",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-APPLICATION-17",
+      "result": "PASS",
+      "status": 200,
+      "intent": "COMPANY_APPLICATION",
+      "expectedIntent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "count": 11,
+      "entityTypes": [
+        "APPLICATION"
+      ],
+      "resultHmac": "85118B08F0298F5EF228BB6399B9B8F8ACC371E0B4C7C5251E6AA2E03011BB46",
+      "identityHmac": "B77C32DEC0C165AE72CDE64536BF677FE7A69278650F947EBEACB98697E162B5",
+      "catalogHmac": "3EA7A6734E9F7F76C99747B8EFB29A2048F0226C79BA312A71AA20DE96A8DA31",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "B04D5D3216CC3626FCC340D5AB1326DF8D4ADE445822937B89B033760794382B",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-01",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "9F43F9BD8D048D1AFDFB0694F51270D5F04AFA587CA9F2CAC1944481A9AFD82E",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "3E3721A610C2DE05B1A5ECB9A6A770441E1447CB57BAD16F7030C04F092D98C6",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-02",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "01858D6EB4B654C051905F64C598CDE16A90D25FF025211B4A3515B9ADA00228",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "10152E3087F1BB5F0A0868CB6A4FE2267133F18B7D963479A88A476E8660B8E2",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-03",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "BFF77E4D70A8868EE68F996744FCAC8F851E3BC024502C41F8719142C089A82D",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "AB37EBA0EAE369541FFACAC604E8FE6AAF90B5A52FB5FEFE99916D044157DBBC",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-04",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "7EE3481719CC58C5C9E33C034ABC5B73BF168742D6E903D181D3E237DFBC8EE9",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "0917605D759B6B89DDE03058BC9176002FE503C507F9F1B3E33DD1FAFD3B990C",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-05",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "275A6F5EF506F5AF05871BA23C3AB0641A2DFBEA7F2DB3E8FD335F19A4744652",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "65768A32895F36C15A89F8081091E6EF90A25F46DE92B6B2F8A2A62B00059F4E",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-06",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "435FFF9BFA296AC850C9324985E15B6897955E2D1F8621CC20B3AB5B464348F6",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "0B7A1649BF88BB47500981C76EF049A579715E85D5F59BD7558B160678A9C000",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-07",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "B86696FFA5D45340F8D245C6F6AFD3D2EEFEC30EAF0D728ACF7FEDE51F353E83",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "0048CCC0C2F848D93DDC45C2CD74F0145E4749DE758197D1805E94E3FC508657",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-08",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "57887004119D5765A60C5553FE3A09EFCD4936DD7D4DC3F50D167A1744D1417B",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "F2A592B2867384D4C2D20FC20D9760FD61B4DFA3CDFB225652281F9A8D688BBE",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-09",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "1B063B836FB3E13E78D0C439CE6CD3970C0BF83DC6AD6C76ED2F2EAFC8A7E6AB",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "04865B0B6360B43D7A3363BA9C474ACAEF4F8556A93A53F56AAF0844E0556C7A",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-10",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "52546B2D89658CB74CC3ECEBAE66777A06F36DF45F05F75402FE1DD497F7A580",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "C962AA34A35B00EB908053DA94119F2C3723598ED4476D642AF7A60AC29CB738",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-11",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "6DFEE3D932716EA0F3BFE968F204CA0439DFE04017D7125C8E6E788ED0695EED",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "CC8CB490F29CDEFC30FD44EBCD8189C8F9EC474FADC485B19ACE94B0722DF1FB",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-12",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "7FD4B0E2EA1BC76B74736F272BBE36BC4BBF6DB5B24D0A6139DC84B36A8C1151",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "40CF7EF22A5468AA809013F477431BCE878FC02229E6944DF044001B167BAC02",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-13",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "9A557C5C038B67B66BE5207CEEA23755870254A2D39DCA735FFF4619924B26A3",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "765F0260C421112C05285D65EE67E2520843EF0B5E5FA27A2C1BC74FFBDB3F68",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-14",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "890E4FA1B4C23847A125A70AE1E504C7899333EC3CF1CF4880214327FAB71D49",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "427C336B57E6733A6CEF0BCF6728F782C76CF572FAF28EFC6661872FEB4A56EE",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-15",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "566A86C020C662B0B2B21515C956F9FC24D39F5E619039B1B9133F229E562482",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "016AD0D23D2B90086BBEF236B3012139F378981068D29F22615F20368BEDD776",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-16",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "471028D8365DA30F4CDE574F93236038DCCA30C955195C082A2383D09702CAE1",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "2FF8679B2F3C4EE4AB3DF02A5935EDAD4AFE6B627A7B2F3986A74489E82AB1AB",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-SCREEN-17",
+      "result": "PASS",
+      "status": 200,
+      "intent": "APPLICATION_SCREEN",
+      "expectedIntent": "APPLICATION_SCREEN",
+      "presentation": "results",
+      "count": 27,
+      "entityTypes": [
+        "SCREEN"
+      ],
+      "resultHmac": "DA1DFCF2D991340795C3B4B65C7B4129A26200F027F6D47234A53D112089D503",
+      "identityHmac": "A1FA3096B79551444D3A275F891ED683425E154F1069B3352AD2D6793D78DDD2",
+      "catalogHmac": "739D2808B9657BD4C25141F5C71BAF949D17A530DA41B64F631DF9B7697B9990",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "0FA670CE2CE952BCECCD381857050A41C970AF3D44AFDBD09F0F5935B8D4E852",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-01",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "67F8B218B771A3B5A5FA1706978604439C9AC451D0490D97AD179B800E3D95F7",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "DD30E60395C199DF7B060AE093A20DEEC87F3423CD353AF786EA4EB29036A77C",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-02",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "06C208862499EA2D33A224551793E37341F5E76B5210C5B8A0EC290974E44B8F",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "BC89F55A2770BF1034385CFC7A24F4AF8D7DA59DF8ED2D686B0F5D7FF2D670D9",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-03",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "F396C724CA5F845136F9AAC9FD596B580143060659F5C8234AE88CDAF2771E1D",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "1CD47004BAE2C7A42DFCDA61714C61727F27CB73C82DC9EA4CB88E16D2F0C705",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-04",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "0C4E25DFE6F5F7D891D38C76F19E92B934CA0BB717303CC6160ACED6FF6A8897",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "1A422A383EC03885B8E537A38F201B698CA53650D5D1760B1C355D04CD8DC9B3",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-05",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "B466FEEA21DC08ABE1602D9FAB9477D06B2AF87FA7B425B7F04FB9F21E7035FF",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "704DA62D06A03092C50C9A052A74C96A39825B3F71F4178BCC16D66C2BCFD90B",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-06",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "62DF7FF4A0C8C305C6417698DF9799834E4279F84D0BF67700C4B162AF1460C3",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "A7C5B94A62AC67713D653F5F51EA92FB68E3F9AA2530E2E89A5733BE9B02A7D5",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-07",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "D63CD68F05259D391A9C8FD27A5FE51D2FABD623C56421208E4B129B147ADBA2",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "E9150045DED0D5F99C08A365043D769BCCCD81F47CECD50D669386A10AE57F14",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-08",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "124D52717439447CA804CD9EC9E034B8A36D3AC65F94DCC11F7A3AF0EE802AFA",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "CD1801A6807CAA2511D02B855E972929F7706FED8C79792567EC9FFC00D14ABF",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-09",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "B22380EDBE5D275C3C76AF2F8848F524DC6FF036967498CD4150E2F2E867D9DA",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "A8F71DA5F024D9ABAE9252B4796AFBFA84FB658CE7049BC30029D663AB6DD0C2",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-10",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "217298E735545AEE63DB49233FC472BC7A03995665290BA50C35E4ED569CDC17",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "7D407373D2561CF68C4AEEE5A647E46382836F57ABE7A2F2E145EF343B503AE4",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-11",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "B0D1C38E29CF7FAC80F471398D367632870423E3B4A51985524861159D813519",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "4A5F303418791D6D819BD629723766C82418E03F9E9A1335FB565D2295F583C2",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-12",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "8DF566020CF84078914DB0E19DF00614C8B8DC8182923C6CD3276CEA0B61367A",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "56E8BCB6933E664F162CC27FB82962482F753724840A7A0B363B891FAA05A0B5",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-13",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "1F1D9DEE77352A48B1663B2E7F2F9B1ED8AE23D914B3320C3DF01B4FA4F37062",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "A32292564D0EF7B43BDE53FBBCB17F01F5F5DBC5F121760107E30C3A52DB547F",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-14",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "157365B00055BD1D9DE9A3723AFFD37F496A7C98C784C32FE2DF9127BEF22526",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "D70B4F1E4F360F05AE9DF4EC309C188414586D0E4AED52FB172577A0AC430D22",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-15",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "8E1357227489D507CD93C36B08720B026CE752AA20B8CE03FA062CD48A80AF5C",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "282CAB45038891F4C5B03E48FCE650F4B81A57D50995925C92D0C7556C4D11C9",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-16",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "6F72E576240CAAEEF2848488C0B8D7B53898A66F9757CEA6D79F516C4B42141C",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "D06B87DA591FF62D74AB70614B4117462888AD64084313587FA1DBAA168D9631",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-ROLE-17",
+      "result": "PASS",
+      "status": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "expectedIntent": "ROLE_DESCRIPTION",
+      "presentation": "results",
+      "count": 23,
+      "entityTypes": [
+        "ROLE"
+      ],
+      "resultHmac": "BBA530B90FF841AB437CAF2A05664EAA455AB7DB2EFCD0397563179AFB0C3C43",
+      "identityHmac": "892CBD0D6BFB0D3C3EA3D4021110CF9E4CB133C2344BB3509679819BA80FFF74",
+      "catalogHmac": "4013C7DA68045FDB8A77BF6659064BAE973340F45F9E1E55FBA41AFD966EBB5E",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": true,
+      "syntheticAppScopeMarkers": {
+        "appA": true,
+        "appB": true
+      },
+      "promptSha256": "66CF5513B37462BE52E7FE7B1791B7A6B704F97577680ACC2F270E365A1B01E3",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-01",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "01228A225FC31CC820E7C64ACC89120B1DEB3C89B16F0228B9460E786E2E0E2B",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "05342CE2690683E57A5954529BCE62AF00C7F4AFA4211BB9A5B8CC7930EB77A9",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-02",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "DFF0A15AFA3AC64A5DB72D54D5263FF3681295EE69ABAB505E664C506EE0A94D",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "D50A77F85A201EAADD9F2D16F487D4CF9E58A17E474E7B6F337378B1DD848512",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-03",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "A2A57B4678B2E7D7CB1E7B2275333A9353B1CBA9F868BF732D10A4D1E9ADE2E1",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "DA0EEDA311D36ED1947BDC34D0071930F79A44B2481ED4FE53E0B03D05513BC7",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-04",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "13DD339C7BD9B3262CFF3EFAEF259257FA031BC75746C549AEF8B1D6657F213C",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "C1323C7E806B58F7DDCA915167518A5C8BAB132E7235D1E4D746B0997FC46C28",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-05",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "40AF128A705C01891EFEB01E2157842CB6F3A738017150B7AEAC247A3CF37C77",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "0EF827CB06D86669A41A243588F546FE26897ABCA5FF9BA0E7869B9C776FCBE7",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-06",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "23A04D47F8766CCE002A7C0919C9F85EEDFAAB58921E08642F1959C0ED296DDF",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "644EEC0037CDEEFC4CA3CB841A0D06B163E26551D96C12C858AC32D00B6B5CE9",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-07",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "E64F0570911200D811412A85BADB225EAF8D1A72ED63C421579E5F858E8020F3",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "1B025EB3FF75C5B154D4ED1A5AC556E0ACEE3F5219C417F90732507086747961",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-08",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "A637F96FD131DBD4F2E9F4AE4200C273CCF4547EA816D2B9DE6A3DA095680AC1",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "983BF1B8F76934FBBDC469DF32F96DD2530D0185778F176BFAF2E4CB38FBA2BD",
+      "aliasClass": "plural",
+      "sameCatalogAsFirstVariant": true
+    },
+    {
+      "id": "GLOBAL-USER-09",
+      "result": "FAIL",
+      "status": 200,
+      "intent": "APPLICATION_USER",
+      "expectedIntent": "APPLICATION_USER",
+      "presentation": "results",
+      "count": 60,
+      "entityTypes": [
+        "USER"
+      ],
+      "resultHmac": "BA21D563096956B47F170A3174321567E8E1026A39971F9DAADF13224F532588",
+      "identityHmac": "6659095B24D656D6AE0F3E60714BF186E1AD670600FADAF7D1A74DA5B0764B4F",
+      "catalogHmac": "991859E8230B4EF36D853C558EF5D0E8F5F2928A8858604C137CF839C61861EE",
+      "agentCalls": "0",
+      "requestQuestionMatches": true,
+      "hiddenFilterKeys": [],
+      "expectedMarkerVisible": false,
+      "syntheticAppScopeMarkers": {
+        "appA": false,
+        "appB": false
+      },
+      "promptSha256": "B1DCB9AF1FF9FAE3DADFA9621ADAE4EFC8FFFFC968DBDE4458EEE66CB04A2463",
+      "aliasClass": "singular",
+      "sameCatalogAsFirstVariant": true
+    }
+  ],
+  "result": "BLOCKED_OR_FAILED",
+  "angularLoginRouteStatus": 200,
+  "swaggerStatus": 200,
+  "chatRoutePresent": true,
+  "loginStatus": 200,
+  "failureCode": "GLOBAL-USER-10_API_TIMEOUT",
+  "logoutStatus": 200,
+  "cleanedIsolatedProfile": true,
+  "finishedAt": "2026-12-06T19:01:25.217Z"
+}

@@ -1,0 +1,54 @@
+{
+  "stage": "before-single-confirm",
+  "authentication": {
+    "state": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": null
+  },
+  "scenarios": [
+    {
+      "scenario": "save-success",
+      "syntheticRow": {
+        "name": "REDACTED_SYNTHETIC",
+        "code": "REDACTED_SYNTHETIC"
+      },
+      "operations": [
+        {
+          "operation": "plus-chat",
+          "status": 200,
+          "exactCommandPosts": 1
+        },
+        {
+          "field": "name",
+          "status": 200
+        },
+        {
+          "field": "code",
+          "status": 200
+        }
+      ],
+      "checks": {
+        "ready": {
+          "registrationVisible": true,
+          "summaryVisible": true,
+          "saveEnabled": true,
+          "historyVisible": false,
+          "alertClasses": [
+            "alert",
+            "py-2",
+            "px-3",
+            "mb-0",
+            "alert-success"
+          ],
+          "timeline": [
+            true,
+            true
+          ],
+          "chatMessageCount": 6,
+          "chatText": "Dar de alta una compañía\n\n¿Cómo se llama la compañía?\n\nQA SPEC008 T013 0C50BC55C1\n\n¿Cuál es el código?\n\nQA80C50BC55C1\n\nVas a registrar QA SPEC008 T013 0C50BC55C1 con el código QA80C50BC55C1. ¿Confirmas el alta?"
+        }
+      }
+    }
+  ]
+}

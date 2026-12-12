@@ -1,0 +1,67 @@
+{
+  "RecordedAt": "2026-12-08T01:22:21.5613449-06:00",
+  "TimeZone": "America/Mexico_City",
+  "SourceFiles": [
+    {
+      "Path": "specs/007-alta-compania-chat/tests/Spec007DevRace.Core.ps1",
+      "SHA256": "BE9F42B08C2D83D7F607F1D9069979662E62D491514FFB2B969B30FB6EC77DCF"
+    },
+    {
+      "Path": "specs/007-alta-compania-chat/tests/Invoke-Spec007DevRace.ps1",
+      "SHA256": "651A451F9DC29AD6A0518DC74ED62F1AD20C62C6408B9CE0297BBD62C8055E4D"
+    },
+    {
+      "Path": "specs/007-alta-compania-chat/tests/Test-Spec007DevRaceLocal.ps1",
+      "SHA256": "BF79C8D5B8FEA9F9D42D90FF3C0BF214E8110C36B1D79C80213250822B2D9F56"
+    },
+    {
+      "Path": "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Spec007DevRaceHelperTests.cs",
+      "SHA256": "CC05589CFFD220FE02F65F309274B755D0D14D8BA02AFD6F9A402CCB3778608B"
+    },
+    {
+      "Path": "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/Program.cs",
+      "SHA256": "28A2141E4F35181BB5866165DE4E4F7DBF40247762F4C218B4051FC0A0BD8110"
+    }
+  ],
+  "Runs": [
+    {
+      "Report": "DEV-race-helper-local-20261208-run1.json",
+      "SHA256": "0FAA5ADD5BD0EB8A8A090F0F1075B9B594E5A29368F1539D68731709EAA41B03",
+      "DatabaseRemaining": 0,
+      "ReportedDropped": true,
+      "Result": "PASS",
+      "RecordedAt": "2026-12-08T01:16:35.8680586-06:00",
+      "ApiAssemblySha256": "D8F23457B536AADAAB8DECF04D28B63C69A1FC5AE97E6D201FC2387321D1304E"
+    },
+    {
+      "Report": "DEV-race-helper-local-20261208-run2-guards.json",
+      "SHA256": "F03DE459E82F6A8B45080DC1BA07B494C3B997235D515EA824A32A905E77C8F6",
+      "DatabaseRemaining": 0,
+      "ReportedDropped": true,
+      "Result": "PASS",
+      "RecordedAt": "2026-12-08T01:19:00.8159746-06:00",
+      "ApiAssemblySha256": "D8F23457B536AADAAB8DECF04D28B63C69A1FC5AE97E6D201FC2387321D1304E"
+    },
+    {
+      "Report": "DEV-race-helper-local-20261208-run3-cleanup-final.json",
+      "SHA256": "C56566E46B99B1CD9A42C4E63F4E5424EE37465CB9344DB11F433F8FD3D9BA98",
+      "DatabaseRemaining": 0,
+      "ReportedDropped": true,
+      "Result": "PASS",
+      "RecordedAt": "2026-12-08T01:20:23.2452901-06:00",
+      "ApiAssemblySha256": "D8F23457B536AADAAB8DECF04D28B63C69A1FC5AE97E6D201FC2387321D1304E"
+    },
+    {
+      "Report": "DEV-race-helper-local-20261208-run4-freeze.json",
+      "SHA256": "FA9EFC10E134A1D3EF693D4F4A4BBA74BE9EA857606AC63E6D50FBBE2978135E",
+      "DatabaseRemaining": 0,
+      "ReportedDropped": true,
+      "Result": "PASS",
+      "RecordedAt": "2026-12-08T01:21:44.7649933-06:00",
+      "ApiAssemblySha256": "D8F23457B536AADAAB8DECF04D28B63C69A1FC5AE97E6D201FC2387321D1304E"
+    }
+  ],
+  "DevExecution": false,
+  "SecretRead": false,
+  "SourcesFrozenAfterRun4": true
+}

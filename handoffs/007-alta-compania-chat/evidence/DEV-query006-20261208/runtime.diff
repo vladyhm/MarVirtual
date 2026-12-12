@@ -1,0 +1,58 @@
+diff --git "a/D:\\Proyectos\\MarVirtualPlatform\\handoffs\\007-alta-compania-chat\\evidence\\DEV-query006-20261208\\RagMarVirtualController.cs.before" b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+index 028bd76..d95b468 100644
+--- "a/D:\\Proyectos\\MarVirtualPlatform\\handoffs\\007-alta-compania-chat\\evidence\\DEV-query006-20261208\\RagMarVirtualController.cs.before"
++++ b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+@@ -590,7 +590,7 @@ public sealed partial class RagMarVirtualController : ControllerBase
+             return new(rows, prompt.Length <= 300 ? prompt : prompt[..297] + "...");
+         }
+ 
+-        var sourceIdentities = exactRows.Select(row => row.LeftIdentity ?? row.LeftCode ?? row.LeftName ?? string.Empty)
++        var sourceIdentities = exactRows.Select(row => SourceCandidateKey(row, sourceType, intent))
+             .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+         if (sourceIdentities.Length > 1)
+         {
+@@ -599,8 +599,14 @@ public sealed partial class RagMarVirtualController : ControllerBase
+             var roleScreenAmbiguity = sourceType == RagChatEntityType.ROLE &&
+                 intent.RelationCode == "SCREEN_ROLE" && intent.DirectionCode == "RIGHT_TO_LEFT" &&
+                 string.IsNullOrWhiteSpace(intent.ApplicationQuery);
++            var screenApplicationAmbiguity = sourceType == RagChatEntityType.SCREEN &&
++                intent.RelationCode == "SCREEN_ROLE" && intent.DirectionCode == "LEFT_TO_RIGHT" &&
++                string.IsNullOrWhiteSpace(intent.ApplicationQuery) && exactRows.Select(ScreenApplicationScope)
++                    .Where(scope => !string.IsNullOrWhiteSpace(scope)).Distinct(StringComparer.OrdinalIgnoreCase).Skip(1).Any();
+             var prompt = roleScreenAmbiguity
+                 ? $"Ese rol aparece en más de una aplicación. ¿En qué aplicación quieres consultar las pantallas de {sourceQuery}?"
++                : screenApplicationAmbiguity
++                ? $"Esa pantalla aparece en más de una aplicación. ¿En qué aplicación quieres consultar los roles de {sourceQuery}?"
+                 : $"¿A cuál {RagChatCatalogLanguage.For(sourceType).Name.ToLowerInvariant()} te refieres?";
+             if (candidates.Length > 0) prompt += " Coincidencias: " + string.Join("; ", candidates) + ".";
+             return new(rows, prompt.Length <= 300 ? prompt : prompt[..297] + "...");
+@@ -608,6 +614,19 @@ public sealed partial class RagMarVirtualController : ControllerBase
+         return new(exactRows, null);
+     }
+ 
++    private static string SourceCandidateKey(RagExplorerRow row, RagChatEntityType sourceType, RagChatIntent intent)
++    {
++        var identity = row.LeftIdentity ?? row.LeftCode ?? row.LeftName ?? string.Empty;
++        if (sourceType != RagChatEntityType.SCREEN || intent.RelationCode != "SCREEN_ROLE" || intent.DirectionCode != "LEFT_TO_RIGHT")
++            return identity;
++        // Chat_ExploreAccess returns screen code/title and application code in Detail,
++        // without LeftIdentity/AppName. Code alone is not unique across applications.
++        return $"{identity.Length}:{identity}{ScreenApplicationScope(row)}";
++    }
++
++    private static string ScreenApplicationScope(RagExplorerRow row) =>
++        !string.IsNullOrWhiteSpace(row.AppName) ? row.AppName : row.Detail ?? string.Empty;
++
+     private static bool ShouldBuildSelectableUserHomonymClarification(
+         RagChatIntent intent,
+         IReadOnlyList<RagExplorerRow> rows)
+@@ -710,6 +729,9 @@ public sealed partial class RagMarVirtualController : ControllerBase
+         if (sourceType != RagChatEntityType.ROLE && !string.IsNullOrWhiteSpace(row.LeftCode) &&
+             !string.Equals(row.LeftCode, label, StringComparison.OrdinalIgnoreCase)) label += $" ({row.LeftCode})";
+         var app = row.AppName ?? (intent.RelationCode is "ROLE_USER" or "SCREEN_ROLE" or "APPLICATION_ROLE" or "COMPANY_ROLE" or "COMPANY_SCREEN" or "COMPANY_APPLICATION_USER" ? ExtractApplicationFromDetail(row.Detail) : null);
++        if (string.IsNullOrWhiteSpace(app) && sourceType == RagChatEntityType.SCREEN &&
++            intent.RelationCode == "SCREEN_ROLE" && intent.DirectionCode == "LEFT_TO_RIGHT")
++            app = ScreenApplicationScope(row);
+         if (string.IsNullOrWhiteSpace(app) && sourceType == RagChatEntityType.ROLE && intent.RelationCode == "SCREEN_ROLE")
+             app = row.Detail;
+         if (!string.IsNullOrWhiteSpace(app) && !label.Contains(app, StringComparison.OrdinalIgnoreCase)) label += $" · {app}";

@@ -1,0 +1,80 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-096 cases 09/10",
+  "createdAt": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "version": "fix34",
+    "packageSha256": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+    "tag": "mantarraya-dev:rel-d49eaf7d41eeb865a78ab610c8fe5a017360a49b687286ef7e3ad95efc0573f8",
+    "runtimeSourceTarSha256": "A9A1DB80C8AA9F94CAA89B0FE47776B540F793ED8A0041B9B51DDF43F503FD84",
+    "runtimeSourceMatchesCandidate": true,
+    "runtimeFileDiffCount": 0,
+    "controllerSha256": "540D71419032BEA0826ED0B0ED38BE7A4C5A68A3C533E3A861E2ED0667CCD5F4",
+    "testFileSha256": "4EA2AFD705B5D325E5A42B34D0BB9CB268002AB20B6E3C0929AFFD0BE48538CE",
+    "fixtureSha256": "ABBC3F1E6F76F64FC8A61A14A078B7DCFB5F9C4D607414A54F215840E445D35E",
+    "rollbackPackageSha256": "1C58E93BEE651172B5985D5FF734B6EBF2CAA0CC9473A0C012486F6951505F89"
+  },
+  "sourceBaseline": {
+    "candidate": "fix32",
+    "packageSha256": "1C58E93BEE651172B5985D5FF734B6EBF2CAA0CC9473A0C012486F6951505F89",
+    "pulledActiveSourceSha256": "00B767E54830DA23A3DD43BAD69D2C69D928DA763ED92AFB5749B2895854FA3C",
+    "controllerBeforeSha256": "EFCB5A9F8EAC703D14A04853B7850DFE7509FCFD8AC190CE53099DAAC9663DF9",
+    "fixtureMutation": "none"
+  },
+  "diagnosis": {
+    "resolver": "Both intents resolve as APPLICATION_USER/RIGHT_TO_LEFT",
+    "observedCause": "Explicit-origin validation retained both fuzzy alias matches but returned before homonym projection; that early branch only handled ROLE_USER. Separately, USER_EMAIL lookup reused the ambiguous alias instead of each matched username.",
+    "fix": "Build selectable clarification only when multiple USER identities are proven; resolve each USER_EMAIL by its matched username; retain USER type/opaque ID and email-only display/insertion."
+  },
+  "validation": {
+    "releaseBuild": "PASS; 0 errors",
+    "focusedRegression": "PASS 1/1",
+    "spec006Suite": "PASS 75/75",
+    "swagger": "HTTP 200",
+    "runtimeDeploy": "PASS",
+    "smokeCases": [
+      {
+        "clarificationRequired": true,
+        "userReferenceCount": 2,
+        "result": "PASS_API",
+        "distinctOpaqueIds": true,
+        "http": 200,
+        "foundryCalls": 0,
+        "case": "09",
+        "expectedEmailSet": true,
+        "displayInsertionEmailOnly": true,
+        "intent": "clarify",
+        "presentation": "clarification"
+      },
+      {
+        "clarificationRequired": true,
+        "userReferenceCount": 2,
+        "result": "PASS_API",
+        "distinctOpaqueIds": true,
+        "http": 200,
+        "foundryCalls": 0,
+        "case": "10",
+        "expectedEmailSet": true,
+        "displayInsertionEmailOnly": true,
+        "intent": "clarify",
+        "presentation": "clarification"
+      }
+    ],
+    "rollback": "Manual rollback package fix32 SHA recorded; no rollback executed."
+  },
+  "privacy": {
+    "rawQuestionOrAnswerInEvidence": false,
+    "credentialOrTokenInEvidence": false,
+    "personalDataInEvidence": false,
+    "fixtureDmlOrSqlChange": false,
+    "foundryCalls": 0
+  },
+  "supersededCandidate": {
+    "version": "fix33",
+    "packageSha256": "19EBAC2CA3083291F6162AF8AF7787B091CA7FABECD7731DE7557C1D2CAEB182",
+    "smoke": "FAIL; cases 09/10 returned clarification with zero selectable USER references",
+    "evidence": "DEV-Chat68-cases09-10-fix33-api-smoke-20261206.json",
+    "next": "corrected and superseded by fix34"
+  }
+}

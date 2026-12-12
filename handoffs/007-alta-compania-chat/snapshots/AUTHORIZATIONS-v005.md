@@ -1,0 +1,88 @@
+# Solicitudes y autorizaciones — SPEC 007
+
+Registro append-only. Fechas del 2026-12-07, America/Mexico_City. Los IDs locales
+identifican instrucciones efectivamente recibidas; no convierten solicitudes en
+aprobaciones adicionales.
+
+## PO-007-DOC-001 — Redacción de SPEC
+
+- **Fuente:** solicitud del PO en el chat vigente, «Nuevo SPEC: Alta de Compañía desde el chat de Faro».
+- **Autoriza:** redactar el SPEC con diagrama, ejemplo, originales PreClinic,
+  catálogo/responsable/permiso, pruebas y decisiones pendientes; investigar por lectura.
+- **Límite explícito:** «No implementes ni escribas datos hasta que el PO apruebe el SPEC».
+- **Alcance funcional propuesto:** crear solo compañías, sin edición/baja ni
+  asignación de aplicaciones, usuarios, roles o permisos. Otras altas no se habilitan.
+- **Estado:** solicitud documental vigente. No hay aprobación de SPEC/Plan/Tasks,
+  SQL, despliegue, commit, push o cierre.
+
+## PO-007-VIS-002 — Sustitución del disparador y cinco iconos verdes
+
+- **Fuente:** corrección posterior del PO: no agregar nuevo botón independiente;
+  homologar cinco cajas excluyendo Dispositivos y utilizar el diseño verde de Usuarios.
+- **Referencia:** `specs/007-alta-compania-chat/references/cajas-verdes-po.png`.
+- **Cambio específico:** recuadros de iconos de Compañías, Aplicaciones, Pantallas,
+  Roles y Usuarios como Usuarios, con '+' verde integrado. Sustituye el Primary
+  sólido independiente de la solicitud inicial.
+- **Límites:** Dispositivos conserva estado; no habilita altas de las otras cuatro
+  entidades ni recolorea badges/conectores. Las confirmaciones Outline
+  Success/Primary permanecen en el borrador.
+- **Estado:** instrucción visual incorporada a SPEC DRAFT; no es aprobación de implementación.
+
+## PO-007-VIS-003 — Ubicación del «+»
+
+- **Fuente:** respuesta del PO a la pregunta de ubicación en este chat:
+  «Sí, debajo del icono dentro del recuadro».
+- **Decisión:** ubicación fijada para los cinco recuadros verdes; no lateral ni
+  botón externo. Se conserva como criterio visual AC-007-01.
+- **Estado:** decisión visual específica. Falta aprobación del paquete y
+  preparación de la comparación; no se modificó código.
+
+## PO-007-SCOPE-004 — Alta funcional exclusiva de Compañías
+
+- **Fecha/hora de registro:** 2026-12-07T15:33:34-06:00, America/Mexico_City.
+- **Fuente:** confirmación del PO en este chat: «Solo Compañias funcionara para este SPEC».
+- **Decisión:** únicamente Compañías inicia el flujo de alta. Los otros cuatro
+  «+» de la homologación son visuales y no ejecutan comandos ni operaciones.
+  Dispositivos sigue fuera del cambio. Consultas y referencias de SPEC006 se conservan.
+- **Trazabilidad:** FR-002/024 y AC-007-05 de la SPEC; no amplía permisos de datos.
+- **Estado:** alcance confirmado e incorporado al borrador. No constituye
+  aprobación del paquete SDD ni resuelve D-001..004.
+
+## PO-007-DOC-005 — Trabajo de Clarify, Plan y Tasks
+
+- **Fuente:** solicitud del PO «trbajemos en el CLARIFY, PLAN, TASKS».
+- **Alcance:** resolver ambigüedades y preparar artefactos SDD/plan de pruebas;
+  investigación de lectura necesaria para esa planificación, sin implementación,
+  migraciones ni escritura de datos.
+- **Límites:** conserva el alta exclusiva de Compañías y la espera de aprobación
+  del paquete para desarrollo. No autoriza despliegue, commit, push ni cierre.
+
+## PO-007-CLARIFY-006 — Q-001, autorización según acceso al CHAT
+
+- **Registro:** 2026-12-07T15:37:16-06:00, America/Mexico_City.
+- **Pregunta:** ¿Quién podrá iniciar y confirmar el alta de compañías desde Faro?
+- **Respuesta literal:** «Todos los que tengan acceso al CHAT».
+- **Decisión:** todas las personas con acceso autorizado vigente al CHAT pueden
+  iniciar y confirmar; el servidor revalida el mismo acceso en ambos puntos.
+  No se exige un permiso adicional ni se amplía el acceso al chat.
+- **Efecto SDD:** D-002 resuelta; FR-006/014 y AC-007-06/14 actualizados. La
+  cuenta negativa carece de acceso al chat; no existe un rol de solo consulta
+  del chat que tenga prohibida el alta bajo esta decisión.
+
+## PO-007-CLARIFY-007 — Q-002, responsable funcional PO
+
+- **Fuente:** respuesta del PO: «No inventes nuevos ROLES solo ponle PO».
+- **Decisión:** responsable funcional del catálogo: **PO**. No se crea un rol
+  ni un permiso nuevo del producto. Coordinator documenta el mecanismo propuesto
+  en Plan para aprobación junto con el paquete; no se habilita escritura ahora.
+
+## PO-007-CLARIFY-008 — Q-003, código y nombre únicos
+
+- **Respuesta literal:** «Si, solo que ni codigo ni nombre se pueden repetir».
+- **Decisión:** confirma campos obligatorios, recorte de espacios extremos,
+  conservación de escritura, límites reales 50/100 UTF-16, alta activa y regla
+  CI_AS. Agrega unicidad independiente de nombre, además de código, incluyendo
+  compañías inactivas. El dato válido se conserva ante colisión del otro.
+- **Impacto:** la base actual no restringe Name único; Coordinator debe incluir
+  protección e impacto en Plan/Tasks. La investigación agregada de duplicados es
+  de solo lectura; no se eliminan, fusionan ni corrigen registros automáticamente.

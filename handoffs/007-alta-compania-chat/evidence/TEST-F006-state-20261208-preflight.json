@@ -1,0 +1,32 @@
+{
+  "Spec": "007",
+  "Producer": "Tester",
+  "RecordedAt": "2026-12-08T00:54:36.2206076-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Status": "PRE_IN_QA_F006_READ_ONLY",
+  "Authorization": "Asignación específica Coordinator, lectura propia F006 sin tocar fixture007",
+  "HelperSha256": "CF50C948B1227A195608F3CE9F5D6A628CCB15445E079136B3F854A9286BAD2A",
+  "FixtureSourceSha256": "ABBC3F1E6F76F64FC8A61A14A078B7DCFB5F9C4D607414A54F215840E445D35E",
+  "Review": {
+    "OutputCreateNew": true,
+    "NoProfileSelection": true,
+    "ActorAppAndChatGuard": true,
+    "Set7Checked": true,
+    "FixedTargetAndPrincipal": true,
+    "NoLoadResetDml": true,
+    "NoApiLogin": true,
+    "NoQaPasswordRead": true,
+    "SyntheticIdsAndAliasesMatchSource": true
+  },
+  "Expected": {
+    "RequiredApps": 3,
+    "UnexpectedMembers": 0,
+    "RequiredUsers": 4,
+    "ExpectedActiveAliases": [
+      "USER01",
+      "USER04"
+    ],
+    "MembershipAppA": 2
+  },
+  "Scope": "Preflight dataset F006, no resultado de consulta Angular ni relaciones completas"
+}

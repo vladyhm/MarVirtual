@@ -1,0 +1,17 @@
+{
+  "spec": "SPEC006",
+  "task": "TEST-006-099",
+  "purpose": "Tester preflight Chat68 fix34",
+  "candidateVersion": "fix34",
+  "packageSha256Observed": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+  "packageSha256Expected": "D49EAF7D41EEB865A78AB610C8FE5A017360A49B687286EF7E3AD95EFC0573F8",
+  "packageMatches": true,
+  "angularLoginHttp": 200,
+  "anonymousProtectedRouteHttp": 401,
+  "swaggerHttp": 200,
+  "swaggerDocHttp": 200,
+  "chatRoutePresent": true,
+  "edgeQALogin": "Verified by isolated runner during execution",
+  "sqlOrDml": false,
+  "secretsPersisted": false
+}

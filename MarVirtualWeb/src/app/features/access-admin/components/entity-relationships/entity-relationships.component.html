@@ -1,0 +1,92 @@
+<section class="entity-relationships" aria-labelledby="entity-relationships-title">
+  <h2 id="entity-relationships-title" class="section-title">ENTIDADES Y SUS RELACIONES</h2>
+
+  <div
+    class="diagram-viewport"
+    role="group"
+    aria-label="Relaciones: Compañías con Aplicaciones, Aplicaciones con Pantallas, Pantallas con Roles, Roles con Usuarios y Usuarios con Dispositivos; Aplicaciones también se relaciona con Usuarios"
+  >
+    <div class="diagram-content">
+      <div class="relation-grid" aria-hidden="true">
+        <div class="application-user-relation">
+          <span class="relation-chip">
+            <i class="ti ti-link" aria-hidden="true"></i>
+            <span>Usuarios&nbsp; aplicaciones</span>
+          </span>
+          <span class="relation-bracket"></span>
+        </div>
+      </div>
+
+      <div class="entity-grid" role="list" aria-label="Entidades del modelo de accesos">
+        @for (entity of entities; track entity.title; let last = $last) {
+          <article class="entity-card" role="listitem">
+            <div class="entity-main">
+              @if (entity.entityType === 'COMPANY') {
+                <button
+                  class="entity-icon green d-flex flex-column p-0"
+                  type="button"
+                  aria-label="Dar de alta una compañía"
+                  (click)="startCompanyRegistration.emit()"
+                >
+                  <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
+                  <i class="ti ti-plus fs-12 lh-1" aria-hidden="true"></i>
+                </button>
+              } @else if (entity.entityType === 'APPLICATION') {
+                <button
+                  class="entity-icon green d-flex flex-column p-0"
+                  type="button"
+                  aria-label="Dar de alta una aplicación"
+                  (click)="startApplicationRegistration.emit()"
+                >
+                  <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
+                  <i class="ti ti-plus fs-12 lh-1" aria-hidden="true"></i>
+                </button>
+              } @else if (entity.entityType === 'SCREEN') {
+                <button
+                  class="entity-icon green d-flex flex-column p-0"
+                  type="button"
+                  aria-label="Dar de alta una pantalla"
+                  (click)="startScreenRegistration.emit()"
+                >
+                  <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
+                  <i class="ti ti-plus fs-12 lh-1" aria-hidden="true"></i>
+                </button>
+              } @else if (entity.entityType === 'DEVICE') {
+                <div [class]="'entity-icon ' + entity.tone">
+                  <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
+                </div>
+              } @else {
+                <span class="entity-icon green d-flex flex-column p-0" aria-hidden="true">
+                  <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
+                  <i class="ti ti-plus fs-12 lh-1" aria-hidden="true"></i>
+                </span>
+              }
+              <div class="entity-copy">
+                <h3>{{ entity.title }}</h3>
+                <p>{{ entity.detail }}</p>
+              </div>
+            </div>
+            @if (selections[entity.entityType]; as selection) {
+              <span
+                class="badge bg-secondary"
+                role="button"
+                tabindex="0"
+                [attr.aria-label]="'Insertar ' + selection.displayLabel + ' en la consulta'"
+                [attr.data-clipboard-box]="entity.entityType"
+                [attr.data-entity-id]="selection.entityId"
+                (click)="insertSelection.emit(selection); $event.stopPropagation()"
+                (keydown.enter)="insertSelection.emit(selection); $event.preventDefault(); $event.stopPropagation()"
+                (keydown.space)="insertSelection.emit(selection); $event.preventDefault(); $event.stopPropagation()"
+              >{{ selection.displayLabel }}</span>
+            }
+            @if (!last) {
+              <span class="relationship-connector" aria-hidden="true">
+                <i class="ti ti-arrows-left-right"></i>
+              </span>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

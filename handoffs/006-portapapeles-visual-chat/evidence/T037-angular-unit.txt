@@ -1,0 +1,17 @@
+
+> marvirtual-faro@0.0.0 test
+> ng test --watch=false
+
+> Building...
+√ Building...
+Application bundle generation complete. [2.034 seconds] - 2026-12-03T03:35:56.657Z
+
+
+ RUN  v4.1.12 D:/Proyectos/MarVirtualPlatform/MarVirtualWeb
+
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  21:35:57
+   Duration  2.78s (transform 106ms, setup 440ms, import 148ms, tests 354ms, environment 1.59s)
+

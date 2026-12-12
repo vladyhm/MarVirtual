@@ -1,0 +1,125 @@
+# Matriz de pruebas — SPEC 007
+
+**Fecha/zona:** 2026-12-07 · America/Mexico_City. **Nivel:** L3. **Estado:** diseño de prueba; 24 casos obligatorios conservados. No ejecutados por esta entrega. Preflight BLOCKED indica preparación/candidato inexistentes; no es dictamen funcional de Tester.
+
+## Matriz ejecutable por criterio
+
+Cada perfil de entorno/dato/preparación definido abajo es parte de cada fila. No hay comandos007 existentes: sus tareas proveedoras deben entregarlos y probarlos antes del consumidor. Se conservan los criterios y se bloquean solo los dependientes, sin diferirlos silenciosamente.
+
+| Caso | Criterio | Capa / escenario | Entorno y versión | Cuenta | Datos | Preparar/reiniciar | Resultado esperado | Evidencia | Prepara | Ejecuta | Preflight |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| AC-007-01 | FR-001, FR-023, FR-029, SC-007 | Angular, dos tamaños: cinco marcos/iconos, «+» debajo dentro y textos Q-004; cotejo Usuarios/captura PO | E-UI | A-CHAT | F-NUEVA / F-UI | P-UI, T002/T014 | Misma geometría/paleta, foco y nombre accesible de Compañías; textos exactos; Dispositivos conservado | EV-UI: recorte/computed/contadores | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-02 | FR-022, FR-027, SC-007 | Angular contra PreClinic: Aceptar/Rechazar normal, hover, foco y disabled | E-UI | A-CHAT | F-NUEVA / F-UI | P-UI, T002/T014 | Variante, color efectivo, fuente renderizada/peso/tamaño y estados originales; sin Danger | EV-UI: recorte/computed/contadores | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-03 | FR-003, FR-023, SC-001 | Angular: Compañías con campo vacío, ratón/Enter/Espacio | E-UI | A-CHAT | F-NUEVA / F-UI | P-UI, T002/T014 | Comando exacto, foco, cero envíos/HTTP/escrituras por activación | EV-UI: recorte/computed/contadores | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-04 | FR-004, SC-001 | Angular: borrador distinto y comando ya preparado | E-UI | A-CHAT | F-NUEVA / F-UI | P-UI, T002/T014 | Aviso y borrador intacto; comando idéntico no se duplica | EV-UI: recorte/computed/contadores | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-05 | FR-002, FR-024, SC-004 | Dos subcasos obligatorios: AC05-UI cuatro «+» sin acción; AC05-API tentativa directa de otra entidad | UI E-UI; API E-DEV | A-CHAT | F-UI; F-NUEVA para invariantes API | UI P-UI T002/T014 en B003; API P-DATA T009/T025/T026/T031 en B004 | UI: cero comandos/envíos; API: rechazo y cero escrituras. El padre AC05 solo se cierra en B005 con ambas evidencias | EV-UI y EV-E2E/invariantes separados | Developer | Tester | BLOCKED: preparación por subcaso, sin trasladar pase UI a API |
+| AC-007-06 | FR-006, SC-004 | API/Angular: A-SIN-CHAT y sesión inválida envían comando; A-CHAT como control positivo | E-DEV | A-CHAT / A-SIN-CHAT; variantes propias/ajenas | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Sin acceso al CHAT se deniega antes de captura y hay cero altas; con acceso vigente puede iniciar sin permiso adicional | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-07 | FR-007, FR-008, SC-002 | Conversación: falta código, luego falta nombre | E-DEV | A-CHAT | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Pide lo faltante, conserva lo válido; cero altas | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-08 | FR-008, SC-002 | API/SP y Angular: límites, espacios y formato según D-003 | E-DEV | A-CHAT | F-LIMITES50/100 y Unicode | P-DATA, T003/T009/T025 | Rechaza inválidos sin truncar ni normalización no aprobada | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-09 | FR-009, SC-002 | API/SP y Angular: código repetido y nombre repetido, cada uno activo/inactivo y con variaciones CI_AS | E-DEV | A-CHAT | F-DUP-C/F-DUP-N activos e inactivos | P-DATA, T003/T009/T025 | Identifica el campo repetido y conserva el otro válido; sin editar/reactivar/insertar | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-10 | FR-010, SC-003 | Angular: F-NUEVA válida | E-DEV | A-CHAT | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Resumen exacto y dos acciones; cero altas antes de aceptar | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-11 | FR-011, FR-012, SC-004 | Angular/API: editar código/nombre y activar resumen anterior | E-DEV | A-CHAT | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Confirmación anterior inválida; nuevo resumen; cero altas con la anterior | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-12 | FR-013, SC-004 | Angular/API: rechazar propuesta pendiente | E-DEV | A-CHAT | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Cero filas nuevas y relaciones; sin éxito | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-13 | FR-014, FR-019, SC-003 | Angular→API→SP→DEV: aceptar F-NUEVA | E-DEV | A-CHAT | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Una fila con datos confirmados; cero asignaciones | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-14 | FR-014, SC-004 | API/Angular: revocar acceso al CHAT o vencer sesión tras resumen | E-DEV | A-CHAT / A-SIN-CHAT; variantes propias/ajenas | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Denegación al aceptar; cero filas nuevas | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-15 | FR-016, FR-017, SC-005 | Integración: doble clic/solicitudes simultáneas de la misma aceptación | E-ISO + E-DEV | A-CHAT | F-FAULT/CONCURRENT | P-DATA + P-FAULT, T009/T023/T025 | Una operación/fila y resultado coherente; controles en curso deshabilitados | EV-E2E: traza saneada + invariantes; EV-FAULT | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-16 | FR-016, FR-018, SC-005, SC-006 | Integración F-ERROR: commit, pérdida de respuesta y reintento | E-ISO + E-DEV | A-CHAT | F-FAULT/CONCURRENT | P-DATA + P-FAULT, T009/T023/T025 | Recupera el mismo resultado; no segunda fila ni falso duplicado de la misma operación | EV-E2E: traza saneada + invariantes; EV-FAULT | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-17 | FR-009, FR-015, SC-005 | API/SP concurrente: mismo código/nombres distintos; luego códigos distintos/mismo nombre | E-ISO + E-DEV | A-CHAT | F-FAULT/CONCURRENT | P-DATA + P-FAULT, T009/T023/T025 | Máximo una fila por código y por nombre; la otra informa el campo en colisión y conserva el otro válido | EV-E2E: traza saneada + invariantes; EV-FAULT | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-18 | FR-015, FR-018, FR-026, SC-006 | Integración F-ERROR: fallo antes de commit/rollback | E-ISO | A-CHAT | F-FAULT/CONCURRENT | P-ISO, T005/T023 | Sin alta parcial, éxito ni detalles sensibles | EV-E2E: traza saneada + invariantes; EV-FAULT | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-19 | FR-011, FR-025, SC-004 | Angular/API: histórico, otra persona/conversación, recarga y cancelación | E-DEV | A-CHAT / A-SIN-CHAT; variantes propias/ajenas | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Confirmaciones antiguas o ajenas no escriben | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-20 | FR-019, FR-020, SC-004 | Servidor: payload con asignaciones o instrucción del modelo sin aceptación | E-DEV | A-CHAT | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Cero accesos y cero escritura decidida por IA | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-21 | FR-005, FR-025, SC-008 | Angular F-006: consultas y selección/inserción de las seis entidades | E-DEV | A-CHAT | F-006 propio | P-DATA, T003/T009/T025 | Lista/contexto correctos; inserta sin enviar, conserva borrador/cursor; sin cruce con «+» | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-22 | FR-005, FR-025, SC-008 | Angular F-006: historial, badges, etiquetas USER/ROLE y limpieza de selecciones | E-DEV | A-CHAT | F-006 propio | P-DATA, T003/T009/T025 | Comportamientos vigentes afectados de SPEC006 conservados; sin reejecutar altas | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-23 | FR-017, SC-004 | Integración: Aceptar y Rechazar tardío | E-ISO + E-DEV | A-CHAT | F-FAULT/CONCURRENT | P-DATA + P-FAULT, T009/T023/T025 | Resultado único real; no afirma cancelación sin guardar tras commit | EV-E2E: traza saneada + invariantes; EV-FAULT | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+| AC-007-24 | FR-021, SC-004 | Configuración/contrato: destino, dueño o permiso no acreditado | E-DEV | A-CHAT / A-SIN-CHAT; variantes propias/ajenas | F-NUEVA / F-UI | P-DATA, T003/T009/T025 | Escritura bloqueada; no fallback a REFA u otro principal | EV-E2E: traza saneada + invariantes; EV-STATE | Developer | Tester | BLOCKED: candidato/ejecutor/fixture por preparar |
+
+## Perfiles de entorno y candidato
+
+- **E-UI:** Angular22.3.0 en harness aislado. Developer puede usar el mecanismo del runner técnico documentado en T014; Tester debe ejecutar todas las comprobaciones WEB en un @Browser aislado, no mediante CDP/CLI ni perfil personal. La versión real y el aislamiento de @Browser se registran en T032/T033. Medir Light,1440×900 y390×844, escala100%, estados iguales y fuente realmente renderizada. No Google/sesión del PO.
+- **E-DEV:** Angular local `http://localhost:4200`, proxy `/api`→`127.0.0.1:15009`, API compartida Mac y SQL `MarVirtualDb_Dev`. Manifiesto exacto build/SHA/imagen, navegador @Browser de Tester y contrato antes de ejecutar; no heredar la versión de la lectura de metadata.
+- **E-ISO:** Windows LocalDB, base efímera `FaroSpec007_<GUID>` y API de pruebas loopback con puerto efímero registrado. Compila el mismo proveedor/SP sobre esquema real; identidad doble solo en ejecutor, no producto. El fixture de fallo no se instala en DEV compartido. La ruta normal de guardado y recuperación se repite en E-DEV; las pruebas aisladas no la sustituyen.
+- **E-DEVQA:** instancia local/privada específica para T040, loopback o red privada sin exposición a Internet, base sintética aislada y configuración/build `DevQA`. El acceso temporal solo acepta A-CHAT/A-SIN-CHAT desde SECRET, está apagado por defecto y el endpoint/handler debe faltar en artefacto Release/producción. La sesión usa los mismos controles de autorización CHAT del servidor. URL/procedimiento sin credenciales se entrega a Tester; al terminar se deshabilita y se comprueba que no responde.
+
+Los destinos de desarrollo descritos aquí están cubiertos por PO-007-DEV-011. No crear otra base, servicio o perfil fuera de esos destinos. La ejecución Tester WEB sigue condicionada a @Browser aislado. Versiones de SQL/SDK y hashes del esquema/fuentes se registran al preparar; si no están disponibles, la fila sigue bloqueada. No identificar una candidata por HEAD de un árbol con cambios.
+
+## Cuentas y datos
+
+A-CHAT conserva el acceso vigente al CHAT y permite alta, sin un permiso adicional. A-SIN-CHAT puede autenticarse, pero no está autorizado al chat. E-DEVQA simula solo la autenticación de estas dos identidades; toda autorización de acción sigue en el servidor. Variantes de expiración/revocación y otra persona/conversación son sintéticas. No se almacenan emails completos, tokens o credenciales en estos documentos. No inventar un usuario con chat válido pero alta prohibida. La validación Google T003 sigue separada.
+
+### Gate de identidad de prueba (preflight, no suma casos AC)
+
+| Comprobación | Entorno | Resultado esperado | Evidencia |
+|---|---|---|---|
+| Default-off y exclusión Production | E-DEVQA + artefacto Release | Sin flag no se presenta ni responde la vía DEV-QA; Release no incluye el endpoint/handler | Config/build hash y prueba negativa en paquete Release |
+| Autenticación allowlist | E-DEVQA | A-CHAT y A-SIN-CHAT autentican; tercera identidad y credencial incorrecta se rechazan | Resultado saneado sin emails completos ni secretos |
+| Autorización CHAT | E-DEVQA | A-CHAT conserva acceso vigente; A-SIN-CHAT recibe denegación server-side y no deja filas/operaciones pendientes | Respuesta saneada + invariantes sintéticas antes/después |
+| Apagado final | E-DEVQA | Tras terminar QA, endpoint/handler vuelve a estar indisponible | Prueba negativa posterior a deshabilitar |
+
+- **F-NUEVA:** Code y Name reservados por RunId, ausentes antes, longitud válida y activo al crear.
+- **F-UI:** borradores vacíos/distintos/al límite y seis referencias controladas, sin acceder a negocio real.
+- **F-DUP-C/F-DUP-N:** una compañía activa y una inactiva por cada valor objetivo independiente. El intento de alta repite el campo; el fixture no siembra dos compañías con una clave ilegal. Incluir mayúsculas/acentos y extremos U+0020 bajo CI_AS.
+- **F-LIMITES:** 49/50/51 y99/100/101 unidades UTF-16, vacíos y extremos; preservar el otro campo válido, sin truncar. Controles de Unicode distinguen unidades de capacidad de glifos.
+- **F-006:** referencias sintéticas de seis entidades y contexto/historial del baseline, sin modificar fixture compartido006.
+- **F-FAULT/CONCURRENT:** mismo operationId/revisión y dos operaciones distintas con mismo Code o Name; dos conexiones y barrera. El fallo antes de commit se provoca solo en E-ISO después de escribir y antes de confirmar, por mecanismo del ejecutor (por ejemplo trigger de prueba en la tabla operativa clonada), no por un rechazo previo a SQL. La supresión de respuesta después de commit acredita primero el commit y conserva operationId.
+
+## Preparación, ejecución y reset
+
+- **P-UI (T002/T014):** capturar originales inmutables, verificar Inter y ajuste/foco; iniciar harness, esperar reposo y tomar contadores antes/después de cada acción. Finalizar perfil aislado y limpiar solo estado del harness. Una apertura inicial no se atribuye al clic del «+».
+- **P-DATA (T003/T009/T025):** validar destino/principal; Load del manifiesto, Verify de ausencia/controles y registro de IDs sintéticos propios. Ejecutar caso y verificar Code/Name, compañía antes0/después1 o0, CompanyApplications=0 para Id nuevo y controles iguales por contenido/identidad, no solo cantidad. Reset borra únicamente filas sintéticas propias en orden seguro; si aparecen dependencias ajenas, bloquea, sin cascada ni limpieza por prefijo. Reset de pruebas autorizado puede retirar sus operaciones después de terminar el caso; no es política de limpieza del producto ni rollback de registros reales.
+- **P-ISO (T005/T023):** crear base de nombre exacto generado/manifiesto, aplicar esquema representativo/script revisado, preparar identidad solo del test host y fallo exclusivo de esa base. Verificar rollback y ausencia de compañía/resultado parcial. Destruir solo la base exacta propia tras comprobar nombre/identidad/manifiesto; nunca una base por mera coincidencia de prefijo.
+- **P-FAULT (T023):** señal inequívoca pre/post commit, requests/resultado por identidad y barrera de concurrencia. Timeout solo no demuestra punto de fallo. En E-DEV la pérdida de respuesta se hace en adaptador cliente del ejecutor tras recibir/acreditar COMMITTED, sin cambiar API/infraestructura.
+
+Estos pasos se convertirán en comandos reales de `tests/Invoke-Spec007Fixture.ps1`, runner y entrada .NET durante implementación aprobada. Antes de READY_FOR_DEV de cada consumidor, su preparación pendiente debe tener recurso ejecutable o proveedor autorizado/condición comprobable conforme al workflow. La simple promesa de un script no es PASS.
+
+## Evidencia y preflight de QA
+
+EV-UI: recortes originales/candidato y computed color/fondo/borde/fuente/peso/tamaño/línea/geometría/icono, teclado y contadores. EV-E2E/STATE: versión exacta, solicitudes/errores saneados, operación/revisión sintéticas, respuestas y verificador de invariantes. EV-FAULT: punto real de commit, conexiones/barrera y estado final. Guardar hashes y productor en índice; no secretos, usuarios reales ni detalles de conexión.
+
+FR-027 se demuestra por AC01/02 y la comparación independiente. FR-028 se demuestra para todos los casos mediante T003/T009/T023/T031/T032 y este preflight; no necesita inventar un criterio de producto adicional.
+
+| Dependencia | Tarea previa / dueño | Condición de salida | Verificación propia de Tester |
+|---|---|---|---|
+| Referencias/Inter/foco | T002/T014/T017, Developer | Originales accesibles y candidato cotejado con misma fuente/estados | Abrir originales y repetir medición/captura, no copiar PASS DEV |
+| Cuentas autorizadas | T003, Developer | A-CHAT/A-SIN-CHAT utilizables por canal privado y revocación restaurable | Comprobar cada identidad sin sesión PO |
+| Fixture y reset | T009/T025, Developer | Load/Verify/Reset reproducibles, guardas y controles propios | Preparar/resetear desde su entorno y verificar aislamiento |
+| Fallos/concurrencia | T023, Developer | Señales reales antes/después commit y dos conexiones | Repetir caso afectado, no aceptar un timeout ambiguo |
+| Candidata exacta | T027..031, Developer | Mismo paquete/imagen/build con smoke real | Acceder al candidato e identificar versión antes de IN_QA |
+
+Estado actual de estas dependencias: preparación pendiente. T032 registra acuse en HMS antes de IN_QA, separado de resultados. Registro final por caso en QA_COVERAGE/TEST_REPORT con PASS/FAIL/PARTIAL/BLOCKED; evidencia DEV y PO_MANUAL conservan su fuente.
+
+## Matriz ejecutiva por bloque
+
+| Bloque | Cobertura prevista | Aceptación / límite |
+|---|---|---|
+| B001 Preparación | Prerrequisitos de todos | No acredita un AC funcional |
+| B002 Proveedor SQL/API | Capas backend de AC06/08/09/11..20/23/24 | Prueba de proveedor, no PASS del recorrido Angular completo |
+| B003 Disparador | AC01/03/04 y AC05-UI | Solo UI aislada; no requiere SQL ni cierra AC05 completo |
+| B004 Flujo/candidata | AC02/06..20/23/24, preparación AC05-API y smoke | T026/T031 preparan tentativa servidor tras B002/T025; candidato real antes de handoff |
+| B005 QA/regresión | AC01..24; AC21/22 regresión propia | Dictamen independiente final por candidato y caso; sin heredar PASS006 |
+
+AC-007-05 conserva su ID padre y no se elimina ni difiere. Los subcasos UI/API
+tienen preparación/evidencia separadas; el resultado conjunto exige ambos.
+
+No eliminar ni diferir casos para desbloquear un bloque. En datos mutables se sigue orden secuencial salvo prueba explícita de concurrencia. La regresión006 conserva baseline, pendientes y fuente por SHA/caso; no convierte QA PARTIAL en aprobación global.
+
+## Aprobación y condición de entrada QA
+
+El PO aprobó la ejecución de esta matriz de 24 casos bajo PO-007-DEV-011
+(2026-12-07, America/Mexico_City). Esta aprobación no es evidencia de ejecución:
+Tester iniciará solo con candidata exacta, dependencias resueltas y handoff
+L3/IN_QA. Todas las pruebas WEB de Tester se realizarán mediante @Browser.
+
+
+## Identidades y login QA — PO-007-DEV-012
+
+SECRET se consulta solo mediante el lector autorizado y por encabezado exacto:
+A-CHAT = # Usuario ADMIN portal FARO (QA); A-SIN-CHAT = # Usuario SIN ACCEOS
+portal FARO (QA). Tester debe verificar autenticación real y permiso efectivo,
+no inferirlos del encabezado. No incluir credenciales/tokens en evidencia.
+
+Primero se intenta Google normal mediante @Browser. Solo si Tester acredita que
+Google impide ejecutar el caso se permite login temporal en instancia DEV-QA
+aislada, allowlist exclusiva de esas dos identidades, deshabilitado por defecto,
+no disponible en producción y con los mismos controles de autorización API.
+Al terminar, Developer lo deshabilita y Tester verifica el estado. No cambiar
+Google normal ni añadir roles/permisos.

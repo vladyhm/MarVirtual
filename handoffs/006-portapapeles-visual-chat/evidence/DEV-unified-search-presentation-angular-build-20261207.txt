@@ -1,0 +1,27 @@
+
+> marvirtual-faro@0.0.0 build
+> ng build
+
+> Building...
+√ Building...
+Initial chunk files | Names             |  Raw size | Estimated transfer size
+chunk-DTR352GR.js   | -                 | 272.88 kB |                74.99 kB
+styles-RXDOVVRJ.css | styles            | 235.38 kB |                23.78 kB
+main-B4UY2CWY.js    | main              |   1.24 kB |               661 bytes
+
+                    | Initial total     | 509.50 kB |                99.43 kB
+
+Lazy chunk files    | Names             |  Raw size | Estimated transfer size
+chunk-SOFFRV7S.js   | access-admin-page |  74.56 kB |                16.68 kB
+chunk-5XAGW2NH.js   | login-page        |  10.60 kB |                 3.32 kB
+
+Application bundle generation complete. [3.590 seconds] - 2026-12-07T20:05:43.398Z
+
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 9.50 kB with a total of 509.50 kB.
+
+
+▲ [WARNING] src/app/features/access-admin/pages/access-admin-page.scss exceeded maximum budget. Budget 4.00 kB was not met by 1.54 kB with a total of 5.54 kB.
+
+
+Output location: D:\Proyectos\MarVirtualPlatform\MarVirtualWeb\dist\marvirtual-faro
+

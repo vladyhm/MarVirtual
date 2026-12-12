@@ -1,0 +1,25 @@
+{
+  "candidate": "fix64",
+  "controllerSha256": "C52E44658B4EFEA4914E74DAF39C5E1CE200E221CC7CA301752BC9946DE0E99A",
+  "send": "PENDIENTE",
+  "effectiveAgent": "Se verifica durante el smoke API normal tras Enviar",
+  "outcome": "READY_FOR_SMOKE",
+  "foundryMock": "x-agent-version-override=5, fake handler only",
+  "spec": "SPEC006",
+  "focalTests": [
+    "T078 typo/mock contract 2/2 PASS; ambas erratas, el texto obliga corregir token, mantener término/filtro y reintentar",
+    "Búsqueda singular 1/1 PASS; variantes verbales, filtro explícito y plural unchanged"
+  ],
+  "build": "PASS; 0 errores",
+  "packagePath": "D:/Proyectos/API_dev/staging/T078-user-search-fix64-20261207.tar.gz",
+  "packageSha256": "F41356EABECAD82D1191489E1B55A3D1BDEF1D76ACFC70D9DE6A229F91E0C4B4",
+  "overlayDiffSha256": "8AC9CE69C2F9AD05158A346B054F9A71745BE9D3A0ADA2AA14638AE1DEF3D135",
+  "preparedImage": "mantarraya-dev:rel-f41356eabecad82d1191489e1b55a3d1bdef1d76acfc70d9de6a229f91e0c4b4",
+  "baseFix62PackageSha256": "036F50BFA0D0598DBD4EB7E8B5B4D59F1BF77227661D2F052951B69063A4EC6D",
+  "testsFoundrySha256": "E0297EC53CFA8F4F31300852BEF9FDAC6AB02426317AFD06000B364A0E42C794",
+  "task": "T078",
+  "testsExplorerSha256": "AD649927427954FD2E005CF10AF5459B48482FA1C9A228484FACFA938B353408",
+  "realQueries": 0,
+  "preparedManifest": "sha256:ede45c997008998af64290cdfbdd68f69ce35e3a4d3c03b572645bdfb1d0b9fc",
+  "classifierSha256": "5F9421F8DF2FEF190CEA49E31E34B6786CF34848F7DBC8FBBC8EF8272261A3F5"
+}

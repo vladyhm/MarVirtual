@@ -1,0 +1,268 @@
+{
+  "case": "T027 — REVIEW móvil 390×844; panel/timeline/alerta/composer",
+  "observedAt": "2026-12-12T01:41:16.205Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fixture": {
+    "applicationCode": "HINEBAAPP",
+    "codeLength": 44,
+    "codeSha256": "0c199cd04d741425fecf3d5cfbb328249a5ce9a5a841ee8143ba22e1d6b5ea51",
+    "route": "/__qa/spec010/t027-mobile/6bb30b85e78c42af878e582469cd64a4"
+  },
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "sqlPreflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "activeApplicationCount": 1,
+    "applicationId": "ECE928A9-…-000D3AF7A76F",
+    "codeScreenCount": 0,
+    "routeScreenCount": 0,
+    "codeOperationCount": 0,
+    "routeOperationCount": 0,
+    "exactCleanupPermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "REVIEW_REACHED",
+    "MOBILE_REVIEW_CAPTURED",
+    "CANCEL_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "action": "skip-title",
+      "status": 200
+    },
+    {
+      "action": "skip-sort-order",
+      "status": 200
+    },
+    {
+      "action": "cancel-once",
+      "status": 200
+    }
+  ],
+  "review": {
+    "currentStep": "REVIEW",
+    "titleNull": true,
+    "sortOrderNull": true,
+    "viewportScreenshot": "review-mobile-390x844.png"
+  },
+  "computedStyles": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scrollX": 0,
+      "scrollY": 0
+    },
+    "panel": {
+      "found": true,
+      "rect": {
+        "x": 12,
+        "y": 417,
+        "width": 366,
+        "height": 112,
+        "intersectsViewport": true
+      },
+      "styles": {
+        "display": "flex",
+        "width": "366px",
+        "min-height": "0px",
+        "height": "112px",
+        "overflow-y": "visible",
+        "box-sizing": "border-box",
+        "padding": "0px"
+      }
+    },
+    "timeline": {
+      "found": true,
+      "rect": {
+        "x": 29,
+        "y": 64,
+        "width": 332,
+        "height": 432,
+        "intersectsViewport": true
+      },
+      "styles": {
+        "display": "block",
+        "width": "332px",
+        "max-width": "100%",
+        "margin-inline-start": "0px",
+        "margin-inline-end": "0px",
+        "box-sizing": "border-box"
+      },
+      "stepCount": 5,
+      "completedSteps": 5,
+      "stepMarkers": [
+        {
+          "rect": {
+            "x": 27.5,
+            "y": 64,
+            "width": 198.25,
+            "height": 78,
+            "intersectsViewport": true
+          },
+          "borderColor": "rgb(231, 232, 235)",
+          "markerBackground": "rgb(39, 174, 96)",
+          "markerBorder": "rgb(39, 174, 96)"
+        },
+        {
+          "rect": {
+            "x": 27.5,
+            "y": 142,
+            "width": 332,
+            "height": 99,
+            "intersectsViewport": true
+          },
+          "borderColor": "rgb(231, 232, 235)",
+          "markerBackground": "rgb(39, 174, 96)",
+          "markerBorder": "rgb(39, 174, 96)"
+        },
+        {
+          "rect": {
+            "x": 27.5,
+            "y": 241,
+            "width": 332,
+            "height": 99,
+            "intersectsViewport": true
+          },
+          "borderColor": "rgb(231, 232, 235)",
+          "markerBackground": "rgb(39, 174, 96)",
+          "markerBorder": "rgb(39, 174, 96)"
+        },
+        {
+          "rect": {
+            "x": 27.5,
+            "y": 340,
+            "width": 133.88,
+            "height": 78,
+            "intersectsViewport": true
+          },
+          "borderColor": "rgb(231, 232, 235)",
+          "markerBackground": "rgb(39, 174, 96)",
+          "markerBorder": "rgb(39, 174, 96)"
+        },
+        {
+          "rect": {
+            "x": 27.5,
+            "y": 418,
+            "width": 137,
+            "height": 78,
+            "intersectsViewport": true
+          },
+          "borderColor": "rgb(231, 232, 235)",
+          "markerBackground": "rgb(39, 174, 96)",
+          "markerBorder": "rgb(39, 174, 96)"
+        }
+      ]
+    },
+    "alert": {
+      "found": true,
+      "rect": {
+        "x": 33,
+        "y": 589,
+        "width": 324,
+        "height": 60,
+        "intersectsViewport": true
+      },
+      "classes": [
+        "alert",
+        "alert-info"
+      ],
+      "styles": {
+        "display": "block",
+        "color": "rgb(40, 109, 201)",
+        "background-color": "rgb(224, 236, 252)",
+        "border-top-color": "rgb(172, 204, 248)",
+        "border-right-color": "rgb(172, 204, 248)",
+        "border-bottom-color": "rgb(172, 204, 248)",
+        "border-left-color": "rgb(172, 204, 248)",
+        "padding-top": "8px",
+        "padding-right": "16px",
+        "padding-bottom": "8px",
+        "padding-left": "16px"
+      }
+    },
+    "composer": {
+      "found": true,
+      "rect": {
+        "x": 33,
+        "y": 793,
+        "width": 324,
+        "height": 38,
+        "intersectsViewport": true
+      },
+      "styles": {
+        "display": "flex",
+        "width": "324px",
+        "height": "38px",
+        "overflow": "visible",
+        "box-sizing": "border-box"
+      },
+      "input": {
+        "rect": {
+          "x": 66,
+          "y": 793,
+          "width": 225,
+          "height": 38,
+          "intersectsViewport": true
+        },
+        "styles": {
+          "display": "block",
+          "width": "225px",
+          "height": "38px",
+          "font-family": "Inter, Arial, Helvetica, sans-serif",
+          "font-size": "14px",
+          "line-height": "21px",
+          "padding-left": "12px",
+          "padding-right": "12px"
+        }
+      }
+    }
+  },
+  "cancel": {
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|1|0|0|0|0|0",
+  "outcome": "PASS_FOCAL",
+  "browser": "159.0.8154.6",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "ids": {
+    "creationRequestId": "3e885934-…-baac5e51ba3f",
+    "operationId": "3de504b9-…-ac6566e6470d",
+    "conversationId": "213d3eab-…-bc0738a42b4b",
+    "viewId": "5c7a2f6c-…-f93ebaacece7"
+  },
+  "screenshots": [
+    "review-mobile-390x844.png"
+  ],
+  "postcheckPass": true
+}

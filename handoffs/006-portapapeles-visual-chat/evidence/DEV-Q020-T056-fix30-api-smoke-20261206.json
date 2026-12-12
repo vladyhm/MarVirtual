@@ -1,0 +1,35 @@
+{
+  "startedUtc": "2026-12-06T00:56:56.5841484+00:00",
+  "candidatePackageSha256": "6EA7B2B1D289818B4550A6E6D3834DA6D7AC0FD177F3FD119C9BAFBD4913E778",
+  "manifestListSha256": "18cd5005d183cf73f1eb4b20e38276f28964f2faa8ed8ecb64563d13961a920c",
+  "agentVersionOverrideSourceSha256": "DE63387DCDAA0EAAFBDB682A99F02F30FFEC76D78302305DA8FAAF139F12F325",
+  "versionRequested": 5,
+  "loginHttp": 200,
+  "direct": {
+    "http": 200,
+    "intent": "COMPANY_APPLICATION",
+    "foundryCalls": "0",
+    "groupCount": 1,
+    "itemCount": 2,
+    "appAMarker": true,
+    "appBMarker": true,
+    "pass": true
+  },
+  "t056": {
+    "http": 200,
+    "foundryCalls": "1",
+    "agentAction": "reintentar",
+    "catalogRetry": "ACCEPTED",
+    "intent": "ROLE_USER",
+    "groupCount": 1,
+    "itemCount": 1,
+    "syntheticCarlosMarker": true,
+    "revannchaVisible": true,
+    "otherApplicationVisible": false,
+    "pass": true
+  },
+  "logoutHttp": 200,
+  "overall": "PASS_API_SMOKE",
+  "failureStage": null,
+  "finishedUtc": "2026-12-06T00:57:12.1288039+00:00"
+}

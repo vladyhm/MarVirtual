@@ -1,0 +1,53 @@
+{
+  "StartedUtc": "2026-12-04T00:48:28.7971409+00:00",
+  "CandidateSha256": "FF4030A759564A76036DAF5E46E8DD28BE46F93C7FE1BF1809F72C354380E02A",
+  "Layer": "Proxy Angular → API DEV → SQL/Foundry reales",
+  "Cases": [
+    {
+      "AgentCalls": "0",
+      "Case": "direct-company-apps",
+      "IdentityError": "",
+      "SyntheticMarkerFound": true,
+      "ExpectedAgentCalls": "0",
+      "EmptyExpectedSatisfied": true,
+      "Result": "PASS",
+      "AnswerSha256": "9A1487496342C66536A56DF46441E7BAD92B1964AE00090970B2E31823D03E6F",
+      "ErrorCode": null,
+      "Status": 200,
+      "FailureClass": null,
+      "Intent": "COMPANY_APPLICATION"
+    },
+    {
+      "AgentCalls": "0",
+      "Case": "direct-empty-no-agent",
+      "IdentityError": "",
+      "SyntheticMarkerFound": true,
+      "ExpectedAgentCalls": "0",
+      "EmptyExpectedSatisfied": true,
+      "Result": "PASS",
+      "AnswerSha256": "3C994072DDAC0385D87DC703D4FD0F9CB2A23EEDDA38F705BE3CF1BBA5075EA3",
+      "ErrorCode": null,
+      "Status": 200,
+      "FailureClass": null,
+      "Intent": "ROLE_USER"
+    },
+    {
+      "AgentCalls": "1",
+      "Case": "unresolved-agent",
+      "IdentityError": "",
+      "SyntheticMarkerFound": true,
+      "ExpectedAgentCalls": "1",
+      "EmptyExpectedSatisfied": true,
+      "Result": "PASS",
+      "AnswerSha256": "2796868231951E4E19707275999756B841978EE6B0CE9AADF5701CAA98AC747A",
+      "ErrorCode": null,
+      "Status": 200,
+      "FailureClass": null,
+      "Intent": "clarify"
+    }
+  ],
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "PASS_SMOKE_ONLY",
+  "FinishedUtc": "2026-12-04T00:48:33.6899329+00:00"
+}

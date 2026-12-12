@@ -1,0 +1,70 @@
+{
+  "RecordedAt": "2026-12-07T22:57:04.6989556-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Producer": "Developer",
+  "Scope": "Supported --filter branch only; pure memory, fake repositories and HTTP handlers, source reads, loopback harnesses. No default suite, SQL, SECRET or live Foundry.",
+  "Sources": [
+    {
+      "File": "Program.cs",
+      "SHA256": "5CD5E7CEF039D97F756C7CF4B81AD1179EB0BABCA77F275CA435E31B1EAD1C46"
+    },
+    {
+      "File": "RagMarVirtualAuthorizationTests.cs",
+      "SHA256": "93356956EE45624FA31C820724A9B2DD8686550F760743AB9FF80181EE4CBF9D"
+    },
+    {
+      "File": "RagMarVirtualFoundryTests.cs",
+      "SHA256": "E0297EC53CFA8F4F31300852BEF9FDAC6AB02426317AFD06000B364A0E42C794"
+    },
+    {
+      "File": "RagMarVirtualExplorerTests.cs",
+      "SHA256": "270C7513E261973E1921F13D02B241BD9BD71705A3326E0DFAFA11247B84E45E"
+    },
+    {
+      "File": "Spec006SelectablePresentationTests.cs",
+      "SHA256": "E53C32AD4691A5938A9A171476A7FAA28402514E5F042603FDFC61C4FDA6107E"
+    },
+    {
+      "File": "Spec006GeneralCatalogTests.cs",
+      "SHA256": "36207C6346712CB6E0B0A7C921FA2D4DCAB433567AD0B34EB2AE23832728FD52"
+    },
+    {
+      "File": "Spec006Q023RelationTests.cs",
+      "SHA256": "BB692AB1E40314C54AE4BBAFDCEE0C6905E75F46CC5E957ACE963ED57738C4DD"
+    },
+    {
+      "File": "MultiApplicationAuthTests.cs",
+      "SHA256": "426D74D40B121C8DAB1B6FAA7BD9F4959BB3D4ADA8F8EC45556B24C6424B1ACC"
+    },
+    {
+      "File": "AuthReadGateTests.cs",
+      "SHA256": "9B8FFD98F66759883AF0D1908704426AF0DBEAC3507D9E06B133449C283A0F37"
+    },
+    {
+      "File": "ApiCompatibilityTests.cs",
+      "SHA256": "B638C0D05798729CBA2820A68E593E5EAE6F107537DDE8DD2F55113145DA99E1"
+    },
+    {
+      "File": "HinebaCatalogContractTests.cs",
+      "SHA256": "91B6024A13BEEE3C26FF3D27BFDDBA4342F78B5CD1FFF5686D352995B2E4DB8C"
+    },
+    {
+      "File": "InventoryApiOptimizationTests.cs",
+      "SHA256": "349C824D4C9FF8A5F5C1F8A5E32F19AA9F6546F6AF4E9780BFE881EC40F0BC00"
+    },
+    {
+      "File": "AlphaInventorySqlContractTests.cs",
+      "SHA256": "63B1FC8E872C51D77369AC5B55C5AE5E36E78A985D2FEDAC9B5BD64CFB88517F"
+    },
+    {
+      "File": "AlphaInventoryEndpointTests.cs",
+      "SHA256": "1C4F3E92B2DD5001BF2A5B41E2A1BA2101A3FE12D7532E15472B46A49EDC1358"
+    },
+    {
+      "File": "ApiHttpHarness.cs",
+      "SHA256": "137721F14A7AAEADEFFD7236339DB6232F2A41B6301B156FDF3BAFD04916BC92"
+    }
+  ],
+  "TestAssemblySha256": "7DF86120FB75F8BB0A6D995DBDAB79BE3F439AA9702167601CF2250BF27674BF",
+  "ApiAssemblySha256": "247B188E046283284839692CF2114B3DE0D042E9D77EE1F0164560C8E7537E2A"
+}

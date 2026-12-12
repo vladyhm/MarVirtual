@@ -1,0 +1,53 @@
+{
+  "task": "T022",
+  "behavior": [
+    "Without selected conversation and with empty composer, send exact command once to /api/RAG-MarVirtual/chat with ConversationId=null and CompanyRegistration metadata v1.",
+    "Reuse same ClientViewNonce when opening /company-registration/v1/view so the BEGIN view/proposal remains current.",
+    "Keep returned conversation ID selected; route later Name/Code input through typed /capture only.",
+    "Draft guard remains: preserve draft and do not create conversation or send.",
+    "Pending begin retry reuses nonce/request ID; rapid double-click is guarded.",
+    "Do not delete/rewrite conversation on cancel; retention remains pending PO decision."
+  ],
+  "changedFiles": [
+    {
+      "path": "MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts",
+      "sha256": "9482ACF23B914D1198037AE03591844D413785746670EBABC682E9AE3901E7B8"
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts",
+      "sha256": "E80F4A076A48122B8B1AE3FAE8E6A508189A159BAABE472C250E0669F613A8E3"
+    },
+    {
+      "path": "MarVirtualWeb/src/app/features/access-admin/services/company-registration-flow.ts",
+      "sha256": "8A24E85F31913474400E6FFD4278E99561C2141396E60EF8667F84EB8688E4B1"
+    }
+  ],
+  "scope": "Angular local only; no API/SQL, DEV deployment, runtime smoke or QA",
+  "checks": [
+    {
+      "command": "npm test -- --watch=false --include=src/app/features/access-admin/pages/access-admin-page.spec.ts",
+      "result": "PASS",
+      "failed": 0,
+      "passed": 35
+    },
+    {
+      "command": "npm test -- --watch=false --include=src/app/features/access-admin/services/company-registration-flow.spec.ts",
+      "result": "PASS",
+      "failed": 0,
+      "passed": 30
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS",
+      "exitCode": 0,
+      "warnings": [
+        "Existing nested Google Fonts @import warnings in company-registration-preclinic.scss.",
+        "Initial bundle exceeds configured budget by 53.30 kB; login/access-admin SCSS exceed configured budget by 2.12 kB each."
+      ]
+    }
+  ],
+  "date": "2026-12-09",
+  "status": "IMPLEMENTED_LOCAL",
+  "spec": "008-alta-compania-guiada",
+  "limitation": "The existing API BEGIN persists its legacy combined-field assistant prompt. During capture the Angular registration turns display the approved Name-first prompt; cancel does not rewrite or delete the persisted transcript. No API/history change was made."
+}

@@ -1,0 +1,34 @@
+{
+  "StartedUtc": "2026-12-05T01:44:22.2909300+00:00",
+  "Environment": "Mantarraya DEV / SQL tunnel",
+  "Endpoint": "127.0.0.1,11433",
+  "Database": "MarVirtualDb_Dev",
+  "SqlUser": "marvirtual_dev",
+  "Procedure": "MARVIRTUAL.Chat_ExploreAccess",
+  "ProcedureModifyDate": "2026-12-04T19:06:20.570",
+  "ProcedureDefinitionSha256": "EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916",
+  "SqlQuerySha256": "BC75020A5EC8954C3D50C74E4575599908FB9BB1DBDED0E608E780350BB50601",
+  "ActiveScreenCount": 4,
+  "ScreenCodeLabels": [
+    {
+      "ScreenCode": "CatalogoFamilias",
+      "DisplayLabel": "Familias"
+    },
+    {
+      "ScreenCode": "CatalogoMarca",
+      "DisplayLabel": "Marcas"
+    },
+    {
+      "ScreenCode": "ConsultaCatalogo",
+      "DisplayLabel": "ConsultaCatalogo"
+    },
+    {
+      "ScreenCode": "SPEC006CHAT68QA_SCREEN",
+      "DisplayLabel": "SPEC006CHAT68QA Screen HINEBA"
+    }
+  ],
+  "Result": "READONLY_PASS",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "FinishedUtc": "2026-12-05T01:44:22.7576642+00:00"
+}

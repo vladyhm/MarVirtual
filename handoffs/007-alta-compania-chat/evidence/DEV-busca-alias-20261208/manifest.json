@@ -1,0 +1,119 @@
+{
+  "producer": "Developer frontend en tarea backend de lectura",
+  "recordedAt": "2026-12-08T01:59:42-06:00",
+  "timezone": "America/Mexico_City",
+  "state": "SOURCE_FROZEN_LOCAL_TESTS_PASSED_READY_FOR_REVIEW",
+  "scope": "Solo aliasbusca en catálogo y gramática ScreenRoles",
+  "runtimeBase": "B0FE controller603F, CatalogLanguage8B4F verificados antes de editar",
+  "runtimeChanges": [
+    {
+      "path": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "addedLines": 1,
+      "removedLines": 1,
+      "afterSha": "295CCD0E43434877D0E50BE6406800074D2E07E1A55BDCDC9D92687109AE93B6",
+      "beforeSha": "603F679BBFB0C941C4713150A5644B20042CE3ED9D7A36DCD2E73A819C04BE2E"
+    },
+    {
+      "path": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+      "addedLines": 1,
+      "removedLines": 1,
+      "afterSha": "A99ED5679A2FC9133D977573B20C56F06A86BFD8DA6B8CB4B7A731650FF84134",
+      "beforeSha": "8B4F1CDE3582B72921EE713A7F028770488A2845F6FB5B10CE9F7131BE85232F"
+    }
+  ],
+  "testSources": {
+    "Mantarraya.Auth.Api.Tests/Spec006SelectablePresentationTests.cs": "F0F24EFB3C56A0BF820F820D765A6895ED4B3544829AF4E0EF8585BC5D9923E3",
+    "Mantarraya.Auth.Api.Tests/Spec007BuscaQueryAliasesTests.cs": "C7DF13BEE4ACA9FA25F6E3A35649B7F02D53B10615163DA07981D46A0B07EFE9"
+  },
+  "registryDelta": "Solo tres entradas nuevas a All; Program de tests sin cambios",
+  "sourceDiffSha": "B8DAEF9114B5EF64A22E32E7E25329110D6E40DCB193E87196AF25859C262220",
+  "build": {
+    "apiAssemblySha": "3184CA25F2642D13FAC1E374DCA54235B96E966338B173517D65440524955E2B",
+    "warnings": 68,
+    "errors": 0,
+    "testAssemblySha": "C7019DCD75778D69A6A6F2B054ADEDC734394BC3553906200C7D80D69F03B613",
+    "exitCode": 0,
+    "command": "dotnet build Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj -c Release --artifacts-path D:/Proyectos/API_dev/.scratch/spec007-busca-green-20261208 --nologo -v minimal",
+    "artifactRoot": "D:/Proyectos/API_dev/.scratch/spec007-busca-green-20261208"
+  },
+  "tests": {
+    "redNewCases": {
+      "passed": 1,
+      "exitCode": 1,
+      "failed": 2
+    },
+    "spec006Retest": {
+      "passed": 91,
+      "exitCode": 0
+    },
+    "spec007": {
+      "passed": 10,
+      "new": 3,
+      "exitCode": 0,
+      "previous": 7
+    },
+    "greenNewCases": {
+      "passed": 3,
+      "exitCode": 0
+    },
+    "spec006Initial": {
+      "passed": 90,
+      "reason": "El test de Swagger/source esperaba Program.cs junto al layout tradicional, ausente en artifacts-path aislado",
+      "exitCode": 1,
+      "failed": 1
+    },
+    "layoutCorrection": {
+      "copiedOnlyProgramSourceToIsolatedOutput": true,
+      "same": true,
+      "testSourceChanged": false,
+      "productionProgramChanged": false,
+      "sourceSha": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+      "mirrorSha": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424"
+    }
+  },
+  "R4": {
+    "sourcesChecked": 7,
+    "manifestSha": "F1150714F2BD66AA3753A6EA5B6D78B4C92E79DEEFB182E86C44F048BA93D55C",
+    "unchanged": true
+  },
+  "coordination": {
+    "noOverlappingJwtProgramOrExpiryHelpers": true,
+    "packagingOwner": "developer_devqa_identity",
+    "backendReportedFreshTraerB0FE": true,
+    "backendReportedOnly2RuntimeDifferencesAnd123Unchanged": true,
+    "backendOwnerConfirmed": true
+  },
+  "logs": {
+    "green-build.log": "D96FC943A91546112B23DDDA6B4AF94754B034A347396308E63FA8909D7901CB",
+    "green-tests.log": "A007CDF77D35448B3BC95CD0BBD0F99EB35348AC8CE9E484CAD8376D857D9E42",
+    "red-build.log": "2800B3137076329781F68823D4E8BCF3F9173F1D70200A95546912CC4B2A9756",
+    "red-tests.log": "EEC8CFBF87D9B2CC6A43094BDC67F4CB0992DFC8737843C9FE9DFBB705D8929C",
+    "spec006-regressions-retest.log": "8394E64939DE16917841EA25F982D530505256AAE8D9A461A148C485D1C25A7A",
+    "spec006-regressions.log": "73CE3CFCFE2913C6835E90A7CE61424FE0CE4D6E478695E58761B3F8042436E1",
+    "spec007-regressions.log": "63F2C9CE1542FC8B43122323D07330124D38FAFC433C05FB641B1E1977832426"
+  },
+  "boundaries": {
+    "browser": false,
+    "packagePrepared": false,
+    "sqlConnections": false,
+    "deploy": false,
+    "secretReader": false,
+    "authOrWriterOrSqlEdited": false,
+    "liveApiCalls": false,
+    "production": false,
+    "angularEdited": false
+  },
+  "instructions": {
+    "sharedAgents": "D:/Proyectos/AGENTS.md",
+    "freshTraerOwner": "Developer backend paraT028, separado de esta preparación",
+    "apiLocalAgents": "NO_DISPONIBLE: noAGENTS.md bajoAPI_dev",
+    "canonicalDeveloper": "AGENTES/DEVELOPMENT/AGENTS.md"
+  },
+  "git": {
+    "commitOrPush": false,
+    "workspaceBranch": "main",
+    "workspaceHead": "469a8b19274cc729180b4f3e11f6936b812d645d",
+    "api": "NO_DISPONIBLE"
+  },
+  "functionalQa": "PENDING_TESTER_ON_APPROVED_CANDIDATE"
+}

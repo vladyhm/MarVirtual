@@ -1,0 +1,43 @@
+{
+  "test": "TEST-006-105",
+  "candidate": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "sourceEvidence": {
+    "path": "evidence/TESTER-Chat68-fix35-cases21-22-50-20261206.json",
+    "sha256": "843FB3EB9CF05321FBD7EE9F2CF6D4A5C85427DAFA9721455E5B7B66358CEB95"
+  },
+  "repeatedQuery": false,
+  "criterion": "Q-007 + CT-006-32; ROL-APLICACION labels, e.g. ADMIN-TURNNO; no requirement to duplicate labels in answer.",
+  "cases": [
+    {
+      "caseId": "21",
+      "status": "PARTIAL",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "foundryCalls": 0,
+      "roleReferenceCount": 4,
+      "turnnoFilterVisible": true,
+      "storedSemanticRoleLabelFlags": false,
+      "persistedRoleLabelValues": false,
+      "limitation": "Evidence stores only count and comparator flags, not labels/codes. The old hasLabel comparator did not recognize the expected ROL-APLICACION suffix semantics, and this cannot be recalculated from the sanitized artifact."
+    },
+    {
+      "caseId": "22",
+      "status": "PARTIAL",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "foundryCalls": 0,
+      "roleReferenceCount": 4,
+      "visibleExpectedRoleNameCount": 4,
+      "turnnoFilterVisible": true,
+      "storedSemanticRoleLabelFlags": false,
+      "persistedRoleLabelValues": false,
+      "limitation": "Evidence stores count/boolean flags but not exact role labels. The visible names cannot be linked to each typed ROLE reference or verified as ROL-APLICACION label pairs."
+    }
+  ],
+  "minimumRetest": {
+    "case21": "One Angular query: assert in memory at least two typed ROLE refs with approved role label + TURNNO application suffix; TURNNO visible/filter preserved; Foundry=0. Persist booleans/counts only.",
+    "case22": "One Angular query: assert in memory four typed ROLE refs with the approved role labels scoped to TURNNO; TURNNO visible/filter preserved; Foundry=0. Do not require duplicate names in answer; persist booleans/counts only."
+  },
+  "historicalOtherCandidateEvidence": "TEST-006-091/fix29 is not transferred to fix35."
+}

@@ -1,0 +1,59 @@
+{
+  "spec": "007",
+  "change": "QUERY005",
+  "recordedAt": "2026-12-08T02:42:38-06:00",
+  "timezone": "America/Mexico_City",
+  "state": "PREPARED_INACTIVE_AWAITING_COORDINATOR_REVIEW",
+  "sourceReport": "handoffs/007-alta-compania-chat/evidence/DEV-query005-screen-identity-20261208.md",
+  "sourceReportSha256": "204B6843B06C5B65B9B16D10265211E2E4CF0419C1837108699B75D3E26279EC",
+  "sourceManifest": "handoffs/007-alta-compania-chat/evidence/DEV-query005-20261208/manifest.json",
+  "sourceManifestSha256": "52BD7E51A5EF1A828D616969BA07D6A8F57EA8F161C93DFFC8CA42C40B29214E",
+  "referenceTar": "D:/Proyectos/API_dev/comparaciones/20261208-024238-spec007-query005/Mantarraya-Mac-20261208-024238.tar.gz",
+  "referenceTarSha256": "04C252343F03942294A13DEA23F304F8B29A58A7A7BADACFA81371A91CB9BBBA",
+  "referenceMacRoot": "D:/Proyectos/API_dev/comparaciones/20261208-024238-spec007-query005/referencia-mac",
+  "stagingRoot": "D:/Proyectos/API_dev/.scratch/spec007-query005-staging-20261208-024238",
+  "stagingManifest": "handoffs/007-alta-compania-chat/evidence/DEV-query005-candidate-20261208/source-staging-manifest.json",
+  "stagingManifestSha256": "1F1841AB372B8CA8007D4E2DC90917C284DAB7C76AE331C256C20C2E78750DB8",
+  "stagingFiles": 125,
+  "macIdenticalFiles": 124,
+  "expectedRuntimeDelta": {
+    "sourceSha256": "26935CA21CA9C70FC2FA45097CB21642C2D7DD7F683EF31D52DD66F200694635",
+    "change": "Retira row.Detail de SCREEN OriginValues",
+    "path": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+    "macSha256": "295CCD0E43434877D0E50BE6406800074D2E07E1A55BDCDC9D92687109AE93B6"
+  },
+  "unchangedChecks": {
+    "CompanyRegistrationSql": "F9062769E9A12F8F6999ADE2FCF262E0934E7E4AD5532894CA1586BEB6881DAA",
+    "Program": "8CB92193727058138B1BFA44AA0E52D7214F2B0A4746C9B847E451DD254BB424",
+    "RagChatCatalogLanguage": "A99ED5679A2FC9133D977573B20C56F06A86BFD8DA6B8CB4B7A731650FF84134"
+  },
+  "packagePath": "D:/Proyectos/API_dev/comparaciones/20261208-024238-spec007-query005/SPEC007-QUERY005-candidate.tar.gz",
+  "packageSha256": "574BAE5FCF5F4B390217B65EB45D4F5A016AD2305490747CD61AA4237E822A65",
+  "packageBytes": 192472,
+  "preparation": {
+    "singleImageManifestDigest": "sha256:9fc58878024d040d089a0e978d3067c800eec8abc3cf00d5c3db56c35618f172",
+    "attestationDigest": "sha256:2df3232986ee07873ae3a9a5310466822a0a32e28fb1130598b5a8750543069e",
+    "packageShaAfter": "574BAE5FCF5F4B390217B65EB45D4F5A016AD2305490747CD61AA4237E822A65",
+    "digestSource": "Docker build output, exporting manifest list/config/attestation; not container inspection",
+    "outcome": "Docker build/publish completed; script reported Imagen preparada, API sin cambios",
+    "sendInvoked": false,
+    "configDigest": "sha256:0a9c65e933ca1a5e7101db7762d0ac0406d679c3209946294d8f4b261e41ce27",
+    "tag": "mantarraya-dev:rel-574bae5fcf5f4b390217b65eb45d4f5a016ad2305490747cd61aa4237e822a65",
+    "manifestDigest": "sha256:94d0fd7a171312174e4c4d969c146f81c07913f5be20e38fe9becdb1ccce1256",
+    "wrapperExitCodeGuard": "Caller-side LASTEXITCODE guard threw because the PowerShell script left it null; post-run package SHA was recomputed and matched. No Preparar retry was issued.",
+    "action": "Preparar",
+    "preparationCommandReportedSuccess": true,
+    "apiRestarted": false
+  },
+  "validation": {
+    "production": false,
+    "sqlMutation": false,
+    "dockerBuild": "completed",
+    "localReleaseBuild": "0 errors, 68 warnings per source report",
+    "sqlConnection": false,
+    "apiSend": false,
+    "frontendTests": "SPEC007 13/13 and SPEC006 91/91 PASS per source report",
+    "freshMacDiff": "124 identical files; only expected controller delta"
+  },
+  "next": "Await Coordinator review and explicit GO before Enviar"
+}

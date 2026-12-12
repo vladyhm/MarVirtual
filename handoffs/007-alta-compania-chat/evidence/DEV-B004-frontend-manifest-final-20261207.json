@@ -1,0 +1,122 @@
+{
+  "producer": "Developer frontend",
+  "date": "2026-12-08T04:38:34.006Z",
+  "timezone": "America/Mexico_City",
+  "git": {
+    "branch": "main",
+    "head": "469a8b19274cc729180b4f3e11f6936b812d645d",
+    "workingTree": "dirty preexisting, preserved"
+  },
+  "result": "Implementación y verificación técnica local; no PASS QA integral",
+  "tests": {
+    "command": "npm test -- --watch=false",
+    "files": 4,
+    "passed": 56,
+    "failed": 0
+  },
+  "release": {
+    "command": "npm run build -- --configuration production --output-path .angular/spec007-release-candidate",
+    "exitCode": 0,
+    "files": {
+      "chunk-G3HCPRFK.js": "D7233F18A3A54A6E17DF46CBAEEC549C92B37EDEA6277C19D1034DC3924B6BB1",
+      "chunk-QNCGTZRC.js": "9CF8F14D65E96BBF564A3772E449E0271593A26C89824B08AB1653930EC9FDCC",
+      "chunk-TL6WMBA5.js": "80C328161A91CEFECB7EBEDFBB354A35AE32A569E0541EA1070A35FBDBF45B2E",
+      "index.html": "8AECB22A485012CB8FB486C42808BDBAEBCFF30CB37A7B2528280E6238379045",
+      "main-FA44H5GD.js": "80FEFB4C4A0E6DAFA2D279CDD27FC850930DF917578910774424D6CD1D8446F1",
+      "styles-JFOGYILL.css": "017B35C15371892E0E182375A81E19DD4F8F86AE6446E655481F08158565B2AF"
+    }
+  },
+  "development": {
+    "command": "npm run build -- --configuration development --output-path .angular/spec007-development-candidate",
+    "exitCode": 0
+  },
+  "productionExclusions": {
+    "SPEC007 UI sintética": true,
+    "SPEC007 historial sintético": true,
+    "__SPEC007_HARNESS__": true,
+    "__SPEC006_HARNESS__": true,
+    "SyntheticChat": true,
+    "SPEC007_SYNTHETIC_HARNESS_BOOTSTRAP_FAILED": true,
+    "signInDev": true,
+    "login-user": true,
+    "login-password": true,
+    "DevLoginSessionService": true
+  },
+  "preclinic": {
+    "scopedOriginalRuleCount": 173,
+    "scope": "(app-company-registration-summary,app-spec007-preclinic-reference)",
+    "noLoginOrComposerSelectors": true,
+    "bootstrapEquivalence": {
+      ".btn": {
+        "found": true,
+        "identical": true,
+        "sha256": "5995038532D6FF32CFBA1EE12134918664A51FE72EF4E020714EDAC73B92EA8F"
+      },
+      ".btn:focus-visible": {
+        "found": true,
+        "identical": true,
+        "sha256": "C46B32DCF138C65AB25234FF226D34F2254E93515BF9FED21A572284FD284151"
+      },
+      ".btn.disabled,.btn:disabled,fieldset:disabled .btn": {
+        "found": true,
+        "identical": true,
+        "sha256": "FE8845090B0CBF683F85486DC7913F2D6191F9F99947AF6EF644EB31EF6C2B1E"
+      },
+      ".btn-outline-success": {
+        "found": true,
+        "identical": true,
+        "sha256": "784CDACB578AD80A3EB82D4357E33C6E477DB302F384496DFC7B1022A1413983"
+      },
+      ".btn-outline-primary": {
+        "found": true,
+        "identical": true,
+        "sha256": "4F525B8329F27920A8CAB75853500D91EB6B65D1F2371ACA7B7F15676AC1FC32"
+      }
+    },
+    "originalModule": "Plantilla/angular/src/assets/scss/components/_buttons.scss",
+    "originalModuleSha256": "2B85C4346B5E3350A1C4022D6863EA988BAD80260D069176EC19EFD9AE84E9E9",
+    "originalTemplate": "Plantilla/angular/src/app/features/pages/ui-interface/base-ui/buttons/buttons.component.html",
+    "originalTemplateSha256": "0BE1C878C2F41DC2FDEA4F9A0911DFF75177ED92345BE04D37A83C740EC4E506"
+  },
+  "harness": {
+    "server": {
+      "runId": "spec007-ui-2026-12-08T04-37-58-320Z-e44d61f6",
+      "processId": 20344,
+      "url": "http://127.0.0.1:4217/__spec007/runner",
+      "evidenceDirectory": "handoffs\\007-alta-compania-chat\\evidence\\DEV-ui\\T014-flow-20261207-r4",
+      "browserOpened": false,
+      "proxy": false
+    },
+    "mainSha256": "48885745038A6C6D80CE07308E1207A01D343E55BB1524E5AF594E5DF4B78326",
+    "stylesSha256": "EC4B1D391DEFA8637FA75CD39631B4082650AE3D38B61255DBC955683E02FEBC",
+    "indexSha256": "E97739E2D33A73C86FE402F70CFE9FE08F48C7F026BF43852E03FDEAB5B0F64D",
+    "sourceHashes": {
+      "scripts/spec007-company-registration.mjs": "5DAD73EB0315E47C9AE7B3FF03B644F350AF401C2A9F1A67AF25E07AB1C896B4",
+      "src/app/features/access-admin/pages/access-admin-page.ts": "D359EE7C79E23DB0EE2E154B87B17B1CB95A0CA0848CBB6C9CC2146D29211B73",
+      "src/app/features/access-admin/pages/access-admin-page.html": "75207FCD2C794EFD486AA797DB89F330D8157196114B027AF8E741C4F2187D50",
+      "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts": "795AE2D7AA913FF133A276DE8AA5EDEC5D5B515097EA05ED7584D8B28D6D7ADF",
+      "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.html": "760806BBEF62CD1FB0970903FE4776AD545DF6ED50E40EF524C8C74EDCD7729E",
+      "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.scss": "85978ED5DB96A93258B3D092E9FD51B4F295E7BEB4CD1EA185BB4928BE99882D",
+      "src/app/features/access-admin/models/company-registration.models.ts": "9450FDA89AADC671213409BDB61D34FBC16A838FEBFB103FD9AFAF422DDFB81E",
+      "src/app/features/access-admin/services/company-registration-flow.ts": "5CE8C196ACF58779A44E6B5AD6841713CA69EDBD6978BBCC32CA56D437E0CCFA",
+      "src/app/features/access-admin/services/access-admin-chat.service.ts": "C3B3A30BA5805F330F4DB553CCD0C0CAE125B2B54399E6E97D81AE35C862D7B0",
+      "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.ts": "4370A4CC4A97573688B62CAE34A611CAB3992BDC6C16FC885869FA7B6B4682C4",
+      "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.html": "4EE30290B89019D3CA98BE84F17DB1F64D839E8C847542FD6EBA8955B8C36B22",
+      "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.scss": "782DF7AD76B0F64A493C92A114BD6ACCBDE554727FC28255D8C4777924DC1D68",
+      "src/assets/template/company-registration-preclinic.scss": "C8AB2C68DB6CF10D51E6ABE211F3BAEA3AA7E0588A74B8A4AD115B6966A66AA0",
+      "src/test-harness/spec007/main.ts": "5AF5CE09366F7540D37BB55AFCD5965EB7B5390041EDA546506D684EBCE52590"
+    }
+  },
+  "warnings": [
+    "Inter font import from original Sass module is nested under @scope and ignored; existing global font source remains, rendered-font verification required",
+    "Initial545.76kB vs500kB warning, budgets unchanged",
+    "Existing login6.12kB/accessadmin5.54kB style budget warnings"
+  ],
+  "limitations": [
+    "No browser used by Developer",
+    "No secret/API/SQL consumed",
+    "No shared DEV migration/deployment",
+    "T002/T014 visual/native/browser and integrated provider tests pending",
+    "Harness writes counter is only in-memory mock, never company persistence evidence"
+  ]
+}

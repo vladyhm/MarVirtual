@@ -1,0 +1,65 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "devicePixelRatio": 1
+  },
+  "badge": {
+    "className": "badge bg-secondary",
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(0, 211, 199)",
+    "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+    "fontWeight": "700",
+    "fontSize": "10.5px",
+    "lineHeight": "10.5px",
+    "borderRadius": "4.8px",
+    "padding": "4px 7.2px",
+    "verticalAlign": "middle",
+    "width": 65.546875,
+    "height": 18.5
+  },
+  "badgeText": "MarVirtual",
+  "badgeFontLoaded": true,
+  "declaredFontFaces": [
+    {
+      "family": "tabler-icons",
+      "status": "loaded",
+      "weight": "400"
+    }
+  ],
+  "card": {
+    "width": 195.15625,
+    "height": 74,
+    "borderColor": "rgb(229, 231, 235)",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(248, 249, 251)"
+  },
+  "sectionTitle": {
+    "color": "rgb(75, 85, 99)",
+    "fontFamily": "Inter, sans-serif",
+    "fontWeight": "500",
+    "fontSize": "12px",
+    "lineHeight": "16px"
+  },
+  "composerPlaceholder": "rgb(108, 118, 136)",
+  "platformFonts": [
+    {
+      "familyName": "Arial",
+      "postScriptName": "Arial-BoldMT",
+      "isCustomFont": false,
+      "glyphCount": 10
+    }
+  ],
+  "requestedViewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+    "Mode":  "Reset",
+    "Identity":  "A-CHAT",
+    "Result":  "PASS",
+    "ManifestPath":  "handoffs\\007-alta-compania-chat\\evidence\\TEST-natural-expiry-r2-20261208\\fixture-manifest.json",
+    "State":  "RESET",
+    "ExpectedNewCompanyCount":  0,
+    "FlowOwnershipChecked":  false,
+    "RawDataSource":  null,
+    "CredentialValuesEmitted":  false
+}

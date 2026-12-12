@@ -1,0 +1,6 @@
+"Phase","Status","Case"
+"Mantarraya-build","FAIL","Ejecutor terminó con código -532462766. Consultar log."
+"Mantarraya-LocalDB","BLOCKED","No compiló la candidata."
+"Angular","PASS","SPEC005 Angular chat T005-27/28 muestra un encabezado de SPEC005PQA_APP_A y distingue dos homónimos"
+"Angular","PASS","SPEC005 Angular chat T005-28 mantiene los estados variables junto a cada resultado"
+"Angular","PASS","SPEC005 Angular chat T005-29 muestra el mensaje vacío sin grupos"

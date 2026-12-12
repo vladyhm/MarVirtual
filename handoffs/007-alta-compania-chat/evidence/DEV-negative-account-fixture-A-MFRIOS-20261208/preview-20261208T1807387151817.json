@@ -1,0 +1,20 @@
+{
+  "productor": "Developer",
+  "alias": "A-MFRIOS",
+  "approval": "PO-007-DEV-026",
+  "mode": "Preview",
+  "fecha": "2026-12-08T12:07:38.4067225-06:00",
+  "zona": "America/Mexico_City",
+  "status": "PREVIEW_ACCESS_ACTIVE_NO_ROLES",
+  "sqlErrorNumber": null,
+  "condition": null,
+  "rowsChanged": 0,
+  "membershipCount": 1,
+  "activeMembershipCount": 1,
+  "inactiveMembershipCount": 0,
+  "applicationRoleCount": 0,
+  "credentialsEmitted": false,
+  "identityValuesEmitted": false,
+  "manifestOwned": false,
+  "querySha256": "4F367B21435C30D3ADE5BB18ADCE60CF5A60BC48BC50909EB4B894BC0AB46D3F"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "runnerVersion": "1.0.0",
+  "spec": "007",
+  "alias": null,
+  "candidateSha256": "4F6EF9599D08E611DE40302FBDB2DB511D0A98C9257B2A0C623C5F1CC900A37F",
+  "candidateUrl": "http://127.0.0.1:4218",
+  "mode": "preflight",
+  "browserVersion": "159.0.8154.6",
+  "stage": "api-proxy-preflight",
+  "authentication": "NOT_RUN",
+  "access": "NOT_RUN",
+  "events": [
+    {
+      "endpoint": "auth-my-screens",
+      "status": 401,
+      "durationMs": 69
+    }
+  ],
+  "blockedRequests": 3,
+  "outcome": "ERROR",
+  "code": "LOGIN_FORM_UNAVAILABLE",
+  "completedAt": "2026-12-08T17:30:55.963Z"
+}

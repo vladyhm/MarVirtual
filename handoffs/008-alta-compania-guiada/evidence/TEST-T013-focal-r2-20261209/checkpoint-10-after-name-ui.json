@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "after-name-ui",
+  "authentication": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "myScreensStatus": 200,
+    "historyStatus": null,
+    "authorization": "NOT_OBSERVED"
+  },
+  "conversation": {
+    "syntheticIntent": true,
+    "createdByPlus": true,
+    "exactCommandPostCount": 1,
+    "exactCommandBubbleCount": 1
+  },
+  "operations": [
+    {
+      "operation": "list",
+      "phase": "request-observed",
+      "endpoint": "list"
+    },
+    {
+      "operation": "plus-click",
+      "phase": "started"
+    },
+    {
+      "operation": "chat",
+      "phase": "request-observed",
+      "endpoint": "chat",
+      "exactCommand": true
+    },
+    {
+      "operation": "plus-click",
+      "phase": "returned"
+    },
+    {
+      "operation": "list",
+      "phase": "request-observed",
+      "endpoint": "list"
+    },
+    {
+      "operation": "chat",
+      "phase": "response-observed",
+      "endpoint": "chat",
+      "status": 200
+    },
+    {
+      "operation": "view",
+      "phase": "request-observed",
+      "endpoint": "view"
+    },
+    {
+      "operation": "view",
+      "phase": "response-observed",
+      "endpoint": "view",
+      "status": 200
+    },
+    {
+      "operation": "capture-name",
+      "phase": "started",
+      "endpoint": "capture",
+      "field": "name"
+    },
+    {
+      "operation": "capture-name",
+      "phase": "request-observed",
+      "endpoint": "capture",
+      "field": "name"
+    },
+    {
+      "operation": "capture-name",
+      "phase": "returned",
+      "field": "name"
+    },
+    {
+      "operation": "capture-name",
+      "phase": "response-observed",
+      "endpoint": "capture",
+      "field": "name",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "afterName": {
+      "timelineNameGreenCodePending": true,
+      "successAlert": true,
+      "dangerAlertAbsent": true,
+      "genericProgressAbsent": true,
+      "codeQuestionInChat": true,
+      "nameResponseInChat": true,
+      "panelDoesNotDuplicateQuestion": true
+    },
+    "newConversationCommand": {
+      "oneExactPost": true,
+      "oneVisibleBubble": true
+    },
+    "noSearchRequestsDuringRegistration": {}
+  },
+  "stopReason": null,
+  "cleanup": null
+}

@@ -1,0 +1,9 @@
+{
+  "case": "AC-009-25",
+  "flowKind": "APPLICATION_REGISTRATION",
+  "creationRequestId": "514b2f9f-9dd1-4656-a986-9433469b40a9",
+  "cancelRequestId": "182d486e-46bc-4cc1-8b1a-b65310e76974",
+  "syntheticName": "SPEC009 T005 AC25 1dedd33a-a775-4c89-b92d-3d36ebf171e0",
+  "createdAt": "2026-12-10T20:48:17.487Z",
+  "state": "PREPARED_BEFORE_OPEN"
+}

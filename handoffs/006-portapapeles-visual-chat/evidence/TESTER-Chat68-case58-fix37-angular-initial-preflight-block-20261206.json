@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-06T19:29:50.700Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "apiProxyTarget": "http://127.0.0.1:15009",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 fix37 focal case58",
+  "candidateVersion": "fix37",
+  "candidatePackageSha256": "39D7420A5E18581E61B6D8DD7E734A7C944F8E59F04E1D2722FBC2BBB60C6B88",
+  "candidateTag": "mantarraya-dev:rel-39d7420a5e18581e61b6d8dd7e734a7c944f8e59f04e1d2722fbc2bbb60c6b88",
+  "candidatePackagePath": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case58-fix37-20261206.tar.gz",
+  "candidateManifestSha256": "b970a1881ad1e5f19d4c188520e0e2c5904499e42f570b9ae331a9d31bc5a04e",
+  "candidateSource": "Developer DEV_REPORT and runtime record; local package SHA rechecked by Tester",
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, temporary isolated profile",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "58"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset or Verify; expected values from approved synthetic test description, not fixture",
+  "candidatePackageSha256Observed": "AD8386EAA2505A8B1BEC770E61CCB8CF58602A623AE3FE3ABC4D00E1288473DE",
+  "result": "BLOCKED_OR_FAILED",
+  "failure": "initializing: CANDIDATE_SHA_MISMATCH",
+  "finishedAt": "2026-12-06T19:29:50.720Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false,
+  "caseResults": []
+}

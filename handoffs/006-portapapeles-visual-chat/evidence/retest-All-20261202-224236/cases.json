@@ -1,0 +1,156 @@
+[
+  {
+    "caseId": "S006-01",
+    "mode": "All",
+    "result": "PASS",
+    "check": "six empty boxes and headings",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-02",
+    "mode": "All",
+    "result": "PASS",
+    "check": "three history fixtures and synthetic admin role",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-03",
+    "mode": "All",
+    "result": "PASS",
+    "check": "synthetic admin and non-admin identity fixtures",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-04",
+    "mode": "All",
+    "result": "PASS",
+    "check": "historical grouped result remains selectable without sending",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-05",
+    "mode": "All",
+    "result": "PASS",
+    "check": "legacy history readable and selection-free",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-06",
+    "mode": "All",
+    "result": "PASS",
+    "check": "synthetic history-open error state",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-07",
+    "mode": "All",
+    "result": "PASS",
+    "check": "fixture reset clears selection, request counters and failure mode",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-08",
+    "mode": "All",
+    "result": "PASS",
+    "check": "result list → application selection → box, with result retained",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-09",
+    "mode": "All",
+    "result": "PASS",
+    "check": "same-type replacement",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-10",
+    "mode": "All",
+    "result": "PASS",
+    "check": "all six entity boxes",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-11",
+    "mode": "All",
+    "result": "PASS",
+    "check": "T037 application-user direction lists and selects users",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-12",
+    "mode": "All",
+    "result": "PASS",
+    "check": "T037 EL FARO prefix query and selectable USER heading remain isolated and do not send",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-13",
+    "mode": "All",
+    "result": "PASS",
+    "check": "T035 role selection and insertion use the application-scoped label without sending",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-14",
+    "mode": "All",
+    "result": "PASS",
+    "check": "T035 ROLE_USER fixture preserves application identity for same-named roles",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-15",
+    "mode": "All",
+    "result": "PASS",
+    "check": "computed style and desktop/mobile render evidence",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-16",
+    "mode": "All",
+    "result": "PASS",
+    "check": "homonym distinction",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-17",
+    "mode": "All",
+    "result": "PASS",
+    "check": "homonym clarification exposes selectable users without sending",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-18",
+    "mode": "All",
+    "result": "PASS",
+    "check": "draft insertion at caret without sending",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-19",
+    "mode": "All",
+    "result": "PASS",
+    "check": "user box and insertion keep email while response keeps original label",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-20",
+    "mode": "All",
+    "result": "PASS",
+    "check": "clear on chat exit and reentry",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-21",
+    "mode": "All",
+    "result": "PASS",
+    "check": "clear on reload",
+    "candidateId": "spec006-angular-20261202-224130"
+  },
+  {
+    "caseId": "S006-22",
+    "mode": "All",
+    "result": "PASS",
+    "check": "logout returns to login and next chat starts with empty boxes",
+    "candidateId": "spec006-angular-20261202-224130"
+  }
+]

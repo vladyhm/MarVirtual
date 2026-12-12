@@ -1,0 +1,86 @@
+{
+  "Spec": "007",
+  "Tasks": [
+    "T005",
+    "T008",
+    "T023"
+  ],
+  "Producer": "Developer",
+  "Mode": "REAL_SQL_LOCALDB",
+  "RecordedAt": "2026-12-08T04:28:24.2926649+00:00",
+  "TimeZone": "America/Mexico_City",
+  "Database": "FaroSpec007_d3f98dd0776c489eaff32a2bbf5a7d9d",
+  "DatabaseDropped": true,
+  "MigrationSha256": "66F5E89F61F3FBEF393049622898C316B7DE21C18FD25BCF82C746E39A45BA47",
+  "MigrationExecuted": true,
+  "FailedBatch": null,
+  "SetupError": null,
+  "Cases": [
+    {
+      "Id": "P001-MIGRATION-COMPILES",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P002-MIGRATION-IDEMPOTENT",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P003-AUTHORITY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P004-BEGIN-REPLAY",
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Id": "P005-PARTIAL-AND-UTF16",
+      "Status": "FAIL",
+      "Error": "PARTIAL_FIELD_NOT_PRESERVED"
+    },
+    {
+      "Id": "P006-DUPLICATE-CODE-AND-NAME-INACTIVE",
+      "Status": "FAIL",
+      "Error": "DUPLICATE_CODE_NOT_DETECTED"
+    },
+    {
+      "Id": "P007-REVISION-CANCEL",
+      "Status": "FAIL",
+      "Error": "SQL_51702_LINE_316_PROC_MARVIRTUAL.Chat_CompanyRegistration"
+    },
+    {
+      "Id": "P008-VIEW-REPLACEMENT-AND-OLD-NONCE",
+      "Status": "FAIL",
+      "Error": "SQL_51702_LINE_316_PROC_MARVIRTUAL.Chat_CompanyRegistration"
+    },
+    {
+      "Id": "P009-COMMIT-REPLAY-NO-ASSIGNMENTS",
+      "Status": "FAIL",
+      "Error": "SQL_51702_LINE_316_PROC_MARVIRTUAL.Chat_CompanyRegistration"
+    },
+    {
+      "Id": "P010-EXPIRATION-AND-REVOKED-AUTH",
+      "Status": "FAIL",
+      "Error": "SQL_51702_LINE_316_PROC_MARVIRTUAL.Chat_CompanyRegistration"
+    },
+    {
+      "Id": "P011-PRECOMMIT-FAILURE-ROLLBACK",
+      "Status": "FAIL",
+      "Error": "SQL_51702_LINE_316_PROC_MARVIRTUAL.Chat_CompanyRegistration"
+    },
+    {
+      "Id": "P012-CONCURRENT-SAME-OPERATION",
+      "Status": "FAIL",
+      "Error": "SQL_51702_LINE_316_PROC_MARVIRTUAL.Chat_CompanyRegistration"
+    },
+    {
+      "Id": "P013-HISTORY-PRUNE-COMMIT-RETRIEVAL",
+      "Status": "FAIL",
+      "Error": "SQL_51702_LINE_316_PROC_MARVIRTUAL.Chat_CompanyRegistration"
+    }
+  ],
+  "Limitation": "SQL provider real with synthetic auth records and unchanged extracted official chat procedures; not HTTP/browser/DEV migration."
+}

@@ -1,0 +1,58 @@
+{
+  "environment": "Angular real AccessAdminPage con harness temporal T020 y servicios sintéticos in-memory; proxy vacío; sin DEV/API/SQL/SECRET",
+  "route": "/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scenario": "draft",
+  "before": {
+    "question": "Consulta sintética pendiente T020",
+    "pageY": 0,
+    "documentY": 0,
+    "entities": {
+      "left": 12,
+      "top": 225,
+      "width": 366,
+      "height": 176
+    },
+    "panel": {
+      "left": 0,
+      "top": 417,
+      "width": 390,
+      "height": 145.796875
+    }
+  },
+  "after": {
+    "question": "Consulta sintética pendiente T020",
+    "placeholder": "Escribe tu consulta sobre accesos…",
+    "pageY": 0,
+    "documentY": 0,
+    "entities": {
+      "left": 12,
+      "top": 225,
+      "width": 366,
+      "height": 176
+    },
+    "panel": {
+      "left": 0,
+      "top": 417,
+      "width": 390,
+      "height": 145.796875
+    }
+  },
+  "registrationActive": false,
+  "registrationStep": "name",
+  "notice": "Tienes un borrador. Envíalo manualmente o vacía el campo para iniciar el alta de compañía.",
+  "commandCount": 0,
+  "counts": {
+    "history": 1,
+    "open": 0,
+    "send": 0,
+    "view": 0,
+    "capture": 0
+  },
+  "externalPageStable": true,
+  "oneCommandOnly": true,
+  "noBusinessQuery": true
+}

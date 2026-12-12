@@ -1,0 +1,27 @@
+{
+  "environment": "Local Angular with localhost-only mock API; synthetic UI fixture; no SECRET/DEV/API/SQL/real account.",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  },
+  "pageHeight": 900,
+  "state": {
+    "route": "/administracion-accesos",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "leftHeading": "Capturando compañías",
+    "leftContainsActiveQuestion": false,
+    "chatHasCommand": true,
+    "chatHasFaroQuestion": true,
+    "composerPresent": true,
+    "historicConversationListVisible": false,
+    "historyMessageCount": 4
+  },
+  "screenshot": "desktop-viewport.png",
+  "screenshotSha256": "340BBA4A578DAF8C638C96E87842A6DF4CBF7C6A1B310D168056888827FF512C",
+  "fullPageScreenshot": null,
+  "fullPageSha256": null
+}

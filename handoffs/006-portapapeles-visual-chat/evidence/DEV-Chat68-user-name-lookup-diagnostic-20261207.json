@@ -1,0 +1,31 @@
+{
+  "spec": "SPEC006",
+  "title": "Diagnóstico estático de búsqueda de usuario por nombre",
+  "date": "2026-12-07",
+  "scope": "Solo lectura sobre código fuente oficial API_dev; sin consultar SQL, Foundry ni datos de personas.",
+  "runtimeCandidate": "NO_DISPONIBLE: transcripciones sin status, headers ni correlación con paquete activo.",
+  "sources": [
+    {
+      "path": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "sha256": "5526693753F76A39F6B4FD8DCD8BF3D04C624EBFAE2E9CA18E0DFCB82E62B58C",
+      "lines": "831-842, 867-880, 146-168"
+    },
+    {
+      "path": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+      "sha256": "8B4F1CDE3582B72921EE713A7F028770488A2845F6FB5B10CE9F7131BE85232F",
+      "lines": "21-31, 67-79, 141-145"
+    }
+  ],
+  "findings": [
+    "El normalizador de búsqueda por nombre solo reconoce busca/buscar, encuentra/encuéntrame y localiza; no reconoce trae/tráeme/traime.",
+    "El alias de entidad es usuario/cuenta. Las variantes escritas ussuario/ususario no son aliases reconocidos.",
+    "Aunque traime aparece entre ListingVerbs, el parser relacional requiere al menos dos entidades; una consulta solo sobre USER más un nombre no forma APPLICATION_USER con SubjectQuery.",
+    "Por ello la formulación no llega a una búsqueda determinista por nombre; puede caer en el clasificador de Foundry o en otra respuesta de runtime. No se puede atribuir el texto observado a un candidato sin correlación.",
+    "La frase visible “Consulta interpretada para validación en el catálogo” no aparece en los fuentes API/Angular inspeccionados; su origen queda sin determinar.",
+    "El resultado SQL mostrado en la captura no prueba el comportamiento HTTP ni la identidad exacta, aplicación, filtro, desambiguación o pertenencia; no se copiaron sus filas/identificadores."
+  ],
+  "status": "Causa estática identificada: gramática de búsqueda por nombre no cubre la forma trae/tráeme/traime usuario de nombre y no admite errores de escritura en el alias usuario.",
+  "changes": "Ninguno. No se modificó código ni configuración.",
+  "verification": "No se ejecutaron tests/build, solicitudes HTTP, SQL ni Foundry; el alcance solicitado fue revisar el comportamiento.",
+  "privacy": "No se almacenaron nombres, usuarios, correos, identificadores ni filas de la captura en esta evidencia."
+}

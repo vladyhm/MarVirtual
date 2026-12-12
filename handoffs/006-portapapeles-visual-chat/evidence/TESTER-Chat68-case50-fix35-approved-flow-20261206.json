@@ -1,0 +1,92 @@
+{
+  "startedAt": "2026-12-06T06:42:21.120Z",
+  "timezone": "America/Mexico_City",
+  "baseUrl": "http://localhost:4200",
+  "apiProxyTarget": "http://127.0.0.1:15009",
+  "target": "Angular→proxy→Mantarraya DEV; Chat68 fix35 semantic retest cases 21/22/50",
+  "candidateVersion": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "candidateTag": "mantarraya-dev:rel-60a9c2fde02f2e9da9def321454015d39f571a6d6d06758c51b814C17A32D332",
+  "candidatePackagePath": "D:/Proyectos/API_dev/staging/SPEC006-Chat68-case27-39-57-fix35-20261206.tar.gz",
+  "candidateManifestSha256": "d78ad9df42bb5bff73acf9b264c252dd8683358f016eebb0d4c724b1787eb4bb",
+  "candidateSource": "Developer DEV_REPORT and runtime record; local package SHA rechecked by Tester",
+  "candidateIndependentlyVerified": true,
+  "tester": "Edge headless, temporary isolated profile",
+  "casesExpected": 1,
+  "requestedCaseIds": [
+    "50"
+  ],
+  "fixturePrefix": "SPEC006CHAT68QA",
+  "dataMutation": "none; no SQL, DML, Load, Reset or Verify; expected values from approved synthetic test description, not fixture",
+  "candidatePackageSha256Observed": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "loginStatuses": [
+    200
+  ],
+  "caseResults": [
+    {
+      "caseId": "50",
+      "candidateSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+      "exactMatch": false,
+      "contentStatus": "FAIL",
+      "httpStatus": 200,
+      "intent": "APPLICATION_USER",
+      "foundryCalls": "0",
+      "itemCount": 6,
+      "acceptanceChecks": {
+        "userApplicationIntent": true,
+        "expectedCount6": true,
+        "expectedApplicationNameFlags": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "allSixExpectedNamesVisible": true,
+        "orphanApplicationAbsent": true,
+        "userReferenceFound": true,
+        "selectionBoxReady": true,
+        "selectionInsertionOccurred": true,
+        "expectedUser04EmailInDraft": true,
+        "deterministicQueryPatternExact": true,
+        "userEmailOnlyCard": true,
+        "userEmailOnlyInsertion": true,
+        "clipboardBoxEmailOnly": true,
+        "selectionNoChatRequest": true,
+        "conversationIdPresentOnQueryRequest": true,
+        "queryAddedExactlyOneRequest": true,
+        "foundryZero": true,
+        "answerVisible": true,
+        "applicationReferenceCount": 6,
+        "referenceCount": 7
+      },
+      "queryRequestCount": 1,
+      "referenceCount": 7,
+      "typedApplicationReferenceCount": 6,
+      "typedReferenceRequired": false,
+      "answerHmac": "CA2EC4011E68266744C66A864683784388A89FCDE54818EFAB3F22068A15FD4E",
+      "visibleHmac": "1FE263D233A8A87B00F6CEA2C0D6917B71C4AF5B6C63014F43BFCDE52C7EBC5E"
+    }
+  ],
+  "completedCases": 1,
+  "casesWithHttp200": 1,
+  "transportErrors": [
+    "50"
+  ],
+  "fixtureVerifyBefore": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "fixtureVerifyAfter": {
+    "pass": null,
+    "skipped": "Tester no ejecuta SQL; sin Load/Reset/DML"
+  },
+  "result": "FIX35_CHAT68_FOCAL_RECORDED",
+  "logoutStatuses": [
+    200
+  ],
+  "finishedAt": "2026-12-06T06:42:24.703Z",
+  "cleanedIsolatedProfile": true,
+  "credentialsAndTokensPersisted": false
+}

@@ -1,0 +1,9 @@
+# Coordinator — discrepancia de medición Chat68 caso49 sobre fix27
+
+**Fecha/zona:** 2026-12-05 · America/Mexico_City. La candidata permanece fix27 paquete SHA `B2D985EC5958DECEF68A2E2709146F5424BA83EB515FED58AB12DA3084191D6D`; no se hizo parche ni nuevo deploy.
+
+TEST-006-079 queda conservado: caso48 PASS focal y caso49 FAIL focal esperado-set-mismatch. El diagnóstico Developer no demuestra defecto de API ni que USER01 falte. El runner Tester localiza USER01 buscando username en label/insertion, lo cual contradice Q-011 email-only; USER04 sí tiene fallback por correo. Además, `fixtureAppA` busca texto App A en el body completo y no acredita el filtro efectivo. El smoke API Developer cuenta dos referencias y dos marcadores en la respuesta pero no asocia cada correo al EntityId.
+
+La única acción para resolver el 49 es suplemento independiente Tester en Angular: comparar el set exacto de correos sintéticos USER01/USER04 en memoria, mapear cada uno a su EntityId opaco, seleccionar cada referencia por separado y confirmar no-envío. Persistir únicamente booleanos/conteos/HMAC; no IDs, emails, body ni capturas raw. No se cambia TEST-006-079; un PASS del suplemento puede añadir adjudicación aclaratoria, si USER01 falta se abrirá diagnóstico funcional/API nuevo.
+
+Evidencia Developer: `evidence/DEV-case49-fix27-diagnostic-20261205.md` SHA `0441E1D448C8A027BA2687B4A336CBBBC5B2561E4D10BB382EF978F851CA43C0`; DEV_REPORT SHA `3157645943BBE38DC09C5201D2341E06BFC21B37481FD84376E445E78AF9663D`. Adjudicación TEST-006-079 SHA `1B27B672985BFBEE0A5C881FD5B2B13EB60D233B22B35E0B0F3C6584239AB225`. `QA_PASSED=NO`, `READY_TO_CLOSE=NO`.

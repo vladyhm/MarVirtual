@@ -1,0 +1,26 @@
+{
+  "spec": "SPEC006",
+  "block": "Q023",
+  "task": "T073 diagnostic",
+  "dateLocal": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "evidence": {
+    "testerRaw": {"path":"evidence/TESTER-Q023-T073-fullset-Angular-fix35-20261206.json","sha256":"B2725A01AB9323A1977D22ED2299BC3A0D8BDC9B4CB6C45F3FC14BC9BD35FD8A"},
+    "testerAdjudication": {"path":"evidence/TESTER-Q023-T073-fix35-adjudication-20261206.json","sha256":"C0D1EBE7A85F77C1B81BB72D09CE8127D15C0A26F916764B93CF989EA6798DF4"},
+    "devApiReconciliation": {"path":"evidence/DEV-Q023-T072-api-data-reconciliation-fix35-20261206.json","sha256":"B02FF4678D7DD1B51CE30B7D91C22745470E3104822A01856A715C32397082D8"},
+    "testerRunner": {"path":"evidence/TESTER-Q023-T073-fullset-Angular-fix35-20261206.mjs","sha256":"538C34415DD0D1154728F6CFAF28A93D001E2787C032F435D3B8BED0B1BD3E29"},
+    "apiContract": {"path":"API_dev/staging/SPEC006-fix35-postdeploy-verify-20261206/MarVirtualPlatform/API/Mantarraya.Auth.Api/Models/RagMarVirtual/RagChatContracts.cs","sha256":"4155B92E1C86011AE452D87AB7010124E355954081C60A7D7ED045C52121AE97"},
+    "angularComponent": {"path":"MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts","sha256":"AD5179759555DDCA290DA7A629EB4CF1C66DC1DC227C023AABABBDBD0F23B8A6"},
+    "angularTemplate": {"path":"MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.html","sha256":"763DE7443193FED46CF189C0C1C748D7979E144EE7FA6FADEA04DB7F1F20ED21"}
+  },
+  "groupedCaseFindings": {
+    "Q023-15": {"formulations":2,"http200":true,"intentCorrect":true,"foundryZero":true,"expectedEntityReferences":2,"observedEntityReferences":2,"exactTypeAndMembers":true,"groups":2,"devApiRequiredAppMarkersPresent":true,"testerMarkerFlags":false,"formulation1PromptSha256":"D0DB28A4ABF29A45969A7231E5E399AB4AD6E235A90531F94DE58862380A8646"},
+    "Q023-17": {"formulations":2,"http200":true,"intentCorrect":true,"foundryZero":true,"expectedEntityReferences":2,"observedEntityReferences":2,"exactTypeAndMembers":true,"groups":2,"devApiRequiredAppMarkersPresent":true,"testerMarkerFlags":false,"formulation1PromptSha256":"62D87BA1E28695886E39478D6147783508D85F4F08BDB18FFA913B693D593F09"}
+  },
+  "rootCause": "T073 calculates groupsContainAppA/B from intercepted API JSON before Angular DOM rendering. Its extractor treats each group item as an object and reads entity/displayLabel/insertionText/name/title/code. The API contract defines RagPresentationGroup.Items as string[]. Therefore string item content is omitted from those flags. The T072 comparator joins string group items and found the approved markers. The discrepancy does not demonstrate a renderer defect.",
+  "angularRenderPath": {"componentMapsSelectableContentGroups":true,"templateRendersGroupHeadingsAndItems":true,"runtimeDomTextCapturedForQ023_15_17":false,"rendererLossDemonstrated":false},
+  "userReferenceCases": {"cases":["Q023-07","Q023-11","Q023-19"],"formulationsEach":2,"exactTypeMembersAndEmailOnly":true,"foundryZero":true,"visibleAssistantMessage":true,"answerEqualsWholeBubble":false,"wholeBubbleIncludesSeparateSelectableReferences":true,"dedicatedAnswerParagraphValuePersisted":false,"disposition":"Retain PARTIAL; current evidence lacks a paragraph-only DOM observation, so do not promote."},
+  "disposition": "Read-only diagnosis only. No code, SQL/SP, fixture/data, permission, Foundry, UI, or runtime changes. No new API requests. No product defect demonstrated; Tester owns focal comparator/DOM adjudication."
+}

@@ -1,0 +1,85 @@
+{
+  "testId": "TEST-006-060",
+  "requirement": "T056 / Q020 independent Angular integration",
+  "dateTimezone": "2026-12-05 America/Mexico_City",
+  "candidate": {
+    "version": "fix20 / pin5",
+    "packageSha256": "7F820D6C8FEE39DAB55E15484F60DCC0AAB8B45CEBCF91747DF6B899C5DC3A3D",
+    "packageSha256TesterRehash": "7F820D6C8FEE39DAB55E15484F60DCC0AAB8B45CEBCF91747DF6B899C5DC3A3D",
+    "manifestSha256FromDevelopment": "sha256:8aa082fbe7906b260145063193a8e8b1ff816e2dc671e26f337a365a5c888b3e",
+    "runtimeDigestIndependentlyObserved": false,
+    "source": "DEV_REPORT fix20 deployment record and T056 API smoke; test instruction identifies fix20 active"
+  },
+  "preflight": {
+    "angularLoginRouteHttp": 200,
+    "swaggerHttp": 200,
+    "chatRoutePresent": true,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200,
+    "edgeProfileIsolated": true,
+    "edgeProfileCleaned": true
+  },
+  "dataAndPrivacy": {
+    "chatViaAngularProxy": true,
+    "sqlDirectlyQueried": false,
+    "fixtureLoadResetVerifyOrDml": false,
+    "rawAnswersPersisted": false,
+    "credentialOrTokenPersisted": false,
+    "storedProcedureCountObserved": false
+  },
+  "scenarios": [
+    {
+      "id": "known-catalog-no-agent",
+      "independentResult": "PASS",
+      "http": 200,
+      "intent": "COMPANY_APPLICATION",
+      "presentation": "results",
+      "syntheticApplicationItems": 2,
+      "foundryCalls": 0,
+      "visibleExpectedMarkers": true
+    },
+    {
+      "id": "typo-role-user-retry-v5",
+      "independentResult": "PARTIAL",
+      "runs": 2,
+      "httpPerRun": 200,
+      "intent": "ROLE_USER",
+      "presentation": "results",
+      "foundryCallsPerRun": 1,
+      "catalogRetryPerRun": "ACCEPTED",
+      "resultGroups": 1,
+      "resultItems": 1,
+      "roleReferences": 1,
+      "targetApplicationMarkerPresent": true,
+      "unrelatedFixtureApplicationMarkerPresent": false,
+      "expectedSyntheticUserMarkerInResponse": false,
+      "responseDtoUserRecordCount": 0,
+      "reason": "Result is restricted to one expected ROLE in REVANNCHA, but neither API response/presentation nor rendered bubble identifies the requested synthetic user. This run cannot independently establish the email filter. No product defect is inferred from the missing display marker alone.",
+      "agentVersionObservedPerRequest": false,
+      "configuredAgentPinFromDevelopment": 5
+    }
+  ],
+  "overallT056": "PARTIAL",
+  "notProven": [
+    "That the returned role is uniquely associated with the specified email rather than another user sharing the role in the same application",
+    "The actual agent version served for each request",
+    "The count of SQL stored procedure calls"
+  ],
+  "evidence": [
+    {
+      "path": "TESTER-Q020-T056-fix20-angular-20261205.json",
+      "sha256": "0C1BBE4F5B76009676B029D80D196B8DCC8A034CFC05A8A00C2865990E6CEE67"
+    },
+    {
+      "path": "TESTER-Q020-T056-fix20-angular-typo-retest-20261205.json",
+      "sha256": "96606D7426E60231AD30431DADCAF808B1CB2D591022644CA617D632F41AE480"
+    },
+    {
+      "path": "DEV-Q020-T056-fix20-api-smoke-20261205.json",
+      "sha256": "BFA3DBB6A29C3006352EE282C622B45E0386A7D2F3815ECA71E06DE66AF57758",
+      "sourceRole": "Development smoke, not Tester QA"
+    }
+  ],
+  "qaPassedGlobal": false,
+  "readyToClose": false
+}

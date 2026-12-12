@@ -1,0 +1,885 @@
+{
+  "task": "T001-DEV-RECHECK",
+  "state": "PASS",
+  "issuedOpenRequests": 1,
+  "creationRequestId": "125d8b14-7fef-4025-8ea0-504d80d92c53",
+  "clientViewNonce": "fc022f99-6b06-4b29-b0f8-cf74dd4e52ec",
+  "syntheticName": "T001 aplicación visual 125d8b14",
+  "preflight": {
+    "http": 200,
+    "formVisible": true
+  },
+  "fixturePrecondition": {
+    "priorReceiptCount": 4,
+    "priorOpenStatuses": [
+      null,
+      503,
+      503,
+      200
+    ],
+    "priorConversationIdsPresent": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "priorCancelStates": [
+      null,
+      null,
+      null,
+      "CANCELLED_AND_DELETED"
+    ],
+    "newCreationRequestIdUniqueAgainstReceipts": true,
+    "databaseReadPerformed": false
+  },
+  "login": {
+    "authentication": "AUTHENTICATED",
+    "authorization": "HISTORY_ALLOWED",
+    "loginStatus": 200,
+    "historyStatus": 200
+  },
+  "loginAfterRouteWait": {
+    "authorization": "HISTORY_ALLOWED",
+    "historyStatus": 200,
+    "pageReady": true
+  },
+  "preconditions": {
+    "route": "/administracion-accesos",
+    "componentAvailable": true,
+    "noConversationSelected": true,
+    "guidedFlowInactive": true,
+    "questionBlank": true,
+    "pendingCreationRequestIdPrepared": true
+  },
+  "open": {
+    "httpStatus": 200,
+    "code": null,
+    "flowKind": "APPLICATION_REGISTRATION",
+    "creationRequestIdMatchesReceipt": true,
+    "conversationIdPresent": true,
+    "state": "OPEN"
+  },
+  "viewSnapshot": {
+    "httpStatus": 200,
+    "code": null,
+    "state": null,
+    "viewIdPresent": true,
+    "isCurrent": true,
+    "activeStep": "name"
+  },
+  "locators": {
+    "panel": "aside[aria-label=\"Captura de aplicación\"]",
+    "initialPrompt": ".ai-chat text exact: ¿Cómo se llama la aplicación?",
+    "panelVisible": true,
+    "initialPromptVisible": true
+  },
+  "domAfterView": {
+    "applicationRegistrationActive": true,
+    "snapshotAccepted": true,
+    "snapshotViewIdPresent": true,
+    "snapshotIsCurrent": true,
+    "flowNoticePresent": false,
+    "pageErrorPresent": false,
+    "promptVisible": true
+  },
+  "capture": {
+    "httpStatus": 200,
+    "code": null,
+    "field": "name",
+    "valueMatchesSyntheticName": true,
+    "clientRequestIdPresent": true
+  },
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollY": 0,
+    "state": {
+      "nameAccepted": true,
+      "codePending": true,
+      "promptInChat": true,
+      "syntheticNameInChat": true,
+      "promptDuplicatedInPanel": false
+    },
+    "styles": {
+      "panel": {
+        "rect": {
+          "x": 84,
+          "y": 340,
+          "width": 335.5,
+          "height": 615
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "timeline": {
+        "rect": {
+          "x": 137.28125,
+          "y": 420,
+          "width": 228.9375,
+          "height": 188
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "acceptedStep": {
+        "rect": {
+          "x": 135.78125,
+          "y": 420,
+          "width": 228.9375,
+          "height": 94
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+        "borderWidth": "0px 0px 0px 1px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "pendingStep": {
+        "rect": {
+          "x": 135.78125,
+          "y": 514,
+          "width": 88.0625,
+          "height": 94
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+        "borderWidth": "0px 0px 0px 1px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "acceptedMarkerBefore": {
+        "content": "\"\"",
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(39, 174, 96)",
+        "borderColor": "rgb(39, 174, 96)",
+        "borderWidth": "1px",
+        "fontFamily": "\"Font Awesome 6 Free\"",
+        "fontSize": "8px"
+      },
+      "pendingMarkerBefore": {
+        "content": "\"\"",
+        "color": "rgb(206, 209, 215)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "rgb(231, 232, 235)",
+        "borderWidth": "1px",
+        "fontFamily": "\"Font Awesome 6 Free\"",
+        "fontSize": "8px"
+      },
+      "statusAlert": {
+        "rect": {
+          "x": 805.6875,
+          "y": 356,
+          "width": 587.3125,
+          "height": 39
+        },
+        "color": "rgb(33, 148, 82)",
+        "backgroundColor": "rgb(223, 243, 231)",
+        "borderColor": "rgb(169, 223, 191)",
+        "borderWidth": "1px",
+        "borderRadius": "5px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "cancelButton": {
+        "rect": {
+          "x": 313.796875,
+          "y": 356,
+          "width": 72.703125,
+          "height": 32
+        },
+        "color": "rgb(46, 55, 164)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(46, 55, 164)",
+        "borderWidth": "1px",
+        "borderRadius": "5px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "lineHeight": "18px"
+      },
+      "captureButton": {
+        "rect": {
+          "x": 1359,
+          "y": 904,
+          "width": 34,
+          "height": 38
+        },
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(46, 55, 164)",
+        "borderColor": "rgb(46, 55, 164)",
+        "borderWidth": "1px",
+        "borderRadius": "0px 5px 5px 0px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      },
+      "applicationEntityButton": {
+        "rect": {
+          "x": 353.65625,
+          "y": 245,
+          "width": 32,
+          "height": 32
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgb(236, 253, 245)",
+        "borderColor": "rgb(167, 243, 208)",
+        "borderWidth": "1px",
+        "borderRadius": "6px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "27px"
+      },
+      "applicationEntityIcon": {
+        "rect": {
+          "x": 360.65625,
+          "y": 246,
+          "width": 18,
+          "height": 18
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(4, 120, 87)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "tabler-icons",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      },
+      "applicationPlusIcon": {
+        "rect": {
+          "x": 363.65625,
+          "y": 264,
+          "width": 12,
+          "height": 12
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(4, 120, 87)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "tabler-icons",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "12px"
+      },
+      "chat": {
+        "rect": {
+          "x": 432.5,
+          "y": 411,
+          "width": 980.5,
+          "height": 480
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      }
+    },
+    "messageCount": 4,
+    "panelText": "Capturando aplicación\nCancelar\n\nNombre\n\nT001 aplicación visual 125d8b14\n\nCódigo\n\nPendiente"
+  },
+  "mobilePanel": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollY": 0,
+    "state": {
+      "nameAccepted": true,
+      "codePending": true,
+      "promptInChat": true,
+      "syntheticNameInChat": true,
+      "promptDuplicatedInPanel": false
+    },
+    "styles": {
+      "panel": {
+        "rect": {
+          "x": 0,
+          "y": 417,
+          "width": 390,
+          "height": 285
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "timeline": {
+        "rect": {
+          "x": 80.53125,
+          "y": 497,
+          "width": 228.9375,
+          "height": 188
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "acceptedStep": {
+        "rect": {
+          "x": 79.03125,
+          "y": 497,
+          "width": 228.9375,
+          "height": 94
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+        "borderWidth": "0px 0px 0px 1px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "pendingStep": {
+        "rect": {
+          "x": 79.03125,
+          "y": 591,
+          "width": 88.0625,
+          "height": 94
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+        "borderWidth": "0px 0px 0px 1px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "acceptedMarkerBefore": {
+        "content": "\"\"",
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(39, 174, 96)",
+        "borderColor": "rgb(39, 174, 96)",
+        "borderWidth": "1px",
+        "fontFamily": "\"Font Awesome 6 Free\"",
+        "fontSize": "8px"
+      },
+      "pendingMarkerBefore": {
+        "content": "\"\"",
+        "color": "rgb(206, 209, 215)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "rgb(231, 232, 235)",
+        "borderWidth": "1px",
+        "fontFamily": "\"Font Awesome 6 Free\"",
+        "fontSize": "8px"
+      },
+      "statusAlert": {
+        "rect": {
+          "x": 33,
+          "y": 762,
+          "width": 324,
+          "height": 60
+        },
+        "color": "rgb(33, 148, 82)",
+        "backgroundColor": "rgb(223, 243, 231)",
+        "borderColor": "rgb(169, 223, 191)",
+        "borderWidth": "1px",
+        "borderRadius": "5px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "cancelButton": {
+        "rect": {
+          "x": 284.296875,
+          "y": 433,
+          "width": 72.703125,
+          "height": 32
+        },
+        "color": "rgb(46, 55, 164)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(46, 55, 164)",
+        "borderWidth": "1px",
+        "borderRadius": "5px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "lineHeight": "18px"
+      },
+      "captureButton": {
+        "rect": {
+          "x": 323,
+          "y": 1331,
+          "width": 34,
+          "height": 38
+        },
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(46, 55, 164)",
+        "borderColor": "rgb(46, 55, 164)",
+        "borderWidth": "1px",
+        "borderRadius": "0px 5px 5px 0px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      },
+      "applicationEntityButton": {
+        "rect": {
+          "x": 244,
+          "y": 327,
+          "width": 32,
+          "height": 32
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgb(236, 253, 245)",
+        "borderColor": "rgb(167, 243, 208)",
+        "borderWidth": "1px",
+        "borderRadius": "6px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "27px"
+      },
+      "applicationEntityIcon": {
+        "rect": {
+          "x": 251,
+          "y": 328,
+          "width": 18,
+          "height": 18
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(4, 120, 87)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "tabler-icons",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      },
+      "applicationPlusIcon": {
+        "rect": {
+          "x": 254,
+          "y": 346,
+          "width": 12,
+          "height": 12
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(4, 120, 87)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "tabler-icons",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "12px"
+      },
+      "chat": {
+        "rect": {
+          "x": 13,
+          "y": 838,
+          "width": 364,
+          "height": 480
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      }
+    },
+    "messageCount": 4,
+    "panelText": "Capturando aplicación\nCancelar\n\nNombre\n\nT001 aplicación visual 125d8b14\n\nCódigo\n\nPendiente"
+  },
+  "mobileChat": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollY": 474,
+    "state": {
+      "nameAccepted": true,
+      "codePending": true,
+      "promptInChat": true,
+      "syntheticNameInChat": true,
+      "promptDuplicatedInPanel": false
+    },
+    "styles": {
+      "panel": {
+        "rect": {
+          "x": 0,
+          "y": -57,
+          "width": 390,
+          "height": 285
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "timeline": {
+        "rect": {
+          "x": 80.53125,
+          "y": 23,
+          "width": 228.9375,
+          "height": 188
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "acceptedStep": {
+        "rect": {
+          "x": 79.03125,
+          "y": 23,
+          "width": 228.9375,
+          "height": 94
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+        "borderWidth": "0px 0px 0px 1px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "pendingStep": {
+        "rect": {
+          "x": 79.03125,
+          "y": 117,
+          "width": 88.0625,
+          "height": 94
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 27, 57) rgb(10, 27, 57) rgb(10, 27, 57) rgb(231, 232, 235)",
+        "borderWidth": "0px 0px 0px 1px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "acceptedMarkerBefore": {
+        "content": "\"\"",
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(39, 174, 96)",
+        "borderColor": "rgb(39, 174, 96)",
+        "borderWidth": "1px",
+        "fontFamily": "\"Font Awesome 6 Free\"",
+        "fontSize": "8px"
+      },
+      "pendingMarkerBefore": {
+        "content": "\"\"",
+        "color": "rgb(206, 209, 215)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "rgb(231, 232, 235)",
+        "borderWidth": "1px",
+        "fontFamily": "\"Font Awesome 6 Free\"",
+        "fontSize": "8px"
+      },
+      "statusAlert": {
+        "rect": {
+          "x": 33,
+          "y": 288,
+          "width": 324,
+          "height": 60
+        },
+        "color": "rgb(33, 148, 82)",
+        "backgroundColor": "rgb(223, 243, 231)",
+        "borderColor": "rgb(169, 223, 191)",
+        "borderWidth": "1px",
+        "borderRadius": "5px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "cancelButton": {
+        "rect": {
+          "x": 284.296875,
+          "y": -41,
+          "width": 72.703125,
+          "height": 32
+        },
+        "color": "rgb(46, 55, 164)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(46, 55, 164)",
+        "borderWidth": "1px",
+        "borderRadius": "5px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "lineHeight": "18px"
+      },
+      "captureButton": {
+        "rect": {
+          "x": 323,
+          "y": 857,
+          "width": 34,
+          "height": 38
+        },
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(46, 55, 164)",
+        "borderColor": "rgb(46, 55, 164)",
+        "borderWidth": "1px",
+        "borderRadius": "0px 5px 5px 0px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      },
+      "applicationEntityButton": {
+        "rect": {
+          "x": 244,
+          "y": 102,
+          "width": 32,
+          "height": 32
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgb(236, 253, 245)",
+        "borderColor": "rgb(167, 243, 208)",
+        "borderWidth": "1px",
+        "borderRadius": "6px",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "27px"
+      },
+      "applicationEntityIcon": {
+        "rect": {
+          "x": 251,
+          "y": 103,
+          "width": 18,
+          "height": 18
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(4, 120, 87)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "tabler-icons",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      },
+      "applicationPlusIcon": {
+        "rect": {
+          "x": 254,
+          "y": 121,
+          "width": 12,
+          "height": 12
+        },
+        "color": "rgb(4, 120, 87)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(4, 120, 87)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "tabler-icons",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "12px"
+      },
+      "chat": {
+        "rect": {
+          "x": 13,
+          "y": 364,
+          "width": 364,
+          "height": 480
+        },
+        "color": "rgb(10, 27, 57)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "rgb(10, 27, 57)",
+        "borderWidth": "0px",
+        "borderRadius": "0px",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      }
+    },
+    "messageCount": 4,
+    "panelText": "Capturando aplicación\nCancelar\n\nNombre\n\nT001 aplicación visual 125d8b14\n\nCódigo\n\nPendiente"
+  },
+  "visualAssertions": {
+    "desktopStateOk": true,
+    "mobileStateOk": true
+  },
+  "apiCallsBeforeCancel": [
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200,
+      "field": null,
+      "flowKind": "APPLICATION_REGISTRATION",
+      "creationRequestId": "125d8b14-7fef-4025-8ea0-504d80d92c53",
+      "clientRequestIdPresent": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/view",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestId": null,
+      "clientRequestIdPresent": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/capture",
+      "status": 200,
+      "field": "name",
+      "flowKind": null,
+      "creationRequestId": null,
+      "clientRequestIdPresent": true
+    }
+  ],
+  "unexpectedApplicationCalls": 0,
+  "cancel": {
+    "httpStatus": 200,
+    "state": "CANCELLED_AND_DELETED",
+    "via": "UI Cancelar"
+  },
+  "restoredContext": {
+    "panelClosed": true,
+    "noConversationSelected": true,
+    "guidedFlowInactive": true,
+    "syntheticNameAbsentFromChat": true,
+    "commandAbsentFromChat": true
+  },
+  "requestSummary": [
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/my-screens",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/open",
+      "status": 200,
+      "field": null,
+      "flowKind": "APPLICATION_REGISTRATION",
+      "creationRequestIdMatchesReceipt": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/view",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/application-registration/v1/capture",
+      "status": 200,
+      "field": "name",
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/guided-conversation/v1/cancel",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/conversations/list",
+      "status": 200,
+      "field": null,
+      "flowKind": null,
+      "creationRequestIdMatchesReceipt": null
+    }
+  ],
+  "session": {
+    "result": "PASS",
+    "runnerCleanup": "FINALLY"
+  }
+}

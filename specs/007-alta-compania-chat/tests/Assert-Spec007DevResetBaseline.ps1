@@ -1,0 +1,55 @@
+[CmdletBinding()]
+param([Parameter(Mandatory)][ValidateSet('Assert','SyntheticSelfTest')][string]$Mode,[string]$OutputPath)
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.Data
+$repo=(Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
+$evidence=[IO.Path]::GetFullPath((Join-Path $repo 'handoffs\007-alta-compania-chat\evidence'))
+$manifestPath=Join-Path $evidence 'TEST-live-ui-20261208\fixture-manifest.json'
+$run=[Guid]'3963e288-3a36-4d54-af3a-fc176879ec39'
+$server='127.0.0.1,11433';$database='MarVirtualDb_Dev';$principal='marvirtual_dev'
+$connection=$null;$qa=$null;$db=$null
+function Need([bool]$Value,[string]$Code){if(-not $Value){throw ('SPEC007_RESET_BASELINE_'+$Code)}}
+function Read-Section([IO.TextReader]$Reader,[string]$Header,[string[]]$Keys){$active=$false;$found=$false;$values=@{};while(($line=$Reader.ReadLine()) -ne $null){$text=$line.Trim();if($text.StartsWith('#')){if($active){break};if($text -ceq $Header){$active=$true;$found=$true};continue};if(-not $active){continue};$m=[regex]::Match($text,'^([^=]+)=(.*)$');if(-not $m.Success){continue};$key=$m.Groups[1].Value.Trim();if($key -cnotin $Keys){continue};Need (-not $values.ContainsKey($key)) 'SECRET_DUPLICATE';$value=$m.Groups[2].Value.Trim();if($value.Length -ge 2 -and (($value[0] -eq '"' -and $value[$value.Length-1] -eq '"') -or ($value[0] -eq "'" -and $value[$value.Length-1] -eq "'"))){$value=$value.Substring(1,$value.Length-2)};$values[$key]=$value};Need $found 'SECRET_SECTION_MISSING';foreach($key in $Keys){Need ($values.ContainsKey($key) -and -not[string]::IsNullOrWhiteSpace([string]$values[$key])) 'SECRET_FIELD_MISSING'};return $values}
+function Secret([string]$Header,[string[]]$Keys){$reader=[IO.File]::OpenText((Join-Path $repo '.secrets\Credenciales.env'));try{return Read-Section $reader $Header $Keys}finally{$reader.Dispose()}}
+function Q([string]$Sql,[hashtable]$Values=@{}){$q=$connection.CreateCommand();$q.CommandText=$Sql;$q.CommandTimeout=15;foreach($key in $Values.Keys){$null=$q.Parameters.AddWithValue($key,$Values[$key])};return $q}
+function S([string]$Sql,[hashtable]$Values=@{}){$q=Q $Sql $Values;try{return $q.ExecuteScalar()}finally{$q.Dispose()}}
+function One([string]$Sql,[hashtable]$Values){$q=Q $Sql $Values;$ids=[Collections.Generic.List[Guid]]::new();try{$r=$q.ExecuteReader();try{while($r.Read()){$ids.Add($r.GetGuid(0))}}finally{$r.Close()}}finally{$q.Dispose()};Need ($ids.Count -eq 1 -and $ids[0] -ne [Guid]::Empty) 'IDENTITY_NOT_UNIQUE';return $ids[0]}
+function Validate([object]$m){
+ Need ($m.SchemaVersion -eq 1 -and $m.Spec -ceq '007' -and [Guid]$m.RunId -eq $run -and $m.State -ceq 'RESET') 'MANIFEST_NOT_EXACT_RESET'
+ Need ($m.Target -ceq 'Dev' -and $m.Server -ceq $server -and $m.Database -ceq $database) 'MANIFEST_TARGET'
+ Need (@($m.Companies).Count -eq 7) 'MANIFEST_SEED_COUNT'
+ $tag=$run.ToString('N');foreach($item in @($m.Companies)+@($m.Candidate)){Need ([Guid]$item.Id -ne [Guid]::Empty -and ([string]$item.Code).StartsWith('S007_'+$tag+'_',[StringComparison]::Ordinal) -and ([string]$item.Name).StartsWith('SPEC007 '+$tag+' ',[StringComparison]::Ordinal)) 'MANIFEST_OWNERSHIP'}
+ Need (@(@($m.Companies)+@($m.Candidate)|ForEach-Object{[Guid]$_.Id}|Sort-Object -Unique).Count -eq 8) 'MANIFEST_IDS_NOT_UNIQUE'
+ foreach($key in @('OperatorUserId','OperatorApplicationId','ConversationId')){Need ([Guid]$m.Identity.$key -ne [Guid]::Empty) 'MANIFEST_IDENTITY'}
+ Need (@($m.Views).Count -gt 0 -and @($m.Operations).Count -gt 0) 'MANIFEST_FLOW_IDS_MISSING';foreach($id in @($m.Views)+@($m.Operations)){Need ([Guid]$id -ne [Guid]::Empty) 'MANIFEST_FLOW_ID_INVALID'}
+}
+if($Mode -eq 'SyntheticSelfTest'){
+ $tag=$run.ToString('N');$ids=1..8|ForEach-Object{[Guid]::NewGuid().ToString()};$m=[pscustomobject]@{SchemaVersion=1;Spec='007';RunId=$run.ToString();State='RESET';Target='Dev';Server=$server;Database=$database;Identity=[pscustomobject]@{OperatorUserId=[Guid]::NewGuid();OperatorApplicationId=[Guid]::NewGuid();ConversationId=[Guid]::NewGuid()};Views=@([Guid]::NewGuid());Operations=@([Guid]::NewGuid());Companies=@(0..6|ForEach-Object{[pscustomobject]@{Id=$ids[$_];Code='S007_'+$tag+'_'+$_;Name='SPEC007 '+$tag+' '+$_}});Candidate=[pscustomobject]@{Id=$ids[7];Code='S007_'+$tag+'_NEW';Name='SPEC007 '+$tag+' New company'}}
+ Validate $m;$m.State='LOADED';$blocked=$false;try{Validate $m}catch{$blocked=$_.Exception.Message -ceq 'SPEC007_RESET_BASELINE_MANIFEST_NOT_EXACT_RESET'};Need $blocked 'SELFTEST_PRE_RESET_NOT_REFUSED';$m.State='RESET';$m.Candidate.Code='foreign';$blocked=$false;try{Validate $m}catch{$blocked=$_.Exception.Message -ceq 'SPEC007_RESET_BASELINE_MANIFEST_OWNERSHIP'};Need $blocked 'SELFTEST_FOREIGN_NOT_REFUSED'
+ $reader=[IO.StringReader]::new("# Usuario ADMIN portal FARO (QA)`nuserName=synthetic`npassword=not-selected`n# other`npassword=ignored");try{$value=Read-Section $reader '# Usuario ADMIN portal FARO (QA)' @('userName');Need ($value.Count -eq 1 -and -not $value.ContainsKey('password')) 'SELFTEST_SECRET_SCOPE';$value.Clear()}finally{$reader.Dispose()}
+ [pscustomobject]@{Mode=$Mode;Result='PASS';PowerShellVersion=$PSVersionTable.PSVersion.ToString();SecretRead=$false;SqlOpened=$false;ApiCalled=$false}|ConvertTo-Json -Compress;return
+}
+try{
+ Need (-not[string]::IsNullOrWhiteSpace($OutputPath)) 'OUTPUT_REQUIRED';$proposed=[IO.Path]::GetFullPath((Join-Path $repo $OutputPath));Need ($proposed.StartsWith($evidence+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -and [IO.Path]::GetExtension($proposed) -ceq '.json' -and -not(Test-Path -LiteralPath $proposed)) 'OUTPUT_SCOPE_OR_EXISTS'
+ $m=[IO.File]::ReadAllText($manifestPath)|ConvertFrom-Json;Validate $m;$manifestHash=(Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash
+ $qa=Secret '# Usuario ADMIN portal FARO (QA)' @('userName');$db=Secret '#DB development' @('userName','password');Need ($db.userName -ceq $principal) 'PRINCIPAL_SOURCE'
+ $b=[Data.SqlClient.SqlConnectionStringBuilder]::new();$b['Data Source']=$server;$b['Initial Catalog']=$database;$b['User ID']=$principal;$b['Password']=$db.password;$b['Pooling']=$false;$b['Connect Timeout']=10;$b['Encrypt']=$true;$b['TrustServerCertificate']=$true;$b['Application Name']='Faro_SPEC007_ResetBaseline_ReadOnly';$connection=[Data.SqlClient.SqlConnection]::new($b.ConnectionString);$b.Clear();$connection.Open()
+ $q=Q 'SET ANSI_NULLS ON;SET ANSI_PADDING ON;SET ANSI_WARNINGS ON;SET ARITHABORT ON;SET CONCAT_NULL_YIELDS_NULL ON;SET QUOTED_IDENTIFIER ON;SET NUMERIC_ROUNDABORT OFF;';try{$null=$q.ExecuteNonQuery()}finally{$q.Dispose()}
+ Need (([string](S 'SELECT DB_NAME();')) -ceq $database -and ([string](S 'SELECT ORIGINAL_LOGIN();')) -ceq $principal) 'TARGET'
+ foreach($option in @('ANSI_NULLS','ANSI_PADDING','ANSI_WARNINGS','ARITHABORT','CONCAT_NULL_YIELDS_NULL','QUOTED_IDENTIFIER','NUMERIC_ROUNDABORT')){$expected=if($option -eq 'NUMERIC_ROUNDABORT'){0}else{1};Need ([int](S ("SELECT CONVERT(int,SESSIONPROPERTY('"+$option+"'));")) -eq $expected) 'SET_OPTIONS'}
+ $actor=One 'SELECT Id FROM security.Users WHERE UserName=@name OR Email=@name;' @{'@name'=[string]$qa.userName};$app=One "SELECT Id FROM security.Applications WHERE Code=N'ELFARO' AND IsActive=1;" @{}
+ Need ($actor -eq [Guid]$m.Identity.OperatorUserId -and $app -eq [Guid]$m.Identity.OperatorApplicationId) 'ACTOR_APP_MANIFEST'
+ $q=Q 'EXEC MARVIRTUAL.Chat_AssertFaroAdmin @OperatorUserId=@actor,@OperatorApplicationId=@app;' @{'@actor'=$actor;'@app'=$app};try{$null=$q.ExecuteNonQuery()}finally{$q.Dispose()}
+ $own=ConvertTo-Json -InputObject @(@($m.Companies)+@($m.Candidate)|ForEach-Object{[pscustomobject]@{Id=$_.Id;Code=$_.Code;Name=$_.Name}}) -Compress
+ $values=@{'@own'=$own;'@views'=(ConvertTo-Json -InputObject @($m.Views) -Compress);'@operations'=(ConvertTo-Json -InputObject @($m.Operations) -Compress);'@actor'=$actor;'@app'=$app;'@conversation'=[Guid]$m.Identity.ConversationId}
+ $ownedCompanies=[int](S 'SELECT COUNT(*) FROM security.GeneralCompanies g WHERE EXISTS(SELECT 1 FROM OPENJSON(@own) WITH(Id uniqueidentifier,Code nvarchar(50),Name nvarchar(100)) f WHERE g.Id=f.Id OR g.Code=f.Code OR g.Name=f.Name);' $values)
+ $ownedViews=[int](S 'SELECT COUNT(*) FROM MARVIRTUAL.CompanyRegistrationViews v WHERE v.ViewId IN(SELECT TRY_CONVERT(uniqueidentifier,[value]) FROM OPENJSON(@views)) OR (v.OperatorUserId=@actor AND v.OperatorApplicationId=@app AND v.ConversationId=@conversation);' $values)
+ $ownedOperations=[int](S 'SELECT COUNT(*) FROM MARVIRTUAL.CompanyRegistrationOperations o LEFT JOIN MARVIRTUAL.CompanyRegistrationViews v ON v.ViewId=o.ViewId WHERE o.OperationId IN(SELECT TRY_CONVERT(uniqueidentifier,[value]) FROM OPENJSON(@operations)) OR (v.OperatorUserId=@actor AND v.OperatorApplicationId=@app AND v.ConversationId=@conversation);' $values)
+ $ownedLinks=[int](S 'SELECT COUNT(*) FROM security.CompanyApplications ca WHERE ca.GeneralCompanyId IN(SELECT Id FROM OPENJSON(@own) WITH(Id uniqueidentifier));' $values)
+ $companies=[int](S 'SELECT COUNT(*) FROM security.GeneralCompanies;');$assignments=[int](S 'SELECT COUNT(*) FROM security.CompanyApplications;')
+ $appsDigest=[string](S "DECLARE @j nvarchar(max)=(SELECT ca.* FROM security.CompanyApplications ca ORDER BY ca.GeneralCompanyId,ca.ApplicationId FOR JSON PATH,INCLUDE_NULL_VALUES);SELECT CONVERT(varchar(64),HASHBYTES('SHA2_256',COALESCE(@j,N'[]')),2);")
+ Need ($ownedCompanies -eq 0 -and $ownedViews -eq 0 -and $ownedOperations -eq 0 -and $ownedLinks -eq 0) 'OWNED_RECORDS_REMAIN'
+ Need ($companies -eq 5 -and $assignments -eq 10) 'BASELINE_NOT_5_10';Need ($appsDigest -ceq $m.CompanyApplicationsDigest) 'ASSIGNMENTS_DIGEST_CHANGED';Need ((Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash -ceq $manifestHash) 'MANIFEST_CHANGED'
+ $result=[pscustomobject]@{Identity='A-CHAT';RecordedAt=[DateTimeOffset]::Now.ToString('o');TimeZone='America/Mexico_City';Result='PASS';TargetMatched=$true;SetOptionsMatched=$true;ManifestResetAndActorMatched=$true;BaselineCompanies=$companies;BaselineCompanyApplications=$assignments;OwnedCompanies=$ownedCompanies;OwnedViews=$ownedViews;OwnedOperations=$ownedOperations;OwnedCompanyApplications=$ownedLinks;CompanyApplicationsDigestUnchanged=$true;ManifestUnchanged=$true;ReadOnly=$true;ApiCalled=$false;CredentialsEmitted=$false;PrivateIdentifiersEmitted=$false}
+ [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($proposed))|Out-Null;$stream=[IO.File]::Open($proposed,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write);try{$writer=[IO.StreamWriter]::new($stream,[Text.UTF8Encoding]::new($false));try{$writer.Write(($result|ConvertTo-Json -Depth 5))}finally{$writer.Dispose()}}finally{$stream.Dispose()};$result|ConvertTo-Json -Depth 5
+}catch{$ex=$_.Exception;while($ex -and -not($ex -is [Data.SqlClient.SqlException])){$ex=$ex.InnerException};if($ex){throw ('SPEC007_RESET_BASELINE_SQL_'+$ex.Number)};if($_.Exception.Message -cmatch '^SPEC007_RESET_BASELINE_[A-Z0-9_]+$'){throw $_.Exception.Message};throw ('SPEC007_RESET_BASELINE_EXECUTION_'+$_.Exception.GetType().Name)}finally{if($connection){$connection.Dispose()};if($qa){$qa.Clear()};if($db){$db.Clear()}}

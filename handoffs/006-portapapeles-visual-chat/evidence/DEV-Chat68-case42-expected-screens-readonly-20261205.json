@@ -1,0 +1,21 @@
+{
+  "StartedUtc": "2026-12-05T00:51:18.1028285+00:00",
+  "Source": "MarVirtualDb_Dev / Chat_ExploreAccess via Mantarraya DEV API",
+  "ApiCandidatePackageSha256": "C83AA57059486EC15FBE2D1FAA7A9B65F8271881CC23659DD52D3BBA0D475679",
+  "SqlDatabase": "MarVirtualDb_Dev",
+  "SqlUser": "marvirtual_dev",
+  "ProcedureModifyDateUtc": "2026-12-04T19:06:20.570",
+  "ProcedureDefinitionSha256": "EC383435B402ACB08C1865CE34A52C7CE22359D39BD3D77294F5ED145BD50916",
+  "FixtureVerify": "VERIFY_PASS",
+  "HttpStatus": 200,
+  "Intent": "APPLICATION_SCREEN",
+  "AgentCalls": "0",
+  "GroupCount": 0,
+  "ItemCount": 0,
+  "ScreenCodes": [],
+  "FixtureMarkerPresent": false,
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "BLOCKED_EXPECTED_API_EMPTY",
+  "FinishedUtc": "2026-12-05T00:51:18.6927976+00:00"
+}

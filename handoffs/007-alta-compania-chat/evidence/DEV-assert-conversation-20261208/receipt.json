@@ -1,0 +1,7 @@
+{
+  "RecordedAt": "2026-12-08T00:06:18.0420175-06:00",
+  "TimeZone": "America/Mexico_City",
+  "Operation": "AssertConversation",
+  "Evidence": "assert-own-conversation.json",
+  "ReadOnly": true
+}

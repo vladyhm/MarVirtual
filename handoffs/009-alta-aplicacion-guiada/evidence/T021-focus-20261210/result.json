@@ -1,0 +1,63 @@
+{
+  "scenario": "T021-FOCUS-NORMAL-COMPOSER",
+  "state": "PARTIAL",
+  "route": "/administracion-accesos",
+  "viewport": "1440x900",
+  "browserVersion": "159.0.8154.6",
+  "preflight": "FORM_HTTP=200 FORM_VISIBLE=true",
+  "loginStatus": 200,
+  "myScreensStatus": 200,
+  "historyStatus": 200,
+  "authorization": "HISTORY_ALLOWED",
+  "events": [
+    {
+      "endpoint": "login",
+      "status": 200
+    },
+    {
+      "endpoint": "my-screens",
+      "status": 200
+    },
+    {
+      "endpoint": "history",
+      "status": 200
+    },
+    {
+      "endpoint": "context-clear",
+      "status": 204
+    },
+    {
+      "endpoint": "logout",
+      "status": 200
+    }
+  ],
+  "tabReachedComposer": true,
+  "focusFirstSample": {
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "borderColor": "rgb(231, 232, 235)",
+    "outlineColor": "rgb(108, 118, 136)",
+    "focusVisible": true,
+    "outlineWidth": "0px",
+    "outlineStyle": "none"
+  },
+  "shiftTabReturnedToPreviousFocusable": true,
+  "tabReturnSample": {
+    "boxShadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px",
+    "borderColor": "rgb(134, 183, 254)",
+    "outlineColor": "rgb(108, 118, 136)",
+    "focusVisible": true,
+    "outlineWidth": "0px",
+    "outlineStyle": "none"
+  },
+  "screenshot": "composer-focused.png",
+  "cleanup": {
+    "logoutStatus": 200,
+    "browserClosed": true,
+    "contextClearStatus": 204
+  },
+  "businessRequests": 0,
+  "registrationStateOpened": false,
+  "conversationSelected": false,
+  "actionsActivated": false,
+  "observations": "La primera lectura de foco mostró valores previos; después de Shift+Tab/Tab el foco final mostró los valores Bootstrap. Posible HMR durante la sesión es hipótesis, no causa confirmada."
+}

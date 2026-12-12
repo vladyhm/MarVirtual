@@ -1,0 +1,20 @@
+{
+  "test": "SPEC006 Q021 T061 Angular startup preflight",
+  "at": "2026-12-04T02:19:05.029Z",
+  "command": "npm run start -- --configuration development --host localhost --port 4200",
+  "url": "http://localhost:4200/login",
+  "edgeVersion": "158.0.4370.45",
+  "edgeHeadless": true,
+  "freshTemporaryProfile": true,
+  "renderedLoginEntry": true,
+  "apiCalled": false,
+  "fixtureExecuted": false,
+  "foundryCalled": false,
+  "personalBrowserUsed": false,
+  "angularServerLeftRunning": true,
+  "profileCleaned": true,
+  "screenshot": "TESTER-Q021-T061-login-entry-20261204.png",
+  "httpStatus": 200,
+  "entryHtmlLoaded": true,
+  "finishedAt": "2026-12-04T02:19:06.452Z"
+}

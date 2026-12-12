@@ -1,0 +1,161 @@
+{
+  "spec": "SPEC006",
+  "task": "T075",
+  "date": "2026-12-07 America/Mexico_City",
+  "mode": "READ_ONLY_API_CATALOG",
+  "directApiBase": "http://127.0.0.1:15009",
+  "angularBase": "http://localhost:4200",
+  "angularProxyTarget": "http://127.0.0.1:15009",
+  "observed": [
+    {
+      "application": "ELFARO",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "agentCalls": "0",
+      "retry": "",
+      "userRoleLineCount": 0,
+      "userRoleDescriptions": []
+    },
+    {
+      "application": "HINEBA",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "agentCalls": "0",
+      "retry": "",
+      "userRoleLineCount": 0,
+      "userRoleDescriptions": []
+    },
+    {
+      "application": "HINEBAAPP",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "agentCalls": "0",
+      "retry": "",
+      "userRoleLineCount": 0,
+      "userRoleDescriptions": []
+    },
+    {
+      "application": "REVANNCHA",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "agentCalls": "0",
+      "retry": "",
+      "userRoleLineCount": 0,
+      "userRoleDescriptions": []
+    },
+    {
+      "application": "TPREFACCIONES",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "agentCalls": "0",
+      "retry": "",
+      "userRoleLineCount": 1,
+      "userRoleDescriptions": [
+        "Rol para uso del publico de la aplicación"
+      ]
+    },
+    {
+      "application": "TURNNO",
+      "httpStatus": 200,
+      "intent": "ROLE_DESCRIPTION",
+      "agentCalls": "0",
+      "retry": "",
+      "userRoleLineCount": 0,
+      "userRoleDescriptions": []
+    }
+  ],
+  "logoutStatus": 200,
+  "note": "Only role catalog lines beginning with exact User were retained; no request/response raw bodies, user rows, IDs, emails, tokens, or credentials stored.",
+  "angularAndApiPreflight": {
+    "angularBase": "http://localhost:4200",
+    "angularLoginStatus": 200,
+    "angularProxyConfig": "MarVirtualWeb/proxy.mantarraya-dev.json",
+    "proxyTarget": "http://127.0.0.1:15009",
+    "angularDevServeProcessUsesProxyConfig": true,
+    "anonymousChatViaAngularStatus": 404,
+    "directDevApiBase": "http://127.0.0.1:15009",
+    "runbookSwaggerStatus": "responds",
+    "directRagChatAnonymousStatus": 401,
+    "readOnlyRoleQueriesViaDirectApiOnly": true,
+    "anonymousChatViaAngularStatusSequence": [
+      "404 initial; no configuration changed",
+      "401 repeated same route/body"
+    ],
+    "proxy404Conclusion": "Initial 404 was not reproducible; identical repeat returned expected 401. Cause not established; no config edited."
+  },
+  "roleListingSummary": {
+    "applicationsChecked": [
+      "ELFARO",
+      "HINEBA",
+      "HINEBAAPP",
+      "REVANNCHA",
+      "TPREFACCIONES",
+      "TURNNO"
+    ],
+    "exactUserRolePresent": [
+      "TPREFACCIONES"
+    ],
+    "exactUserRoleAbsent": [
+      "ELFARO",
+      "HINEBA",
+      "HINEBAAPP",
+      "REVANNCHA",
+      "TURNNO"
+    ],
+    "tprefaccionesDescription": "Rol para uso del publico de la aplicación",
+    "inference": "No results for the exact User role in other listed applications."
+  },
+  "activeCandidate": {
+    "packageSha256": "8F2D79E2CB4DCA3AA8A658467F65C12F715E67D42BF7E6694C988AB4DE16499D",
+    "imageTag": "mantarraya-dev:rel-8f2d79e2cb4dca3aa8a658467f65c12f715e67d42bf7e6694c988ab4de16499d",
+    "pullArchiveSha256": "CCE85A6E85DB08F37971A773E651071B8F10D0C0EB8196246D30CC4558FE8EAD",
+    "activeSourceMatchesCandidateFiles": 125,
+    "candidateFiles": 125,
+    "sourceDifferences": 0,
+    "controllerSha256": "14A63F0AAA0A54E0AE5D4B2B7B570D7ACF985CAFA63FC7E27AD3570A7704E8CD",
+    "manifestSha256": "NOT_VERIFIED_BY_READONLY_RUNBOOK"
+  },
+  "apiDatabaseConnection": {
+    "effectiveDatabase": "NOT_INDEPENDENTLY_VERIFIED",
+    "sqlPreflightRequired": "127.0.0.1,11433 / SQL login marvirtual_dev / MarVirtualDb_Dev",
+    "tunnelListening": true,
+    "approvedSecretReaderAvailable": false,
+    "reason": "Get-Secret/SecretManagement absent and SQLCMDPASSWORD unset; no authorized SQL password reader in this session. No SQL query executed.",
+    "apiRoleCatalogResponsesProve": "DEV API returned HTTP200 and Foundry=0, but does not establish database name or SQL login.",
+    "containerConfigReadOnlyAttempt": {
+      "localDockerCliAvailable": false,
+      "authorizedMacWrapperCommands": [
+        "status",
+        "pull",
+        "stage",
+        "deploy"
+      ],
+      "wrapperAllowsContainerInspect": false,
+      "pullExcludesEnvAndAppsettingsFiles": true,
+      "effectiveHostBasePrincipalExtracted": false,
+      "conclusion": "No read-only route is authorized/available here to inspect effective container environment. Do not infer database target from source configuration or Swagger."
+    }
+  },
+  "minimumSyntheticRoleProposal": {
+    "existingAlternativeApp": "TPREFACCIONES",
+    "existingExactRoleName": "User",
+    "existingDescription": "Rol para uso del publico de la aplicación",
+    "newRowNeededOnlyIfPOApproves": true,
+    "application": "ELFARO",
+    "roleName": "User",
+    "proposedDescription": "Rol User sintético para validación SPEC006 en ELFARO",
+    "distinctFromExistingAlternativeDescription": true,
+    "case16Expected": "La consulta sin app debe pedir cuál aplicación o distinguir ambos grupos por app y descripción; nunca elegir uno arbitrariamente.",
+    "case17Expected": "“Dame la descripción del ROL User en EL FARO” y “Dame la descripción del ROL User en ELFARO” devuelven únicamente el rol User de ELFARO con la descripción propuesta, conservando el filtro y Foundry=0.",
+    "reversal": "Tras QA, eliminar solo el rol recién creado en ELFARO por Name=User+Description exactos y ApplicationId, únicamente si no tiene referencias UserRoles/RoleScreens; si hay colisión existente, no insertar ni modificar.",
+    "approvalNeededBeforeAnyWrite": true
+  },
+  "writes": {
+    "rolesCreated": 0,
+    "applicationsCreated": 0,
+    "permissionsChanged": 0,
+    "sqlQueriesExecuted": 0,
+    "apiOrAngularConfigChanged": false,
+    "deploymentPerformed": false
+  }
+}

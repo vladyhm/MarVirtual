@@ -1,0 +1,85 @@
+{
+  "spec": "SPEC006",
+  "task": "T073 plus Chat68 independent Angular QA",
+  "createdAt": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": {
+    "version": "fix32",
+    "packageSha256": "1C58E93BEE651172B5985D5FF734B6EBF2CAA0CC9473A0C012486F6951505F89",
+    "manifestListSha256": "f6c4e7f89ee524eeb34a8938257aba87bd9222755d13520a6773602ec903ff58",
+    "configSha256": "212176916de7648a72d5e2d9860f0cc54c2307a408841a99c000d1a0444cb4ef",
+    "runtimeDigestVisibility": "Angular response does not expose a runtime digest; attribution uses the Development runbook and independently rehashed package."
+  },
+  "preflight": {
+    "angularLoginHttp": 200,
+    "swaggerHttp": 200,
+    "qaLoginHttp": 200,
+    "qaLogoutHttp": 200,
+    "isolatedBrowserProfile": true,
+    "candidatePackageRehashMatches": true,
+    "sqlDmlLoadResetVerify": "not used"
+  },
+  "t073": {
+    "result": "PASS",
+    "directions": 30,
+    "formulationsPerDirection": 2,
+    "angularSubmissions": 60,
+    "passed": 60,
+    "failed": 0,
+    "foundryCalls": 0,
+    "http200": 60,
+    "evidenceFile": "TESTER-Q023-T073-fullset-Angular-fix32-20261206.json",
+    "evidenceSha256": "E2F7120DF7027BCCAD695F8BBA3D841EEBAC53B06332004E6E2F3667F0340A17"
+  },
+  "chat68": {
+    "totalCases": 68,
+    "targetQueriesSent": 40,
+    "http200": 40,
+    "foundryCalls": 0,
+    "pass": 33,
+    "fail": 2,
+    "partial": 5,
+    "blocked": 28,
+    "rawRunEvidence": "TESTER-Chat68-fix32-20261206.json",
+    "rawRunEvidenceSha256": "3D2AF93C569E8E492CDA8154465F57C2BD0C72E55412746A079322EA3FFEB729",
+    "caseEvidence": {
+      "21": {"result": "PARTIAL", "evidenceFile": "TESTER-Chat68-case21-TURNNO-fix32-20261206.json", "evidenceSha256": "2B3DC2E1D1E28A46FE21ACE6596AC50A0FF7F2210EA138EBEC0B8E85640ADFAB"},
+      "40-41,58-59,61": {"result": "PASS for 40, 41, 59, 61; BLOCKED for 58 before target request", "evidenceFile": "TESTER-Chat68-context-fix32-20261206.json", "evidenceSha256": "04A135C843734071D2ABE2B53932AF0D86CB24C415C471CBA71183F4F3A6B0B6"},
+      "45": {"result": "PASS", "evidenceFile": "TESTER-Chat68-case45-fix32-20261206.json", "evidenceSha256": "E1CD6F8D5753A1CDB482B035B8C30490959A934F32974508450A8BCE7F5C7755"}
+    },
+    "passCaseIds": ["01", "02", "08", "11", "12", "13", "14", "15", "25", "26", "34", "35", "36", "37", "38", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "53", "54", "55", "56", "59", "61", "63", "64"],
+    "failCaseIds": ["09", "10"],
+    "partialCaseIds": ["03", "21", "22", "50", "57"],
+    "blockedCaseIds": ["04", "05", "06", "07", "16", "17", "18", "19", "20", "23", "24", "27", "28", "29", "30", "31", "32", "33", "39", "51", "52", "58", "60", "62", "65", "66", "67", "68"],
+    "adjudication": {
+      "03": "PARTIAL: one USER selection inserted an email-only value without sending, but the run did not compare the selected opaque ID with the structured reference; identity assertion is not conclusive.",
+      "09-10": "FAIL: clarification response was visible, but no selectable USER references were returned for the approved homonym disambiguation expected.",
+      "21-22": "PARTIAL: four ROLE references/groups were observed and Foundry was 0; the exact-set matcher did not retain names, so its false boolean cannot distinguish product mismatch from probe mismatch.",
+      "50": "PARTIAL: the harness selected USER01 although the approved expected is USER04; six applications were returned, but this run is not a valid comparison for the approved identity.",
+      "55": "PASS focal Q-011: two distinct USER references; both chips and insertions were email-only, associated to their respective opaque IDs, replaced the prior selection, and clicks sent no request. The selector aria-label itself is not the Q-011 acceptance field.",
+      "57": "PARTIAL: two USER references were returned with APPLICATION_USER and Foundry 0; the matcher could not verify the expected email-only identity set without persisting the synthetic values.",
+      "58": "BLOCKED before target request: runner scope error `expectedUser04Email_is_not_defined` after setup; no product result.",
+      "39": "BLOCKED: available approved baseline specifies five companies and includes TPRefacciones, but does not provide the complete expected label set required for an exact comparison."
+    },
+    "unrunExpectedReasons": {
+      "04": "follow-up expected output/selection association not approved for this run",
+      "05-07": "complete expected screen sets unavailable",
+      "16-20": "exact role/user relation expected set unavailable; case18 could expose nonsynthetic user data",
+      "23-24": "exact screen-to-role expected set unavailable",
+      "27-33": "complete catalog expected sets not defined for this candidate; global USER/DEVICE results could contain personal or sensitive data",
+      "51": "explicit PO hold for capture/diagnosis",
+      "52": "blocked on case51 and missing selectable DEVICE reference",
+      "60": "requires an approved synthetic DEVICE selection/context",
+      "62": "follow-up expected result after company selection is not specified sufficiently",
+      "65": "user listing has no synthetic exact expected set and could expose personal data",
+      "66-68": "retired-flow audit prompts; no approved synthetic executable equivalent"
+    }
+  },
+  "privacy": {
+    "emailsPersisted": 0,
+    "uuidIdsPersisted": 0,
+    "rawPromptsAnswersRowsOrPersonalDataPersisted": false,
+    "sqlDmlOrFixtureMutation": false
+  },
+  "globalSpecStatus": {"qaPassed": "NO", "readyToClose": "NO"}
+}

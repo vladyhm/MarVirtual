@@ -1,0 +1,20 @@
+{
+  "RecordedAt": "2026-12-08T00:08:53.7007434-06:00",
+  "Candidate": "mantarraya-dev:rel-751b9776193909cb4b8f447ee368dbb9c295187c0c4b4ef63f8a26bc9fed0294",
+  "Route": "/RAG-MarVirtual/chat",
+  "QueryKind": "historical_exact",
+  "ApplicationCodeMatched": true,
+  "LoginStatus": 200,
+  "QueryStatus": 200,
+  "Intent": "clarify",
+  "RequestedFilter": "TURNNO",
+  "FilterBasis": "Exact query text; response may omit filter",
+  "ErrorCode": null,
+  "FaroAgentCalls": 1,
+  "FaroAgentAction": "aclarar",
+  "FaroCatalogRetry": "NOT_REQUESTED",
+  "LogoutStatus": 200,
+  "QueryAttemptCount": 1,
+  "FailureStage": null,
+  "FailureType": null
+}

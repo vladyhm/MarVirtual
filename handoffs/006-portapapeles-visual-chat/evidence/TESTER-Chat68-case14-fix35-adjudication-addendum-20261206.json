@@ -1,0 +1,75 @@
+{
+  "artifact": "TEST-006-109 offline adjudication addendum",
+  "date": "2026-12-06",
+  "timezone": "America/Mexico_City",
+  "candidate": "fix35",
+  "candidatePackageSha256": "60A9C2FDE02F2E9DA9DEF321454015D39F571A6D6D06758C51B814C17A32D332",
+  "sourceExecutionPath": "evidence/TESTER-Chat68-cases11-14-36-38-47-fix35-20261206.json",
+  "sourceExecutionSha256": "A937D5B14A914C4DAF61A5A4A0EE7E90A8B8489BB5CE6F29098B4B43B2EDF164",
+  "sourceOriginalAdjudicationSha256": "7E52A63A0A89EF45C3628C5BF7BE4913DDCF7EECE8FA2F1B0743E28E515CB959",
+  "runnerSha256": "A87AE1EF0C617C422828C2C7478B6F5B5CB1DD94F67A37BFB9ED0CB34857DA74",
+  "noNewRequests": true,
+  "case14": {
+    "formulation1": {
+      "individualVerdict": "PASS_FOCAL",
+      "httpStatus": 200,
+      "intent": "ROLE_USER",
+      "expectedIntent": "ROLE_USER",
+      "foundryCalls": 0,
+      "expectedRoleReferenceCount": 1,
+      "observedRoleReferenceCount": 1,
+      "expectedRoleContent": true,
+      "targetApplicationMatch": true,
+      "opaqueReferenceId": true,
+      "responseVisible": true,
+      "resultHmac": "61DA4EB3FC20DFC63E3B1951123105BCC0DD290CD478592EBDF34DFA198D9CB0",
+      "promptSha256": "EFCC308FA4B5485DE2A9D6ED46D0B56E0DF39481106300256550E4D7A6DDA287"
+    },
+    "formulation2": {
+      "individualVerdict": "FAIL",
+      "httpStatus": 200,
+      "intent": "clarify",
+      "expectedIntent": "ROLE_USER",
+      "foundryCalls": 1,
+      "observedRoleReferenceCount": 0,
+      "expectedMarkerVisible": false,
+      "responseVisible": true,
+      "resultHmac": "10C176478A8B707C9535DC5EB66920D8D4EE9EED47DDB25D53BAF442A46B69B6",
+      "promptSha256": "7A5B273C864EF68B02544801CD8213D8A2A5FDF6E258DD06C2801EAD653213B5"
+    },
+    "pairVerdict": "FAIL_NOT_EQUIVALENT",
+    "pairEquivalent": false,
+    "reason": "The formulations produce different operation/output; F2 invokes Foundry and returns clarification instead of the deterministic REVANNCHA role result."
+  },
+  "case47": {
+    "individualVerdict": "FAIL",
+    "expectedScreenAndRoleReferences": true,
+    "observedChecks": {
+      "oneExpectedTurnnoScreen": true,
+      "oneExpectedTurnnoRole": false,
+      "onlyScreenAndRoleReferences": false,
+      "distinctOpaqueReferenceIds": true,
+      "expectedScreenAndRoleVisible": true,
+      "deterministicNoFoundry": true
+    },
+    "foundryCalls": 0
+  },
+  "executionCountUnchanged": 15,
+  "originalRunnerStatusCounts": {
+    "pass": 12,
+    "fail": 3
+  },
+  "correctedIndividualFormulationCounts": {
+    "pass": 13,
+    "fail": 2
+  },
+  "pairCounts": {
+    "rolePairsPass": 6,
+    "rolePair14": "FAIL_NOT_EQUIVALENT",
+    "standaloneCase47": "FAIL"
+  },
+  "piiPersisted": false,
+  "queryOrResponseTextPersisted": false,
+  "qaPassedGlobal": false,
+  "readyToClose": false
+}

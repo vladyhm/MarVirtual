@@ -1,0 +1,41 @@
+{
+  "runId": "spec007-ui-2026-12-08T04-31-59-305Z-8bebe2c8",
+  "buildDirectory": "MarVirtualWeb\\.angular\\spec007-ui-build\\spec007-ui-2026-12-08T04-31-59-305Z-8bebe2c8\\browser",
+  "sourceHashes": {
+    "scripts/spec007-company-registration.mjs": "5DAD73EB0315E47C9AE7B3FF03B644F350AF401C2A9F1A67AF25E07AB1C896B4",
+    "src/app/features/access-admin/pages/access-admin-page.ts": "215829262C3A4F23C96486722AA64AF9623C0B6E3BC35115D04C3731BA924E8F",
+    "src/app/features/access-admin/pages/access-admin-page.html": "38B19790D4348B0142BA8515E80CCE405B29BA018E4D6A345074D8474DF1009D",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts": "795AE2D7AA913FF133A276DE8AA5EDEC5D5B515097EA05ED7584D8B28D6D7ADF",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.html": "760806BBEF62CD1FB0970903FE4776AD545DF6ED50E40EF524C8C74EDCD7729E",
+    "src/app/features/access-admin/components/entity-relationships/entity-relationships.component.scss": "85978ED5DB96A93258B3D092E9FD51B4F295E7BEB4CD1EA185BB4928BE99882D",
+    "src/app/features/access-admin/models/company-registration.models.ts": "9450FDA89AADC671213409BDB61D34FBC16A838FEBFB103FD9AFAF422DDFB81E",
+    "src/app/features/access-admin/services/company-registration-flow.ts": "30AF24E02D050868577EC6887E15334DAA10E874B78F91E92E3681C5BEF19C6F",
+    "src/app/features/access-admin/services/access-admin-chat.service.ts": "C3B3A30BA5805F330F4DB553CCD0C0CAE125B2B54399E6E97D81AE35C862D7B0",
+    "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.ts": "C9AB172C4DCFF64DED1263C4FF9332E69899A6C3458B1076BD4B13EE5E7D6F0A",
+    "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.html": "8FA3F7E788C017DA5C99D5D10F671D88596D7D9157E67F53053A1D37CB679587",
+    "src/app/features/access-admin/components/company-registration-summary/company-registration-summary.component.scss": "782DF7AD76B0F64A493C92A114BD6ACCBDE554727FC28255D8C4777924DC1D68",
+    "src/assets/template/company-registration-preclinic.scss": "C8AB2C68DB6CF10D51E6ABE211F3BAEA3AA7E0588A74B8A4AD115B6966A66AA0",
+    "src/test-harness/spec007/main.ts": "5AF5CE09366F7540D37BB55AFCD5965EB7B5390041EDA546506D684EBCE52590"
+  },
+  "files": {
+    "assets/branding/elfaro.png": "E850BCA52FD46CF72D195E07F546AB0B9A4D78F2863D0A0A3E4684984FAFDA59",
+    "assets/branding/logo.png": "8337D27D903F3FC4FCA841662021187655A0C12795A2C5FA6185149E40FB37E8",
+    "assets/branding/logo2.png": "3740E00B8FC368F1ECF0A823D4ECE5ACA02F77953228BB381163272881FC1472",
+    "assets/figma/login/email.svg": "942F5DBC8FF4F686175B53FD7E89BC5064444151D8FFF3E19D6F1D7EF9B6D584",
+    "assets/figma/login/external-link.svg": "F4D6FAC353D66D5FE9156CFA2BB5385364608871B6993920D3C47D70636DAAC7",
+    "assets/figma/login/password-eye.svg": "148196490FF9584EDA0CB804456C7994BF2990427D19728F9299E6BD14EDFE31",
+    "assets/figma/login/password-lock.svg": "AE91565B004E20F39CF0D338C8DF32C09FA1D47D204FC120A3280D234C6B8941",
+    "assets/figma/login/submit-arrow.svg": "72BE58003413352F98CC4595F78C9DFFB624CE7672CE04D79CF2C6A557975B29",
+    "assets/figma/login/support-shield.svg": "1055D44411AB9E58468E460FBEEBEBC938BCADD33708FCB4C4492DECD9EAFB68",
+    "assets/template/bootstrap.min.css": "4F6C98CB884CB70E6CDD04297FC286A4298236E709B573F420145AE12E2B3F73",
+    "assets/template/company-registration-preclinic.scss": "C8AB2C68DB6CF10D51E6ABE211F3BAEA3AA7E0588A74B8A4AD115B6966A66AA0",
+    "assets/template/fonts/tabler-icons.woff2": "C9DF3377CC2F7B2196C57A240FF01BAD34D7039ABBAF7380FCFB21F6D7D8EEE7",
+    "assets/template/icons/google-logo.svg": "8A9C766EC7400DFC5CB0EEBD26084E0CFB8C006B14E5D75D0640267789661BB3",
+    "assets/template/tabler-icons.css": "D4EDE6C9FFF6BDDDD54ACCA8B92A282E5B65A219AA401279445467374FBB9CE5",
+    "assets/template/users/user-01.jpg": "1FAFE2C5ABD0E266069781D8D0E8ED9BB1B6BF30EBF198335A2A28ECAF5E178A",
+    "index.html": "E97739E2D33A73C86FE402F70CFE9FE08F48C7F026BF43852E03FDEAB5B0F64D",
+    "main.js": "3F647DB8BBD775A846921422CD7C5F18889A694D4F19DDD75905DFA4D4B4BE57",
+    "media/tabler-icons.woff2": "C9DF3377CC2F7B2196C57A240FF01BAD34D7039ABBAF7380FCFB21F6D7D8EEE7",
+    "styles.css": "EC4B1D391DEFA8637FA75CD39631B4082650AE3D38B61255DBC955683E02FEBC"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "case": "DEV-T040-clipboard-selftest",
+  "timestamp": "2026-12-07T22:05:31.4913605-06:00",
+  "timezone": "America/Mexico_City",
+  "result": "PASS",
+  "syntheticRoundTrip": true,
+  "clipboardHistoryExclusionFormat": true,
+  "clipboardCloudExclusionFormat": true,
+  "clipboardCleared": true,
+  "secretRead": false,
+  "browserOpened": false,
+  "authenticationAttempted": false,
+  "credentialOrTokenPersisted": false,
+  "helperSha256": "7FC0DBCD2FECC311B492A4A2F0AEFD5DD2A3D253099FF549439C375E99DE4DB1"
+}

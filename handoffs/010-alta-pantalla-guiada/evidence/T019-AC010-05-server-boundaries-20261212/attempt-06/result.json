@@ -1,0 +1,130 @@
+{
+  "case": "T019 / AC-010-05 — límites server-side Code/Route/Title/SortOrder — límites restantes",
+  "observedAt": "2026-12-12T03:29:46.132Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "code80Length": 80,
+    "code80Sha256": "8db98b27cf90924f4a64e5b06c08ac83314c1595a798c96dd167ef3f0c691daf",
+    "route200Length": 200,
+    "route200Sha256": "1d9b65245de5b734bd55c99629ba28986a9a0f0d6d20b964e20f0254ad5f3865",
+    "route201Length": 201,
+    "route201Sha256": "01e2c33302acc7db37c378e5175f6f92587c084ffc02e1cce6134937e039238f",
+    "title120Length": 120,
+    "title120Sha256": "0260438214f54bf69ab09d87b36ebb7e09bec4759ba1698f12400da222c5e272",
+    "title121Length": 121,
+    "title121Sha256": "38a300808d02385d9a229277605b14cf75cd4621722012d26335527ba791a885",
+    "sortOrder": 42
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "fixtureScreenCount": 0,
+    "fixtureOperationCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "APPLICATION_SELECTED",
+    "CALLBACK_FINALLY_CANCEL_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture-code-valid",
+      "status": 200
+    },
+    {
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "httpEvents": [
+    {
+      "event": "request",
+      "action": "open"
+    },
+    {
+      "event": "response",
+      "action": "open",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "application-search"
+    },
+    {
+      "event": "response",
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "capture"
+    },
+    {
+      "event": "response",
+      "action": "capture",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "action": "cancel"
+    },
+    {
+      "event": "response",
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "failureStage": "CALLBACK_FINALLY_CANCEL_POSTCHECK_PASS",
+  "failureClass": "OTHER",
+  "validation": [],
+  "cancel": {
+    "httpStatus": 200,
+    "callState": "RESOLVED",
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|1|1|0|0|0|0",
+  "outcome": "PARTIAL",
+  "helperSha256": "dfd8d46852ca529c4b334df50fc54538d9ac069ea5628e793cb5a417fea77784",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "browser": "159.0.8154.6",
+  "ids": {
+    "creationRequestId": "26e90b35-…-d6f307c8124a",
+    "operationId": "469e4ef6-…-bd060f778929",
+    "conversationId": "9ba13f6f-…-c514cbfa8f9c",
+    "viewId": "26e27508-…-7fbdc67a9c46"
+  },
+  "postcheckPass": true,
+  "failure": "UNCLASSIFIED_FAILURE"
+}

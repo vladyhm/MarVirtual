@@ -1,0 +1,143 @@
+# Analyze — SPEC 006 Portapapeles visual del chat
+
+**Fecha/zona:** 2026-12-02 · America/Mexico_City. **Nivel:** L3.  
+**Estado del paquete/puerta:** `DRAFT`. **Analyze documental:** COMPLETADO.  
+**Responsable:** Coordinator. Esta acta conserva el resultado del análisis read-only; no es ejecución Development, dictamen Tester ni aprobación PO.
+
+## Método y fuentes
+
+Se revisaron SPEC/Clarify/Plan/Tasks, research, modelo, contrato, mapa visual y
+matriz después de generar Tasks y test-plan. Se cotejaron Constitution 1.7.0,
+WORKFLOW/SDD_BLOCKS y las instrucciones/correcciones del PO. La detección fue
+de sólo lectura: inventario FR/SC, historias/acciones, tareas, dependencias,
+cobertura y puertas. Los scripts oficiales de Spec-Kit no se ejecutaron por
+la orden de no ejecutar antes de Analyze; se resolvieron rutas/plantillas por
+lectura. No hay hooks de extensión instalados que despachar.
+
+Raíz y selección: `specs/006-portapapeles-visual-chat/`, dentro de
+MarVirtualPlatform. Sin variables SPECIFY_* heredadas. Git revalidado en `main`,
+HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`, con cambios previos conservados.
+No se revalidó runtime/SQL/imagen de API ni se afirma candidato disponible.
+
+## Hallazgos y condiciones pendientes
+
+| ID | Categoría / severidad | Ubicación | Hallazgo | Acción / dueño |
+|---|---|---|---|---|
+| A-006-01 | Preparación / MEDIA | `quickstart.md`, `tasks.md` T003–T005/T027–T029 | Runner/candidato SPEC 006 no existen aún; el comando es un contrato futuro, no prueba ejecutable entregada. | Development prepara runner/fixture/reset/hash/smoke; Tester reproduce startup. Bloquear consumidor/READY_FOR_QA hasta evidencia. |
+| A-006-02 | Recursos / MEDIA | `visual-map.md`, GAP-FONT-001, T002 | Fuentes originales locales no acreditadas; el CSS actual importa Google Fonts y no sirve para una prueba visual autónoma sin Google. | Development prepara originales locales y referencias/computed; no usar fallback como PASS. Bloquea cotejo dependiente. |
+| A-006-03 | Integración / MEDIA | `tests/test-plan.md`, E-DEV/CT-006-27; T005/T027 | No hay candidato/identidad QA/canal/fixture-reset DEV entregados para la regresión contra Mantarraya. | Development/proveedor autorizado prepara; Tester acusa desde su entorno. No usar sesión PO ni afirmar E2E DEV a partir de mocks. Suite aislada independiente. |
+| A-006-04 | Baseline / BAJA | `research.md`, baseline SPEC 005; T001/T010/T020 | SPEC 005 tiene QA/preflight pendientes y resúmenes históricos desactualizados. Su existencia no acredita aceptación de regresiones. | Registrar versión/límite y comprobar sólo impacto en esta SPEC, conservando sus dictámenes originales. |
+
+No se encontraron contradicciones materiales sin resolver ni requisitos sin
+tarea/caso en la versión analizada. Las condiciones anteriores son preparación
+futura explícita, no defectos funcionales ejecutados ni excepciones a las puertas.
+
+## Consistencia y decisiones
+
+- Q-001 corrige la solicitud inicial: sólo se limpian selecciones; historial,
+  mensajes, borrador y contexto mantienen el comportamiento existente. Ningún
+  artefacto propone modo efímero de API o borrado de historial.
+- Q-002 identifica el Badge; Q-003 posterior ordena usar la plantilla. La pieza
+  vigente es `badge bg-secondary`, plano, Cyan/Secondary `#00D3C7` y reglas
+  nativas. Los valores diferentes de Figma se conservan como antecedente, no
+  como obligación simultánea. GAP-VIS-001 está resuelta por esa decisión.
+- Las referencias tipadas son metadata autorizada del resultado; el estado de
+  cajas es sólo local. Guardar el mensaje con metadata no equivale a guardar
+  qué Badge seleccionó el operador.
+- La proyección API ya dispone de identidades; se diseñó UUID opaco de resultado
+  sin exponer PK de dispositivo ni cambiar SP. No hay consulta SQL nueva,
+  migración, tablas ni filtros/permisos derivados de las cajas.
+- Request/endpoints y autorización se conservan. Seleccionar no edita borrador;
+  activar caja sólo inserta. Cero consultas/submit/modelo hasta envío explícito.
+- Grafo de siete bloques sin ciclos. T001 trae/compara la referencia antes de
+  editar API; T025 empaqueta después de pruebas, sin arista inversa al proveedor.
+- No hay tarea fuera de las historias, seguridad, preparación o aceptación
+  declaradas. No se modificaron reportes Development/Tester previos.
+
+## Cobertura requisito → tarea → caso
+
+| Requisito | Tareas | Casos de matriz |
+|---|---|---|
+| FR-001 | T013/T014 | CT-006-01 |
+| FR-002 | T012/T014/T020 | CT-006-01/18/25 |
+| FR-003 | T006–T008/T011–T014 | CT-006-02/03/20/21 |
+| FR-004 | T007–T009/T011/T012 | CT-006-03/04/20/21/27 |
+| FR-005 | T013/T014 | CT-006-05/07 |
+| FR-006 | T006/T008/T013/T014 | CT-006-06/21 |
+| FR-007 | T012/T014/T017 | CT-006-02/12/25 |
+| FR-008 | T015/T016 | CT-006-08/09/13 |
+| FR-009 | T015/T016/T022 | CT-006-08/10/24 |
+| FR-010 | T015–T017/T022 | CT-006-12/13/24 |
+| FR-011 | T010/T017 | CT-006-14 |
+| FR-012 | T018–T020 | CT-006-15/16/19 |
+| FR-013 | T018–T020 | CT-006-15/16/17/25 |
+| FR-014 | T009/T018/T020/T031 | CT-006-17/18/25/27 |
+| FR-015 | T009/T020 | CT-006-19/22 |
+| FR-016 | T006–T008/T010 | CT-006-03/06/21/22 |
+| FR-017 | T010/T017/T031 | CT-006-14/22/27 |
+| FR-018 | T002/T021/T023 | CT-006-23 |
+| FR-019 | T017/T022 | CT-006-12/24 |
+| FR-020 | T015/T016 | CT-006-11 |
+| FR-021 | T003–T005/T029/T030 | CT-006-26 y suite 01..25 |
+| FR-022 | T004/T024–T032 | CT-006-26/27 y reportes de casos |
+| FR-023 | T009/T011/T012/T020 | CT-006-18/20/22 |
+| FR-024 | T012/T014 | CT-006-02/04/13 |
+| SC-001 | T012–T014/T020 | CT-006-01/20/25 |
+| SC-002 | T006–T014 | CT-006-03..07/21 |
+| SC-003 | T012/T016/T017 | CT-006-02/13 |
+| SC-004 | T015–T017/T022 | CT-006-08..12/24 |
+| SC-005 | T018–T020/T031 | CT-006-15..18/25 |
+| SC-006 | T006–T010/T017/T020/T031 | CT-006-14/19..22/27 |
+| SC-007 | T002/T021–T023/T030 | CT-006-23/24 |
+| SC-008 | T003–T005/T027–T030 | CT-006-26 y repetición independiente |
+| SC-009 | T029–T032 | CT-006-01..27, preparación separada de funcionalidad |
+
+**Cobertura documental:** 33/33 requisitos/criterios con tareas y casos (100 %).
+No equivale a cobertura ejecutada. T001–T005 preparan los insumos de FR-018/021/022;
+T025–T028 la entrega/candidato de FR-022; T032 concilia SC-009. Cero tareas huérfanas.
+
+## Validación de pruebas ejecutables y promoción
+
+La [matriz](tests/test-plan.md) identifica caso, capa mínima, entorno/versión,
+cuenta/rol, datos, preparación/reset, resultado/evidencia y preparador/ejecutor.
+Las 27 filas tienen preparación BLOCKED; 26 son casos funcionales/contrato/
+integración y CT-006-26 es preflight autónomo. Sus dependencias y tareas están
+asignadas, pero aún no satisfechas. No se elimina/difiere ningún caso.
+
+| Condición | Resultado actual | Propietario / salida requerida |
+|---|---|---|
+| SPEC/Plan/Tasks aprobados | PENDIENTE | PO revisa este paquete; pedir definición no es aprobar implementación. |
+| Matriz / decisiones / grafo | Completo documentalmente | 33 criterios cubiertos; Q-001..003 y seis decisiones resueltas, sin ciclos. |
+| Recursos y ejecutor de consumidores | BLOCKED | T002–T005; fuentes originales, referencias, fixture/reset y runner reproducibles. |
+| Candidato exacto accesible | BLOCKED | T024–T027; fuente/build/SHA/imagen/URL y herramientas/versiones. |
+| Smoke Development | NO EJECUTADO | T005/T027; misma versión que se entregará. |
+| Arranque/reset independiente de Tester | BLOCKED / NO EJECUTADO | T029/CT-006-26 y acuse propio en CURRENT_TASK. |
+| Pruebas funcionales / fidelidad | NO EJECUTADAS | T030/T031, evidencia y dictamen Tester propios. |
+
+**Rechazo obligatorio:** si el comando no existe, la referencia/fuente no está
+disponible, el reset falla o Tester sólo abre una URL sin recorrer Angular,
+rechazar `READY_FOR_QA` como BLOCKED. Asignar el insumo a Development/proveedor,
+permitir casos independientes y repetir el preflight con el mismo candidato.
+Nunca usar la sesión PO ni un PASS de Development como acuse Tester.
+
+## Métricas y dictamen
+
+- 6 historias, 24 FR, 9 SC, 7 bloques y 32 tareas técnicas/coordinación abiertas.
+- 27 casos diseñados; ejecuciones Development=0, Tester=0, PASS funcionales=0.
+- Checklist documental 16/16. Dos preguntas respondidas y una decisión posterior
+  de plantilla integrada. Ambigüedades funcionales abiertas=0; duplicaciones
+  materiales=0; problemas críticos=0; cobertura documental=100 %.
+- Preparación pendiente: runner/fixture/candidato, fuentes/referencias y acceso
+  de integración DEV. No hay defecto funcional demostrado por este Analyze.
+- Tiempo activo por rol: NO MEDIBLE. No se deduce de fechas de mensajes/archivos.
+
+**Dictamen documental:** paquete consistente y disponible para revisión PO.
+**Puerta permitida:** mantener `DRAFT`; `READY_FOR_DEV=NO`, `READY_FOR_QA=NO`,
+`IN_QA=NO`. No se ejecutó implementación ni verificación de producto. El trabajo
+autorizado termina con esta definición y registro del resultado. No se requiere
+remediación de contradicción SDD; sí aprobación y preparación antes de despachar
+los bloques correspondientes. Cierre formal no solicitado ni autorizado.
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Revisar SPEC/Plan/Tasks y límites; decidir autorización posterior | Product Owner → Coordinator | Analyze completado; paquete DRAFT | Sí: revisar y, si corresponde, aprobar explícitamente alcance/bloques/destinos. No se inicia ejecución por terminar Analyze. |

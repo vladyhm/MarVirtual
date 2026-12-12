@@ -1,0 +1,99 @@
+{
+  "case": "T019 / AC-010-05 — límites Title121/120 y SortOrder inválido/entero",
+  "observedAt": "2026-12-12T03:53:22.277Z",
+  "runtimeImageIdentity": "NOT_OBSERVED",
+  "fixture": {
+    "codeLength": 38,
+    "codeSha256": "8c3c69ba22dd28f2cdd071fc9b9d82e2fee1852a45027da9a645f1b932928a73",
+    "routeLength": 51,
+    "routeSha256": "6468a3ae51e339bef73e835d1814112704c384d7f7fbb286cc0fbdbf6b96542d",
+    "title120Length": 120,
+    "title120Sha256": "7acfacfd2fefdb490f63f858340a173b5f65a15478b2c4a1b6450a6610aac8f3",
+    "title121Length": 121,
+    "title121Sha256": "51484e4c0e77c56574b47a2371bd6851c9abccb004fc2895a4601a22900ac588",
+    "sortValidType": "integer-string"
+  },
+  "preflight": "SQL_PREFLIGHT=PASS DB=MarVirtualDb_Dev USER=marvirtual_dev EXIT=0",
+  "baseline": {
+    "application": "HINEBA",
+    "applicationId": "1F617ABD-…-000D3AFBE155",
+    "activeCount": 1,
+    "fixtureScreenCount": 0,
+    "fixtureOperationCount": 0,
+    "exactDeletePermissions": true
+  },
+  "phases": [
+    "SQL_PREFLIGHT_PASS",
+    "EXACT_BASELINE_PASS",
+    "OPEN_CORRELATED",
+    "CANCEL_POSTCHECK_PASS"
+  ],
+  "endpoints": [
+    {
+      "action": "open",
+      "status": 200
+    },
+    {
+      "action": "application-search",
+      "status": 200
+    },
+    {
+      "action": "select-application",
+      "status": 200
+    },
+    {
+      "action": "capture-code-valid",
+      "status": 200
+    },
+    {
+      "action": "capture-route-setup",
+      "status": 400
+    },
+    {
+      "action": "status-route-setup-failed",
+      "status": 200
+    },
+    {
+      "action": "cancel",
+      "status": 200
+    }
+  ],
+  "httpEvents": [],
+  "validations": [],
+  "accepted": [],
+  "cancel": {
+    "httpStatus": 200,
+    "callState": "RESOLVED",
+    "status": "CANCELLED",
+    "operationIdMatches": true,
+    "resultScreenIdNull": true
+  },
+  "postcheck": "POSTCHECK|1|1|0|0|0|0",
+  "outcome": "BLOCKED_TITLE_SORT_ROUTE_SETUP",
+  "helperSha256": "f2238f581e378d2eceb0677d40d71fc1358e05fe7c05277e5db19628231fa7c8",
+  "login": {
+    "status": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "routePath": "/administracion-accesos"
+  },
+  "ids": {
+    "creationRequestId": "8b8a2acb-…-f8f4bbd428ed",
+    "operationId": "b989004a-…-6c1a17b98c5e",
+    "conversationId": "96e20a5d-…-2002608776d7",
+    "viewId": "e15bf1a1-…-a428c1660508"
+  },
+  "routeSetup": {
+    "httpStatus": 400,
+    "error": {
+      "code": "INVALID_REQUEST",
+      "field": null,
+      "message": "La solicitud contiene datos inválidos o campos no admitidos."
+    },
+    "status": "PENDING",
+    "revision": 3,
+    "currentStep": "ROUTE",
+    "codeMatches": true,
+    "routeAbsent": true
+  },
+  "postcheckPass": true
+}

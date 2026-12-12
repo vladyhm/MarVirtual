@@ -1,0 +1,277 @@
+# HMS vigente — SPEC 007 Alta de compañía desde Faro
+
+- **Evento vigente:** SDD-007-015, 2026-12-07T17:08:28-06:00, America/Mexico_City: DRAFT → READY_FOR_DEV con alcance acotado T005 aislada y B003 T011–T014; Coordinator.
+- **SPEC:** `specs/007-alta-compania-chat/spec.md`.
+- **Nivel:** L3, por autorización de escritura, datos persistentes y unicidad transaccional.
+- **Origen → destino:** Coordinator → PO para revisión de borrador; Developer/Tester participaron solo en investigación estática.
+- **Estado:** READY_FOR_DEV, despacho acotado. Bloques T006–T010 y B004 siguen sujetos a gates T003/T004; QA permanece NO_INICIADO.
+- **Autorización vigente:** PO-007-DEV-011/012; paquete aprobado. Sin permisos/roles nuevos, producción, commit/push o cierre. Tester usa @Browser para pruebas WEB; los bloques no liberados no se ejecutan.
+- **Candidato/bloque:** no definidos; no build, paquete, imagen o fixture 007.
+- **Actividad vigente:** Developer ejecuta T005 aislada y B003 T011–T014; T002/T003/T004 mantienen limitaciones documentadas. 0 casos QA funcionales.
+- **Evento SDD-007-005:** 2026-12-07T16:06:00-06:00, America/Mexico_City, Coordinator, DRAFT → DRAFT. Primera lectura de Analyze detectó I-001 HIGH; corrección documental fuera del análisis separa AC05-UI/AC05-API sin cambiar alcance. [Evidencia de corrección](evidence/COORD-remediacion-I001-20261207.md). Segunda pasada de Analyze a continuación, sin escrituras; no implementación.
+- **Git observado:** `main`, HEAD `469a8b19274cc729180b4f3e11f6936b812d645d`; cambios previos conservados. API Git NO_DISPONIBLE según incorporación.
+- **Selector:** `.specify/feature.json` selecciona ahora 007; no implica aprobación. Selector previo conservado en `snapshots/FEATURE_SELECTION-v001.json`. SPECIFY_* no presentes al iniciar herramientas.
+- **Snapshots previos de esta aclaración:** `snapshots/SPEC-v002.md`, `snapshots/AUTHORIZATIONS-v001.md` y `snapshots/CURRENT_TASK-v003.md`. Se conservan los snapshots anteriores, el índice `handoffs/snapshots/PROJECT_STATUS-v009.md` y la preparación `handoffs/007-preparacion/snapshots/CURRENT_TASK-v002.md`.
+
+## Entrega documental
+
+- SPEC con cuatro historias, FR-001..028, SC-001..008, diagrama Mermaid,
+  conversación, catálogo, permiso, aceptación AC-007-01..24 y decisiones.
+- `specs/007-alta-compania-chat/references/elementos-visuales.md`: fuentes
+  exactas PreClinic, corrección a iconos verdes de Usuarios y brecha de cascada.
+- `specs/007-alta-compania-chat/references/catalogo-permiso-escritura.md`:
+  hechos estáticos y límites de la autoridad de escritura.
+- Dos imágenes originales del PO conservadas en `references/` de la SPEC.
+- Plan y artefactos en `specs/007-alta-compania-chat/`: `plan.md`, `research.md`,
+  `data-model.md`, `contracts/company-registration-v1.md`, `quickstart.md`,
+  `tasks.md` y `tests/test-plan.md`. Cuatro decisiones resueltas; código/nombre
+  únicos, responsable PO y misma autorización vigente del CHAT.
+- [Metadata e impacto reales de Developer](evidence/DEV-metadata-plan-20261207.md):
+  preflight independiente y agregados sin duplicados, sin DDL/DML. Capacidad
+  técnica de ALTER no equivale a autorización de migración.
+- `specs/007-alta-compania-chat/checklists/requirements.md`: calidad documental
+  revisada; decisiones/preparación pendientes sin convertirlas en cumplimiento.
+- [Revisión documental ejecutada](evidence/COORD-revision-documental-20261207.md):
+  conteos, enlaces, fences, selector y originales conservados. Sin resultado funcional.
+
+## Asignaciones realizadas y acuse
+
+| Actividad | Entrega / productor | Acuse y alcance |
+|---|---|---|
+| INVEST-007-DEV: catálogo, permiso y escritura | `collaboration.followup_task` a `developer_tribu07`; respuesta recibida a las 15:05:18 America/Mexico_City | Developer entregó evidencia estática de GeneralCompanies, permiso de consulta y ausencia de mecanismo de alta acreditado; sin SQL, secretos ni cambios |
+| INVEST-007-VIS: originales y testabilidad | `collaboration.followup_task` a `tester_tribu07`; respuesta recibida en este chat | Tester localizó Outline Success/Primary, glifo Plus, cascada y regresiones; preparación documental, no TEST_REPORT ni PASS funcional |
+| Corrección visual posterior | Instrucción y respuesta de ubicación del PO; revisión de Coordinator y acuse estático final de Tester a las 15:18 America/Mexico_City | Cinco recuadros como Usuarios, '+' verde debajo dentro; Dispositivos conservado. Utilidades existentes localizadas; PREP-VIS-007 sigue pendiente, sin dictamen funcional |
+
+## Bloqueos y siguiente acción
+
+| ID | Qué se acreditó / falta | Responsable | Acción concreta |
+|---|---|---|---|
+| D-001 | RESUELTA Q-002: responsable PO, sin roles nuevos; mecanismo/destino propuestos en Plan/contrato | Coordinator | Conservar decisión en revisión y futura aprobación del paquete |
+| D-002 | RESUELTA Q-001: mismo acceso vigente al CHAT en Plan/contrato/pruebas | Coordinator | Conservar autorización compartida, sin permiso adicional |
+| D-003 | RESUELTA Q-003: límites, claves canónicas e impacto definidos en Plan/Tasks | Coordinator | Mantener preflight de migración sin corrección automática de datos |
+| D-004 | RESUELTA Q-004: dos textos exactos incorporados en Tasks/AC-007-01 | Coordinator | Conservar estilos y excepción visual puntual |
+| PREP-VIS-007 | Fuentes/diseño definidos; render/Inter/ajuste/foco no verificados aún | Developer | T002/T014/T017 antes de sus consumidores; no afirmar conformidad visual por lectura |
+| PREP-DAT-007 | Contrato/SP propuestos; faltan implementación, permisos completos/SET de escritores, fixture/reset/fallos y candidata | Developer | T003..010/T023/T025/T027..031 con bloque aprobado; conservar BLOCKED en casos dependientes |
+
+La falta de autoridad impide habilitar escritura; no impidió completar el
+borrador. No se aplicó SQL ni se alteró la implementación. No se generaron
+DEV_REPORT/TEST_REPORT para atribuirles pruebas que no se ejecutaron.
+
+## Siguiente paso
+
+| Siguiente paso | Responsable | Estado / condición | Acción manual del Product Owner |
+|---|---|---|---|
+| Ejecutar Analyze del paquete y comunicar hallazgos | Coordinator | Solicitado; documentos y matriz disponibles; solo lectura | No |
+| Revisar dictamen y paquete para aprobación | PO (Vladimir) | Pendiente del resultado de Analyze; D-001..004 ya resueltas | Sí: revisar/decidir sobre el paquete concreto, sin aprobación inferida |
+| Implementar y preparar candidato | Developer | Pendiente de SDD y bloque aprobados | No |
+| Ejecutar preflight/QA independiente | Tester | Pendiente de entrega DEV verificable y HMS L3 | No |
+
+## Evento SDD-007-006 — aprobación registrada e inicio de B001
+
+- **Fecha/zona:** 2026-12-07T16:50:58-06:00, America/Mexico_City.
+- **HMS:** APPROVED → IN_PROGRESS para la ejecución del paquete aprobado. La aprobación explícita del PO ya consta en AUTHORIZATIONS.md como PO-007-DEV-011; no se infiere de Analyze ni de la revisión delegada FARO07-REV-20261207-01. El resultado Analyze y la corrección I-001 permanecen como evidencia histórica del chat y evidence/COORD-remediacion-I001-20261207.md.
+- **Bloque vigente:** B-007-001, preparación común. Se asigna a Developer T001/T003/T004; la preparación visual T002 se hace en paralelo, sin afirmar conformidad funcional. B003 no depende de B002. El consumidor backend queda bloqueado por T001/T004 hasta cumplir preflight, y las pruebas Tester por candidata exacta, fixture, cuentas y acuse T032.
+- **Conteo conciliado:** 39 Tasks (T001–T039) sin marcar como ejecutadas; 24 casos AC-007-01..24 sin QA funcional. El AC-007-05 conserva los subcasos UI y API y se cierra solo con ambos.
+- **Regla de evidencia:** mantener Git/HEAD y archivos preexistentes; registrar por productor. No hay autorización de commit/push. No iniciar QA WEB fuera de @Browser.
+- **Historial:** los bloques DRAFT anteriores describen el estado anterior a esta aprobación y no se eliminan. Esta sección y la tabla vigente prevalecen desde este evento.
+
+## Tabla vigente de seguimiento — actualización SDD-007-006
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T001 — traer/cotejar fuente API Mac y registrar manifiesto | Developer | EN_CURSO tras PO-007-DEV-011; antes de cualquier cambio API | Ejecutar runbook Traer a carpeta separada, verificar mapeos y baseline SPEC006 por SHA/caso; conservar API_dev |
+| T003 — cuentas sintéticas y guardas de fixture | Developer | PENDIENTE en paralelo; depende de canal privado disponible | Acreditar A-CHAT/A-SIN-CHAT y manifiesto/reset acotado sin usar sesión del PO; registrar bloqueo concreto si el canal no está disponible |
+| T004 — preflight SQL completo | Developer | PENDIENTE; lectura previa parcial no acredita SET, escritores ni permisos de esquema | Verificar identidad marvirtual_dev, permisos/SET de consumidores, FKs y colisiones; sin elevar usuario ni migrar en esta tarea |
+| T002 — baseline visual de cinco cajas | Developer | PENDIENTE, paralelizable con T001/T003/T004 | Medir fuentes/computed y estados contra referencias/preparar evidencia; bloquear solo las piezas no verificables |
+| Conciliación ANALYZE/I-001 | Coordinator | COMPLETADA; 2 pasadas y corrección I-001 registrada; acuse FARO07-REV-20261207-01 conciliado | Conservar referencia recuperable al dictamen ya entregado; no repetir Analyze por este handoff |
+| T032 y QA AC-007-01..24 | Tester | BLOQUEADO hasta candidata/handoff exactos; 0 casos funcionales ejecutados; WEB siempre @Browser | Preparar el canal @Browser y plan de evidencia; iniciar ejecución solo tras T031 y acuse IN_QA |
+| Commit/push o cierre SPEC | PO | NO_AUTORIZADO | No ejecutar sin instrucción explícita posterior |
+
+
+## Corrigendum SDD-007-007 — estado de flujo y autorización
+
+La autorización PO-007-DEV-011 permanece válida. La mención anterior
+«APPROVED → IN_PROGRESS» usó estados de autorización y trabajo como si fueran
+estados HMS; conforme a WORKFLOW, el HMS formal permanece DRAFT hasta completar
+los gates que permiten READY_FOR_DEV. B-007-001 puede ejecutarse como preparación
+autorizada. Esto no revoca el permiso ni la aprobación del paquete. La revisión
+delegada FARO07-REV-20261207-01 pidió no inferir aprobación; el paquete sí cuenta
+con aprobación explícita posterior registrada en esta conversación y
+AUTHORIZATIONS.md. No se repite Analyze ni se cambian reportes de Developer/Tester.
+
+## Bloqueo de canal QA WEB
+
+Tester verificó que @Browser/iab no está disponible en este chat
+(createBrowserTab devolvió Browser is not available: iab). El inventario expone
+solo un perfil Chrome personal. Tester no lo abrió, no usó CDP/CLI ni accedió al
+producto. La ejecución de casos WEB queda BLOCKED hasta disponer de un @Browser
+aislado; las tareas de Development y las pruebas no WEB independientes continúan.
+
+## Tabla vigente de seguimiento — SDD-007-007
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T001/T003/T004 — preflight y preparación común | Developer | ASIGNADAS; acuse recibido; ejecutar y evidenciar antes de gates B002 | Traer/cotejar fuente Mac, acreditar cuentas sintéticas sin crear permisos y completar SQL preflight sin migrar |
+| T011 — pruebas de disparador aislables | Developer | LISTA PARA PARALELIZAR; independiente de SQL/API, comparte solo archivos de pruebas/harness con tareas futuras | Iniciar test cases para comando/borrador/teclado/cero HTTP en archivos asignados, después de leer instrucciones Developer |
+| Habilitación de canal @Browser aislado | PO (Vladimir) | BLOCKED para QA WEB; iab no está disponible y el único Chrome enumerado es perfil personal | Habilitar/proveer el @Browser aislado para este chat, cuando la ejecución Tester esté próxima; no iniciar sesión por el usuario |
+| T032/QA AC-007-01..24 | Tester | NO INICIADO; requiere candidata exacta, handoff IN_QA, fixture/reset/identidades y canal @Browser | Alistamiento y ejecución independiente al satisfacerse gates; cada caso WEB se ejecuta en @Browser |
+| Conciliación ANALYZE/I-001 | Coordinator | COMPLETADA y conciliada; 2 pasadas, corrección I-001 documentada | Mantener referencia al dictamen ya entregado; no repetir análisis |
+| Commit/push y cierre SPEC | PO | NO AUTORIZADOS | No ejecutar sin mandato explícito posterior |
+
+
+## Tabla vigente — SDD-007-008 (acuse inicial Development/Tester)
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T001 — fuente API Mac y baseline006 | Developer | EN_CURSO; copia separada recibida con SHA 142AD21BA37ECD853401E4E13C32B73AAE921E72374DF405BD40DC16FA1845EF; cotejo/mapeo pendiente | Completar manifiesto, verificar paquete intacto y baseline006 con SHA/casos |
+| T004 — SQL preflight | Developer | EN_CURSO; solo metadatos agregados previos acreditados, falta SET/escritores/permisos completos | Confirmar autorización de principal y compatibilidad sin DDL/DML |
+| T003 — identidades de fixture | PO (Vladimir) | BLOCKED por falta de dos identidades sintéticas ya autorizadas; Developer encontró solo una vinculación de credencial de aplicación, sin alias sintéticos | Provisionar A-CHAT y A-SIN-CHAT fuera del chat por el canal autorizado o identificar custodio; no compartir secretos en este chat |
+| T002 — baseline visual | Developer auxiliar | ASIGNADA para ejecutarse en paralelo con T001/T004, aún sin entrega | Capturar fuentes/estados/medidas de cinco cajas y confirmaciones; no implementar hasta que Coordinator acepte baseline |
+| Preparación de canal y secuencia QA | Tester | Acuse recibido; QA WEB BLOCKED porque @Browser/iab no está disponible y el perfil Chrome enumerado es personal | Mantener los 24 casos; iniciar QA solo con @Browser aislado, candidata exacta, fixture y acuse IN_QA |
+| T011 — pruebas de disparador | Developer | EN ESPERA de T002/T003 conforme a dependencias B003; no iniciada | Empezar tras aceptar baseline visual y cumplir preflight de fixture; no adelantar consumidor |
+| Conciliación Analyze / I-001 | Coordinator | COMPLETA; resultado previo y remediación registrados, sin hallazgo documental abierto | Conservar referencia y no repetir Analyze |
+| Commit/push/cierre | PO | NO AUTORIZADOS | No hacerlos sin mandato explícito posterior |
+
+
+## Evento SDD-007-009 — progreso B001 y bloqueo QA acreditado
+
+- **Fecha/zona:** 2026-12-07 · America/Mexico_City.
+- **Developer T001:** cotejo reportado de 126 archivos del paquete separado, 122 iguales y 4 diferencias Auth; mapeo de los tres componentes comprobado; el manifiesto y baseline006 aún se están redactando/verificando. No se sincronizó ni homologó API_dev.
+- **Developer T004:** metadata reportada con permisos de objeto solicitados, 21 FK entrantes, cero salientes/triggers/CHECK y cero colisiones; la comprobación de SET/consumidores queda PARTIAL por opciones observadas y permisos de inventario limitados. Sin DDL/DML.
+- **Developer T003:** bloqueado hasta poder acreditar dos identidades sintéticas existentes/DEV autorizadas en canal privado. PO pidió aclarar exactamente el requisito; Coordinator lo explicó sin pedir secretos en chat.
+- **Developer auxiliar T002:** asignada en paralelo a T001/T004, resultado aún pendiente.
+- **Tester:** evidencia de preparación @Browser en evidence/TESTER-browser-preflight-20261207.md, SHA-256 57F044A651EA8D287D96081ECB528E1CD50D853DF6B19F1D65A6EDDA52B99C19. Llamada iab fallida; no usó perfil personal, CDP/CLI ni producto.
+- **HMS:** continúa formalmente DRAFT: B001 no está completo. La aprobación PO-007-DEV-011 no se revoca. Mantener todas las AC sin resultados funcionales.
+
+## Tabla vigente — SDD-007-009
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T001 — manifiesto fuente/mapeo/baseline006 | Developer | Cotejo técnico reportado; artefacto final pendiente de revisión Coordinator | Terminar manifest con SHA, 4 diferencias y fuente/casos baseline006; después T001 podrá cerrarse |
+| T004 — preflight SQL y compatibilidad SET | Developer | PARTIAL; no migración; permisos de objeto y agregados informados, falta prueba de opciones SET/escritores e inventario con acceso limitado | Documentar pruebas reproducibles y alternativa o bloqueo concreto; mantenerlo sin PASS hasta comprobar compatibilidad del escritor |
+| T002 — referencia visual | Developer auxiliar | EN_CURSO en paralelo; sin entrega todavía | Completar mediciones/evidencia de ambos tamaños, foco y fuente para los cinco marcos y dos confirmaciones |
+| T003 — identidades sintéticas | PO (Vladimir) | Esperando respuesta a la aclaración; Developer no halló dos alias acreditados | Identificar/provisionar fuera del chat A-CHAT (acceso vigente al CHAT) y A-SIN-CHAT (autenticado sin CHAT), sin roles nuevos |
+| T011 y demás consumidores | Developer | NO INICIAR antes de T002/T003 y gate formal READY_FOR_DEV | Continuar solo tareas proveedoras independientes; después Coordinator libera ramas según evidencia |
+| Entrada y casos de QA WEB | PO (Vladimir) | BLOCKED: evidencia Tester confirma iab no disponible; candidata también inexistente | Proveer @Browser aislado cuando vaya a iniciar QA; no usar perfil personal |
+| T032/AC-007-01..24 | Tester | NO INICIADO; evidencia de canal/preflight lista, pero no candidata exacta/acuse IN_QA | Validar entrada propia y ejecutar la matriz completa una vez se habiliten todos los prerrequisitos |
+| Commit/push/cierre | PO | NO AUTORIZADOS | No realizar sin instrucción explícita posterior |
+
+
+## Evento SDD-007-010 — T002 documenta límite de navegador aislado
+
+Developer auxiliar intentó una instancia Edge propia con perfil/puerto temporal; el
+host rechazó el inicio antes de abrirla. @Browser/iab no está disponible; los
+perfiles Chrome/Edge existentes no se tocaron. La evidencia estática T002 se
+actualizó y la versión previa fue preservada. SHA-256 vigente:
+6050D76F54504687653923A0C7A73E2FD72D00F1DE71F2FA5F4849E8425ED270. No hay
+capturas renderizadas/computed, por lo que T002 es PARTIAL/BLOCKED y no PASS.
+
+## Tabla vigente — SDD-007-010
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T001 — manifest fuente/mapeo/baseline006 | Developer | Cotejo técnico completo reportado; manifiesto final pendiente para revisión | Entregar el archivo verificable con SHA, diferencias Auth, mapeo y baseline/casos006 |
+| T004 — SQL preflight/SET | Developer | PARTIAL; falta confirmar opciones SET y compatibilidad de todos los escritores; sin DDL/DML | Concluir verificación reproducible o registrar bloqueo mínimo; no inferir autorización técnica |
+| T002 — baseline visual ejecutable | Developer | PARTIAL/BLOCKED; fuentes y geometría estáticas registradas, navegador aislado rechazado/no disponible | Completar capturas 1440×900/390×844, foco, styles computed e Inter efectiva cuando exista navegador controlable |
+| T003 — dos identidades sintéticas | PO (Vladimir) | Falta respuesta/provisión; no hay aliases acreditados en SECRET | Identificar/provisionar fuera del chat A-CHAT y A-SIN-CHAT con acceso de chat según reglas actuales, sin roles nuevos |
+| T011/T012 y B002 | Developer | No iniciado; dependen de B001, y B003 además de T002/T003 | No despachar consumidores hasta que sus gates se acrediten |
+| T032 y 24 casos QA | Tester | Bloqueado; candidata, IN_QA y @Browser aislado inexistentes. Evidencia de preparación guardada con SHA 57F044A…B99C19 | Reanudar después de candidata y canal @Browser; Tester usará siempre @Browser en pruebas WEB |
+| Cierre, commit/push | PO | No autorizados | No ejecutar sin orden posterior |
+
+
+## Evento SDD-007-011 — T001 cerrada; T003/T004/T002 no listos
+
+- **T001 COMPLETADA:** Developer entregó DEV-source-manifest.md y DEV_REPORT.md; hash DEV_REPORT 8D4C1BDC30E568C56555BFD5A3BCB79F631808671F31C59349E984B3C1E34294. El paquete separado Mac tiene SHA 142AD21BA37ECD853401E4E13C32B73AAE921E72374DF405BD40DC16FA1845EF; 126 archivos: 122 iguales/4 diferencias Auth preservadas. T001 marcado [x] tras verificar entrega. Sin sincronizar API_dev.
+- **T003 BLOCKED:** identidades A-CHAT/A-SIN-CHAT no acreditadas; no se usó la única credencial disponible. PO pidió explicación, ya recibida en chat; queda pendiente provisión/identificación por canal privado.
+- **T004 PARTIAL:** lectura SQL actual confirma principal/permisos de objeto, FK/agregados y cero objetos007. ARITHABORT/QUOTED_IDENTIFIER observados y no se acredita el inventario completo de escritores por restricción DMV; sin DDL/DML. T004 no se marca completo.
+- **T002 PARTIAL:** evidencia estática vigente SHA 6050D76F54504687653923A0C7A73E2FD72D00F1DE71F2FA5F4849E8425ED270; sin capturas/computed por ausencia de navegador aislado y rechazo del host al lanzamiento de Edge propio.
+- El HMS permanece DRAFT; B001 no supera sus gates.
+
+## Tabla vigente — SDD-007-011
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T004 — preflight SQL/SET de escritores | Developer | PARTIAL; lectura sin migración, no se acreditó configuración SET del escritor ni inventario completo de escrituras | Completar revisión de fuentes/SP accesibles; demostrar compatibilidad del escritor propuesto o dejar condición mínima verificable para migration gate |
+| T002 — baseline visual ejecutable | Developer | PARTIAL/BLOCKED; fuentes y geometría estáticas guardadas; falta render/computed/Inter/foco | Reanudar con navegador aislado controlable para las dos dimensiones y estados pedidos |
+| T003 — identidades sintéticas | PO (Vladimir) | BLOCKED; el paquete no autoriza crear roles nuevos y no hay aliases sintéticos existentes acreditados | Provisionar/identificar por canal privado A-CHAT (con acceso actual al CHAT) y A-SIN-CHAT (sin CHAT); enviar solo alias/custodio, nunca credenciales aquí |
+| Liberación formal B001/READY_FOR_DEV | Coordinator | NO LISTO; T002/T003/T004 incompletos | Conciliar entregas y gates; entonces liberar solo bloques con dependencias cumplidas |
+| T011/T012 y B002 | Developer | En espera de gates/dependencias, sin consumidor iniciado | Continuar después de liberación; no adelantar escrituras |
+| T032/AC-007-01..24 | Tester | NO INICIADO; candidato no existe y @Browser aislado falta | Ejecutar al recibir candidata exacta y handoff IN_QA; @Browser obligatorio en todas las pruebas WEB |
+| Commit/push/cierre | PO | NO AUTORIZADOS | Sin instrucción explícita posterior |
+
+
+## Evento SDD-007-013 — instrucciones de QA aplicadas, T003 localizado
+
+La búsqueda autorizada de Developer encontró una vez cada encabezado exacto
+A-CHAT y A-SIN-CHAT en SECRET; no hay valores secretos en la evidencia. Solo se
+acreditó existencia/vinculación, no autenticación ni permiso efectivo todavía.
+Google normal es la ruta observada. Developer espera el intento/acuse de Tester
+en @Browser; no iniciará login por password ni fallback. La instrucción
+PO-007-DEV-012 autoriza fallback solo tras bloqueo de Google acreditado.
+
+El PO confirmó conservar el acuerdo visual anterior: verde dentro del marco.
+T002 source estático permite el código UI aislado; sus capturas/computed/foco
+siguen PARTIAL como gate de aceptación visual.
+
+## Tabla vigente — SDD-007-013
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T004 — análisis de escritores/SET | Developer | PARTIAL; evidence actualizada; SqlClient no fija SET completo, fixture68 inserta/actualiza sin SET completo; escritores externos/DMV no acreditados | Cerrar revisión solo lectura o declarar bloqueo mínimo sin migrar |
+| T003 — validar identidades QA | Tester | Encabezados exactos ubicados por Developer; autenticación/permiso real pendiente y @Browser no disponible | Intentar login Google normal desde @Browser cuando se habilite; si Google lo bloquea, acreditar el bloqueo antes de fallback |
+| T011/T013 — UI tests/comando | Developer | Desbloqueadas con mocks por resolución Coordinator; pendiente despacho | Preparar pruebas aisladas para borrador/teclado/cero HTTP y comando |
+| T012 — marco de cinco cajas | Developer | Desbloqueada por clases/imagen fuente; solo Compañías ejecuta acción; no requiere A-CHAT en código local | Integrar «+» verde dentro del marco conservando colores/estilo Usuarios; no añadir botón independiente |
+| T002/T014 visual render | Developer | PARTIAL/BLOCKED: no hay browser aislado controlable | Capturas/computed/foco/Inter al obtener canal local aislado; no declarar PASS |
+| T032/24 AC QA | Tester | NO INICIADO; candidata y @Browser faltan | Ejecutar mediante @Browser tras entrega y acuse IN_QA; fallback solo según autorización condicional |
+
+## Evento SDD-007-014 — despacho parcial de UI independiente
+
+Con base en el workflow por bloques, la dependencia de T003 se limita a los
+recorridos reales de autenticación API/QA. T011/T012/T013 son código y pruebas
+locales de interfaz; pueden usar dobles únicamente en el harness, sin identidad
+falsa en producto. El screenshot PO y las clases/tokens/utilidades exactos T002
+están acreditados estáticamente. Se despacha B003 de forma parcial para estas
+tareas; el HMS global permanece DRAFT por los gates T002 visual/T003/T004 y el
+bloque servidor no inicia. La comparación renderizada/foco/Inter sigue bloqueada
+y no podrá declararse aceptada por pruebas unitarias.
+
+Visual vigente por decisión aclaratoria del PO: «+» verde dentro del marco
+Usuarios; no Primary azul y no botón independiente. Dispositivos queda sin cambio.
+No se cambia alcance funcional ni se crea rol/permisos.
+
+## Tabla vigente — SDD-007-014
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T011 — pruebas unitarias UI | Developer | DESPACHADA en paralelo; puede usar mocks solo en harness y no requiere login real | Cubrir comando exacto, borrador, teclado, cero HTTP/escrituras y otras entidades sin acción |
+| T012 — cajas e iconos | Developer auxiliar | DESPACHADA; fuentes exactas estáticas aceptadas para implementación; verificación visual final sigue bloqueada | Homologar cinco marcos verde Usuarios, «+» debajo dentro; solo Compañías acción; sin botón independiente |
+| T013 — insertar comando y microcopias | Developer | DESPACHADA en paralelo sobre página/composer; no tocar referencias ni enviar | Preparar comando exacto, avisar y conservar borrador, foco, cero HTTP; añadir los dos textos aprobados |
+| T004 — SQL/SET | Developer | PARTIAL; escritor7 puede fijar SET dentro de SP, pero fixture de prueba y escritores externos no están acreditados | Completar análisis y condiciones antes de ejecutar T005/T006 o migrar |
+| T003 — identidades | Developer/Tester | Encabezados exactos encontrados; autenticación/permiso efectivo no comprobados porque @Browser/iab falta | Cuando se habilite @Browser, Tester intenta login Google normal; fallback no se prueba/habilita antes de un bloqueo Google acreditado |
+| T002/T014 — visual | Developer | PARTIAL/BLOCKED; no hay captura render/computed, foco ni Inter | Reanudar con navegador aislado/controlable; conservar baseline |
+| QA 24 casos | Tester | NO INICIADO; candidata y @Browser aislado faltan | Preparar IN_QA tras entrega exacta; todos los casos WEB en @Browser |
+| Commit/push/cierre | PO | NO AUTORIZADOS | Sin mandato posterior explícito |
+
+
+## Evento SDD-007-015 — transición formal y liberación acotada
+
+- **Fecha/zona:** 2026-12-07T17:08:28-06:00, America/Mexico_City. **Estado anterior/nuevo:** DRAFT → READY_FOR_DEV.
+- **Alcance liberado:** T005 como scaffold/pruebas en LocalDB efímera con test doubles y sin conexión a MarVirtualDb_Dev; B003 T011/T012/T013 y preparación de T014 local/harness con mocks, usando la captura PO y las clases/utilidades exactas de T002.
+- **Prerrequisitos acreditados:** paquete PO-007-DEV-011/012 aprobado; no quedan decisiones funcionales del alcance liberado abiertas; fuente original y diseño aprobado por el PO documentados. T001 completada con mapeo/baseline. T002 tiene fuentes/geometría estáticas; su render/computed/foco sigue PARTIAL.
+- **No liberado:** T006–T010, T007 integración de API, cualquier conexión/escritura/migración en MarVirtualDb_Dev, B004 integración y B005 QA. T003 encontró los dos encabezados exactos, pero autenticación/permiso efectivo Google no probados; T004 PARTIAL por SET de escritores/índice no demostrado.
+- **Seguridad de login:** no activar fallback hasta que Tester intente Google en @Browser y documente bloqueo real. El canal @Browser/iab continúa no disponible; no usar perfil personal.
+- **Evidencia:** DEV-source-manifest.md; DEV-fixture-manifest.md; DEV-sql-preflight.md; T002-visual-baseline.md; TESTER-browser-preflight-20261207.md. Sin cambios de producto aún entregados. El alcance acotado no acredita tarea terminada ni QA.
+
+## Tabla vigente — SDD-007-015
+
+| Siguiente paso | Responsable | Estado/condición | Acción a realizar |
+|---|---|---|---|
+| T005 — scaffold de pruebas aisladas | Developer | DESPACHADA; LocalDB/test doubles únicamente; no datos DEV | Preparar casos de esquema/unicidad/estado/rollback y dejar dependencias SQL final explícitas |
+| T011/T013 — UI comando | Developer | DESPACHADAS; archivos de página/spec separados, mocks solo en test | Implementar pruebas y comportamiento de preparación sin envío/borrado silencioso |
+| T012 — homologación de marcos | Developer auxiliar | DESPACHADA con clases/colores estáticos aprobados | Cambiar cinco marcos según Usuarios; acción solo en Compañías; no CSS recreado |
+| T014 — runner visual | Developer | Solo preparación autorizada; ejecución visual/computed sigue BLOCKED por browser aislado | Preparar runner si se puede; sin declarar captura/AC pass |
+| T003 — autenticar cuentas DEV | Tester | Alias localizados; login normal y permiso efectivo aún pendientes; requiere @Browser | Intentar Google normal después de habilitación; fallback solo si Google bloquea |
+| T004 — SET/índice/escritores | Developer | PARTIAL; sin migración | Cerrar prueba aislada autorizada y límites de writers externos antes de T010 |
+| T032..038 y 24 AC | Tester | NO_INICIADO; candidata y @Browser faltan | Ejecutar por matriz tras candidato y acuse IN_QA |
+| Commit/push/cierre | PO | No autorizados | No hacer sin orden explícita posterior |
+

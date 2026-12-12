@@ -1,0 +1,8 @@
+Fecha/zona: 2026-12-03 · America/Mexico_City
+Estado SSH/API: disponible; Swagger RAG-MarVirtual HTTP 200
+TCP 127.0.0.1:11433: abierto
+Preflight SQL autenticado: no ejecutado (SSMS abierto; Get-Secret no disponible)
+Listener Angular 127.0.0.1:4200: cerrado
+Credenciales leídas: no
+Consultas SQL/datos: ninguna
+Acción mínima: cerrar SSMS por el usuario/proveedor; habilitar el almacén de secretos aprobado (Get-Secret o mecanismo autorizado); luego ejecutar sqlcmd según handoffs/WORKFLOW.md con marvirtual_dev, sin imprimir ni persistir el secreto.

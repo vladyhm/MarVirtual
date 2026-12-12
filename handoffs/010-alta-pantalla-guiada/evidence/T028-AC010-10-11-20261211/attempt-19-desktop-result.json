@@ -1,0 +1,86 @@
+{
+  "case": "T028 / AC-010-10/11 attempt-19 desktop fixed viewport",
+  "browser": "159.0.8154.6",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "selector": {
+    "itemCount": 2,
+    "exactNameCodeCount": 1,
+    "applicationIdPresent": true,
+    "applicationIdType": "string",
+    "applicationIdGuidValid": true
+  },
+  "checks": {
+    "unicode": "NOT_RUN",
+    "autoscroll": "NOT_RUN",
+    "composer": "PARTIAL",
+    "cancel": "PASS_FOCAL",
+    "postcheck": "PASS_FOCAL"
+  },
+  "scroll": [
+    {
+      "event": "APPLICATION_SELECTED_REPLY",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "atBottom": true,
+      "hasOverflow": true,
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0
+    },
+    {
+      "event": "CAPTURE_CODE",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "atBottom": true,
+      "hasOverflow": true,
+      "lastMessageVisible": true,
+      "composerVisible": true,
+      "composerEnabled": true,
+      "pageScrollY": 0
+    },
+    {
+      "event": "CAPTURE_ROUTE",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "atBottom": true,
+      "hasOverflow": true,
+      "lastMessageVisible": true,
+      "composerVisible": false,
+      "composerEnabled": true,
+      "pageScrollY": 0
+    }
+  ],
+  "apiStatus": {
+    "open": 200,
+    "search": 200,
+    "selectApplication": 200,
+    "capture_CODE": 200,
+    "capture_ROUTE": 200,
+    "cancel": 200
+  },
+  "cleanup": {
+    "status": "CANCELLED",
+    "operationIdMatch": true
+  },
+  "failureCode": "AUTOSCROLL_ROUTE_FAIL",
+  "stage": "CANCEL",
+  "postcheckSummary": {
+    "oneCancelledOperation": true,
+    "screenCount": 0,
+    "conversationCount": 0,
+    "messageCount": 0
+  },
+  "outcome": "PARTIAL"
+}

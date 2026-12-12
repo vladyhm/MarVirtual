@@ -1,0 +1,26 @@
+{
+  "StartedUtc": "2026-12-04T00:50:07.2126154+00:00",
+  "CandidateSha256": "FF4030A759564A76036DAF5E46E8DD28BE46F93C7FE1BF1809F72C354380E02A",
+  "Layer": "Proxy Angular → API DEV → SQL/Foundry reales",
+  "Cases": [
+    {
+      "SemanticExpectedSatisfied": false,
+      "IdentityError": "",
+      "Result": "FAIL",
+      "FailureClass": null,
+      "ErrorCode": null,
+      "Intent": "clarify",
+      "SyntheticMarkerFound": true,
+      "ExpectedAgentCalls": "1",
+      "Case": "unresolved-agent",
+      "EmptyExpectedSatisfied": true,
+      "AgentCalls": "1",
+      "Status": 200,
+      "AnswerSha256": "0C16510E2CB9206856B2677A2AE9464904819BE3FB47892E4BE7054626744284"
+    }
+  ],
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "FAIL",
+  "FinishedUtc": "2026-12-04T00:50:10.3485618+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "spec": "SPEC006",
+  "task": "T075",
+  "date": "2026-12-07 America/Mexico_City",
+  "mode": "READ_ONLY_AUTHORIZED_ROUTE_AUDIT",
+  "existingRoleEvidence": "evidence/DEV-T075-existing-DEV-role-user-readonly-20261207.json",
+  "existingRoleEvidenceSha256": "799DBFD10B0052F81EFCA252C3B05E89E0C5CC73DE77670F9B0054C57A2B9F61",
+  "targetApplication": "ELFARO",
+  "targetExactRole": "User",
+  "targetRoleFoundInExistingEvidence": false,
+  "approvedProposedDescription": "Rol User sintético para validación SPEC006 en ELFARO",
+  "approvalContext": "PO directs to create only this role if absent, with no assignment or permission changes",
+  "fixtureRoute": {
+    "path": "specs/006-portapapeles-visual-chat/tests/fixtures/Chat68.SharedDev.sql",
+    "sha256": "ABBC3F1E6F76F64FC8A61A14A078B7DCFB5F9C4D607414A54F215840E445D35E",
+    "safeForSingleRoleOnly": false,
+    "reason": "Approved Chat68 shared fixture Load/Reset mutates and verifies other entities, including applications, users, memberships, UserRoles, RoleScreens, DeviceRegistrations, and six synthetic ADMIN roles; not scoped to one User role."
+  },
+  "apiRoute": {
+    "roleCreationEndpointFound": false,
+    "authRegisterRouteFound": true,
+    "safeForTask": false,
+    "reason": "Register path creates an account and assigns a role, outside approved one-row no-assignment scope."
+  },
+  "authorizationFileSha256": "DA7E5C9F35B554C52C24A361C694BFBEE5E15774DF448843D035DD9D7341751F",
+  "decision": "BLOCKED_BEFORE_WRITE: no existing approved idempotent operation safely creates only the requested role; do not invoke broad fixture or direct DML.",
+  "writes": {
+    "sqlExecuted": 0,
+    "fixtureExecuted": false,
+    "rolesCreated": 0,
+    "assignmentsCreated": 0,
+    "permissionsChanged": 0,
+    "configChanged": false,
+    "deploymentPerformed": false
+  },
+  "nextAction": "Coordinator/PO must approve a narrowly scoped idempotent role-only fixture operation or identify an existing authorized role-only route. Preserve no assignments/RoleScreens."
+}

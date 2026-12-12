@@ -1,0 +1,22 @@
+{
+  "StartedUtc": "2026-12-04T18:54:30.1150874-06:00",
+  "CandidateSha256": "A6008831BC186C3974E3AC57A00649128FA5F70364B85FA895F4106C59D2E0CF",
+  "Target": "Angular proxy -> Mantarraya DEV API -> Foundry agent v4 / DEV SQL",
+  "Question": "Qué roles tiene el usasario [correo sintético] en REVANNCHA?",
+  "HttpStatus": 200,
+  "Intent": "clarify",
+  "PresentationKind": "clarification",
+  "AgentCalls": "1",
+  "AgentAction": "aclarar",
+  "CatalogRetry": "NOT_REQUESTED",
+  "GroupCount": 0,
+  "ItemCount": 0,
+  "RoleMarkerVisible": false,
+  "UserEmailVisible": false,
+  "ApplicationMarkerVisible": true,
+  "AnswerSha256": "070B4FFAED768C78F0BC8120027228DDC34D2C2B2404C99DDC626E3A03BB9AFF",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "FAIL_AGENT_CLARIFY",
+  "FinishedUtc": "2026-12-04T18:54:34.4655602-06:00"
+}

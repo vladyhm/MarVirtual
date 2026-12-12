@@ -2,21 +2,27 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthSessionService } from '../../../core/auth/auth-session.service';
+import { DevLoginSessionService } from '../services/dev-login-session.service';
 import { environment } from '../../../core/config/environment';
 import { GoogleIdentityApi } from '../../../core/auth/google-identity';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })
 export class LoginPage implements AfterViewInit, OnDestroy {
-  @ViewChild('googleButtonHost', { static: true })
+  @ViewChild('googleButtonHost')
   private readonly googleButtonHost!: ElementRef<HTMLDivElement>;
 
   readonly statusMessage = signal('');
+  readonly isDevLogin = !environment.production;
+  readonly userName = signal('');
+  readonly password = signal('');
+  readonly passwordVisible = signal(false);
   readonly googleButtonReady = signal(false);
   readonly showInvitationCode = signal(false);
   readonly invitationCode = signal('');
@@ -24,10 +30,13 @@ export class LoginPage implements AfterViewInit, OnDestroy {
 
   constructor(
     private readonly authSession: AuthSessionService,
+    private readonly devLoginSession: DevLoginSessionService,
     private readonly router: Router,
   ) {}
 
   async ngAfterViewInit(): Promise<void> {
+    if (this.isDevLogin) return;
+
     if (!environment.googleClientId) {
       this.statusMessage.set('No está configurado el acceso de Google en este ambiente.');
       return;
@@ -41,7 +50,31 @@ export class LoginPage implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    window.google?.accounts?.id?.cancel();
+    if (!this.isDevLogin) window.google?.accounts?.id?.cancel();
+  }
+
+  togglePasswordVisibility(): void {
+    this.passwordVisible.update((value) => !value);
+  }
+
+  async signInDev(): Promise<void> {
+    if (this.isSubmitting || !this.userName().trim() || !this.password()) return;
+    this.isSubmitting = true;
+    this.statusMessage.set('');
+    this.authSession.clearLocalSession();
+
+    try {
+      const response = await this.devLoginSession.login(this.userName().trim(), this.password());
+      this.authSession.acceptLoginResponse(response);
+      this.password.set('');
+      await this.router.navigateByUrl('/administracion-accesos');
+    } catch {
+      this.authSession.clearLocalSession();
+      this.password.set('');
+      this.statusMessage.set('No fue posible iniciar sesión. Verifica tus datos e inténtalo nuevamente.');
+    } finally {
+      this.isSubmitting = false;
+    }
   }
 
   private async completeLogin(credential: string): Promise<void> {

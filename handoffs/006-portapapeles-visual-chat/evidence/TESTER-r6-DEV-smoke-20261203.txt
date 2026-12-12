@@ -1,0 +1,10 @@
+Fecha/zona: 2026-12-03 · America/Mexico_City
+Despliegue esperado: r6; paquete SHA-256 7C8C67AD5C74EA7A8BF05D6DB40CBCF048ED203A10FF4881845E85F7F73D8B65
+GET /swagger/RAG-MarVirtual/swagger.json: HTTP 200; RAG-MarVirtual v1; ruta de chat presente: True
+POST /api/RAG-MarVirtual/chat sin token, cuerpo sintético {}: HTTP 401; acceso denegado sin iniciar flujo de chat ni consulta de datos.
+localhost:4200 listener: False
+No se usaron identidad, sesión personal, secretos, query de catálogo ni SQL.
+
+## Nota Tester — preflight postdespliegue (actualización 2026-12-03)
+
+Revalidé la conectividad DEV: SSH/Estado, Swagger por `127.0.0.1:15009` y la ruta RAG responden; el puerto TCP SQL `127.0.0.1:11433` también está abierto. El preflight SQL autenticado NO se ejecutó: SSMS está abierto en el equipo y el comando `Get-Secret` no está disponible, por lo que no hay mecanismo de secreto autorizado verificable. Angular `127.0.0.1:4200` continúa cerrado. No cerré SSMS, no leí ni solicité contraseñas, y no consulté SQL. Evidencia de comprobaciones: `evidence/DEV-r6-preflight-safe-checks-20261203.txt`.

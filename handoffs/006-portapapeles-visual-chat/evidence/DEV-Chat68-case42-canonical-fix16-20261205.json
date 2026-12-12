@@ -1,0 +1,18 @@
+{
+  "StartedUtc": "2026-12-05T01:19:22.2584010+00:00",
+  "CandidateSha256": "573F15492BF74161A756441BF43ABCFE2C36138081885339885134A3FDAD3A76",
+  "Target": "Angular proxy -> Mantarraya DEV API -> DEV SQL",
+  "Question": "¿Qué pantallas tiene HINEBA?",
+  "HttpStatus": 200,
+  "Intent": "APPLICATION_SCREEN",
+  "AgentCalls": "0",
+  "GroupCount": 1,
+  "ItemCount": 4,
+  "ExpectedMarkerVisible": false,
+  "AnswerSha256": "75039638B91554A20D268F88C8C260B057FF571236D6EC7E6E257C9DBEB92B4D",
+  "LoginStatus": 200,
+  "LogoutStatus": 200,
+  "Result": "PARTIAL_EXPECTED_MARKER_ABSENT",
+  "FinishedUtc": "2026-12-05T01:19:22.5665463+00:00"
+}
+

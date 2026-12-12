@@ -1,0 +1,10 @@
+{
+  "Filter": "SPEC006",
+  "StartedAt": "2026-12-07T22:57:25.7565838-06:00",
+  "FinishedAt": "2026-12-07T22:57:36.1110336-06:00",
+  "TimeZone": "America/Mexico_City",
+  "ExitCode": 0,
+  "Pass": 91,
+  "Fail": 0,
+  "Failures": []
+}

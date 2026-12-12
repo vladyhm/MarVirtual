@@ -1,0 +1,38 @@
+{
+  "spec": "SPEC006",
+  "casos": ["16", "17"],
+  "fecha": "2026-12-07",
+  "verificacion": "READ_ONLY; no se crearon roles ni aplicaciones en esta reanudación",
+  "entornoDisponible": {
+    "base": "(localdb)\\MSSQLLocalDB; FaroSpec005_<GUID> se crea temporalmente por ejecución",
+    "aislamientoBase": "PASS: DB aislada por corrida, no usa datos compartidos/producción",
+    "runtimeHttp": "NO_DISPONIBLE: Spec005LocalChatTests construye RagMarVirtualRepository y RagMarVirtualController directamente en proceso con StubClassifier; no levanta Kestrel/TestServer ni expone endpoint para Angular",
+    "limpieza": "finally ejecuta ALTER DATABASE [FaroSpec005_<GUID>] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [FaroSpec005_<GUID>]"
+  },
+  "rolesObservadosEnHarness": [
+    {
+      "rol": "User",
+      "aplicacion": "ELFARO (app Faro QA creada por el harness dentro de la base temporal)",
+      "descripcion": "Rol para uso del público de la aplicación"
+    },
+    {
+      "rol": "User",
+      "aplicacion": "SPEC005PQA_ROLE_OTHER / SPEC005PQA Otro sistema (app creada por el harness dentro de la base temporal)",
+      "descripcion": "Descripción sintética de otra aplicación"
+    }
+  ],
+  "cumpleRequisitoAplicacionExistente": false,
+  "expectedAntesDeQA": {
+    "caso16": "Sin filtro: distinguir los dos roles por aplicación/descripción o solicitar seleccionar aplicación.",
+    "caso17": "Cada formulación, ‘Dame la descripción del ROL User en EL FARO’ y ‘… en ELFARO’, devuelve únicamente ‘Rol para uso del público de la aplicación’ del rol User en ELFARO."
+  },
+  "bloqueo": "El único entorno local disponible no es un runtime HTTP conectado a Angular y ambas aplicaciones del harness se crean efímeramente; la aplicación alternativa no cumple la instrucción de reutilizar una app que ya existiera en el entorno aislado.",
+  "accionRequeridaParaHabilitarTester": "Proveer un runtime HTTP DEV aislado conectado a una base aislada, con ELFARO y una aplicación alternativa preexistentes en ese entorno, y publicar URL/target Angular, SHA/manifest activo y procedimiento de limpieza. No apuntar Angular al endpoint compartido ni añadir filas allí.",
+  "cambiosEstaReanudacion": {
+    "roles": false,
+    "aplicaciones": false,
+    "datosCompartidos": false,
+    "permisos": false,
+    "produccion": false
+  }
+}

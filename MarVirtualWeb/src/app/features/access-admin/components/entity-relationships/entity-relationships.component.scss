@@ -1,0 +1,170 @@
+:host { display: block; min-width: 0; }
+
+.entity-relationships {
+  width: 100%;
+  padding: 25px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  color: #4b5563;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.diagram-viewport { min-width: 0; overflow-x: auto; }
+.diagram-content { min-width: 920px; }
+
+.relation-grid,
+.entity-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.relation-grid { height: 28px; margin-bottom: 8px; padding-top: 4px; }
+
+.application-user-relation {
+  position: relative;
+  grid-column: 2 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 24px;
+}
+
+.relation-chip {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border: 1px solid #e8ecf8;
+  border-radius: 6px;
+  background: #eff4ff;
+  color: #1e40af;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.relation-chip i { font-size: 14px; }
+
+.relation-bracket {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  left: 0;
+  height: 12px;
+  border: 2px solid #e8ecf8;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.entity-grid { align-items: stretch; }
+
+.entity-card {
+  position: relative;
+  display: flex;
+  height: 74px;
+  min-width: 0;
+  min-height: 74px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 17px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f8f9fb;
+}
+
+.entity-main {
+  display: flex;
+  width: 100%;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.entity-card:nth-child(2),
+.entity-card:nth-child(5) { border-color: #e8ecf8; }
+
+.entity-icon {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #4b5563;
+  font-size: 18px;
+}
+
+.entity-icon.blue { border-color: #e8ecf8; background: #eff4ff; color: #1e40af; }
+.entity-icon.green { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+.entity-icon.amber { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+.entity-copy { min-width: 0; flex: 1 1 auto; }
+.entity-copy h3 {
+  margin: 0;
+  color: #1a1b22;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.entity-copy p {
+  margin: 0;
+  color: #4b5563;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.entity-card > .badge {
+  flex: 0 0 auto;
+  align-self: center;
+  /* Valores nativos de PreClinic Angular _badge.scss (Q-003). */
+  padding: 0.25rem 0.45rem;
+  vertical-align: middle;
+}
+
+.relationship-connector {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: -11px;
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background: #fff;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .entity-relationships { padding: 20px 16px; }
+  .diagram-content { min-width: 1166px; }
+}

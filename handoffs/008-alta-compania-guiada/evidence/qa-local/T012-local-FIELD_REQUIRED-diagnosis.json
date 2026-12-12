@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-09",
+  "scope": "offline synthetic reproduction only; no DEV HTTP/API/SQL calls",
+  "retirement": {
+    "packageSha256": "E5BB0FC6D96AFB2E034253F9A5E178FDE5012AFB11D737C8AB5326BBA6342518",
+    "activeSourceArchiveSha256": "EDAE54F40FA85823B7860D893AE1A28F176577B7DBD8A4434910A7354C515E95",
+    "swaggerStatus": "PASS",
+    "activeControllerSha256": "F517141C836AAEEAAF984E767BEF53CA9A26A94C982B71ECED7848164999FC54",
+    "diagnosticMarkersFound": false,
+    "dockerImageIdentityInspected": false
+  },
+  "syntheticReproduction": {
+    "clientField": "name",
+    "clientValueNonEmpty": true,
+    "dtoValid": true,
+    "controllerPassesHasNameAndValue": true,
+    "repositoryParameterMapping": "HasName=true; Name=synthetic non-empty value",
+    "spResultForValidName": { "NameErrorCode": null, "CodeErrorCode": "FIELD_REQUIRED" },
+    "legacyControllerResult": "HTTP 422 FIELD_REQUIRED because it treated either field's FIELD_REQUIRED as failure",
+    "firstIncorrectStage": "API controller mapped the pending CodeErrorCode to the current Name capture",
+    "fixedFieldMapping": "ForField(name) selects NameErrorCode only; pending CodeErrorCode is ignored until Code is submitted"
+  },
+  "verification": {
+    "command": "dotnet run --project Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj --no-restore -- --spec008-company-capture-contract D:/Proyectos/API_dev",
+    "result": "PASS 34/34; offline synthetic contract tests; no SQL/API calls"
+  },
+  "implementation": {
+    "localOnly": true,
+    "deployed": false,
+    "controllerSha256": "6F004B77A4CFF7BB76A4D6E585B75F5DD24A66CAA95A9FD92EBD7ACF1D8A82E5",
+    "fieldErrorMapperSha256": "8F31E802E4498E08336558D300CCC5B5915A4D49797ED33A14333B3892A50134",
+    "testSha256": "611953D69E59F65C990649A5B341E8F9AD2F982C1D9AB4AB26107044DFB73AED"
+  },
+  "limits": "Historical runtime .Image is not independently identified. Local source reproduction explains the same 422 shape but does not prove which server binary produced the earlier response. PO-008-030 remains unconsumed; no /view or /capture was executed."
+}
