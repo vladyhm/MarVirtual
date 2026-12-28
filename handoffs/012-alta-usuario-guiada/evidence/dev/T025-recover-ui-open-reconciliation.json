@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 cleanup reconciliation",
+  "state": "PASS_EXACT_CANCELLATION",
+  "sourceReceipt": "T025-recover-ui-open-result.json",
+  "sourceReceiptSha256": "B08DE8313238FE041F7747526E39CACDEF3A84927F369599B5A931E236BC97C6",
+  "comparison": "OperationId compared case-insensitively as GUID; API used lowercase representation of the same GUID.",
+  "cancelHttp": 200,
+  "cancelStatus": "CANCELLED",
+  "sqlPostcheck": {
+    "status": "CANCELLED",
+    "hasResultUser": false,
+    "hasEmail": false
+  },
+  "businessRowsCreated": 0,
+  "additionalCancelSent": false
+}

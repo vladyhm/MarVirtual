@@ -1,0 +1,18 @@
+{
+  "search": "PASS_FOCAL_UI",
+  "selectionPath": "ROLE_SEARCH",
+  "roleLabel": "single-match auto-selection",
+  "screenLabel": "Oeradores y Unidades (Operadores · RUTTO)",
+  "statusReachedReview": true,
+  "saveAvailable": false,
+  "saveInvoked": false,
+  "saveRequestsBeforeCancel": 0,
+  "visibleAlerts": [
+    "Este rol ya tiene asignada esa pantalla; no se duplicará.",
+    "Este rol ya tiene asignada esa pantalla; no se duplicó.",
+    "Vinculando rol y pantalla · No se guarda hasta que pulses Guardar"
+  ],
+  "cancelAfterReadOnlyStatus": true,
+  "scope": "Tester independent A-CHAT DEV: UI search by composite role/screen labels and status only; no save or fixture",
+  "completedAt": "2026-12-16T20:10:34.714Z"
+}

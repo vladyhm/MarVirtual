@@ -1,0 +1,393 @@
+diff --git a/Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs b/Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs
+index b6517fb..838d620 100644
+--- a/Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs
++++ b/Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs
+@@ -7,6 +7,7 @@ internal static class RagMarVirtualExplorerTests
+ {
+     public static IEnumerable<(string Name, Action Test)> All =>
+     [
++        ("SPEC006 application scopes resolve only from the live catalog without fixed business codes", DynamicApplicationScopes),
+         ("SPEC005 followup Roles retains selected user without Foundry classification", RolesFollowupRetainsUser),
+         ("SPEC005 Faro screens clarification preserves application and accepts username", FaroScreensClarification),
+         ("SPEC010 application filters resolve dynamically for new catalog names", DynamicApplicationFiltersResolve),
+@@ -20,7 +21,7 @@ internal static class RagMarVirtualExplorerTests
+         ("SPEC005 all-applications list clears only a generic model filter", AllApplicationsListClearsGenericFilter),
+         ("SPEC005 presentation groups by identity, separates states and filters technical detail", PresentationUsesSafeGrouping),
+         ("SPEC005 named lookup ignores connector de and asks which account", NamedUserLookupIgnoresConnector),
+-        ("SPEC005 role lookup keeps email and canonicalizes El Faro", RoleLookupParsesEmailAndApplication),
++        ("SPEC005 role lookup preserves email and literal application scope", RoleLookupParsesEmailAndApplication),
+         ("SPEC005 role description query is resolved as a role and presented by application", RoleDescriptionQueryIsResolvedAndPresented),
+         ("SPEC006 role searches preserve screen/application scope", RoleQueriesResolveDeterministically),
+         ("SPEC006 full chat resolver preserves role/app/screen intents and safe diagnostic handling", FullChat68PhrasesResolveDeterministically),
+@@ -50,6 +51,30 @@ internal static class RagMarVirtualExplorerTests
+         ("SPEC005 contact presentation distinguishes accounts and omits missing values", UserContactPresentationIsAccountSpecific)
+     ];
+ 
++    private static void DynamicApplicationScopes()
++    {
++        var method = typeof(RagMarVirtualController).GetMethod("ResolveApplicationScope", BindingFlags.NonPublic | BindingFlags.Static)!;
++        RagChatIntent Resolve(string text, RagExplorerRow[] rows) => (RagChatIntent)method.Invoke(null,
++            [new RagChatIntent("query", null, "Persona sintética", null) { RelationCode="APPLICATION_USER", DirectionCode="LEFT_TO_RIGHT", ApplicationQuery=text }, rows])!;
++        RagExplorerRow App(string code, string name, string id) => new(name,code,null,null,"Activa",null,null,null,id);
++        var code = "DYN_" + Guid.NewGuid().ToString("N");
++        var row = App(code, "Sistema nuevo temporal", "app-a");
++        var result = Resolve("Sistema nuevo temporal", [row]);
++        if (result.ApplicationQuery != code || result.SubjectQuery != "Persona sintética" || result.NeedsClarification)
++            throw new Exception("A new catalog application must resolve without source-code registration and retain the user filter.");
++        result = Resolve("Sistema nuevo temporal", [row with { LeftCode="CHANGED_CODE" }]);
++        if (result.ApplicationQuery != "CHANGED_CODE") throw new Exception("Application code must follow the current catalog, never a cached constant.");
++        result = Resolve("Aplicación ausente", [row]);
++        if (!result.NeedsClarification || result.ApplicationQuery != "Aplicación ausente" || result.SubjectQuery != "Persona sintética")
++            throw new Exception("A missing application must clarify without dropping either filter.");
++        result = Resolve("Sistema nuevo temporal", [row, App("ANOTHER",row.LeftName!,"app-b")]);
++        if (!result.NeedsClarification) throw new Exception("Ambiguous application names cannot pick the first match.");
++        result = Resolve("CODE NAME", [App("CODENAME","Nombre diferente","app-c")]);
++        if (result.ApplicationQuery != "CODENAME") throw new Exception("Whitespace equivalence must be generic and catalog-backed.");
++        result = Resolve("REVANCHA", [App("UNRELATED","Nombre distinto","app-d")]);
++        if (!result.NeedsClarification) throw new Exception("Business-specific spelling aliases cannot invent a catalog match.");
++    }
++
+     private static void Q022RelationGrammarMatrix()
+     {
+         var operations = new (RagChatEntityType Source, RagChatEntityType Target, string Relation, string Direction)[]
+@@ -312,15 +337,15 @@ internal static class RagMarVirtualExplorerTests
+         {
+             var question = $"Muéstrame las pantallas de {app} a las cuales tiene acceso";
+             var intent = (RagChatIntent?)resolve.Invoke(null, [question]);
+-            if (intent is not { RelationCode: "USER_VISIBLE_SCREENS", ApplicationQuery: "ELFARO", SubjectQuery: null, NeedsClarification: true })
++            if (intent is not { RelationCode: "USER_VISIBLE_SCREENS", SubjectQuery: null, NeedsClarification: true } || intent.ApplicationQuery != app.ToUpperInvariant())
+                 throw new Exception("An access request without a user must ask for clarification.");
+             var answer = (string?)clarify.Invoke(null, [intent]);
+-            if (answer is null || !answer.Contains("¿De qué usuario") || !answer.Contains("ELFARO"))
++            if (answer is null || !answer.Contains("¿De qué usuario") || !answer.Contains(app.ToUpperInvariant()))
+                 throw new Exception("Clarification must ask for the missing user and name the application.");
+ 
+             var context = new RagChatContext(intent.RelationCode, intent.DirectionCode, null, null, intent.ApplicationQuery, false, DateTime.UtcNow.AddMinutes(2));
+             var followUp = Resolve("ana.qa@example.test", context);
+-            if (followUp is not { RelationCode: "USER_VISIBLE_SCREENS", ApplicationQuery: "ELFARO", SubjectQuery: "ana.qa@example.test", NeedsClarification: false })
++            if (followUp is not { RelationCode: "USER_VISIBLE_SCREENS", SubjectQuery: "ana.qa@example.test", NeedsClarification: false } || followUp.ApplicationQuery != app.ToUpperInvariant())
+                 throw new Exception("The username must complete the existing application query.");
+         }
+ 
+@@ -328,8 +353,8 @@ internal static class RagMarVirtualExplorerTests
+         {
+             var app = (RagChatIntent?)resolve.Invoke(null, [question]);
+             if (app is not { RelationCode: "APPLICATION_SCREEN", DirectionCode: "LEFT_TO_RIGHT",
+-                ApplicationQuery: "REVANNCHA", SubjectQuery: null, NeedsClarification: false })
+-                throw new Exception("Expected the REVANNCHA application catalog without a user filter.");
++                SubjectQuery: null, NeedsClarification: false })
++                throw new Exception("Expected the literal application filter without a user filter.");
+         }
+ 
+         if (resolve.Invoke(null, ["¿Qué pantallas tiene Ana en REVANNCHA?"]) is not null)
+@@ -353,7 +378,7 @@ internal static class RagMarVirtualExplorerTests
+             throw new Exception("An explicit application qualifier must preserve an unlisted application filter.");
+ 
+         var namedApplication = (RagChatIntent?)resolve.Invoke(null, ["Busca las pantallas de la aplicación Transportes El Minero"]);
+-        if (namedApplication is not { RelationCode: "APPLICATION_SCREEN", ApplicationQuery: "TRANSPORTES EL MINERO" })
++        if (namedApplication is not { RelationCode: "APPLICATION_SCREEN", ApplicationQuery: "Transportes El Minero" })
+             throw new Exception("An explicit application qualifier must preserve a multiword application name as the exact filter.");
+ 
+         foreach (var question in new[]
+@@ -394,7 +419,7 @@ internal static class RagMarVirtualExplorerTests
+         const string newApplication = "Aplicación Nueva 2040";
+ 
+         var screens = (RagChatIntent?)resolve.Invoke(null, [$"Dame las pantallas de la aplicación {newApplication}", null]);
+-        if (screens is not { RelationCode: "APPLICATION_SCREEN", ApplicationQuery: "APLICACIÓN NUEVA 2040", OutputEntityType: RagChatEntityType.SCREEN })
++        if (screens is not { RelationCode: "APPLICATION_SCREEN", ApplicationQuery: newApplication, OutputEntityType: RagChatEntityType.SCREEN })
+             throw new Exception("A new multiword application must resolve for its screen catalog without a known-code list.");
+ 
+         var users = (RagChatIntent?)resolve.Invoke(null, [$"Dime los usuarios del rol OPERADOR en la aplicación {newApplication}", null]);
+@@ -927,12 +952,12 @@ internal static class RagMarVirtualExplorerTests
+         var normalized = (RagChatIntent)normalize.Invoke(null,
+             ["Del usuario vladyhm@gmail.com que roles tiene en la aplicacion EL FARO", classified])!;
+         if (normalized is not { RelationCode: "ROLE_USER", DirectionCode: "RIGHT_TO_LEFT",
+-            SubjectQuery: "vladyhm@gmail.com", ApplicationQuery: "ELFARO", ListEntityOnly: false, NeedsClarification: false })
+-            throw new Exception("The role lookup must preserve the email and resolve EL FARO to its catalog code.");
++            SubjectQuery: "vladyhm@gmail.com", ApplicationQuery: "EL FARO", ListEntityOnly: false, NeedsClarification: false })
++            throw new Exception("The syntax stage must preserve email and literal scope; the live catalog resolves its code.");
+ 
+         var nameQuery = (RagChatIntent)normalize.Invoke(null,
+             ["¿Qué roles tiene el usuario Ana en la aplicación El Faro?", classified])!;
+-        if (nameQuery.SubjectQuery != "ana" || nameQuery.ApplicationQuery != "ELFARO")
++        if (nameQuery.SubjectQuery != "ana" || nameQuery.ApplicationQuery != "EL FARO")
+             throw new Exception("The alternate role question form was not normalized.");
+ 
+         foreach (var (question, expectedApplication) in new[]
+@@ -1002,7 +1027,7 @@ internal static class RagMarVirtualExplorerTests
+         if (screenRoles is not { RelationCode: "SCREEN_ROLE", DirectionCode: "LEFT_TO_RIGHT", SourceEntityType: RagChatEntityType.SCREEN, SubjectQuery: "SPEC006CHAT68QA_SCREEN", ApplicationQuery: "HINEBA" })
+             throw new Exception("The broad role-catalog resolver captured a screen-role relation.");
+         var user = Resolve("Del usuario qa.chat68.vlady@example.test, ¿qué roles tiene en la aplicación EL FARO?");
+-        if (user is not { RelationCode: "ROLE_USER", DirectionCode: "RIGHT_TO_LEFT", SubjectQuery: "qa.chat68.vlady@example.test", ApplicationQuery: "ELFARO" })
++        if (user is not { RelationCode: "ROLE_USER", DirectionCode: "RIGHT_TO_LEFT", SubjectQuery: "qa.chat68.vlady@example.test", ApplicationQuery: "EL FARO" })
+             throw new Exception("The del-usuario phrasing failed to preserve the exact account and application.");
+         var roleScreens = Resolve("¿A qué pantallas tiene acceso el rol SPEC006CHAT68QA_ADMIN · Descripción: SPEC006CHAT68QA synthetic admin TURNNO?");
+         if (roleScreens is not { RelationCode: "SCREEN_ROLE", DirectionCode: "RIGHT_TO_LEFT", SubjectQuery: "SPEC006CHAT68QA_ADMIN", ApplicationQuery: "TURNNO" })
+@@ -1199,7 +1224,7 @@ internal static class RagMarVirtualExplorerTests
+         var roleUserResolver = controller.GetMethod("TryResolveRoleUserQuestion", flags)
+             ?? throw new Exception("Role-user question resolver was not found.");
+         var roleUser = (RagChatIntent?)roleUserResolver.Invoke(null, ["El usuario vladyhm@gmail.com, ¿qué roles tiene en la aplicación EL FARO?"]);
+-        if (roleUser is not { RelationCode: "ROLE_USER", DirectionCode: "RIGHT_TO_LEFT", SubjectQuery: "vladyhm@gmail.com", ApplicationQuery: "ELFARO" })
++        if (roleUser is not { RelationCode: "ROLE_USER", DirectionCode: "RIGHT_TO_LEFT", SubjectQuery: "vladyhm@gmail.com", ApplicationQuery: "EL FARO" })
+             throw new Exception("The prefixed user-role question did not retain the exact email and canonical ELFARO filter.");
+         var roleListingResolver = controller.GetMethod("TryResolveUserRoleListingQuestion", flags)
+             ?? throw new Exception("User-role listing resolver was not found.");
+@@ -1447,16 +1472,16 @@ internal static class RagMarVirtualExplorerTests
+             throw new Exception("A role-description request must resolve to the role catalog, not a user lookup.");
+ 
+         var appScoped = (RagChatIntent?)resolve.Invoke(null, ["Dame la descripcion del ROL User en la aplicacion EL FARO"]);
+-        if (appScoped is not { RelationCode: "ROLE_DESCRIPTION", SubjectQuery: "User", ApplicationQuery: "ELFARO" })
++        if (appScoped is not { RelationCode: "ROLE_DESCRIPTION", SubjectQuery: "User", ApplicationQuery: "EL FARO" })
+             throw new Exception("The optional application filter must be canonicalized.");
+         var appScopedAlias = (RagChatIntent?)resolve.Invoke(null, ["Dame la descripcion del ROL User en EL FARO"]);
+-        if (appScopedAlias is not { RelationCode: "ROLE_DESCRIPTION", SubjectQuery: "User", ApplicationQuery: "ELFARO" })
++        if (appScopedAlias is not { RelationCode: "ROLE_DESCRIPTION", SubjectQuery: "User", ApplicationQuery: "EL FARO" })
+             throw new Exception("The role description resolver must accept the direct EL FARO application alias.");
+ 
+         var resolveDeterministic = typeof(RagMarVirtualController).GetMethod("ResolveDeterministicIntent", flags)
+             ?? throw new Exception("Deterministic intent resolver was not found.");
+         var routed = (RagChatIntent?)resolveDeterministic.Invoke(null, ["Dame la descripcion del ROL User en la aplicacion EL FARO", null]);
+-        if (routed is not { RelationCode: "ROLE_DESCRIPTION", DirectionCode: "LEFT_TO_RIGHT", SubjectQuery: "User", ApplicationQuery: "ELFARO" })
++        if (routed is not { RelationCode: "ROLE_DESCRIPTION", DirectionCode: "LEFT_TO_RIGHT", SubjectQuery: "User", ApplicationQuery: "EL FARO" })
+             throw new Exception("Explicit role-description requests must not be shadowed by the generic APPLICATION_ROLE parser.");
+ 
+         var project = typeof(RagMarVirtualController).GetMethod("ProjectAnswer", flags)
+@@ -1596,9 +1621,9 @@ internal static class RagMarVirtualExplorerTests
+             throw new Exception("An expired user lookup context must not be reused by a short name follow-up.");
+ 
+         var unknownApplication = ResolveCatalogQuestion("Busca al usuario de Carlos Delgado en APP_NO_AUTORIZADA", null);
+-        if (unknownApplication is not { RelationCode: "NONE", NeedsClarification: true } ||
+-            unknownApplication.SubjectQuery is not null || unknownApplication.ApplicationQuery is not null)
+-            throw new Exception($"An unknown explicit application must be clarified instead of broadening the named-user search; got {unknownApplication?.RelationCode}/{unknownApplication?.DirectionCode}/{unknownApplication?.SubjectQuery}/{unknownApplication?.ApplicationQuery}/{unknownApplication?.NeedsClarification}.");
++        if (unknownApplication is not { RelationCode: "APPLICATION_USER", DirectionCode: "LEFT_TO_RIGHT",
++                SubjectQuery: "Carlos Delgado", ApplicationQuery: "APP_NO_AUTORIZADA", ListEntityOnly: false })
++            throw new Exception("An unknown application must keep the explicit scope until the live catalog validates it; never broaden to all users.");
+ 
+         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+         var validateOrigin = typeof(RagMarVirtualController).GetMethod("ValidateExplicitOrigin", flags)
+@@ -1616,6 +1641,12 @@ internal static class RagMarVirtualExplorerTests
+             new RagExplorerRow("HINEBA", "HINEBA", "Carlos Delgado", "synthetic-user-other", "Activa", "Activa", null, null,
+                 "synthetic-app-hineba-id", "synthetic-user-other-id")
+         };
++        var unknownValidation = validateOrigin.Invoke(null, [unknownApplication, matches])!;
++        if ((string?)unknownValidation.GetType().GetProperty("Clarification")!.GetValue(unknownValidation) is null)
++            throw new Exception("An unknown application must not expose users returned for other applications.");
++        var newApplication = ResolveCatalogQuestion("Busca al usuario de Carlos Delgado en NUEVA_APP_DINAMICA", null);
++        if (newApplication is not { ApplicationQuery: "NUEVA_APP_DINAMICA", SubjectQuery: "Carlos Delgado" })
++            throw new Exception("A newly registered application cannot depend on a parser allowlist.");
+         var validation = validateOrigin.Invoke(null, [scopedUsers, matches])
+             ?? throw new Exception("Explicit source validation returned null.");
+         var validationRows = (IReadOnlyList<RagExplorerRow>?)validation.GetType().GetProperty("Rows")?.GetValue(validation);
+diff --git a/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+index 47fcfdf..e4f9ebd 100644
+--- a/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
++++ b/Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs
+@@ -219,6 +219,11 @@ public sealed partial class RagMarVirtualController : ControllerBase
+             }
+             intent = await RefineImplicitRoleSourceAsync(question, intent,
+                 (entityType, token) => _repository.ListEntitiesAsync(userId, appId, entityType, token), ct);
++            // Validate an explicit scope against the live catalog, never against a code list.
++            // The accepted agent retry retains its single scoped catalog operation.
++            if (!acceptedAgentCatalogRetry && intent.Intent == "query" && intent.RelationCode != "NONE" &&
++                !intent.NeedsClarification && intent.CatalogEntityType is null && !string.IsNullOrWhiteSpace(intent.ApplicationQuery))
++                intent = ResolveApplicationScope(intent, await _repository.ListEntitiesAsync(userId, appId, RagChatEntityType.APPLICATION, ct));
+             if (intent.Intent == "query" && intent.RelationCode == "USER_VISIBLE_SCREENS" &&
+                 string.IsNullOrWhiteSpace(intent.SubjectQuery))
+             {
+@@ -464,10 +469,11 @@ public sealed partial class RagMarVirtualController : ControllerBase
+ 
+         // Only the original implicit "roles de X" frame is eligible. Explicit
+         // screen/application/user frames keep their existing resolver and filters.
+-        var listingVerbs = string.Join("|", RagChatCatalogLanguage.ListingVerbs
+-            .OrderByDescending(verb => verb.Length).Select(Regex.Escape));
+-        var match = Regex.Match(NormalizeText(question.Trim()),
+-            $@"^¿?\s*(?:(?:que|cuales\s+son|{listingVerbs})\s+)?(?:los\s+)?roles?\s+de\s+(?<identifier>.+?)[?.!]*$",
++        var listingVerbs = string.Join("|", RagChatCatalogLanguage.ListingVerbs.OrderByDescending(verb => verb.Length)
++            .Select(verb => string.Concat(verb.Select(character => character switch
++            { 'a' => "[aá]", 'e' => "[eé]", 'i' => "[ií]", 'o' => "[oó]", 'u' => "[uú]", ' ' => @"\s+", _ => Regex.Escape(character.ToString()) }))));
++        var match = Regex.Match(question.Trim(),
++            $@"^¿?\s*(?:(?:qu[eé]|cu[aá]les\s+son|{listingVerbs})\s+)?(?:los\s+)?roles?\s+de\s+(?<identifier>.+?)[?.!]*$",
+             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+         if (!match.Success) return intent;
+         var identifier = match.Groups["identifier"].Value.Trim();
+@@ -477,8 +483,10 @@ public sealed partial class RagMarVirtualController : ControllerBase
+ 
+         var applications = await listCatalog(RagChatEntityType.APPLICATION, ct);
+         var exactApplications = applications.Where(row =>
+-            string.Equals(row.LeftCode, identifier, StringComparison.OrdinalIgnoreCase) ||
+-            string.Equals(NormalizeText(row.LeftName ?? string.Empty), NormalizeText(identifier), StringComparison.Ordinal)).ToArray();
++            string.Equals(row.LeftCode, identifier, StringComparison.OrdinalIgnoreCase)).ToArray();
++        // Multiword names are explicit names, while a bare token stays an exact code.
++        if (exactApplications.Length == 0 && identifier.Any(char.IsWhiteSpace))
++            exactApplications = applications.Where(row => string.Equals(row.LeftName, identifier, StringComparison.OrdinalIgnoreCase)).ToArray();
+         if (exactApplications.Length == 0) return intent;
+         if (exactApplications.Length > 1)
+             return ImplicitRoleSourceClarification("¿Cuál es el código único de la aplicación que quieres consultar?");
+@@ -1255,9 +1263,8 @@ public sealed partial class RagMarVirtualController : ControllerBase
+             : null;
+         if (role.Length is 0 or > 100 || explicitApplication?.Length > 100) return null;
+ 
+-        var application = explicitApplication;
+-        if (explicitApplication is not null)
+-            role = RagChatCatalogLanguage.RemoveMatchingApplicationSuffix(role, explicitApplication);
++        string? application;
++        (role, application) = SplitRoleLabel(role, explicitApplication);
+         if (role.Length is 0 or > 100) return null;
+ 
+         return new RagChatIntent("query", null, role, null)
+@@ -1272,6 +1279,9 @@ public sealed partial class RagMarVirtualController : ControllerBase
+ 
+     private static RagChatIntent? TryResolveUsersForKnownApplicationRoleQuestion(string question)
+     {
++        if (RagChatCatalogLanguage.ParseRelation(question) is { SubjectQuery: not null } parsed &&
++            parsed.SubjectQuery != parsed.SubjectQuery.ToUpperInvariant() &&
++            Regex.IsMatch(question, @"\ben\s+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) return null;
+         var intent = TryResolveUsersForRoleQuestion(question);
+         if (intent is not { RelationCode: "ROLE_USER", DirectionCode: "LEFT_TO_RIGHT", ApplicationQuery: not null }) return null;
+         return intent with { SourceEntityType = RagChatEntityType.ROLE, OutputEntityType = RagChatEntityType.USER };
+@@ -1488,16 +1498,28 @@ public sealed partial class RagMarVirtualController : ControllerBase
+         };
+         return NormalizeRoleUserLookup(question, seed);
+     }
+-    private static string? CanonicalizeApplicationQuery(string? application)
++    // Parsing preserves literal names/codes; only the current catalog may resolve them.
++    private static string? CanonicalizeApplicationQuery(string? application) => application?.Trim();
++
++    private static RagChatIntent ResolveApplicationScope(RagChatIntent intent, IReadOnlyList<RagExplorerRow> applications)
+     {
+-        if (string.IsNullOrWhiteSpace(application)) return application;
+-        var normalized = NormalizeText(application).Trim();
+-        return normalized switch
++        if (string.IsNullOrWhiteSpace(intent.ApplicationQuery)) return intent;
++        var query = intent.ApplicationQuery.Trim();
++        var matches = applications.Where(row => string.Equals(row.LeftCode, query, StringComparison.OrdinalIgnoreCase)).ToArray();
++        if (matches.Length == 0)
++            matches = applications.Where(row => string.Equals(row.LeftName, query, StringComparison.OrdinalIgnoreCase)).ToArray();
++        if (matches.Length == 0)
+         {
+-            "elfaro" or "el faro" or "e faro" or "faro" => "ELFARO",
+-            "revancha" or "revanncha" => "REVANNCHA",
+-            _ => application.Trim()
+-        };
++            static string Compact(string value) => string.Concat(value.Where(character => !char.IsWhiteSpace(character)));
++            matches = applications.Where(row => string.Equals(Compact(row.LeftCode ?? string.Empty), Compact(query), StringComparison.OrdinalIgnoreCase) ||
++                string.Equals(Compact(row.LeftName ?? string.Empty), Compact(query), StringComparison.OrdinalIgnoreCase)).ToArray();
++        }
++        var identities = matches.GroupBy(row => row.LeftIdentity ?? string.Concat(row.LeftCode, "\u001f", row.LeftName), StringComparer.OrdinalIgnoreCase).ToArray();
++        if (identities.Length != 1 || string.IsNullOrWhiteSpace(identities[0].First().LeftCode))
++            return intent with { NeedsClarification = true, ClarificationText = identities.Length == 0
++                ? "No encontré una aplicación activa con ese nombre o código. ¿Qué aplicación quieres consultar?"
++                : "Hay varias aplicaciones con ese nombre. Indica el código de la aplicación que quieres consultar." };
++        return intent with { ApplicationQuery = identities[0].First().LeftCode };
+     }
+ 
+     private static RagChatIntent NormalizeEntityListing(string question, RagChatIntent intent)
+@@ -1628,6 +1650,8 @@ public sealed partial class RagMarVirtualController : ControllerBase
+ 
+     private static RagChatIntent? TryResolveApplicationCatalogSearchQuestion(string question)
+     {
++        // A relationship frame must not be reinterpreted as a literal catalog name.
++        if (RagChatCatalogLanguage.ParseRelation(question) is not null) return null;
+         var normalized = NormalizeText(question.Trim());
+         var listingVerbs = string.Join("|", RagChatCatalogLanguage.ListingVerbs
+             .OrderByDescending(verb => verb.Length).Select(Regex.Escape));
+@@ -1672,6 +1696,9 @@ public sealed partial class RagMarVirtualController : ControllerBase
+ 
+     private static RagChatIntent? TryResolveRoleCatalogQuestion(string question)
+     {
++        if (RagChatCatalogLanguage.ParseRelation(question) is not null &&
++            !Regex.IsMatch(question, @"\broles?\s+de\s+la\s+aplicaci[oó]n\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) return null;
++        if (Regex.IsMatch(question, @"\s+en\s+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) return null;
+         var normalized = NormalizeText(question.Trim());
+         var listingVerbs = string.Join("|", RagChatCatalogLanguage.ListingVerbs
+             .OrderByDescending(verb => verb.Length).Select(Regex.Escape));
+@@ -1701,6 +1728,30 @@ public sealed partial class RagMarVirtualController : ControllerBase
+         };
+     }
+ 
++    private static (string Role, string? Application) SplitRoleLabel(string label, string? explicitApplication)
++    {
++        var description = Regex.Match(label, @"^(?<name>.+?)\s*[·-]\s*descripci[oó]n:\s*(?<detail>.+)$",
++            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
++        string? application = explicitApplication;
++        if (description.Success)
++        {
++            label = description.Groups["name"].Value.Trim();
++            var detail = description.Groups["detail"].Value.Trim();
++            application ??= ExtractExplicitApplicationMention(detail);
++            // Rendered descriptions can end with the literal application code.
++            // Preserve this token; actual existence/ambiguity is resolved by the catalog.
++            var code = Regex.Match(detail, @"(?:^|\s)(?<code>\p{Lu}[\p{Lu}\p{N}_-]*)$");
++            if (code.Success) application ??= code.Groups["code"].Value;
++        }
++        var composite = Regex.Match(label, @"^(?<role>.+)-(?<application>\p{Lu}[\p{Lu}\p{N}_]*)$", RegexOptions.CultureInvariant);
++        if (composite.Success)
++        {
++            label = composite.Groups["role"].Value.Trim();
++            application ??= composite.Groups["application"].Value;
++        }
++        return (label, CanonicalizeApplicationQuery(application));
++    }
++
+     private static RagChatIntent? TryResolveRoleScreensQuestion(string question)
+     {
+         var normalized = question.Trim();
+@@ -1719,13 +1770,7 @@ public sealed partial class RagMarVirtualController : ControllerBase
+         string? application = match.Groups["application"].Success
+             ? CanonicalizeApplicationQuery(match.Groups["application"].Value).ToUpperInvariant()
+             : null;
+-        var description = Regex.Match(role, @"^(?<name>.+?)\s*[·-]\s*descripci[oó]n:\s*(?<detail>.+)$",
+-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+-        if (description.Success)
+-        {
+-            role = description.Groups["name"].Value.Trim();
+-            application ??= ExtractExplicitApplicationMention(description.Groups["detail"].Value);
+-        }
++        (role, application) = SplitRoleLabel(role, application);
+         if (role.Length is 0 or > 100) return null;
+         return new RagChatIntent("query", null, role, null)
+         {
+@@ -1773,6 +1818,9 @@ public sealed partial class RagMarVirtualController : ControllerBase
+     }
+     private static RagChatIntent? TryResolveScreenRolesQuestion(string question)
+     {
++        if (RagChatCatalogLanguage.ParseRelation(question) is { } relation &&
++            !(relation.RelationCode == "SCREEN_ROLE" && relation.SourceEntityType == RagChatEntityType.SCREEN)) return null;
++
+         var listingVerbs = string.Join("|", RagChatCatalogLanguage.ListingVerbs
+             .OrderByDescending(verb => verb.Length)
+             .Select(verb => string.Concat(verb.Select(character => character switch
+@@ -1955,6 +2003,8 @@ public sealed partial class RagMarVirtualController : ControllerBase
+     }
+     private static RagChatIntent? TryResolveNamedApplicationScreenQuestion(string question)
+     {
++        if (RagChatCatalogLanguage.ParseRelation(question) is { SourceEntityType: RagChatEntityType.USER or RagChatEntityType.ROLE or RagChatEntityType.COMPANY }) return null;
++
+         var normalized = NormalizeText(question.Trim());
+         var listingVerbs = string.Join("|", RagChatCatalogLanguage.ListingVerbs
+             .OrderByDescending(verb => verb.Length).Select(Regex.Escape));
+@@ -1986,6 +2036,9 @@ public sealed partial class RagMarVirtualController : ControllerBase
+             @"^¿?\s*(?:(?:busca(?:r|me)?|muestra|muestrame|mu[eé]strame|dame|dime|lista|listame|l[ií]stame|trae|traeme|traime|tr[aá]eme)\s+)?(?:(?:las\s+)?pantallas\s+de|qu[eé]\s+pantallas\s+tiene)\s+(?:(?:la\s+)?aplicaci[oó]n\s+(?<explicitApplication>[\p{L}\p{N}][\p{L}\p{N}\p{M} ._&'’()/-]{0,99}?)|(?<application>(?![\p{L}\p{N}_-]+\s+en\s+)[\p{L}\p{N}][\p{L}\p{N}\p{M} ._&'’()/-]{0,99}?))(?<access>\s+a\s+las\s+(?:cuales|que|qu[eé])\s+tiene\s+acceso)?[?.!]*$",
+             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+         if (!match.Success) return null;
++        // A relationship frame must not be reinterpreted as a literal catalog name.
++        if (RagChatCatalogLanguage.ParseRelation(question) is { } relation)
++            return relation.RelationCode == "APPLICATION_SCREEN" && relation.SourceEntityType == RagChatEntityType.APPLICATION ? relation : null;
+         var applicationName = match.Groups["explicitApplication"].Success
+             ? match.Groups["explicitApplication"].Value.Trim().TrimEnd('.', '?', '!')
+             : match.Groups["application"].Value.Trim().TrimEnd('.', '?', '!');
+diff --git a/Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs b/Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs
+index 9e38b58..b6b75b3 100644
+--- a/Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs
++++ b/Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs
+@@ -228,7 +228,9 @@ public static class RagChatCatalogLanguage
+             "APPLICATION_USER" => intent with { SubjectQuery = originFilter },
+             _ => Unsupported("¿Qué relación autorizada entre entidades quieres consultar?")
+         };
+-        if (resolved.RelationCode is "ROLE_USER" or "USER_VISIBLE_SCREENS" && string.IsNullOrWhiteSpace(resolved.ApplicationQuery))
++        if ((resolved.RelationCode == "USER_VISIBLE_SCREENS" ||
++             resolved.RelationCode == "ROLE_USER" && resolved.SourceEntityType == RagChatEntityType.USER) &&
++            string.IsNullOrWhiteSpace(resolved.ApplicationQuery))
+             return resolved with { NeedsClarification = true, ClarificationText = "¿En qué aplicación quieres consultar esa relación?" };
+         return resolved;
+     }

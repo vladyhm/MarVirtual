@@ -1,0 +1,28 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "TP-015-07 authenticated actor without Faro Admin is denied on all API routes",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "authorization": "ALL_ROUTES_DENIED",
+  "routes": {
+    "users": {
+      "status": 403,
+      "durationMs": 38
+    },
+    "roles": {
+      "status": 403,
+      "durationMs": 18
+    },
+    "status": {
+      "status": 403,
+      "durationMs": 21
+    },
+    "save": {
+      "status": 403,
+      "durationMs": 12
+    }
+  },
+  "recordedAt": "2026-12-16T23:40:11.557Z"
+}

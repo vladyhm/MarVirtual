@@ -1,0 +1,20 @@
+{
+  "comando": [
+    "dotnet",
+    "publish",
+    "Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj",
+    "-c",
+    "Release",
+    "-r",
+    "win-x86",
+    "--self-contained",
+    "false",
+    "--nologo",
+    "-o",
+    "D:/Proyectos/MarVirtualPlatform/tmp/spec015-api-ready/publish-win-x86"
+  ],
+  "exitCode": 0,
+  "resumen": [
+    "  Mantarraya.Auth.Api -> D:\\Proyectos\\MarVirtualPlatform\\tmp\\spec015-api-ready\\publish-win-x86\\"
+  ]
+}

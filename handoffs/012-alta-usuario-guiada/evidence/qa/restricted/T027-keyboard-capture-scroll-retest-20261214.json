@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T027 TP-012-12 keyboard focus and capture panel responsive QA",
+  "state": "PASS_FOCAL_QA",
+  "claimedAt": "2026-12-14T07:28:31.246Z",
+  "environment": "DEV localhost:4200",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "scope": "one temporary user-registration Open then one exact Cancel; no capture, Confirm or SQL",
+  "componentsChanged": [
+    "features/access-admin/components/entity-relationships/entity-relationships.component.ts",
+    ".html",
+    "features/access-admin/pages/access-admin-page.ts",
+    ".html",
+    "features/access-admin/services/access-admin-chat.service.ts",
+    "models/access-admin-chat.models.ts",
+    "user-registration.models.ts",
+    "user-registration-api.service.ts",
+    "user-registration-flow.ts",
+    "user-registration-error-message.ts"
+  ],
+  "priorEvidenceReused": {
+    "userNameTooLong": "T026 TP-012-03 retest PASS_FOCAL_QA; no retest",
+    "autoScroll": "T027 auto-scroll post-fix retest PASS_FOCAL_QA; no query repeated"
+  },
+  "stages": [
+    "OPEN_PENDING_EMAIL",
+    "CANCEL_ATTEMPTED_ONCE"
+  ],
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "101aec91-f8b0-4055-812e-8ec528881abf",
+      "conversationId": "242d08db-7fce-46c7-adb0-2d449d80fcd6",
+      "viewId": "ea76b96f-e321-435f-a8cb-10891852732a",
+      "revision": 1
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "chat": {
+      "clientHeight": 41,
+      "scrollHeight": 186,
+      "scrollTop": 145,
+      "maxScroll": 145,
+      "bottomGap": 0,
+      "overflowY": "auto"
+    },
+    "lastTurn": {
+      "visible": true,
+      "tailVisible": true,
+      "bottom": 740,
+      "chatBottom": 780
+    },
+    "composer": {
+      "visible": true,
+      "withinViewport": true,
+      "top": 780,
+      "bottom": 843
+    },
+    "input": {
+      "visible": true,
+      "withinViewport": true,
+      "ariaLabel": "¿Cuál es el correo del usuario?",
+      "focused": true,
+      "focusVisible": true,
+      "top": 793,
+      "bottom": 831
+    },
+    "cancel": {
+      "visible": true,
+      "withinViewport": true,
+      "focused": false,
+      "focusVisible": false
+    },
+    "lastTurnTextLength": 31
+  },
+  "promptVisibleAtMobile": true,
+  "keyboard": {
+    "viewport": "mobile",
+    "reachedCancel": true,
+    "cancel": {
+      "index": 8,
+      "focusVisible": true
+    },
+    "reachedComposer": true,
+    "composer": {
+      "focusVisible": true
+    },
+    "visitedCount": 8,
+    "trace": [
+      "BODY",
+      "Abrir menú de perfil",
+      "A",
+      "Dar de alta una compañía",
+      "Dar de alta una aplicación",
+      "Dar de alta una pantalla",
+      "Dar de alta un rol",
+      "Cancelar"
+    ]
+  },
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "chat": {
+      "clientHeight": 425,
+      "scrollHeight": 425,
+      "scrollTop": 0,
+      "maxScroll": 0,
+      "bottomGap": 0,
+      "overflowY": "auto"
+    },
+    "lastTurn": {
+      "visible": true,
+      "tailVisible": true,
+      "bottom": 557,
+      "chatBottom": 836
+    },
+    "composer": {
+      "visible": true,
+      "withinViewport": true,
+      "top": 836,
+      "bottom": 899
+    },
+    "input": {
+      "visible": true,
+      "withinViewport": true,
+      "ariaLabel": "¿Cuál es el correo del usuario?",
+      "focused": true,
+      "focusVisible": true,
+      "top": 849,
+      "bottom": 887
+    },
+    "cancel": {
+      "visible": true,
+      "withinViewport": true,
+      "focused": false,
+      "focusVisible": false
+    },
+    "lastTurnTextLength": 31
+  },
+  "promptVisibleAtDesktop": true,
+  "cancel": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "screenshots": {
+    "desktop": "evidence/qa/T027-capture-keyboard-retest-desktop-1440x900.png",
+    "mobile": "evidence/qa/T027-capture-keyboard-retest-mobile-390x844.png"
+  },
+  "finishedAt": "2026-12-14T07:28:34.873Z"
+}

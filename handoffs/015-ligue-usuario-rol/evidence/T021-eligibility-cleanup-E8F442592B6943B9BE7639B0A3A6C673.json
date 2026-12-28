@@ -1,0 +1,18 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "exact eligibility fixture cleanup",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "E8F442592B6943B9BE7639B0A3A6C673",
+  "deleted": {
+    "users": 6,
+    "application": 1,
+    "role": 1,
+    "screen": 1,
+    "roleScreen": 1
+  },
+  "postcheck": "zero rows remain for receipt IDs/marker",
+  "recordedAt": "2026-12-17T00:07:14.878Z"
+}

@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-16T16:42:20.497Z",
+  "zona": "America/Mexico_City",
+  "accion": "install",
+  "base": "MarVirtualDb",
+  "servidor": "sql-mantarraya",
+  "archivo": "INSTALAR.sql",
+  "estado": "PASS",
+  "exitCode": 0,
+  "marcador": "ESTRUCTURA_PRESENTE_NO_EQUIVALE_QA",
+  "errores": [],
+  "mensajes_estaticos": [],
+  "paquete_sha256": "aa08c5cb40ac32dc1aacb9db2cae57496305565cebc509048a54fbed77e46c14",
+  "respaldo_sha256": "e3b91d88ffa41036e00b0c1efa885902f13cfc126576d413986e2c9ec6033378",
+  "modificacion_autorizada": true,
+  "errorProceso": null
+}

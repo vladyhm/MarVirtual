@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-16T13:01:53.182311-06:00",
+  "zona": "America/Mexico_City",
+  "invitacion_inicial": "PROVEEDOR_SUCCEEDED_Y_CONSUMIDA",
+  "google_cuenta_po": "VINCULADO_SESION_VIGENTE",
+  "automatismo_codigo": "IMPLEMENTADO_EN_API_DEV",
+  "automatismo_publicado": false,
+  "publicacion_manual_requerida": "mantarraya-auth-api-test - Web Deploy / Release",
+  "build_errores": 0,
+  "suite": {
+    "pass": 350,
+    "fail": 0
+  },
+  "contrato_spec012": {
+    "pass": 25,
+    "fail": 0
+  },
+  "concurrencia_localdb": "PASS",
+  "keyvault_correo": "Resolved",
+  "vault_nuevo": false,
+  "rbac_modificado": false,
+  "hineba_permisos_sin_cambios": true
+}

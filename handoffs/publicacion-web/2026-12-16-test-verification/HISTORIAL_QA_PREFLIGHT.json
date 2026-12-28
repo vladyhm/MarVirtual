@@ -1,0 +1,32 @@
+[
+  {
+    "conversation_id": "F35BFAAB-84F9-F111-B1A0-0022487A0F5B",
+    "propietario_correcto": false,
+    "mensajes": 0,
+    "titulo_con_reemplazo_utf8": false
+  },
+  {
+    "conversation_id": "B98FEEBF-84F9-F111-B1A0-0022487A0F5B",
+    "propietario_correcto": false,
+    "mensajes": 0,
+    "titulo_con_reemplazo_utf8": false
+  },
+  {
+    "conversation_id": "65CD48E6-84F9-F111-B1A0-0022487A0F5B",
+    "propietario_correcto": false,
+    "mensajes": 0,
+    "titulo_con_reemplazo_utf8": false
+  },
+  {
+    "conversation_id": "B4962B15-85F9-F111-B1A0-0022487A0F5B",
+    "propietario_correcto": true,
+    "mensajes": 2,
+    "titulo_con_reemplazo_utf8": true
+  },
+  {
+    "conversation_id": "30F5BE24-85F9-F111-B1A0-0022487A0F5B",
+    "propietario_correcto": true,
+    "mensajes": 2,
+    "titulo_con_reemplazo_utf8": false
+  }
+]

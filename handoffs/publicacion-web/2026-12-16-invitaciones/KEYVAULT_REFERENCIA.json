@@ -1,0 +1,17 @@
+{
+  "estados_referencias": [
+    {
+      "ruta": "/value/0/properties",
+      "status": "Resolved"
+    },
+    {
+      "ruta": "/value/1/properties",
+      "status": "Resolved"
+    }
+  ],
+  "estructura_raiz": [
+    "id",
+    "nextLink",
+    "value"
+  ]
+}

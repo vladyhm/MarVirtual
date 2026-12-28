@@ -1,0 +1,49 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Angular DEV -> API -> SQL DEV",
+  "fixture": {
+    "applicationCode": "RUTTO",
+    "marker": "7FC12FCB",
+    "roleId": 4070,
+    "screenId": 4074
+  },
+  "case": "TP-014-01 success alert class",
+  "roleId": 4070,
+  "screenId": 4074,
+  "saveHttp": 201,
+  "alert": {
+    "text": "Vínculo registrado por el servidor.",
+    "classes": "alert py-2 px-3 mb-0 alert-success"
+  },
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200
+    },
+    {
+      "path": "/screens/search",
+      "status": 200
+    },
+    {
+      "path": "/status",
+      "status": 200
+    },
+    {
+      "path": "/save",
+      "status": 201
+    }
+  ],
+  "saveCount": 1,
+  "postcheck": {
+    "exactPairCount": 1,
+    "fixtureEdgeCount": 1
+  },
+  "cleanup": {
+    "state": "PASS",
+    "relationAndEndpointsRemoved": true
+  },
+  "state": "PASS_FOCAL",
+  "completedAt": "2026-12-16T20:55:31.079Z",
+  "secretValuesRecorded": false
+}

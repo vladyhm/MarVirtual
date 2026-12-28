@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-07 cancel after Application QA",
+  "state": "PASS_FOCAL_QA",
+  "startedAt": "2026-12-14T06:59:28.972Z",
+  "environment": "DEV localhost:4200",
+  "fixture": "one synthetic email operation; no account Confirm",
+  "noConfirm": true,
+  "noSql": true,
+  "stages": [
+    "OPEN",
+    "EMAIL_CAPTURED",
+    "APPLICATION_MATCH_RENDERED",
+    "APPLICATION_SELECTED_ROLE_LISTED",
+    "CANCEL_ATTEMPTED_ONCE"
+  ],
+  "counts": {
+    "selectorRequests": 1,
+    "generalChatRequests": 0
+  },
+  "claimedAt": "2026-12-14T06:59:28.973Z",
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "bdbd85e1-b170-4863-981e-66bc5a5ed010",
+      "conversationId": "a8520f0a-4c02-4bc6-9b57-8624511f640d",
+      "viewId": "0ffaa8c6-88fc-4865-ba76-ab33e8e13293",
+      "revision": 1
+    }
+  },
+  "emailCapture": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "operationMatches": true
+  },
+  "applicationSearch": {
+    "http": 200,
+    "itemsReturned": 2,
+    "structuredMatch": true,
+    "code": "HINEBA",
+    "name": "HINEBA",
+    "visiblePrompt": "Selecciona la aplicación correcta por nombre y código.",
+    "visibleOption": "HINEBA (HINEBA)",
+    "notSentToGeneralChat": true,
+    "selectorRequests": 1
+  },
+  "applicationSelection": {
+    "http": 200,
+    "responseApplicationId": "1f617abd-04d7-f111-bf5b-000d3afbe155",
+    "selectedApplicationId": "1f617abd-04d7-f111-bf5b-000d3afbe155",
+    "selectedCode": "HINEBA",
+    "structuredMatch": true,
+    "currentStep": "ROLE",
+    "rolesHttp": 200,
+    "eligibleRoleCount": 3,
+    "chosenRoleAvailable": true,
+    "chosenRoleScreenCount": 1
+  },
+  "cancel": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "finishedAt": "2026-12-14T06:59:31.818Z"
+}

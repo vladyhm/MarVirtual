@@ -1,0 +1,400 @@
+diff --git a/Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs b/Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs
+index abb5a5b..52c7d62 100644
+--- a/Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs
++++ b/Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs
+@@ -1,3 +1,7 @@
++using SkiaSharp;
++using Size = Mantarraya.Auth.Api.Services.Imaging.ImageDimensions;
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using System.IdentityModel.Tokens.Jwt;
+ using System.Collections.Concurrent;
+ using System.Diagnostics;
+@@ -21,9 +25,6 @@ using Microsoft.Extensions.DependencyInjection;
+ using Microsoft.Extensions.Logging;
+ using Microsoft.Extensions.Logging.Abstractions;
+ using Microsoft.IdentityModel.Tokens;
+-using SixLabors.ImageSharp;
+-using SixLabors.ImageSharp.Formats;
+-using SixLabors.ImageSharp.PixelFormats;
+ 
+ internal static class FaceAccessSignedHttpTests
+ {
+@@ -194,7 +195,7 @@ internal static class FaceAccessSignedHttpTests
+     {
+         using var f = new Fixture(2048, 1536);
+         using var source = new MemoryStream(f.Image);
+-        using var preview = await Image.LoadAsync(new DecoderOptions { TargetSize = new Size(1, 1), SkipMetadata = true }, source);
++        using var preview = await Image.LoadAsync(source, reducedDecode: true);
+         Check(preview.Width < 2048 && preview.Height < 1536, "Validation target did not reduce the decoded image size.");
+         using var result = await f.Send(Guid.NewGuid().ToString(), "large-synthetic");
+         Check(result.StatusCode == HttpStatusCode.OK && await Status(result) == "REGISTERED", "Valid larger JPEG was rejected.");
+@@ -211,10 +212,10 @@ internal static class FaceAccessSignedHttpTests
+         var images = new List<byte[]>();
+         for (var index = 0; index < count; index++)
+         {
+-            using var image = new Image<Rgba32>(dimension, dimension);
++            using var image = RasterImage.Create(dimension, dimension);
+             for (var y = 0; y < 128; y++)
+                 for (var x = 0; x < 128; x++)
+-                    image[x, y] = new Rgba32((byte)(70 * (index + 1)), (byte)(25 * index), 0);
++                    image[x, y] = new SKColor((byte)(70 * (index + 1)), (byte)(25 * index), 0);
+             using var stream = new MemoryStream();
+             image.SaveAsJpeg(stream);
+             images.Add(stream.ToArray());
+@@ -268,7 +269,7 @@ internal static class FaceAccessSignedHttpTests
+         Check(temp is not null && Directory.Exists(temp) && !Directory.EnumerateFileSystemEntries(temp).Any(), "Expected an exclusive empty temporary directory.");
+         Check(mode is "success" or "error" or "cancel" or "crash", "Invalid probe mode.");
+         byte[] jpeg;
+-        using (var image = new Image<Rgba32>(512, 512))
++        using (var image = RasterImage.Create(512, 512))
+         using (var stream = new MemoryStream())
+         {
+             uint seed = 0x13579bdf;
+@@ -276,7 +277,7 @@ internal static class FaceAccessSignedHttpTests
+                 for (var x = 0; x < image.Width; x++)
+                 {
+                     seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
+-                    image[x, y] = new Rgba32((byte)seed, (byte)(seed >> 8), (byte)(seed >> 16));
++                    image[x, y] = new SKColor((byte)seed, (byte)(seed >> 8), (byte)(seed >> 16));
+                 }
+             image.SaveAsJpeg(stream);
+             jpeg = stream.ToArray();
+@@ -334,7 +335,7 @@ internal static class FaceAccessSignedHttpTests
+ 
+         public Fixture(int width = 3, int height = 3, bool diagnostics = false, Func<TimeSpan>? monotonicNow = null)
+         {
+-            using (var image = new Image<Rgba32>(width, height))
++            using (var image = RasterImage.Create(width, height))
+             using (var stream = new MemoryStream()) { image.SaveAsJpeg(stream); Image = stream.ToArray(); }
+             var builder = WebApplication.CreateBuilder();
+             builder.Logging.ClearProviders();
+diff --git a/Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs b/Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs
+index efdc66d..6596af1 100644
+--- a/Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs
++++ b/Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs
+@@ -1,3 +1,7 @@
++using SkiaSharp;
++using Size = Mantarraya.Auth.Api.Services.Imaging.ImageDimensions;
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using System.Net;
+ using System.Text.Json;
+ using Mantarraya.Auth.Api.Controllers.Rag;
+@@ -6,8 +10,6 @@ using Mantarraya.Auth.Api.Services;
+ using Microsoft.AspNetCore.Http;
+ using Microsoft.AspNetCore.Mvc;
+ using Microsoft.Extensions.Logging.Abstractions;
+-using SixLabors.ImageSharp;
+-using SixLabors.ImageSharp.PixelFormats;
+ 
+ internal static class IneOcrServiceTests
+ {
+@@ -151,7 +153,7 @@ internal static class IneOcrServiceTests
+ 
+     private static MemoryStream Photo(int width = 2000, int height = 1000)
+     {
+-        using var bitmap = new Image<Rgb24>(width, height);
++        using var bitmap = RasterImage.Create(width, height);
+         var stream = new MemoryStream();
+         bitmap.SaveAsJpeg(stream);
+         stream.Position = 0;
+diff --git a/Mantarraya.Auth.Api.Tests/OcrImageValidation.cs b/Mantarraya.Auth.Api.Tests/OcrImageValidation.cs
+index 9913ed1..0f8e35c 100644
+--- a/Mantarraya.Auth.Api.Tests/OcrImageValidation.cs
++++ b/Mantarraya.Auth.Api.Tests/OcrImageValidation.cs
+@@ -1,3 +1,7 @@
++using SkiaSharp;
++using Size = Mantarraya.Auth.Api.Services.Imaging.ImageDimensions;
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using System.Diagnostics;
+ using System.Net;
+ using System.Net.Http.Headers;
+@@ -7,9 +11,6 @@ using Azure.Identity;
+ using Azure.Security.KeyVault.Secrets;
+ using Mantarraya.Auth.Api.Models.Turnno;
+ using Mantarraya.Auth.Api.Services;
+-using SixLabors.ImageSharp;
+-using SixLabors.ImageSharp.Formats.Jpeg;
+-using SixLabors.ImageSharp.Processing;
+ 
+ // Opt-in integration check. Photos, expected values and raw OCR stay in ignored artifacts.
+ internal static class OcrImageValidation
+@@ -22,8 +23,9 @@ internal static class OcrImageValidation
+         foreach (var path in Directory.GetFiles(args[1], "*.jpg").OrderBy(x => x))
+         {
+             using var image = await Image.LoadAsync(path);
+-            image.Mutate(x => x.AutoOrient().Resize(new ResizeOptions { Size = new Size(maxSide, maxSide), Mode = ResizeMode.Max }));
+-            await image.SaveAsJpegAsync(Path.Combine(args[2], Path.GetFileName(path)), new JpegEncoder { Quality = 95 });
++            image.AutoOrient(); image.ResizeMax(maxSide);
++            await using var target = File.Create(Path.Combine(args[2], Path.GetFileName(path)));
++            await image.SaveAsJpegAsync(target, 95);
+             Console.WriteLine($"Prepared {Path.GetFileName(path)}: {image.Width}x{image.Height}");
+         }
+     }
+diff --git a/Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs b/Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs
+index 52c2214..2156935 100644
+--- a/Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs
++++ b/Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs
+@@ -1,3 +1,5 @@
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using Mantarraya.Auth.Api.Data;
+ using Mantarraya.Auth.Api.Services;
+ using Microsoft.AspNetCore.Builder;
+@@ -97,12 +99,10 @@ internal static class OcrRealDocumentIntegration
+     // reducir fondo. No activa recorte automático en API ni guarda una imagen.
+     private static async Task<MemoryStream> FocusCard(string path)
+     {
+-        using var image = await SixLabors.ImageSharp.Image.LoadAsync(path);
+-        SixLabors.ImageSharp.Processing.ProcessingExtensions.Mutate(image, context =>
+-            SixLabors.ImageSharp.Processing.CropExtensions.Crop(context, new SixLabors.ImageSharp.Rectangle(
+-                (int)(image.Width * .04), (int)(image.Height * .15), (int)(image.Width * .85), (int)(image.Height * .72))));
++        using var image = await Image.LoadAsync(path);
++        image.Crop((int)(image.Width * .04), (int)(image.Height * .15), (int)(image.Width * .85), (int)(image.Height * .72));
+         var output = new MemoryStream();
+-        await image.SaveAsync(output, new SixLabors.ImageSharp.Formats.Jpeg.JpegEncoder { Quality = 95 });
++        await image.SaveAsJpegAsync(output, 95);
+         output.Position = 0;
+         return output;
+     }
+diff --git a/Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs b/Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs
+index 7c5d681..900d101 100644
+--- a/Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs
++++ b/Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs
+@@ -1,9 +1,11 @@
++using SkiaSharp;
++using Size = Mantarraya.Auth.Api.Services.Imaging.ImageDimensions;
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using System.Net;
+ using System.Text.Json;
+ using Mantarraya.Auth.Api.Services;
+ using Microsoft.Extensions.Logging.Abstractions;
+-using SixLabors.ImageSharp;
+-using SixLabors.ImageSharp.PixelFormats;
+ 
+ internal static class OcrTimeBudgetTests
+ {
+@@ -17,7 +19,7 @@ internal static class OcrTimeBudgetTests
+     ];
+     internal static MemoryStream Photo()
+     {
+-        using var image = new Image<Rgb24>(8, 8);
++        using var image = RasterImage.Create(8, 8);
+         var stream = new MemoryStream();
+         image.SaveAsPng(stream); stream.Position = 0; return stream;
+     }
+diff --git a/Mantarraya.Auth.Api.Tests/Program.cs b/Mantarraya.Auth.Api.Tests/Program.cs
+index c7b8557..c51f440 100644
+--- a/Mantarraya.Auth.Api.Tests/Program.cs
++++ b/Mantarraya.Auth.Api.Tests/Program.cs
+@@ -328,6 +328,7 @@ var tests = new List<(string Name, Action Test)>
+     ("OCR form binds exact multipart field image", OcrFormBindsExactImageField)
+ };
+ tests.AddRange(IneOcrServiceTests.All);
++tests.AddRange(SkiaImageRegressionTests.All);
+ tests.AddRange(FaceEnrollmentDiagnosticsTests.All);
+ tests.AddRange(EmployeeBiometricStatusTests.All);
+ tests.AddRange(AzureFaceIdentificationServiceTests.All);
+@@ -363,7 +364,13 @@ tests.AddRange(Spec006GeneralCatalogTests.All);
+ tests.AddRange(Spec006Q023RelationTests.All);
+ tests.AddRange(Spec004FaultInjectionTests.All);
+ 
+-if (args.Length == 1 && args[0] == "--spec006-catalog")
++if (args.Length == 1 && args[0] == "--image-regression")
++    tests = SkiaImageRegressionTests.All.Concat(IneOcrServiceTests.All).Concat(OcrTimeBudgetTests.All)
++        .Concat(DocumentOcrHttpTests.All).Concat(FaceAccessSignedHttpTests.All).Concat(FaceDetectionApiTests.All)
++        .Concat(HinebaCatalogContractTests.All).Concat(InventoryApiOptimizationTests.All)
++        .Concat(AlphaInventoryEndpointTests.All).Concat(AlphaInventorySqlContractTests.All)
++        .Concat(RagMarVirtualAuthorizationTests.All).Concat(RagMarVirtualFoundryTests.All).ToList();
++else if (args.Length == 1 && args[0] == "--spec006-catalog")
+     tests = tests.Where(test => test.Name.StartsWith("SPEC006 catalog", StringComparison.Ordinal)).ToList();
+ else if (args.Length == 2 && args[0] == "--filter" && args[1] == "Spec013B1")
+     tests = tests.Where(test => test.Name.StartsWith("SPEC013 B1", StringComparison.Ordinal)).ToList();
+diff --git a/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs b/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs
+index b68e535..30a7b18 100644
+--- a/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs
++++ b/Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs
+@@ -1,3 +1,5 @@
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using System.IdentityModel.Tokens.Jwt;
+ using System.Text.Json;
+ using Azure;
+@@ -8,8 +10,6 @@ using Mantarraya.Auth.Api.Models.Inventory;
+ using Mantarraya.Auth.Api.Services;
+ using Microsoft.Data.SqlClient;
+ using Microsoft.Extensions.Logging;
+-using SixLabors.ImageSharp;
+-using SixLabors.ImageSharp.Processing;
+ 
+ namespace Mantarraya.Auth.Api.Controllers.Rag
+ {
+@@ -1711,12 +1711,7 @@ namespace Mantarraya.Auth.Api.Controllers.Rag
+             await using var sourceStream = file.OpenReadStream();
+             using var image = await Image.LoadAsync(sourceStream, cancellationToken);
+ 
+-            image.Mutate(ctx => ctx.Resize(new ResizeOptions
+-            {
+-                Size = new Size(360, 360),
+-                Mode = ResizeMode.Crop,
+-                Position = AnchorPositionMode.Center
+-            }));
++            image.ResizeCrop(360, 360);
+ 
+             var originalExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
+             using var output = new MemoryStream();
+@@ -1727,7 +1722,7 @@ namespace Mantarraya.Auth.Api.Controllers.Rag
+                 return (output.ToArray(), "image/png", ".png");
+             }
+ 
+-            await image.SaveAsJpegAsync(output, cancellationToken);
++            await image.SaveAsJpegAsync(output, ct: cancellationToken);
+             return (output.ToArray(), "image/jpeg", ".jpg");
+         }
+ 
+diff --git a/Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs b/Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs
+index a143146..015c1b9 100644
+--- a/Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs
++++ b/Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs
+@@ -1,3 +1,5 @@
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using System.Diagnostics;
+ using System.Globalization;
+ using System.Net;
+@@ -13,8 +15,6 @@ using Microsoft.AspNetCore.Authorization;
+ using Microsoft.AspNetCore.Mvc;
+ using Microsoft.Data.SqlClient;
+ using Microsoft.Extensions.DependencyInjection;
+-using SixLabors.ImageSharp;
+-using SixLabors.ImageSharp.Formats;
+ 
+ namespace Mantarraya.Auth.Api.Controllers.Rag
+ {
+@@ -526,13 +526,12 @@ namespace Mantarraya.Auth.Api.Controllers.Rag
+                 using var budgetCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                 budgetCancellation.CancelAfter(admission.Attempt!.RemainingBudgetMs);
+                 var token = budgetCancellation.Token;
+-                if (!string.Equals(Image.DetectFormat(image.Content).Name, "JPEG", StringComparison.OrdinalIgnoreCase))
++                if (!Image.IsJpeg(image.Content))
+                     throw new FaceDetectionInputException("FACE_IMAGE_INVALID", "El archivo debe contener un JPEG válido.", HttpStatusCode.BadRequest);
+                 // Decode only for structural validation. The original signed bytes are sent unchanged.
+                 // TargetSize reduces output allocation; JPEG decoder internals may still use more memory.
+-                var validationOptions = new DecoderOptions { TargetSize = new Size(1, 1), SkipMetadata = true };
+                 await using (var stream = new MemoryStream(image.Content, writable: false))
+-                using (var decoded = await Image.LoadAsync(validationOptions, stream, token)) { }
++                using (var decoded = await Image.LoadAsync(stream, token, reducedDecode: true)) { }
+                 if (_azureFaceIdentificationService is null || _turnnoEmployeeAttendanceRepository is null)
+                     throw new InvalidOperationException("Face detection services no están configurados.");
+                 var identification = await _azureFaceIdentificationService.IdentifyAsync(image, token);
+@@ -564,7 +563,7 @@ namespace Mantarraya.Auth.Api.Controllers.Rag
+             {
+                 return SetSignedTerminal(attempts, identity, new FaceAccessResponse(attemptId, "COOLDOWN", "COOLDOWN"));
+             }
+-            catch (Exception ex) when (ex is SixLabors.ImageSharp.UnknownImageFormatException or SixLabors.ImageSharp.InvalidImageContentException or NotSupportedException)
++            catch (Exception ex) when (ex is ImageDecodingException or NotSupportedException)
+             {
+                 var result = new FaceAccessResponse(attemptId, "FAILED", "FACE_IMAGE_INVALID");
+                 if (identity is not null) attempts.TrySetSignedTerminal(identity, result);
+@@ -1011,7 +1010,7 @@ namespace Mantarraya.Auth.Api.Controllers.Rag
+             {
+                 using var decoded = await Image.LoadAsync(stream, cancellationToken);
+             }
+-            catch (Exception ex) when (ex is UnknownImageFormatException or InvalidImageContentException or NotSupportedException)
++            catch (Exception ex) when (ex is ImageDecodingException or NotSupportedException)
+             {
+                 await stream.DisposeAsync();
+                 return (new BadRequestObjectResult(new { mensaje = "El archivo no contiene una imagen valida." }), null);
+diff --git a/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj b/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj
+index 73da061..0467c02 100644
+--- a/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj
++++ b/Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj
+@@ -15,7 +15,8 @@
+     <PackageReference Include="Azure.Security.KeyVault.Secrets" Version="4.7.0" />
+     <PackageReference Include="Azure.Storage.Blobs" Version="12.20.0" />
+     <PackageReference Include="Azure.Search.Documents" Version="11.5.1" />
+-    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.1" />
++    <PackageReference Include="SkiaSharp" Version="4.159.0" />
++    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.22" />
+     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.3" />
+     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" />
+@@ -25,6 +26,7 @@
+   <ItemGroup>
+ <ProjectReference Include="..\..\Hineba\Shared\Hineba.AlphaInventory\Hineba.AlphaInventory.csproj" Condition="Exists('..\..\Hineba\Shared\Hineba.AlphaInventory\Hineba.AlphaInventory.csproj')" />
+     <ProjectReference Include="..\..\..\Hineba\Shared\Hineba.AlphaInventory\Hineba.AlphaInventory.csproj" Condition="!Exists('..\..\Hineba\Shared\Hineba.AlphaInventory\Hineba.AlphaInventory.csproj') and Exists('..\..\..\Hineba\Shared\Hineba.AlphaInventory\Hineba.AlphaInventory.csproj')" />
++    <Content Include="ThirdPartyNotices\SkiaSharp\*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+     <Content Include="..\Utilerias\*.html">
+       <Link>Utilerias\%(Filename)%(Extension)</Link>
+       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+diff --git a/Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs b/Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs
+index e421368..5acf4b4 100644
+--- a/Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs
++++ b/Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs
+@@ -1,10 +1,9 @@
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using System.Security.Cryptography;
+ using Azure;
+ using Mantarraya.Auth.Api.Data;
+ using Mantarraya.Auth.Api.Models.HinebaCatalog;
+-using SixLabors.ImageSharp;
+-using SixLabors.ImageSharp.Formats.Jpeg;
+-using SixLabors.ImageSharp.Processing;
+ 
+ namespace Mantarraya.Auth.Api.Services;
+ 
+@@ -351,15 +350,10 @@ public sealed class HinebaInventoryMobileService(
+     {
+         await using var source = new MemoryStream(jpeg, writable: false);
+         using var image = await Image.LoadAsync(source, cancellationToken);
+-        image.Mutate(context => context.Resize(new ResizeOptions
+-        {
+-            Size = new Size(360, 360),
+-            Mode = ResizeMode.Crop,
+-            Position = AnchorPositionMode.Center
+-        }));
++        image.ResizeCrop(360, 360);
+ 
+         await using var output = new MemoryStream();
+-        await image.SaveAsJpegAsync(output, new JpegEncoder { Quality = 80 }, cancellationToken);
++        await image.SaveAsJpegAsync(output, 80, cancellationToken);
+         return output.ToArray();
+     }
+ }
+diff --git a/Mantarraya.Auth.Api/Services/IneOcrService.cs b/Mantarraya.Auth.Api/Services/IneOcrService.cs
+index 9dcd142..fdba009 100644
+--- a/Mantarraya.Auth.Api/Services/IneOcrService.cs
++++ b/Mantarraya.Auth.Api/Services/IneOcrService.cs
+@@ -1,8 +1,7 @@
++using Mantarraya.Auth.Api.Services.Imaging;
++using Image = Mantarraya.Auth.Api.Services.Imaging.RasterImage;
+ using System.Globalization;
+ using Mantarraya.Auth.Api.Models.Turnno;
+-using SixLabors.ImageSharp;
+-using SixLabors.ImageSharp.Formats.Jpeg;
+-using SixLabors.ImageSharp.Processing;
+ 
+ namespace Mantarraya.Auth.Api.Services;
+ 
+@@ -76,14 +75,13 @@ public sealed class IneOcrService(
+     public static async Task<MemoryStream> PrepareRetryImageAsync(Stream source, CancellationToken cancellationToken)
+     {
+         using var image = await Image.LoadAsync(source, cancellationToken);
+-        image.Mutate(x => x.AutoOrient());
++        image.AutoOrient();
+         var maxSide = Math.Min(3200, Math.Max(1, (int)(Math.Max(image.Width, image.Height) * 0.8)));
+-        image.Mutate(x => x.Resize(new ResizeOptions { Size = new Size(maxSide, maxSide), Mode = ResizeMode.Max }));
+-        image.Metadata.ExifProfile = null;
++        image.ResizeMax(maxSide);
+         var prepared = new MemoryStream();
+         try
+         {
+-            await image.SaveAsJpegAsync(prepared, new JpegEncoder { Quality = 95 }, cancellationToken);
++            await image.SaveAsJpegAsync(prepared, 95, cancellationToken);
+             prepared.Position = 0;
+             return prepared;
+         }

@@ -1,0 +1,31 @@
+{
+  "executedAt": "2026-12-14T04:39:12.683Z",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "cases": [
+    {
+      "id": "ROLE_FROM_OTHER_APPLICATION",
+      "openStatus": 200,
+      "emailCaptureStatus": 200,
+      "applicationCaptureStatus": 200,
+      "roleCaptureStatus": 404,
+      "roleCaptureCode": "ROLE_NOT_ELIGIBLE",
+      "rejectedAsExpected": true,
+      "cancelStatus": 200,
+      "cancelState": "CANCELLED",
+      "cancelSameOperation": true
+    },
+    {
+      "id": "ROLE_WITHOUT_ACTIVE_SCREENS",
+      "openStatus": 200,
+      "emailCaptureStatus": 200,
+      "applicationCaptureStatus": 200,
+      "roleCaptureStatus": 404,
+      "roleCaptureCode": "ROLE_NOT_ELIGIBLE",
+      "rejectedAsExpected": true,
+      "cancelStatus": 200,
+      "cancelState": "CANCELLED",
+      "cancelSameOperation": true
+    }
+  ]
+}

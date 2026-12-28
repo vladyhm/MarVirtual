@@ -1,0 +1,11 @@
+import { spawnSync } from 'node:child_process';
+import { mkdir,writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readDatabaseCredential } from '../../../../tools/faro-qa-runner/src/secret-reader.mjs';
+const root=resolve(fileURLToPath(new URL('../../../../',import.meta.url))),out=resolve(root,'handoffs/012-alta-usuario-guiada/evidence/dev/T025-smoke-open-window-readonly-result.json');
+const {password}=await readDatabaseCredential(new URL('../../../../.secrets/Credenciales.env',import.meta.url),'DB-DEV');
+const query=`SET NOCOUNT ON; IF DB_NAME()<>N'MarVirtualDb_Dev' OR USER_NAME()<>N'marvirtual_dev' OR SUSER_SNAME()<>N'marvirtual_dev' THROW 51520,'IDENTITY_MISMATCH',1; SELECT CONVERT(NVARCHAR(36),OperationId),CONVERT(NVARCHAR(36),ConversationId),CONVERT(NVARCHAR(36),ViewId),Revision,Status,CurrentStep,CONVERT(VARCHAR(33),CreatedAtUtc,126),CASE WHEN Email IS NULL THEN 0 ELSE 1 END FROM MARVIRTUAL.UserRegistrationOperations WHERE CreatedAtUtc>=CONVERT(DATETIME2(3),'2026-12-14T04:47:23.000') AND CreatedAtUtc<CONVERT(DATETIME2(3),'2026-12-14T04:47:40.000') ORDER BY CreatedAtUtc;`;
+const env={...process.env,SQLCMDPASSWORD:password};const r=spawnSync('sqlcmd.exe',['-S','127.0.0.1,11433','-U','marvirtual_dev','-d','MarVirtualDb_Dev','-b','-h','-1','-W','-s','|','-Q',query],{env,encoding:'utf8',windowsHide:true,timeout:45000,maxBuffer:1024*1024});env.SQLCMDPASSWORD='';delete env.SQLCMDPASSWORD;
+const rows=String(r.stdout??'').split(/\r?\n/u).map(x=>x.trim()).filter(x=>/^[0-9a-f-]{36}\|/iu.test(x)).map(x=>{const [operationId,conversationId,viewId,revision,status,step,createdAtUtc,emailPresent]=x.split('|');return{operationId,conversationId,viewId,revision:Number(revision),status,step,createdAtUtc,emailPresent:emailPresent==='1'};});
+const result={state:r.error||r.status!==0?'BLOCKED':rows.length===0?'NO_OPERATION':rows.length===1?'UNIQUE_OPERATION':'AMBIGUOUS',sqlExit:r.status??null,error:r.error?.code??null,rowCount:rows.length,rows};await mkdir(resolve(root,'handoffs/012-alta-usuario-guiada/evidence/dev'),{recursive:true});await writeFile(out,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({...result,rows:rows.map(x=>({...x,operationId:'[REDACTED]',conversationId:'[REDACTED]',viewId:'[REDACTED]'})),evidence:out}));

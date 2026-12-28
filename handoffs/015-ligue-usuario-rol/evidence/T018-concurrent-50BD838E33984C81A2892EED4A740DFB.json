@@ -1,0 +1,23 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "50BD838E33984C81A2892EED4A740DFB",
+  "state": "PASS",
+  "case": "TP-015-03 simultaneous duplicate saves create exactly one membership and role",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "available": true,
+  "states": [
+    "CREATED",
+    "ALREADY_ASSIGNED"
+  ],
+  "httpStatuses": [
+    201,
+    200
+  ],
+  "postcheck": {
+    "activeMembershipsForPair": 1,
+    "userRolesForPair": 1
+  },
+  "createdAt": "2026-12-16T23:26:25.723Z"
+}

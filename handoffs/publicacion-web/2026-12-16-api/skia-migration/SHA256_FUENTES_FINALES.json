@@ -1,0 +1,17 @@
+{
+  "Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs": "d973a2358cc2e893e44b25fbfdc4fab1020d6ec8267247b56dd348e3c0cd7311",
+  "Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs": "469835ac8a6d346bf9ec246ada389b9b538dfe7aeb374285a18a4d7c4a432156",
+  "Mantarraya.Auth.Api.Tests/OcrImageValidation.cs": "4e07ee3ab93a233dfd253ed32a9ca809f8cdba63cdefebc2b92851189a83448e",
+  "Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs": "c48b65ff1b8bec19cdffeb4d89fe57bcb20bc139dbfa0eeb16a448f32cd3ff7c",
+  "Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs": "ee4938029ddbdff88d3584e6c78567b5a894f3a100c056f5a70a9738e0e45adb",
+  "Mantarraya.Auth.Api.Tests/Program.cs": "054c1a2c86e85f40a827b4da231fede5f54b23c8dae5fb21d5898dec29ec053c",
+  "Mantarraya.Auth.Api.Tests/SkiaImageRegressionTests.cs": "5d9738ee97abe457f6b867dd4ac957b689724ecccc51012c3e3e86f2480c5b5e",
+  "Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs": "077dac4dd592a152ba299783e9ca50971bbb1cf96117585271fc498eb14bed12",
+  "Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs": "793a4ac1e057a7b8d6b9b575d8fe1b679f5aba99e453effa588a97929f551e4e",
+  "Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj": "c64c8bec88f5a037e775714c27ae8aad0badf09169a7fb032b379c024f3a2111",
+  "Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs": "d431b4f254ead77d17ce04ec010380526045fe26d62c8dba25d8f5df41b3e090",
+  "Mantarraya.Auth.Api/Services/Imaging/RasterImage.cs": "214f5f5c4730e1f13376ba5b083db0c128f5bcb4a95f1f31915c59c54c6a04d0",
+  "Mantarraya.Auth.Api/Services/IneOcrService.cs": "f26519014a5536511ba0fdec7a846e713565a11fefa25f1528b08761ac91f483",
+  "Mantarraya.Auth.Api/ThirdPartyNotices/SkiaSharp/LICENSE.txt": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+  "Mantarraya.Auth.Api/ThirdPartyNotices/SkiaSharp/THIRD-PARTY-NOTICES.txt": "243f2276bde636931b1cf8517fb11c0451be857996fbe1a2c690a3c7d39502ac"
+}

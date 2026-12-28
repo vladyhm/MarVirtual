@@ -1,0 +1,22 @@
+{
+  "caseId": "TP-013-08",
+  "producer": "Tester",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C20261215032651229C48",
+  "applicationCode": "S13A20261215032651229C48",
+  "saveHttp": 503,
+  "statusAfterFailureHttp": 200,
+  "statusAfterFailure": "MISSING",
+  "postcheck": {
+    "companyRows": "1",
+    "applicationRows": "1",
+    "pairRows": "0",
+    "readOnly": true
+  },
+  "trigger": {
+    "name": "SPEC013_RB_S13C20261215032651229C48",
+    "state": "CREATED_EXACT_PAIR_FILTER",
+    "cleanup": "DROPPED_VERIFIED"
+  },
+  "completedAt": "2026-12-15T03:27:05.964Z"
+}

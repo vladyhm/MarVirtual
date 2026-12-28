@@ -1,0 +1,235 @@
+{
+  "fecha": "2026-12-16T10:43:16.125724-06:00",
+  "zona": "America/Mexico_City",
+  "base": "MarVirtualDb",
+  "estado": "PASS",
+  "comprobaciones": [
+    {
+      "comprobacion": "46 objetos esperados",
+      "estado": "PASS",
+      "esperados": 46,
+      "observados": 46,
+      "faltantes": [],
+      "extras": []
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_ApplicationRegistration",
+      "estado": "PASS",
+      "sha256_esperado": "c1772a0303fe30b6e553db142fd5f73896f9d250832858a3a4a19e43e716634a",
+      "sha256_observado": "c1772a0303fe30b6e553db142fd5f73896f9d250832858a3a4a19e43e716634a"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_AssertFaroAdmin",
+      "estado": "PASS",
+      "sha256_esperado": "c3796b3c2ef0473b7bf512e283918db0983f348fc6141d6f5147812d9c1d6f77",
+      "sha256_observado": "c3796b3c2ef0473b7bf512e283918db0983f348fc6141d6f5147812d9c1d6f77"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_CompanyRegistration",
+      "estado": "PASS",
+      "sha256_esperado": "a4f29179388f9f084d017ebe6d5a42932d8bea8e13b9d54d56bed121504446dd",
+      "sha256_observado": "a4f29179388f9f084d017ebe6d5a42932d8bea8e13b9d54d56bed121504446dd"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_ContextClear",
+      "estado": "PASS",
+      "sha256_esperado": "5920509d768b4fd4f1c00ede2b064190e28791a44597aa54b7ad17d51f9dc0e5",
+      "sha256_observado": "5920509d768b4fd4f1c00ede2b064190e28791a44597aa54b7ad17d51f9dc0e5"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_ContextGet",
+      "estado": "PASS",
+      "sha256_esperado": "7766780a15de37c9e8c9e47abaad0c67255a0f1bedc838be01919f786e9fe667",
+      "sha256_observado": "7766780a15de37c9e8c9e47abaad0c67255a0f1bedc838be01919f786e9fe667"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_ContextSave",
+      "estado": "PASS",
+      "sha256_esperado": "87c019a1deaafadce76cb53be67eeeabcc1f9674be44639524d0a960682bc323",
+      "sha256_observado": "87c019a1deaafadce76cb53be67eeeabcc1f9674be44639524d0a960682bc323"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_ExploreAccess",
+      "estado": "PASS",
+      "sha256_esperado": "734b65063c3695c0105a6c29d43b66891f3a395f3e713be11ef9586b23647a73",
+      "sha256_observado": "734b65063c3695c0105a6c29d43b66891f3a395f3e713be11ef9586b23647a73"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_GetConversation",
+      "estado": "PASS",
+      "sha256_esperado": "362289e350a39334f345ecee360a33d574183b7edad0e46b1fc2375d5d067c83",
+      "sha256_observado": "362289e350a39334f345ecee360a33d574183b7edad0e46b1fc2375d5d067c83"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_GuidedConversationLifecycle",
+      "estado": "PASS",
+      "sha256_esperado": "511b086a7e342b14bdaa135f9ef389bc54e949d4beaf098f27af36f9169b7f32",
+      "sha256_observado": "511b086a7e342b14bdaa135f9ef389bc54e949d4beaf098f27af36f9169b7f32"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_ListConversations",
+      "estado": "PASS",
+      "sha256_esperado": "27711a41c5eece79f0b07d0fb9a1798bcf0c407538c1b84494ce3aa0dfb127ae",
+      "sha256_observado": "27711a41c5eece79f0b07d0fb9a1798bcf0c407538c1b84494ce3aa0dfb127ae"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_ListEntities",
+      "estado": "PASS",
+      "sha256_esperado": "f9fa9a67904e4be2cfecdd43d701ed957a8adb44b208390d35129f04f1a53fe4",
+      "sha256_observado": "f9fa9a67904e4be2cfecdd43d701ed957a8adb44b208390d35129f04f1a53fe4"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_RoleRegistration",
+      "estado": "PASS",
+      "sha256_esperado": "6edc27e790664466463e646ea7168c5a05cd92b818eeb8e1bb1fadfc7110cd9b",
+      "sha256_observado": "6edc27e790664466463e646ea7168c5a05cd92b818eeb8e1bb1fadfc7110cd9b"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_SaveConversationTurn",
+      "estado": "PASS",
+      "sha256_esperado": "4a1b400612bb9a321521031f2e9580a3ce4a40eaea81723b2aa92a086773fdcd",
+      "sha256_observado": "4a1b400612bb9a321521031f2e9580a3ce4a40eaea81723b2aa92a086773fdcd"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.Chat_UserRegistration",
+      "estado": "PASS",
+      "sha256_esperado": "27f870a812eb8e2d5af87b4bb888b40b44fe066c61d8fe74f4da8779bc5e0e1f",
+      "sha256_observado": "27f870a812eb8e2d5af87b4bb888b40b44fe066c61d8fe74f4da8779bc5e0e1f"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.CompanyApplicationLink_v1",
+      "estado": "PASS",
+      "sha256_esperado": "71f3895ba31bdc6d9ef7e808b213620d7a00b94485d709f176dc9090bd035a7c",
+      "sha256_observado": "71f3895ba31bdc6d9ef7e808b213620d7a00b94485d709f176dc9090bd035a7c"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.RoleScreenLink_v1",
+      "estado": "PASS",
+      "sha256_esperado": "c25ffffddcf0949c8b9cddba21df5cb5b5644042771bfb51fe3db17f343f9c42",
+      "sha256_observado": "c25ffffddcf0949c8b9cddba21df5cb5b5644042771bfb51fe3db17f343f9c42"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.ScreenRegistration_Cancel",
+      "estado": "PASS",
+      "sha256_esperado": "3f7193db6153e01ae770f97e57c84a9f11e6d19dcba206f329fc0c8e1b389747",
+      "sha256_observado": "3f7193db6153e01ae770f97e57c84a9f11e6d19dcba206f329fc0c8e1b389747"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.ScreenRegistration_Capture",
+      "estado": "PASS",
+      "sha256_esperado": "b313ad11515a24e206a9b1bc10ed21c80c7881adb5e1acee65cc7114c5a0d12f",
+      "sha256_observado": "b313ad11515a24e206a9b1bc10ed21c80c7881adb5e1acee65cc7114c5a0d12f"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.ScreenRegistration_Confirm",
+      "estado": "PASS",
+      "sha256_esperado": "1dac2eadb53cd036e603c52beafe58b4ff34600f2753121c2a25fe1d28f4e37f",
+      "sha256_observado": "1dac2eadb53cd036e603c52beafe58b4ff34600f2753121c2a25fe1d28f4e37f"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.ScreenRegistration_Open",
+      "estado": "PASS",
+      "sha256_esperado": "81cae7dd0e92f348f6feb6a561455ab6fcd1be96931ff17660562bc445277588",
+      "sha256_observado": "81cae7dd0e92f348f6feb6a561455ab6fcd1be96931ff17660562bc445277588"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.ScreenRegistration_SearchApplications",
+      "estado": "PASS",
+      "sha256_esperado": "d9d800936428de084dfcfe06d59c06ac7449f101a0af8d6dafa397aee8c6fc69",
+      "sha256_observado": "d9d800936428de084dfcfe06d59c06ac7449f101a0af8d6dafa397aee8c6fc69"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.ScreenRegistration_Status",
+      "estado": "PASS",
+      "sha256_esperado": "92808e6c5c3701a58f8a81f268fab8fd27a571f46e14521cf89cf331e7ccb04d",
+      "sha256_observado": "92808e6c5c3701a58f8a81f268fab8fd27a571f46e14521cf89cf331e7ccb04d"
+    },
+    {
+      "comprobacion": "Definición SP MARVIRTUAL.ScreenRegistration_View",
+      "estado": "PASS",
+      "sha256_esperado": "e3e14e8a216d4ab4c27b112368c765e04b4587cded56069cee9f0d09b5e67165",
+      "sha256_observado": "e3e14e8a216d4ab4c27b112368c765e04b4587cded56069cee9f0d09b5e67165"
+    },
+    {
+      "comprobacion": "Definición SP security.Application_Create",
+      "estado": "PASS",
+      "sha256_esperado": "e3bc0d4b7c9bcb1a445b100b089607de58583f4d01f3bc416aad9d9741a98411",
+      "sha256_observado": "e3bc0d4b7c9bcb1a445b100b089607de58583f4d01f3bc416aad9d9741a98411"
+    },
+    {
+      "comprobacion": "Definición SP security.Auth_Google_BootstrapAccess",
+      "estado": "PASS",
+      "sha256_esperado": "50eb7b5ae24130750614e5e14a0cd9040eb1ce30783f008abb046ccca1472583",
+      "sha256_observado": "50eb7b5ae24130750614e5e14a0cd9040eb1ce30783f008abb046ccca1472583"
+    },
+    {
+      "comprobacion": "Definición SP security.Auth_Google_CompleteLogin",
+      "estado": "PASS",
+      "sha256_esperado": "c9079f62aad4260a09008c1f0dc55d4299803c522324a655b7e615cf2b108159",
+      "sha256_observado": "c9079f62aad4260a09008c1f0dc55d4299803c522324a655b7e615cf2b108159"
+    },
+    {
+      "comprobacion": "Definición SP security.Auth_Google_CreateInvitation",
+      "estado": "PASS",
+      "sha256_esperado": "be20ebc15a04b6d742fd724b23bcb6f6a3b058519f0a00089675f799145730a1",
+      "sha256_observado": "be20ebc15a04b6d742fd724b23bcb6f6a3b058519f0a00089675f799145730a1"
+    },
+    {
+      "comprobacion": "Definición SP security.Auth_Google_GetEligibleSessionUser",
+      "estado": "PASS",
+      "sha256_esperado": "3b5559db68e807cd3709dd551ff5b81e1cb8ef151defe628317cf34ebc0368ec",
+      "sha256_observado": "3b5559db68e807cd3709dd551ff5b81e1cb8ef151defe628317cf34ebc0368ec"
+    },
+    {
+      "comprobacion": "Definición SP security.Auth_Google_RevertBootstrapAccess",
+      "estado": "PASS",
+      "sha256_esperado": "3faf477b2f1d9acb8d83f9c0ece266b100aaf132ee7235c6abe18c31d6073f8f",
+      "sha256_observado": "3faf477b2f1d9acb8d83f9c0ece266b100aaf132ee7235c6abe18c31d6073f8f"
+    },
+    {
+      "comprobacion": "Definición SP security.Auth_Google_StoreChallenge",
+      "estado": "PASS",
+      "sha256_esperado": "e7ba020565c631c6a95d31379284effc1ca56e0c799681aca89a8ceb7d6ce68e",
+      "sha256_observado": "e7ba020565c631c6a95d31379284effc1ca56e0c799681aca89a8ceb7d6ce68e"
+    },
+    {
+      "comprobacion": "Metadatos columns",
+      "estado": "PASS",
+      "esperados": 159,
+      "observados": 159
+    },
+    {
+      "comprobacion": "Metadatos indexes",
+      "estado": "PASS",
+      "esperados": 90,
+      "observados": 90
+    },
+    {
+      "comprobacion": "Metadatos fks",
+      "estado": "PASS",
+      "esperados": 17,
+      "observados": 17
+    },
+    {
+      "comprobacion": "Metadatos checks",
+      "estado": "PASS",
+      "esperados": 29,
+      "observados": 29
+    },
+    {
+      "comprobacion": "Restricciones habilitadas y confiables fk_states",
+      "estado": "PASS",
+      "cantidad": 17
+    },
+    {
+      "comprobacion": "Restricciones habilitadas y confiables check_states",
+      "estado": "PASS",
+      "cantidad": 29
+    },
+    {
+      "comprobacion": "Versión técnica SPEC007",
+      "estado": "PASS"
+    }
+  ],
+  "limite": "Validación de despliegue SQL, no QA funcional API/Web. Administrador y permisos API no ejecutados."
+}

@@ -5,6 +5,8 @@ import { AuthSessionService } from '../../../core/auth/auth-session.service';
 import { AccessAdminChatService } from '../services/access-admin-chat.service';
 import { ApplicationRegistrationApiService } from '../services/application-registration-api.service';
 import { ScreenRegistrationApiService } from '../services/screen-registration-api.service';
+import { RoleRegistrationApiService } from '../services/role-registration-api.service';
+import { RoleScreenLinkApiService } from '../services/role-screen-link-api.service';
 import { AccessAdminPage } from './access-admin-page';
 
 describe('SPEC008 alerta Info del chat', () => {
@@ -20,6 +22,9 @@ describe('SPEC008 alerta Info del chat', () => {
         { provide: AccessAdminChatService, useValue: chat },
         { provide: ApplicationRegistrationApiService, useValue: {} },
         { provide: ScreenRegistrationApiService, useValue: {} },
+        { provide: RoleRegistrationApiService, useValue: {} },
+        { provide: RoleScreenLinkApiService, useValue: {} },
+        { provide: RoleRegistrationApiService, useValue: {} },
       ],
     }).compileComponents();
 

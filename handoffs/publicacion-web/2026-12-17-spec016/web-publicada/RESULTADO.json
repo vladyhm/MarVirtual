@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-17T14:37:47.950095-06:00",
+  "zona": "America/Mexico_City",
+  "resultado": "SPEC016_ANGULAR_PUBLICADO_Y_VERIFICADO",
+  "url": "https://www.mar-virtual.com/ElFaro/#/login",
+  "estados": [
+    "INVITATION_SENT",
+    "INVITATION_PENDING"
+  ],
+  "renovacionChallenge": "Implementada y verificada con GIS/API simulados",
+  "unitarias": 211,
+  "escenariosClienteSimulados": 12,
+  "buildProductionArchivos": 22,
+  "httpSHA256Correctos": 44,
+  "soloGoogle": true,
+  "googlePublicoPreparacionHTTP": 200,
+  "loginGoogleReal": "NO_EJECUTADO",
+  "correoReal": "NO_EJECUTADO",
+  "usuariosTemporales": 0,
+  "DB_API_PublicadasPorPOVerificadas": true,
+  "SQL_API_ModificadasPorEstaEntrega": false,
+  "respaldoPrevioArchivos": 25,
+  "otrosBlobsSinCambios": 236,
+  "hinebaHTTPSinCambios": true,
+  "QA_L3_Integral": "PENDIENTE",
+  "commitPush": false
+}

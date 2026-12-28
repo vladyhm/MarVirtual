@@ -2,14 +2,27 @@
 
 /* Los parciales originales completos se aplican solo a los elementos marcados
  * durante el alta guiada. Fuentes: _buttons.scss y _alert.scss de PreClinic. */
-@scope (.company-registration-visual-surface, app-company-registration-summary, app-spec007-preclinic-reference) {
+@scope (.company-registration-visual-surface, .guided-registration-active, app-company-registration-summary, app-spec007-preclinic-reference) {
   :scope {
     --primary: #2E37A4;
+    --primary-transparent: #ECEDF7;
     --primary-hover: #3C449C;
+    --secondary: #00D3C7;
+    --secondary-transparent: #E8FBFA;
+    --success-transparent: #F4FBF7;
     --success: #27AE60;
     --success-hover: #37A465;
     --info: #2F80ED;
+    --info-transparent: #F4F9FE;
     --info-hover: #3D7FD7;
+    --danger: #EF1E1E;
+    --danger-transparent: #FEF4F4;
+    --warning: #E2B93B;
+    --warning-transparent: #FEFBF5;
+    --light: #F5F6F8;
+    --light-transparent: #FEFEFE;
+    --dark: #0B0D0E;
+    --dark-transparent: #E7E8EB;
     --white: #fff;
     --border-color: #E7E8EB;
     --gray-900: #0A1B39;
@@ -82,18 +95,6 @@
     --pr-btn-disabled-color: #27AE60;
     --pr-btn-disabled-bg: transparent;
     --pr-btn-disabled-border-color: #27AE60;
-  }
-
-  .alert.alert-success {
-    color: rgb(33.15, 147.9, 81.6);
-    background-color: rgb(222.6, 242.85, 231.15);
-    border-color: rgb(168.6, 222.6, 191.4);
-  }
-
-  .alert.alert-info {
-    color: rgb(39.95, 108.8, 201.45);
-    background-color: rgb(223.8, 235.95, 252.3);
-    border-color: rgb(171.8, 204.2, 247.8);
   }
 
   .border-circle::before {

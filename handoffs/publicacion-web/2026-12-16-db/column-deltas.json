@@ -1,0 +1,30 @@
+[
+  {
+    "dev": {
+      "schema": "security",
+      "table": "GeneralCompanies",
+      "name": "FaroCodeKey",
+      "type": "nvarchar",
+      "max_length": 100,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": true,
+      "is_identity": false
+    },
+    "azure": null
+  },
+  {
+    "dev": {
+      "schema": "security",
+      "table": "GeneralCompanies",
+      "name": "FaroNameKey",
+      "type": "nvarchar",
+      "max_length": 200,
+      "precision": 0,
+      "scale": 0,
+      "is_nullable": true,
+      "is_identity": false
+    },
+    "azure": null
+  }
+]

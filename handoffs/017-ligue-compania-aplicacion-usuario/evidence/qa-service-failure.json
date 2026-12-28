@@ -1,0 +1,27 @@
+{
+  "spec": "SPEC017",
+  "observations": [
+    {
+      "viewport": 1280,
+      "keyboard": true,
+      "info": true,
+      "serviceFailure": "DANGER",
+      "style": {
+        "color": "rgb(239, 30, 30)",
+        "background": "rgb(254, 244, 244)"
+      },
+      "cancelled": true
+    },
+    {
+      "viewport": 390,
+      "keyboard": true,
+      "info": true,
+      "serviceFailure": "DANGER",
+      "style": {
+        "color": "rgb(239, 30, 30)",
+        "background": "rgb(254, 244, 244)"
+      },
+      "cancelled": true
+    }
+  ]
+}

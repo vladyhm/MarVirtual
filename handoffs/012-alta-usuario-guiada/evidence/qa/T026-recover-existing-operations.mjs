@@ -1,0 +1,25 @@
+import { spawnSync } from 'node:child_process';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readDatabaseCredential } from '../../../../tools/faro-qa-runner/src/secret-reader.mjs';
+
+const root = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
+const receipt = JSON.parse(await readFile(resolve(root, 'handoffs/012-alta-usuario-guiada/evidence/dev/restricted/T026-existing-account-fixture-recovered.json'), 'utf8'));
+const a = receipt.account;
+const restricted = resolve(root, 'handoffs/012-alta-usuario-guiada/evidence/qa/restricted');
+const output = resolve(restricted, 'T026-existing-operations-recovery.json');
+const q = s => `N'${String(s).replaceAll("'", "''")}'`;
+const sql = `SET NOCOUNT ON; IF DB_NAME()<>N'MarVirtualDb_Dev' OR USER_NAME()<>N'marvirtual_dev' OR SUSER_SNAME()<>N'marvirtual_dev' THROW 51420,'T026 recovery SQL identity mismatch.',1; DECLARE @Email NVARCHAR(256)=${q(a.email)},@UserId UNIQUEIDENTIFIER=${q(a.userId)},@AppId UNIQUEIDENTIFIER=${q(a.applicationId)}; SELECT CONVERT(VARCHAR(36),OperationId)+'|'+CONVERT(VARCHAR(36),ConversationId)+'|'+CONVERT(VARCHAR(36),ViewId)+'|'+CONVERT(VARCHAR(12),Revision)+'|'+Status+'|'+CurrentStep+'|'+COALESCE(CONVERT(VARCHAR(36),ResultUserId),'') FROM MARVIRTUAL.UserRegistrationOperations WHERE Email=@Email ORDER BY CreatedAtUtc; SELECT N'POST|' + CONVERT(VARCHAR(12),(SELECT COUNT(*) FROM security.Users WHERE Id=@UserId AND Email=@Email AND UserName=@Email))+'|'+CONVERT(VARCHAR(12),(SELECT COUNT(*) FROM security.ApplicationUsers WHERE UserId=@UserId AND ApplicationId=@AppId))+'|'+CONVERT(VARCHAR(12),(SELECT COUNT(*) FROM security.UserRoles ur JOIN security.Roles r ON r.Id=ur.RoleId WHERE ur.UserId=@UserId AND ur.ApplicationId=@AppId AND r.Name=N'HINADMIN'))+'|'+CONVERT(VARCHAR(12),(SELECT COUNT(*) FROM security.UserRoles ur JOIN security.Roles r ON r.Id=ur.RoleId WHERE ur.UserId=@UserId AND ur.ApplicationId=@AppId AND r.Name=N'HINVENTAS'))+'|'+CONVERT(VARCHAR(12),(SELECT COUNT(*) FROM security.UserRoles WHERE UserId=@UserId));`;
+const { password } = await readDatabaseCredential(new URL('../../../../.secrets/Credenciales.env', import.meta.url), 'DB-DEV');
+const env = { ...process.env, SQLCMDPASSWORD: password };
+const r = spawnSync('sqlcmd.exe', ['-S','127.0.0.1,11433','-U','marvirtual_dev','-d','MarVirtualDb_Dev','-b','-h','-1','-W','-s','|','-Q',sql], { env, encoding:'utf8', windowsHide:true, timeout:45000, maxBuffer:1024*1024 });
+env.SQLCMDPASSWORD=''; delete env.SQLCMDPASSWORD;
+if (r.error || r.status !== 0) throw new Error(r.error?.code ?? 'SQLCMD_FAILED');
+const lines = String(r.stdout ?? '').split(/\r?\n/u).map(x=>x.trim()).filter(Boolean);
+const operations = lines.filter(x=>/^[0-9a-f]{8}-[0-9a-f-]{27}\|/iu.test(x)).map(x=>{const [operationId,conversationId,viewId,revision,status,currentStep,resultUserId] = x.split('|');return {operationId,conversationId,viewId,revision:Number(revision),status,currentStep,resultUserId:resultUserId||null};});
+const post = lines.find(x=>x.startsWith('POST|'))?.split('|').slice(1).map(Number) ?? null;
+const result = { schemaVersion:1, caseId:'SPEC012 T026 existing-user operation recovery', recoveredAt:new Date().toISOString(), database:'MarVirtualDb_Dev', principal:'marvirtual_dev', fixtureEmail:a.email, fixtureUserId:a.userId, operations, sqlPostCounts:post, noBusinessWrites:true, evidencePurpose:'Exact operation recovery only; do not repeat Open or Confirm.' };
+await mkdir(restricted,{recursive:true});
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({operationCount:operations.length,operationStates:operations.map(o=>({status:o.status,currentStep:o.currentStep,resultPresent:!!o.resultUserId})),sqlPostCounts:post,evidence:output}));

@@ -1,0 +1,18 @@
+[
+  {
+    "archivo": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+    "sin_cambios": true
+  },
+  {
+    "archivo": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+    "sin_cambios": true
+  },
+  {
+    "archivo": "Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs",
+    "sin_cambios": true
+  },
+  {
+    "archivo": "Mantarraya.Auth.Api.Tests/Spec006Q023RelationTests.cs",
+    "sin_cambios": true
+  }
+]

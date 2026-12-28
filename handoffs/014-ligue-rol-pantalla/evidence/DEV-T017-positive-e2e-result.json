@@ -1,0 +1,37 @@
+{
+  "spec": "014-ligue-rol-pantalla",
+  "case": "TP-014-01 Developer positive UI integration",
+  "environment": "DEV localhost:4200 -> tunnel API localhost:15009 -> SQL DEV",
+  "alias": "A-CHAT",
+  "fixture": {
+    "marker": "E292FF45",
+    "applicationCode": "ELFARO",
+    "roleId": 3063,
+    "screenId": 3064
+  },
+  "writes": 1,
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200
+    },
+    {
+      "path": "/screens/search",
+      "status": 200
+    },
+    {
+      "path": "/status",
+      "status": 200
+    },
+    {
+      "path": "/save",
+      "status": 201
+    }
+  ],
+  "startedAt": "2026-12-16T06:27:16.169Z",
+  "saveStatus": 201,
+  "successNotice": true,
+  "saveResponseCreated": true,
+  "linkConfirmed": true,
+  "completedAt": "2026-12-16T06:27:19.228Z"
+}

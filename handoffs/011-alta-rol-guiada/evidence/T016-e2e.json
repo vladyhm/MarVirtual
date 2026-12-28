@@ -1,0 +1,46 @@
+{
+  "dateUtc": "2026-12-12T18:11:30.359Z",
+  "caseId": "AC-011-01-TESTER",
+  "candidateSha256": "1020A11528F0B41D9570D1E0AEC93125A625D6160969D4D5AB9E2C6169B1E93D",
+  "application": {
+    "applicationId": "A22F433E-F36B-1410-89C6-007ABD9C3A9B",
+    "name": "11",
+    "code": "1111"
+  },
+  "roleName": "SPEC011QA_T016_20261212_X",
+  "summaryMatched": true,
+  "confirm": {
+    "status": 200,
+    "operationId": "4aad45fc-5144-4d0c-bf89-eb86bac3bdc7",
+    "resultRoleId": 1069
+  },
+  "roleRegistrationRequests": [
+    {
+      "method": "POST",
+      "action": "open"
+    },
+    {
+      "method": "POST",
+      "action": "capture"
+    },
+    {
+      "method": "POST",
+      "action": "capture"
+    },
+    {
+      "method": "POST",
+      "action": "capture"
+    },
+    {
+      "method": "POST",
+      "action": "confirm"
+    }
+  ],
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "cleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  }
+}

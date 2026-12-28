@@ -1,0 +1,16 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "fixture": "5185381C1746498189EB5863E60E698E",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "state": "PASS",
+  "counts": {
+    "users": 2,
+    "memberships": 2,
+    "userRoles": 2,
+    "activeRoleScreens": 1,
+    "unchangedSyntheticProfiles": 2
+  },
+  "savedAt": "2026-12-16T23:39:31.192Z"
+}

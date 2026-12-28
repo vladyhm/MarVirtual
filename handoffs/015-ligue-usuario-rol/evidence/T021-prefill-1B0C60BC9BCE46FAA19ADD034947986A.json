@@ -1,0 +1,21 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "case": "TP-015-01 structured user-and-role prefill without Save",
+  "candidate": "Angular localhost:4200 + Mantarraya DEV",
+  "fixtureMarker": "1B0C60BC9BCE46FAA19ADD034947986A",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "selected": {
+    "user": true,
+    "role": true
+  },
+  "statusHttp": 200,
+  "state": "MISSING",
+  "membershipState": "ACTIVE",
+  "prefilledStep": "REVIEW",
+  "reviewSaveVisible": true,
+  "saveRequests": 0,
+  "cancelled": true,
+  "savedAt": "2026-12-17T01:01:53.778Z"
+}

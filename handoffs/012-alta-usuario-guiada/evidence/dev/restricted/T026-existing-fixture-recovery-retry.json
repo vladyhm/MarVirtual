@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 existing account exact recovery after missing SQLCMD stdout",
+  "state": "ONE_COMPLETE_FIXTURE",
+  "checkedAt": "2026-12-14T06:16:14.705Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "candidateCount": 1,
+  "account": {
+    "userId": "45FEA839-8EEC-499F-B427-71BE508C5339",
+    "email": "spec012-t026-existing-2513e7e1de5a4a338895d54a4e541afe@example.invalid",
+    "phone": "5555894637",
+    "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+    "previousRoleId": 12,
+    "membershipCount": 1,
+    "userRoleCount": 1,
+    "passwordHashBytes": 32,
+    "passwordSaltBytes": 16,
+    "companyId": "NULL",
+    "isActive": "1",
+    "emailActivated": "1",
+    "salesActivationStatus": "1",
+    "isBlocked": "0",
+    "isDeleted": "0"
+  },
+  "error": null
+}

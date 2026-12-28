@@ -1,0 +1,18 @@
+{
+  "spec": "014",
+  "role": "Tester",
+  "database": "MarVirtualDb_Dev",
+  "databaseUser": "marvirtual_dev",
+  "login": "marvirtual_dev",
+  "minimumInsertDeletePermissions": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "result": "PASS",
+  "observedAt": "2026-12-16T20:06:35.609Z",
+  "secretValuesRecorded": false
+}

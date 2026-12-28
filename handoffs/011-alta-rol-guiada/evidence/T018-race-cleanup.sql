@@ -1,0 +1,10 @@
+SET NOCOUNT ON; SET XACT_ABORT ON;
+IF DB_NAME()<>N'MarVirtualDb_Dev' THROW 51290,'T018 cleanup destination mismatch.',1;
+DECLARE @Operation UNIQUEIDENTIFIER='6A18DB8F-8952-4DB8-B919-9FC3478CA153',@Role INT=1073,@App UNIQUEIDENTIFIER='A22F433E-F36B-1410-89C6-007ABD9C3A9B',@Name NVARCHAR(50)=N'SPEC011QA_RACE_dc2fec83a3274eaba99e';
+IF (SELECT COUNT(*) FROM MARVIRTUAL.RoleRegistrationOperations WHERE OperationId=@Operation AND Status='COMMITTED' AND ResultRoleId=@Role AND TargetApplicationId=@App AND Name=@Name AND OperatorUserId=(SELECT Id FROM security.Users WHERE Email=N'vladyhm@gmail.com'))<>1 THROW 51291,'T018 cleanup identity mismatch.',1;
+IF EXISTS(SELECT 1 FROM security.RoleScreens WHERE RoleId=@Role) OR EXISTS(SELECT 1 FROM security.UserRoles WHERE RoleId=@Role) THROW 51292,'T018 cleanup blocked by assignments.',1;
+BEGIN TRANSACTION;
+DELETE FROM MARVIRTUAL.RoleRegistrationOperations WHERE OperationId=@Operation; IF @@ROWCOUNT<>1 THROW 51293,'T018 cleanup operation count mismatch.',1;
+DELETE FROM security.Roles WHERE Id=@Role AND ApplicationId=@App AND Name=@Name; IF @@ROWCOUNT<>1 THROW 51294,'T018 cleanup role count mismatch.',1;
+IF EXISTS(SELECT 1 FROM MARVIRTUAL.RoleRegistrationOperations WHERE OperationId=@Operation) OR EXISTS(SELECT 1 FROM security.Roles WHERE Id=@Role) THROW 51295,'T018 cleanup failed verification.',1;
+COMMIT; SELECT N'T018_RACE_CLEANUP_PASS' AS Result;

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 exact fixture cleanup postcheck",
+  "state": "PASS",
+  "finishedAt": "2026-12-14T05:48:39.815Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "applicationCode": "HINEBA",
+  "syntheticCodes": {
+    "roleName": "T26_F7506EC497E44E80B0",
+    "screenCode": "T26F7506EC497E44E80B0",
+    "route": "/spec012/t026/f7506ec497e44e80b0"
+  },
+  "counts": {
+    "roles": 0,
+    "screens": 0,
+    "roleScreens": 0,
+    "userRoles": 0,
+    "screenOperationReferences": 0
+  },
+  "error": null
+}

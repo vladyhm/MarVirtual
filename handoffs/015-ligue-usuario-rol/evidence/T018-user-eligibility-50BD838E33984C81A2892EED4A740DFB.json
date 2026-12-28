@@ -1,0 +1,37 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "50BD838E33984C81A2892EED4A740DFB",
+  "state": "PASS",
+  "case": "TP-015-04 all user eligibility flags exclude synthetic account",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "counts": [
+    {
+      "field": "IsActive",
+      "http": 200,
+      "resultCount": 0
+    },
+    {
+      "field": "IsBlocked",
+      "http": 200,
+      "resultCount": 0
+    },
+    {
+      "field": "IsDeleted",
+      "http": 200,
+      "resultCount": 0
+    },
+    {
+      "field": "EmailActivated",
+      "http": 200,
+      "resultCount": 0
+    },
+    {
+      "field": "SalesActivationStatus",
+      "http": 200,
+      "resultCount": 0
+    }
+  ],
+  "createdAt": "2026-12-16T23:25:32.845Z"
+}

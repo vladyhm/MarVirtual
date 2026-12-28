@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 / TP-012-03 runtime UserName length and collision",
+  "startedAt": "2026-12-14T04:31:08.502Z",
+  "state": "USERNAME_VALIDATION_AND_CONFLICT_COMPLETE",
+  "preflight": {
+    "database": "MarVirtualDb_Dev",
+    "principal": "marvirtual_dev",
+    "state": "PASS"
+  },
+  "cases": [
+    {
+      "id": "USERNAME_OVER_100",
+      "emailLength": 106,
+      "http": 400,
+      "code": "USERNAME_TOO_LONG",
+      "rejectedWithoutTruncation": true,
+      "cancel": {
+        "http": 200,
+        "state": "CANCELLED",
+        "exact": true
+      }
+    },
+    {
+      "id": "USERNAME_COLLISION_DIFFERENT_EMAIL",
+      "http": 409,
+      "code": "USERNAME_CONFLICT",
+      "rejectedWithoutOverwrite": true,
+      "cancel": {
+        "http": 200,
+        "state": "CANCELLED",
+        "exact": true
+      },
+      "seedEmailEqualsTarget": false,
+      "postcheck": {
+        "seedPreserved": true,
+        "targetEmailUsers": 0
+      }
+    }
+  ],
+  "cleanup": {
+    "fixtureUser": "CLEANED_EXACT_POSTCHECK_ZERO",
+    "ownedOperations": [
+      {
+        "operationId": "7b7298ee-055b-40e5-b1ad-eea49455534c",
+        "conversationId": "cf18dbdb-7692-4056-bc49-ff0ebe8471f5",
+        "viewId": "f2488a03-dfde-471c-a766-2ed5fb84fa69",
+        "revision": 1,
+        "state": "CANCELLED_EXACT"
+      },
+      {
+        "operationId": "adbd3dc2-680f-4ed5-8237-d38459f766fe",
+        "conversationId": "64eb4b3f-cb71-47d9-9767-2993fae76177",
+        "viewId": "0265f62a-6377-4806-af0a-aaa1ccb47c80",
+        "revision": 1,
+        "state": "CANCELLED_EXACT"
+      }
+    ],
+    "syntheticUserResiduals": 0
+  },
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200
+  },
+  "completedAt": "2026-12-14T04:31:11.635Z"
+}

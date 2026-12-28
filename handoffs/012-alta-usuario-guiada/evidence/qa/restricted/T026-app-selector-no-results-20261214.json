@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-04 application selector no results QA",
+  "state": "PASS_FOCAL_QA",
+  "startedAt": "2026-12-14T07:39:54.571Z",
+  "environment": "DEV localhost:4200",
+  "fixture": "one synthetic email operation; no account Confirm",
+  "noConfirm": true,
+  "noSql": true,
+  "stages": [
+    "OPEN",
+    "EMAIL_CAPTURED",
+    "APPLICATION_NO_RESULTS",
+    "CANCEL_ATTEMPTED_ONCE"
+  ],
+  "counts": {
+    "selectorRequests": 1,
+    "generalChatRequests": 0
+  },
+  "claimedAt": "2026-12-14T07:39:54.571Z",
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "a2e8855c-08c7-4220-bb86-2e913244bf6d",
+      "conversationId": "73bba1bd-ce50-401e-96a0-aab89d70c695",
+      "viewId": "3689957a-7cf4-49ce-9b67-9514380f3a19",
+      "revision": 1
+    }
+  },
+  "emailCapture": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "operationMatches": true
+  },
+  "applicationSearch": {
+    "http": 200,
+    "itemsReturned": 0,
+    "empty": true,
+    "visibleMessage": "No hay aplicaciones activas coincidentes. Intenta otra búsqueda.",
+    "selectorRequests": 1,
+    "generalChatRequests": 0
+  },
+  "cancel": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "finishedAt": "2026-12-14T07:39:57.338Z"
+}

@@ -1,0 +1,20 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "action": "exact cleanup of synthetic application and user-role fixture",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "8C51FF15E0134F6FBA0FE3562FBBF981",
+  "deleted": {
+    "userRoles": 1,
+    "applicationUsers": 1,
+    "roleScreens": 1,
+    "screens": 1,
+    "roles": 1,
+    "users": 1,
+    "applications": 1
+  },
+  "postcheck": "zero rows remain for exact IDs, marker, and dependent relationships",
+  "recordedAt": "2026-12-17T01:39:49.895Z"
+}

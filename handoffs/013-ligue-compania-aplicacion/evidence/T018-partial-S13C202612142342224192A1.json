@@ -1,0 +1,12 @@
+{
+  "caseId": "TP-013-02",
+  "producer": "Tester",
+  "state": "FAIL_QA",
+  "companyCode": "S13C202612142342224192A1",
+  "applicationCode": "S13A202612142342224192A1",
+  "captureRagRequests": 0,
+  "saveRequests": 0,
+  "failureStage": "SEARCH_APPLICATION_IN_CAPTURE",
+  "failureCode": "locator_fill:_Timeout_15000ms_exceeded__Call_log:___2m__-_waiting_for_getByRole__textbox_____name:__",
+  "completedAt": "2026-12-14T23:42:50.810Z"
+}

@@ -1,0 +1,17 @@
+{
+  "state": "UNIQUE_OPERATION",
+  "sqlExit": 0,
+  "rowCount": 1,
+  "rows": [
+    {
+      "operationId": "4AA21600-418C-46C6-86A8-2BB64B5C2F5F",
+      "conversationId": "78DC9924-D923-46BD-AD43-FF21F2C0D33F",
+      "viewId": "8B268580-48AA-4AF6-B792-8BE4F79AFBDA",
+      "revision": 1,
+      "status": "CANCELLED",
+      "step": "EMAIL",
+      "createdAtUtc": "2026-12-14T04:49:12.7644219",
+      "emailPresent": false
+    }
+  ]
+}

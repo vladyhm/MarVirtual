@@ -1,0 +1,31 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "READY_FOR_ELIGIBILITY_CASES",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "E8F442592B6943B9BE7639B0A3A6C673",
+  "applicationId": "281C433E-F36B-1410-89CA-007ABD9C3A9B",
+  "applicationCode": "Q15E_E8F442592B6943B9BE7639B0A3A6C673",
+  "eligibleUserId": "7B57131A-D017-4885-B3DC-AE77F3FB9A97",
+  "users": {
+    "inactive": "70F33756-3CEE-4A6C-AF0E-6C3C5CB7C730",
+    "blocked": "6FBD31C0-7BBC-445F-A2BE-6890D821162C",
+    "deleted": "02CBA2CD-C56A-4F7F-940A-7FDEFC096E24",
+    "emailUnactivated": "828213AC-6F39-4447-8F29-E934AA970DFF",
+    "salesInactive": "D839EDFB-70DE-49C2-960B-8EC5B7034069"
+  },
+  "roleId": 4077,
+  "roleName": "SPEC015E_E8F442592B6943B9BE7639B0A3A6C673",
+  "screenId": 4084,
+  "screenCode": "S15E_E8F442592B6943B9BE7639B0A3A6C673",
+  "baseline": {
+    "users": 6,
+    "applicationInactive": false,
+    "roleScreens": 1,
+    "activeScreens": 0,
+    "applicationUsers": 0,
+    "userRoles": 0
+  },
+  "cleanup": "Exact IDs and marker only; verify no external references and postcheck zero rows."
+}

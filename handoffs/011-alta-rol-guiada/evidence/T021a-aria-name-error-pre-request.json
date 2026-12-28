@@ -1,0 +1,12 @@
+{
+  "caseId": "T021a-ARIA-NAME-ERROR",
+  "alias": "A-CHAT",
+  "viewport": "1440x900",
+  "actions": [
+    "invalid Name",
+    "correct Name",
+    "REVIEW",
+    "exact Cancel"
+  ],
+  "businessRequestsSent": false
+}

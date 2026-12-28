@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T022 / TP-012-01",
+  "producer": "Tester independiente",
+  "startedAt": "2026-12-14T03:48:11.620Z",
+  "candidateSha256": "36E432979E081517BB2C450C87F3FF8A00906CD4FD3B8CCBC5D54BBAA4BEA9C8",
+  "url": "http://localhost:4200/administracion-accesos",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "state": "PASS_FOCAL_QA",
+  "events": [
+    {
+      "endpoint": "open",
+      "status": 200,
+      "at": "2026-12-14T03:48:13.955Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:48:14.099Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:48:14.299Z"
+    },
+    {
+      "endpoint": "roles",
+      "status": 200,
+      "at": "2026-12-14T03:48:14.325Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:48:14.429Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:48:14.499Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:48:14.589Z"
+    },
+    {
+      "endpoint": "confirm",
+      "status": 200,
+      "at": "2026-12-14T03:48:14.869Z"
+    }
+  ],
+  "checks": {
+    "review": {
+      "newAccount": true,
+      "emailMatches": true,
+      "applicationMatches": true,
+      "roleMatches": true,
+      "nameMatches": true,
+      "phoneMatches": true
+    },
+    "reviewPassed": true,
+    "passwordFieldMasked": true,
+    "passwordFieldPrompt": true,
+    "passwordInTranscript": false,
+    "applicationLoginPassed": true,
+    "myScreensPassed": true,
+    "expectedScreenVisible": true,
+    "unrelatedScreenAbsent": true,
+    "sqlPostcheckPassed": true,
+    "cleanupPassed": true
+  },
+  "cleanup": {
+    "state": "CLEANED",
+    "transaction": true
+  },
+  "confirmState": "COMMITTED",
+  "confirmStatus": null,
+  "applicationLogin": {
+    "status": 200
+  },
+  "myScreens": {
+    "status": 200,
+    "codes": [
+      "ConsultaCatalogo"
+    ]
+  },
+  "logout": {
+    "status": 200
+  },
+  "durationMs": 33493,
+  "fixtureCorrelation": {
+    "userId": "EEC97FED-78E5-4449-8A08-57F96F035F97",
+    "email": "spec012-t022-f286ec941ed24be6894e3037d6eaf0f7@example.invalid",
+    "operationId": "b0a01e5d-c306-4e6e-918d-c892589703c6",
+    "conversationId": "52613bf8-b6ff-4373-a709-ed5d35818bd1"
+  },
+  "postcheckBeforeCleanup": {
+    "userRows": 1,
+    "expectedUserRows": 1,
+    "hinebaMembershipRows": 1,
+    "expectedRoleRows": 1,
+    "otherApplicationRoleRows": 0,
+    "revokedRefreshTokenRows": 1
+  },
+  "postcheckAfterCleanup": {
+    "userRows": 0,
+    "applicationMembershipRows": 0,
+    "userRoleRows": 0,
+    "refreshTokenRows": 0
+  },
+  "completedAt": "2026-12-14T03:48:45.918Z",
+  "candidateAttribution": "DEV_REPORT_AND_T021_RECEIPT; runtime tag/digest independently not observed"
+}

@@ -1,0 +1,12 @@
+{
+  "caseId": "TP-013-03",
+  "producer": "Tester",
+  "scenario": "INACTIVE_EXISTING_LINK",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C20261215032833EB0862",
+  "applicationCode": "S13A20261215032833EB0862",
+  "saveRequests": 0,
+  "statusHttp": 200,
+  "statusState": "INACTIVE",
+  "completedAt": "2026-12-15T03:28:55.690Z"
+}

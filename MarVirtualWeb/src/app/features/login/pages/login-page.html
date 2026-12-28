@@ -96,7 +96,7 @@
               </div>
             }
             @if (statusMessage()) {
-              <p class="login-help" role="alert" aria-live="assertive">{{ statusMessage() }}</p>
+              <div class="alert mt-3 mb-0" [class.alert-success]="statusKind() === 'success'" [class.alert-warning]="statusKind() === 'warning'" [class.alert-danger]="statusKind() === 'danger'" role="alert" aria-live="assertive">{{ statusMessage() }}</div>
             } @else {
               <p class="login-help" aria-live="polite">¿Necesitas acceso? Contacta al administrador</p>
             }

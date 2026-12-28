@@ -1,0 +1,146 @@
+{
+  "executedAt": "2026-12-14T04:47:31.812Z",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "desktop": {
+    "documentLang": "es",
+    "cards": [
+      {
+        "title": "Compañías",
+        "detail": "Alta desde el chat"
+      },
+      {
+        "title": "Aplicaciones",
+        "detail": "15 registradas"
+      },
+      {
+        "title": "Pantallas",
+        "detail": "32 activas"
+      },
+      {
+        "title": "Roles",
+        "detail": "28 definidos"
+      },
+      {
+        "title": "Usuarios",
+        "detail": "72 globales"
+      },
+      {
+        "title": "Dispositivos",
+        "detail": "97 activos"
+      }
+    ],
+    "roleButtonPresent": true,
+    "roleButtonName": "Dar de alta un rol",
+    "roleButtonRect": {
+      "x": 781,
+      "y": 245,
+      "width": 32,
+      "height": 32,
+      "visible": true
+    },
+    "roleButtonKeyboardFocused": false,
+    "roleButtonOutlineStyle": "none",
+    "roleButtonOutlineWidth": "3px",
+    "diagram": {
+      "width": 1266,
+      "scrollWidth": 1266,
+      "scrollLeft": 0,
+      "scrollable": false
+    },
+    "composer": {
+      "x": 486,
+      "y": 849,
+      "width": 842,
+      "height": 38,
+      "visible": true
+    },
+    "chat": {
+      "clientHeight": 425,
+      "scrollHeight": 425,
+      "scrollTop": 0,
+      "overflowY": "auto"
+    },
+    "pageHorizontalOverflow": false
+  },
+  "desktopFocus": {
+    "keyboardReachedRole": true,
+    "focused": true,
+    "focusVisible": true,
+    "outlineStyle": "auto",
+    "outlineWidth": "1px"
+  },
+  "keyboardNext": {
+    "tag": "INPUT",
+    "label": "Buscar conversación",
+    "text": ""
+  },
+  "mobile": {
+    "documentLang": "es",
+    "cards": [
+      {
+        "title": "Compañías",
+        "detail": "Alta desde el chat"
+      },
+      {
+        "title": "Aplicaciones",
+        "detail": "15 registradas"
+      },
+      {
+        "title": "Pantallas",
+        "detail": "32 activas"
+      },
+      {
+        "title": "Roles",
+        "detail": "28 definidos"
+      },
+      {
+        "title": "Usuarios",
+        "detail": "72 globales"
+      },
+      {
+        "title": "Dispositivos",
+        "detail": "97 activos"
+      }
+    ],
+    "roleButtonPresent": true,
+    "roleButtonName": "Dar de alta un rol",
+    "roleButtonRect": {
+      "x": 638,
+      "y": 327,
+      "width": 32,
+      "height": 32,
+      "visible": true
+    },
+    "roleButtonKeyboardFocused": false,
+    "roleButtonOutlineStyle": "none",
+    "roleButtonOutlineWidth": "3px",
+    "diagram": {
+      "width": 332,
+      "scrollWidth": 1166,
+      "scrollLeft": 0,
+      "scrollable": true
+    },
+    "composer": {
+      "x": 66,
+      "y": 793,
+      "width": 225,
+      "height": 38,
+      "visible": true
+    },
+    "chat": {
+      "clientHeight": 115,
+      "scrollHeight": 115,
+      "scrollTop": 0,
+      "overflowY": "auto"
+    },
+    "pageHorizontalOverflow": false
+  },
+  "mobileFocus": {
+    "keyboardReachedRole": true,
+    "focused": true,
+    "focusVisible": true,
+    "inViewport": true,
+    "diagramScrollLeft": 459
+  }
+}

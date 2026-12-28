@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 / AC-012-03 server Email >256 via Angular HttpClient/interceptor after UI error mapping fix",
+  "candidateApiSha256": "FDC76F42F45E8863191338AAEFB290470EF933324C5327D267A9624847F545F2",
+  "state": "PASS_FOCAL_DEV",
+  "preflight": {
+    "database": "MarVirtualDb_Dev",
+    "principal": "marvirtual_dev",
+    "state": "PASS"
+  },
+  "emailLength": 265,
+  "credentialHandling": "none",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "operation": {
+    "operationId": "66793c2d-7f65-46a6-a7e1-02b7b9ca45fb",
+    "conversationId": "63da29ac-1bbd-473f-ab2a-ac12cfdf0660",
+    "viewId": "787ce3a8-4366-45b3-bf6c-880de9b9ccac",
+    "revision": 1,
+    "status": "PENDING",
+    "currentStep": "EMAIL"
+  },
+  "captureCallReturned": true,
+  "afterCapture": {
+    "currentStep": "EMAIL",
+    "status": "PENDING",
+    "notice": "Escribe un correo válido de hasta 256 caracteres."
+  },
+  "visibleNotice": "Escribe un correo válido de hasta 256 caracteres.",
+  "cancelResult": {
+    "status": "CANCELLED",
+    "currentStep": "EMAIL"
+  },
+  "postcheck": {
+    "status": "CANCELLED",
+    "stage": "EMAIL",
+    "hasResultUser": false,
+    "hasEmail": false,
+    "syntheticUserMembershipRoleCounts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "cleanup": {
+    "state": "CANCELLED_EXACT_POSTCHECK_ZERO"
+  },
+  "capture": {
+    "http": 400,
+    "responseKeys": [
+      "type",
+      "title",
+      "status",
+      "errors",
+      "traceId"
+    ],
+    "code": null,
+    "message": null,
+    "title": null,
+    "detail": null
+  },
+  "cancel": {
+    "http": 200,
+    "code": null,
+    "message": "Se canceló el alta del usuario.",
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "completedAt": "2026-12-14T05:05:05.052Z"
+}

@@ -1,0 +1,24 @@
+{
+  "spec": "SPEC017",
+  "observations": [
+    {
+      "connector": "Vincular compañía con aplicación",
+      "search": 200,
+      "selected": true,
+      "cancelled": true
+    },
+    {
+      "connector": "Vincular rol con pantalla",
+      "search": 200,
+      "selected": true,
+      "cancelled": true
+    },
+    {
+      "connector": "Vincular usuario con rol",
+      "search": 200,
+      "selected": true,
+      "cancelled": true
+    }
+  ],
+  "saveRequests": 0
+}

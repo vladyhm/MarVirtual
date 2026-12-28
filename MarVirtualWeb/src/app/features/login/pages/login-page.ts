@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthSessionService } from '../../../core/auth/auth-session.service';
+import { GoogleLoginAlertKind, googleLoginFailureFeedback, googleLoginInvitationFeedback } from '../../../core/auth/google-login-feedback';
 import { DevLoginSessionService } from '../services/dev-login-session.service';
 import { environment } from '../../../core/config/environment';
 import { GoogleIdentityApi } from '../../../core/auth/google-identity';
@@ -19,6 +20,7 @@ export class LoginPage implements AfterViewInit, OnDestroy {
   private readonly googleButtonHost!: ElementRef<HTMLDivElement>;
 
   readonly statusMessage = signal('');
+  readonly statusKind = signal<GoogleLoginAlertKind>('warning');
   readonly isDevLogin = !environment.production;
   readonly userName = signal('');
   readonly password = signal('');
@@ -83,18 +85,29 @@ export class LoginPage implements AfterViewInit, OnDestroy {
     this.statusMessage.set('');
 
     try {
-      await this.authSession.completeGoogleLogin(
+      const result = await this.authSession.completeGoogleLogin(
         credential,
         this.invitationCode().trim() || undefined,
       );
+      if (result !== 'authenticated') {
+        const feedback = googleLoginInvitationFeedback(result);
+        this.showInvitationCode.set(feedback.showInvitationCode);
+        this.statusKind.set(feedback.kind);
+        this.statusMessage.set(feedback.message);
+        try {
+          await this.renderGoogleButton();
+        } catch {
+          this.statusKind.set('warning');
+          this.statusMessage.set(`${feedback.message} No se pudo preparar el siguiente intento de Google; recarga la página.`);
+        }
+        return;
+      }
       await this.router.navigateByUrl('/administracion-accesos');
     } catch (error) {
-      if (error instanceof HttpErrorResponse && error.status === 401) {
-        this.showInvitationCode.set(true);
-        this.statusMessage.set('Esta cuenta de Google no tiene acceso autorizado al Faro.');
-      } else {
-        this.statusMessage.set('No fue posible completar el acceso. Inténtalo nuevamente.');
-      }
+      const feedback = googleLoginFailureFeedback(error, !!this.invitationCode().trim());
+      this.showInvitationCode.set(feedback.showInvitationCode);
+      this.statusKind.set(feedback.kind);
+      this.statusMessage.set(feedback.message);
       try {
         await this.renderGoogleButton();
       } catch {

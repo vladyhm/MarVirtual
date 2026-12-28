@@ -1,0 +1,19 @@
+{
+  "caseId": "TP-013-07",
+  "producer": "Tester",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C20261215032039555D5E",
+  "applicationCode": "S13A20261215032039555D5E",
+  "saveUiRequests": 1,
+  "concurrentApiStatuses": [
+    200,
+    201
+  ],
+  "concurrentApiStates": [
+    "ALREADY_ACTIVE",
+    "CREATED"
+  ],
+  "lostResponseHandled": true,
+  "retriedBlindly": false,
+  "completedAt": "2026-12-15T03:20:51.061Z"
+}

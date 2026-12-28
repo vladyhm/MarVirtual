@@ -1,0 +1,94 @@
+{
+  "fecha": "2026-12-17T02:51:12.120Z",
+  "comparacion": "GET públicos y OpenAPI generado de API_dev; sin ejecutar operaciones de negocio",
+  "results": [
+    {
+      "host": "TEST",
+      "group": "Auth",
+      "status": 200,
+      "publishedPaths": 19,
+      "candidatePaths": 19,
+      "missingPaths": [],
+      "addedPaths": [],
+      "changedPaths": [],
+      "missingSchemas": [],
+      "changedSchemas": [],
+      "existingContractsIdentical": true
+    },
+    {
+      "host": "TEST",
+      "group": "RAG-INVENTORY",
+      "status": 200,
+      "publishedPaths": 22,
+      "candidatePaths": 22,
+      "missingPaths": [],
+      "addedPaths": [],
+      "changedPaths": [],
+      "missingSchemas": [],
+      "changedSchemas": [],
+      "existingContractsIdentical": true
+    },
+    {
+      "host": "TEST",
+      "group": "RAG-MarVirtual",
+      "status": 200,
+      "publishedPaths": 45,
+      "candidatePaths": 49,
+      "missingPaths": [],
+      "addedPaths": [
+        "/api/RAG-MarVirtual/user-role-link/v1/users/search",
+        "/api/RAG-MarVirtual/user-role-link/v1/roles/search",
+        "/api/RAG-MarVirtual/user-role-link/v1/status",
+        "/api/RAG-MarVirtual/user-role-link/v1/save"
+      ],
+      "changedPaths": [],
+      "missingSchemas": [],
+      "changedSchemas": [],
+      "existingContractsIdentical": true
+    },
+    {
+      "host": "TEST",
+      "group": "RAG-TURNNO",
+      "status": 200,
+      "publishedPaths": 13,
+      "candidatePaths": 13,
+      "missingPaths": [],
+      "addedPaths": [],
+      "changedPaths": [],
+      "missingSchemas": [],
+      "changedSchemas": [],
+      "existingContractsIdentical": true
+    },
+    {
+      "host": "HINEBA",
+      "group": "Auth",
+      "status": 200,
+      "publishedPaths": 17,
+      "candidatePaths": 19,
+      "missingPaths": [],
+      "addedPaths": [
+        "/api/Auth/login/google/challenge",
+        "/api/Auth/login/google"
+      ],
+      "changedPaths": [
+        "/api/Auth/logout"
+      ],
+      "missingSchemas": [],
+      "changedSchemas": [],
+      "existingContractsIdentical": false
+    },
+    {
+      "host": "HINEBA",
+      "group": "RAG-INVENTORY",
+      "status": 200,
+      "publishedPaths": 22,
+      "candidatePaths": 22,
+      "missingPaths": [],
+      "addedPaths": [],
+      "changedPaths": [],
+      "missingSchemas": [],
+      "changedSchemas": [],
+      "existingContractsIdentical": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "READ_ONLY_CHAT_DIAGNOSTIC",
+  "fixtureMarker": "C739B74474E74F99ADBF3A45574FD162",
+  "candidate": "Angular localhost:4200 + Mantarraya DEV",
+  "loginStatus": 200,
+  "user": {
+    "intent": "APPLICATION_USER",
+    "answer": "Usuarios disponibles\n• qa15r_C739B74474E74F99ADBF3A45574FD162 (QA SPEC015 C739B74474E74F99ADBF3A45574FD162)",
+    "presentationKind": "results",
+    "heading": "Usuarios disponibles",
+    "items": 1,
+    "selectable": true,
+    "userReferenceCount": 1
+  },
+  "roles": {
+    "intent": "APPLICATION_ROLE",
+    "answer": "Roles por aplicación\nQA SPEC015 chat C739B74474E74F99ADBF3A45574FD162\nEstado: Definido\n• SPEC015R_C739B74474E74F99ADBF3A45574FD162 · Definido · Descripción: AplicaciÃ³n Q15R_C739B74474E74F99ADBF3A45574FD162 Â· DescripciÃ³n: QA synthetic chat selection role",
+    "presentationKind": "results",
+    "heading": "Roles por aplicación",
+    "items": 0,
+    "selectable": true,
+    "roleReferenceCount": 0
+  },
+  "recordedAt": "2026-12-17T01:26:28.872Z"
+}

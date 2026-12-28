@@ -1,0 +1,10 @@
+{
+  "executedAt": "2026-12-14T04:38:22.291Z",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "openStatus": 403,
+  "openCode": null,
+  "cancelStatus": null,
+  "cancelState": "NOT_APPLICABLE",
+  "cancelSameOperation": null
+}

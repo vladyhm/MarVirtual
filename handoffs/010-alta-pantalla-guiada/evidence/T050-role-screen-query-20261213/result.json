@@ -1,0 +1,21 @@
+{
+  "task": "T050 consulta de pantallas por rol compuesto; una sola solicitud sintética de lectura",
+  "observedAt": "2026-12-13T21:13:46.568Z",
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "routePath": "/administracion-accesos",
+  "initialMessageCount": 0,
+  "requestCount": 1,
+  "requestMatchesExactQuery": true,
+  "requestHadConversationId": false,
+  "httpStatus": 200,
+  "responseConversationCreated": true,
+  "apiResponseText": "Pantallas por rol\nHINADMIN (Definido)\nDescripción: HINEBA\n• ConsultaCatalogo\n• Familias\n• Marcas",
+  "visibleMessageCount": 2,
+  "visibleResponseText": "Pantallas por rol\nHINADMIN (Definido)\nDescripción: HINEBA\n• ConsultaCatalogo\n• Familias\n• Marcas",
+  "visibleMatchesApi": true,
+  "transcriptRetainedAsOwnSyntheticQa": true,
+  "outcome": "OBSERVED_FOCAL",
+  "error": null,
+  "helperSha256": "D0ABE8F7ACCE294AC26E04BC13F030167DF46ED348B1A1009D4BA3E9E0BF0B03"
+}

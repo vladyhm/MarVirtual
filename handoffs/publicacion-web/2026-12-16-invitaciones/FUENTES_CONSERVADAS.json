@@ -1,0 +1,19 @@
+{
+  "Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs": true,
+  "Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs": true,
+  "Mantarraya.Auth.Api.Tests/OcrImageValidation.cs": true,
+  "Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs": true,
+  "Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs": true,
+  "Mantarraya.Auth.Api.Tests/SkiaImageRegressionTests.cs": true,
+  "Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs": true,
+  "Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs": true,
+  "Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj": true,
+  "Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs": true,
+  "Mantarraya.Auth.Api/Services/Imaging/RasterImage.cs": true,
+  "Mantarraya.Auth.Api/Services/IneOcrService.cs": true,
+  "Mantarraya.Auth.Api/ThirdPartyNotices/SkiaSharp/LICENSE.txt": true,
+  "Mantarraya.Auth.Api/ThirdPartyNotices/SkiaSharp/THIRD-PARTY-NOTICES.txt": true,
+  "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs": true,
+  "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs": true,
+  "Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs": true
+}

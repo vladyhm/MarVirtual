@@ -1,0 +1,56 @@
+{
+  "rutas_metodos_publicados": 21,
+  "rutas_metodos_candidato": 21,
+  "rutas_perdidas": [],
+  "rutas_agregadas": [],
+  "esquemas_incompatibles": [
+    {
+      "schema": "CatalogReferenceCodeUpdateRequest",
+      "campos_perdidos": [
+        "descripcionActual",
+        "productFamilyIds"
+      ],
+      "obligatorios_publicados": [
+        "codigo",
+        "descripcionActual",
+        "familyId",
+        "nuevoCodigo",
+        "productFamilyIds"
+      ]
+    },
+    {
+      "schema": "CatalogReferenceDescriptionUpdateRequest",
+      "campos_perdidos": [
+        "descripcionActual",
+        "productFamilyIds"
+      ],
+      "obligatorios_publicados": [
+        "codigo",
+        "descripcion",
+        "descripcionActual",
+        "familyId",
+        "productFamilyIds"
+      ]
+    },
+    {
+      "schema": "CatalogProductGroup",
+      "campos_perdidos": [
+        "productFamilyIds"
+      ]
+    },
+    {
+      "schema": "CatalogReferenceCodeUpdateRequest",
+      "campos_perdidos": [
+        "descripcionActual",
+        "productFamilyIds"
+      ]
+    },
+    {
+      "schema": "CatalogReferenceDescriptionUpdateRequest",
+      "campos_perdidos": [
+        "descripcionActual",
+        "productFamilyIds"
+      ]
+    }
+  ]
+}

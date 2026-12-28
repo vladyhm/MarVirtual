@@ -1,0 +1,112 @@
+[
+  {
+    "ruta": "chunk-5QEDZ755.js",
+    "bytes": 13949,
+    "sha256": "5853c56b3fe498af7dfb32a89fce651ede36378d9440c34e1fbb1556b8c681d3"
+  },
+  {
+    "ruta": "chunk-RJ7FGH3S.js",
+    "bytes": 274571,
+    "sha256": "9b1ddd0bfc987cd2f6e66f4c9e0ecad59c5ef82780c1d3e5eb0b79fe1831273f"
+  },
+  {
+    "ruta": "chunk-UJZXTT3J.js",
+    "bytes": 266967,
+    "sha256": "813ddce1d39a4c07155f7a881deda81758430d8a9e4b8fbca433cba77a61300d"
+  },
+  {
+    "ruta": "index.html",
+    "bytes": 9835,
+    "sha256": "33d11d41426e0b1edb66b90b7c6f7c667b2d448b62d6ca41adaf1b10180d7b2e"
+  },
+  {
+    "ruta": "main-DD5XS437.js",
+    "bytes": 1279,
+    "sha256": "3a4096de722e334550bdc3553d1c25a3d83c95276d49845bdb3e9b31aa3c27fb"
+  },
+  {
+    "ruta": "styles-3RQZ4DF6.css",
+    "bytes": 279182,
+    "sha256": "ae347867f19fb670cbbcbbfcb662917be1365c0f7e51e4edf2cb0864ee81fa25"
+  },
+  {
+    "ruta": "media/tabler-icons-U72NZS6W.woff2",
+    "bytes": 462200,
+    "sha256": "c9df3377cc2f7b2196c57a240ff01bad34d7039abbaf7380fcfb21f6d7d8eee7"
+  },
+  {
+    "ruta": "assets/branding/elfaro.png",
+    "bytes": 1139501,
+    "sha256": "e850bca52fd46cf72d195e07f546ab0b9a4d78f2863d0a0a3e4684984fafda59"
+  },
+  {
+    "ruta": "assets/branding/logo.png",
+    "bytes": 15511,
+    "sha256": "8337d27d903f3fc4fca841662021187655a0c12795a2c5fa6185149e40fb37e8"
+  },
+  {
+    "ruta": "assets/branding/logo2.png",
+    "bytes": 37613,
+    "sha256": "3740e00b8fc368f1ecf0a823d4ece5aca02f77953228bb381163272881fc1472"
+  },
+  {
+    "ruta": "assets/template/bootstrap.min.css",
+    "bytes": 232115,
+    "sha256": "4f6c98cb884cb70e6cdd04297fc286a4298236e709b573f420145ae12e2b3f73"
+  },
+  {
+    "ruta": "assets/template/company-registration-preclinic.scss",
+    "bytes": 3905,
+    "sha256": "63676ac541ada11071a16bb48d9ab61be53657593515269e6b5a7d9b14d23752"
+  },
+  {
+    "ruta": "assets/template/tabler-icons.css",
+    "bytes": 1485,
+    "sha256": "586a0101a0b1f1c44d6272b9ea18b12ac04328563e73f2283e740e148ef0d7e8"
+  },
+  {
+    "ruta": "assets/template/fonts/tabler-icons.woff2",
+    "bytes": 462200,
+    "sha256": "c9df3377cc2f7b2196c57a240ff01bad34d7039abbaf7380fcfb21f6d7d8eee7"
+  },
+  {
+    "ruta": "assets/template/icons/google-logo.svg",
+    "bytes": 1232,
+    "sha256": "8a9c766ec7400dfc5cb0eebd26084e0cfb8c006b14e5d75d0640267789661bb3"
+  },
+  {
+    "ruta": "assets/template/users/user-01.jpg",
+    "bytes": 34161,
+    "sha256": "1fafe2c5abd0e266069781d8d0e8ed9bb1b6bf30ebf198335a2a28ecaf5e178a"
+  },
+  {
+    "ruta": "assets/figma/login/email.svg",
+    "bytes": 2225,
+    "sha256": "942f5dbc8ff4f686175b53fd7e89bc5064444151d8fff3e19d6f1d7ef9b6d584"
+  },
+  {
+    "ruta": "assets/figma/login/external-link.svg",
+    "bytes": 749,
+    "sha256": "f4d6fac353d66d5fe9156cfa2bb5385364608871b6993920d3c47d70636daac7"
+  },
+  {
+    "ruta": "assets/figma/login/password-eye.svg",
+    "bytes": 1774,
+    "sha256": "148196490ff9584eda0cb804456c7994bf2990427d19728f9299e6bd14edfe31"
+  },
+  {
+    "ruta": "assets/figma/login/password-lock.svg",
+    "bytes": 1950,
+    "sha256": "ae91565b004e20f39cf0d338c8df32c09fa1d47d204fc120a3280d234c6b8941"
+  },
+  {
+    "ruta": "assets/figma/login/submit-arrow.svg",
+    "bytes": 373,
+    "sha256": "72be58003413352f98cc4595f78c9dffb624ce7672ce04d79cf2c6a557975b29"
+  },
+  {
+    "ruta": "assets/figma/login/support-shield.svg",
+    "bytes": 840,
+    "sha256": "1055d44411ab9e58468e460fbeebebc938bcadd33708fcb4c4492decd9eafb68"
+  }
+]

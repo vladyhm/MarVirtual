@@ -1,0 +1,147 @@
+diff --git "a/D:\\Proyectos\\Hineba\\API\\Mantarraya.Auth.Api\\Data\\AuthRepository.cs" "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Data\\AuthRepository.cs"
+index a90dcaf..6cf4f63 100644
+--- "a/D:\\Proyectos\\Hineba\\API\\Mantarraya.Auth.Api\\Data\\AuthRepository.cs"
++++ "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Data\\AuthRepository.cs"
+@@ -45,6 +45,56 @@ namespace Mantarraya.Auth.Api.Data
+                 commandType: CommandType.StoredProcedure);
+         }
+ 
++        public sealed class GoogleSessionUserRow
++        {
++            public Guid UserId { get; set; }
++            public string UserName { get; set; } = string.Empty;
++            public string Email { get; set; } = string.Empty;
++            public string? RoleName { get; set; }
++        }
++
++        public virtual async Task<DateTime?> StoreGoogleChallengeAsync(Guid applicationId, byte[] challengeHash)
++        {
++            using var connection = new SqlConnection(_connectionString);
++            return await connection.QueryFirstOrDefaultAsync<DateTime?>(
++                "[security].[Auth_Google_StoreChallenge]",
++                new { ApplicationId = applicationId, ChallengeHash = challengeHash },
++                commandType: CommandType.StoredProcedure);
++        }
++
++        public virtual Task<IReadOnlyList<GoogleSessionUserRow>> CompleteGoogleLoginAsync(
++            Guid applicationId,
++            string providerSubject,
++            byte[] challengeHash,
++            byte[]? invitationCodeHash) =>
++            CompleteGoogleLoginCoreAsync(applicationId, providerSubject, challengeHash, invitationCodeHash, null);
++
++        public virtual Task<IReadOnlyList<GoogleSessionUserRow>> CompleteRuttoGoogleLoginAsync(
++            Guid applicationId, string providerSubject, byte[] challengeHash, byte[]? invitationCodeHash,
++            Guid companyId) =>
++            CompleteGoogleLoginCoreAsync(applicationId, providerSubject, challengeHash, invitationCodeHash, companyId);
++
++        private async Task<IReadOnlyList<GoogleSessionUserRow>> CompleteGoogleLoginCoreAsync(
++            Guid applicationId, string providerSubject, byte[] challengeHash, byte[]? invitationCodeHash,
++            Guid? companyId)
++        {
++            using var connection = new SqlConnection(_connectionString);
++            var parameters = new DynamicParameters();
++            parameters.Add("@ApplicationId", applicationId, DbType.Guid);
++            parameters.Add("@ProviderSubject", providerSubject, DbType.String);
++            parameters.Add("@ChallengeHash", challengeHash, DbType.Binary, size: 32);
++            parameters.Add("@InvitationCodeHash", invitationCodeHash, DbType.Binary, size: 32);
++            parameters.Add("@ReturnSessionData", true, DbType.Boolean);
++            if (companyId.HasValue)
++                parameters.Add("@CompanyId", companyId.Value, DbType.Guid);
++
++            var rows = await connection.QueryAsync<GoogleSessionUserRow>(
++                "[security].[Auth_Google_CompleteLogin]",
++                parameters,
++                commandType: CommandType.StoredProcedure);
++            return rows.AsList();
++        }
++
+         public async Task CreateUserAsync(
+             string userName,
+             string email,
+@@ -237,6 +287,85 @@ namespace Mantarraya.Auth.Api.Data
+             return (baseUser, roles);
+         }
+ 
++        public virtual async Task<bool> IsRuttoCompanyEnabledAsync(Guid applicationId, Guid companyId)
++        {
++            const string sql = """
++                SELECT CAST(CASE WHEN EXISTS (
++                    SELECT 1
++                    FROM security.CompanyApplications AS ca
++                    JOIN security.GeneralCompanies AS c ON c.Id = ca.GeneralCompanyId
++                    WHERE ca.ApplicationId = @ApplicationId AND ca.GeneralCompanyId = @CompanyId
++                      AND ca.IsActive = 1 AND c.IsActive = 1
++                ) THEN 1 ELSE 0 END AS bit);
++                """;
++            using var connection = new SqlConnection(_connectionString);
++            return await connection.QuerySingleAsync<bool>(sql, new { ApplicationId = applicationId, CompanyId = companyId });
++        }
++
++        public virtual async Task<bool> IsRuttoOperatorActiveAsync(Guid userId, Guid companyId)
++        {
++            const string sql = """
++                SELECT CAST(CASE WHEN EXISTS (
++                    SELECT 1 FROM RUTTO.Operador
++                    WHERE UserId = @UserId AND CompanyId = @CompanyId AND Activo = 1
++                ) THEN 1 ELSE 0 END AS bit);
++                """;
++            using var connection = new SqlConnection(_connectionString);
++            return await connection.QuerySingleAsync<bool>(sql, new { UserId = userId, CompanyId = companyId });
++        }
++
++        public virtual async Task<(UserWithRoleRow? user, List<string> roles)> GetRuttoLoginUserAsync(
++            string identifier, Guid applicationId)
++        {
++            const string sql = """
++                SELECT TOP (2) u.Id, u.UserName
++                FROM security.Users AS u
++                JOIN security.ApplicationUsers AS au ON au.UserId = u.Id
++                WHERE au.ApplicationId = @ApplicationId AND au.IsActive = 1
++                  AND (u.UserName = @Identifier OR u.Email = @Identifier);
++                """;
++            using var connection = new SqlConnection(_connectionString);
++            var matches = (await connection.QueryAsync<UserRow>(sql,
++                new { Identifier = identifier, ApplicationId = applicationId })).AsList();
++            if (matches.Count != 1)
++                return (null, []);
++
++            var (user, roles) = await GetUserWithRolesAsync(matches[0].UserName, applicationId);
++            return user?.Id == matches[0].Id ? (user, roles) : (null, []);
++        }
++
++        public virtual async Task<bool> RotateRuttoRefreshTokenAsync(
++            Guid tokenId, Guid userId, Guid applicationId, byte[] replacementHash, DateTime expiresAt)
++        {
++            const string revoke = """
++                UPDATE security.RefreshTokens
++                SET RevokedAt = SYSUTCDATETIME()
++                WHERE Id = @TokenId AND UserId = @UserId AND ApplicationId = @ApplicationId
++                  AND RevokedAt IS NULL AND ExpiresAt > SYSUTCDATETIME();
++                """;
++
++            await using var connection = new SqlConnection(_connectionString);
++            await connection.OpenAsync();
++            await using var transaction = await connection.BeginTransactionAsync();
++
++            var updated = await connection.ExecuteAsync(revoke,
++                new { TokenId = tokenId, UserId = userId, ApplicationId = applicationId }, transaction);
++            if (updated != 1)
++            {
++                await transaction.RollbackAsync();
++                return false;
++            }
++
++            await connection.ExecuteAsync("[security].[Auth_SaveRefreshToken]",
++                new
++                {
++                    UserId = userId, TokenHash = replacementHash,
++                    ExpiresAt = expiresAt, ApplicationId = applicationId
++                }, transaction, commandType: CommandType.StoredProcedure);
++            await transaction.CommitAsync();
++            return true;
++        }
++
+         public virtual async Task<UserRow?> GetUserByIdAsync(Guid userId)
+         {
+             using var connection = new SqlConnection(_connectionString);

@@ -1,0 +1,17 @@
+import { spawnSync } from 'node:child_process';
+import { readDatabaseCredential } from '../../../tools/faro-qa-runner/src/secret-reader.mjs';
+
+const uid='c06393ab-cbb4-49b9-ae56-ef0249bd088f';
+const sql=`SET NOCOUNT ON;
+IF DB_NAME()<>N'MarVirtualDb_Dev' OR USER_NAME()<>N'marvirtual_dev' OR SUSER_SNAME()<>N'marvirtual_dev'
+BEGIN RAISERROR('PREFLIGHT_IDENTITY_MISMATCH',16,1); RETURN; END;
+SELECT c.name AS ColumnName,t.name AS TypeName,c.max_length AS MaxLength
+FROM sys.columns c JOIN sys.types t ON t.user_type_id=c.user_type_id
+WHERE c.object_id=OBJECT_ID(N'security.RefreshTokens') ORDER BY c.column_id;
+SELECT COUNT(*) AS RefreshRows FROM security.RefreshTokens WHERE UserId=CONVERT(UNIQUEIDENTIFIER,N'${uid}');`;
+const {password}=await readDatabaseCredential(new URL('../../../.secrets/Credenciales.env',import.meta.url),'DB-DEV');
+const env={...process.env,SQLCMDPASSWORD:password};
+const result=spawnSync('sqlcmd.exe',['-S','127.0.0.1,11433','-U','marvirtual_dev','-d','MarVirtualDb_Dev','-b','-h','-1','-W','-s','|','-Q',sql],{env,encoding:'utf8',windowsHide:true,timeout:45000,maxBuffer:1024*1024});
+env.SQLCMDPASSWORD='';delete env.SQLCMDPASSWORD;
+if(result.error||result.status!==0){console.log(JSON.stringify({state:'BLOCKED',exitCode:result.status??null,error:result.error?.code??'SQLCMD_FAILED'}));process.exitCode=1;}
+else{const rows=String(result.stdout??'').split(/\r?\n/).map(s=>s.trim()).filter(s=>s.includes('|'));console.log(JSON.stringify({state:'PASS',rows}));}

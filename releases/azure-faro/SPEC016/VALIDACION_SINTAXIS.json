@@ -1,0 +1,14 @@
+[
+  {
+    "archivo": "001_INSTALAR_SPEC016_MarVirtualDb.sql",
+    "errores": []
+  },
+  {
+    "archivo": "002_VERIFICAR_SPEC016_MarVirtualDb.sql",
+    "errores": []
+  },
+  {
+    "archivo": "090_REVERTIR_SPEC016_MarVirtualDb.sql",
+    "errores": []
+  }
+]

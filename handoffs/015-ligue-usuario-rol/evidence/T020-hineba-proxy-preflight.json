@@ -1,0 +1,13 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "state": "OBSERVED",
+  "proxyConfig": "isolated HINEBA copy uses /api/** -> 127.0.0.1:15009",
+  "method": "GET",
+  "path": "/api/Auth/login",
+  "status": 200,
+  "contentType": "text/html",
+  "server": null,
+  "formStatus": 200,
+  "recordedAt": "2026-12-17T02:27:26.662Z"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 deactivate own Screen after Tester Review",
+  "state": "PASS",
+  "finishedAt": "2026-12-14T05:41:01.647Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "applicationCode": "HINEBA",
+  "syntheticCode": "T26F7506EC497E44E80B0",
+  "rowsAffected": 1,
+  "rollbackOnMismatch": true,
+  "error": null
+}

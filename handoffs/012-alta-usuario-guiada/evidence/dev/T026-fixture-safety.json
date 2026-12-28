@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 fixture preparation safety",
+  "state": "PASS",
+  "startedAt": "2026-12-14T05:33:38.016Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "applicationCode": "HINEBA",
+  "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+  "syntheticCodes": {
+    "roleName": "T26_F7506EC497E44E80B0",
+    "screenCode": "T26F7506EC497E44E80B0",
+    "route": "/spec012/t026/f7506ec497e44e80b0"
+  },
+  "collisions": {
+    "role": 0,
+    "screen": 0
+  },
+  "foreignKeys": [
+    {
+      "kind": "FK_ROLE",
+      "referencingTable": "security.RoleScreens"
+    },
+    {
+      "kind": "FK_ROLE",
+      "referencingTable": "security.UserRoles"
+    },
+    {
+      "kind": "FK_SCREEN",
+      "referencingTable": "MARVIRTUAL.ScreenRegistrationOperations"
+    },
+    {
+      "kind": "FK_SCREEN",
+      "referencingTable": "security.RoleScreens"
+    }
+  ],
+  "uniqueIndexes": [
+    {
+      "table": "Roles",
+      "index": "PK_Roles",
+      "columns": "Id"
+    },
+    {
+      "table": "Roles",
+      "index": "UQ_Roles_App_Id",
+      "columns": "ApplicationId,Id"
+    },
+    {
+      "table": "Roles",
+      "index": "UQ_Roles_App_Name",
+      "columns": "ApplicationId,Name"
+    },
+    {
+      "table": "Screens",
+      "index": "PK_Screens",
+      "columns": "Id"
+    },
+    {
+      "table": "Screens",
+      "index": "UQ_Screens_App_Code",
+      "columns": "ApplicationId,Code"
+    }
+  ],
+  "ownershipPlan": [
+    "Insert Role under HINEBA with unique synthetic Name",
+    "Insert active Screen under HINEBA with unique synthetic Code/Route",
+    "Insert exactly one RoleScreens mapping",
+    "Verify selected ApplicationId and IDs by readback",
+    "Cleanup transaction checks exact IDs/codes/app, no UserRoles grants, removes mapping before Role and Screen",
+    "No User is created in preparation"
+  ]
+}

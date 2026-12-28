@@ -12,6 +12,7 @@ import {
 import {
   RagChatConversation,
   RagChatConversationDetail,
+  RagCatalogSummary,
   RagChatRequest,
   RagChatResponse,
 } from '../models/access-admin-chat.models';
@@ -26,6 +27,10 @@ export class AccessAdminChatService {
     return firstValueFrom(
       this.http.post<RagChatConversation[]>(`${this.chatUrl}/conversations/list`, {}),
     );
+  }
+
+  catalogSummary(): Promise<RagCatalogSummary> {
+    return firstValueFrom(this.http.get<RagCatalogSummary>(`${this.chatUrl}/catalog/summary`));
   }
 
   openConversation(conversationId: string): Promise<RagChatConversationDetail> {

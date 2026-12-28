@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
 import { dirname, resolve, sep } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -7,6 +7,12 @@ import { fingerprintRuntimeScripts } from './fingerprint.mjs';
 
 const runnerRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(runnerRoot, '../..');
+async function localCredentialPath() {
+  const canonical = resolve(repoRoot, '.secrets/Credenciales.env');
+  try { await access(canonical); return canonical; } catch { /* use existing local private folder */ }
+  const existingPrivate = resolve(repoRoot, 'secrets/Credenciales.env');
+  try { await access(existingPrivate); return existingPrivate; } catch { return canonical; }
+}
 export const DEV_LOGIN_URL = 'http://localhost:4200/login';
 const origin = new URL(DEV_LOGIN_URL).origin;
 const endpoints = new Map([
@@ -25,6 +31,39 @@ const negativeProbeRequests = Object.freeze([
   Object.freeze({ endpoint: 'history', path: '/api/RAG-MarVirtual/conversations/list', body: Object.freeze({}) }),
   Object.freeze({ endpoint: 'company-confirm', path: '/api/RAG-MarVirtual/company-registration/v1/confirm', body: null }),
 ]);
+const roleRegistrationProbePaths = Object.freeze({
+  open: '/api/RAG-MarVirtual/role-registration/v1/open',
+  capture: '/api/RAG-MarVirtual/role-registration/v1/capture',
+  cancel: '/api/RAG-MarVirtual/role-registration/v1/cancel',
+});
+const roleRegistrationApplicationProbePaths = Object.freeze([
+  `POST ${roleRegistrationProbePaths.open}`, `POST ${roleRegistrationProbePaths.capture}`, `POST ${roleRegistrationProbePaths.cancel}`,
+]);
+const userRegistrationProbePaths = Object.freeze({
+  open: '/api/RAG-MarVirtual/user-registration/v1/open',
+  cancel: '/api/RAG-MarVirtual/user-registration/v1/cancel',
+});
+const userRegistrationAuthorizationProbePaths = Object.freeze([
+  `POST ${userRegistrationProbePaths.open}`, `POST ${userRegistrationProbePaths.cancel}`,
+]);
+const roleScreenLinkAuthorizationProbePaths = Object.freeze({
+  roles: '/api/RAG-MarVirtual/role-screen-link/v1/roles/search',
+  screens: '/api/RAG-MarVirtual/role-screen-link/v1/screens/search',
+  status: '/api/RAG-MarVirtual/role-screen-link/v1/status',
+  save: '/api/RAG-MarVirtual/role-screen-link/v1/save',
+});
+const roleScreenLinkAuthorizationProbeScope = Object.freeze(Object.values(roleScreenLinkAuthorizationProbePaths).map(path => `POST ${path}`));
+const userRoleLinkAuthorizationProbePaths = Object.freeze({
+  users: '/api/RAG-MarVirtual/user-role-link/v1/users/search',
+  roles: '/api/RAG-MarVirtual/user-role-link/v1/roles/search',
+  status: '/api/RAG-MarVirtual/user-role-link/v1/status',
+  save: '/api/RAG-MarVirtual/user-role-link/v1/save',
+});
+const userRoleLinkAuthorizationProbeScope = Object.freeze(Object.values(userRoleLinkAuthorizationProbePaths).map(path => `POST ${path}`));
+const companyApplicationLinkAuthorizationProbePaths = Object.freeze({
+  status: '/api/RAG-MarVirtual/company-application-link/v1/status',
+  save: '/api/RAG-MarVirtual/company-application-link/v1/save',
+});
 const isSuccess = value => Number.isInteger(value) && value >= 200 && value < 300;
 const routeName = value => {
   try { const path = new URL(value).pathname; return ['/login', '/administracion-accesos'].includes(path) ? path : 'other'; }
@@ -283,6 +322,249 @@ export async function probeNegativeAuthorization({ alias, accessToken, fetchImpl
   }
 }
 
+/** One opt-in SPEC011 negative authorization probe for the approved negative
+ * identities. Each invocation performs at most one open. The bearer and operation
+ * correlation stay inside this function; only status, safe code, and whether
+ * the exact operation was canceled are returned. */
+export async function probeRoleRegistrationAuthorization({ alias, accessToken, fetchImpl = fetch, now = Date.now } = {}) {
+  if (!negativeProbeAliases.has(alias) || typeof accessToken !== 'string' || !accessToken || typeof fetchImpl !== 'function' || typeof now !== 'function') {
+    throw new Error('ROLE_REGISTRATION_PROBE_PRECONDITION_FAILED');
+  }
+  let bearer = accessToken;
+  let openResponse;
+  let cancelResponse;
+  let openSnapshot;
+  let cancelSnapshot;
+  const creationRequestId = randomUUID();
+  const started = now();
+  const safeCode = value => typeof value === 'string' && /^[A-Z][A-Z0-9_]{0,63}$/u.test(value) ? value : null;
+  const safeStatus = value => Number.isInteger(value) && value >= 100 && value <= 599 ? value : null;
+  try {
+    openResponse = await fetchImpl(new URL(roleRegistrationProbePaths.open, origin), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${bearer}` },
+      body: JSON.stringify({ creationRequestId }),
+      redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(12000),
+    });
+    const status = safeStatus(openResponse.status);
+    if (status >= 200 && status < 300) {
+      try { openSnapshot = await openResponse.json(); } catch { openSnapshot = null; }
+      const operationId = typeof openSnapshot?.operationId === 'string' && /^[0-9a-f-]{36}$/iu.test(openSnapshot.operationId) ? openSnapshot.operationId : null;
+      const conversationId = typeof openSnapshot?.conversationId === 'string' && /^[0-9a-f-]{36}$/iu.test(openSnapshot.conversationId) ? openSnapshot.conversationId : null;
+      const viewId = typeof openSnapshot?.viewId === 'string' && /^[0-9a-f-]{36}$/iu.test(openSnapshot.viewId) ? openSnapshot.viewId : null;
+      if (!operationId || !conversationId || !viewId) {
+        return { status, code: 'CORRELATION_MISSING', durationMs: Math.max(0, Math.round(now() - started)), cancelStatus: null, cancelCode: null, cancelState: 'NOT_ATTEMPTED', cancelSameOperation: false };
+      }
+      let cancelSameOperation = false;
+      let cancelState = 'UNVERIFIED';
+      let cancelStatus = null;
+      let cancelCode = null;
+      // Cancel is a state-setting operation in the approved API/SP: repeating the
+      // same exact correlation is safe and lets us recover a lost/failed response.
+      // Never retry with a new or partial correlation.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          cancelResponse = await fetchImpl(new URL(roleRegistrationProbePaths.cancel, origin), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${bearer}` },
+            body: JSON.stringify({ operationId, conversationId, viewId }),
+            redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(12000),
+          });
+          cancelStatus = safeStatus(cancelResponse.status);
+          try { cancelSnapshot = await cancelResponse.json(); } catch { cancelSnapshot = null; }
+          cancelCode = safeCode(cancelSnapshot?.code);
+          cancelSameOperation = typeof cancelSnapshot?.operationId === 'string'
+            && typeof cancelSnapshot?.conversationId === 'string' && typeof cancelSnapshot?.viewId === 'string'
+            && cancelSnapshot.operationId.toLowerCase() === operationId.toLowerCase()
+            && cancelSnapshot.conversationId.toLowerCase() === conversationId.toLowerCase()
+            && cancelSnapshot.viewId.toLowerCase() === viewId.toLowerCase();
+          cancelState = ['CANCELLED', 'COMMITTED', 'EXPIRED', 'PENDING'].includes(cancelSnapshot?.status) ? cancelSnapshot.status : 'UNKNOWN';
+          if (isSuccess(safeStatus(cancelResponse.status)) && cancelSameOperation && cancelState !== 'PENDING' && cancelState !== 'UNKNOWN') break;
+        } catch {
+          cancelSameOperation = false;
+          cancelState = 'UNVERIFIED';
+        }
+        await cancelResponse?.body?.cancel().catch(() => undefined);
+        if (cancelSnapshot && typeof cancelSnapshot === 'object') for (const key of Object.keys(cancelSnapshot)) cancelSnapshot[key] = null;
+        cancelResponse = null;
+        cancelSnapshot = null;
+      }
+      return {
+        status, code: null, durationMs: Math.max(0, Math.round(now() - started)),
+        cancelStatus, cancelCode,
+        cancelState, cancelSameOperation,
+      };
+    }
+    let code = null;
+    try { openSnapshot = await openResponse.json(); code = safeCode(openSnapshot?.code); } catch { openSnapshot = null; }
+    return { status, code, durationMs: Math.max(0, Math.round(now() - started)), cancelStatus: null, cancelCode: null, cancelState: 'NOT_APPLICABLE', cancelSameOperation: null };
+  } catch {
+    return { status: safeStatus(openResponse?.status), code: 'REQUEST_FAILED', durationMs: Math.max(0, Math.round(now() - started)), cancelStatus: safeStatus(cancelResponse?.status), cancelCode: null, cancelState: cancelResponse ? 'UNVERIFIED' : 'NOT_APPLICABLE', cancelSameOperation: false };
+  } finally {
+    await openResponse?.body?.cancel().catch(() => undefined);
+    await cancelResponse?.body?.cancel().catch(() => undefined);
+    if (openSnapshot && typeof openSnapshot === 'object') for (const key of Object.keys(openSnapshot)) openSnapshot[key] = null;
+    if (cancelSnapshot && typeof cancelSnapshot === 'object') for (const key of Object.keys(cancelSnapshot)) cancelSnapshot[key] = null;
+    openSnapshot = null;
+    cancelSnapshot = null;
+    openResponse = null;
+    cancelResponse = null;
+    bearer = '';
+  }
+}
+
+/** One opt-in SPEC012 negative authorization probe. It performs one Open using
+ * the QA login's in-memory bearer and cancels only that exact operation if Open
+ * unexpectedly succeeds. It returns no token, request identifier or response body. */
+export async function probeUserRegistrationAuthorization({ alias, accessToken, fetchImpl = fetch, now = Date.now } = {}) {
+  if (!negativeProbeAliases.has(alias) || typeof accessToken !== 'string' || !accessToken || typeof fetchImpl !== 'function' || typeof now !== 'function') {
+    throw new Error('USER_REGISTRATION_PROBE_PRECONDITION_FAILED');
+  }
+  let bearer=accessToken,openResponse,cancelResponse,openSnapshot,cancelSnapshot;
+  const creationRequestId=randomUUID(),started=now();
+  const safeCode=value=>typeof value==='string'&&/^[A-Z][A-Z0-9_]{0,63}$/u.test(value)?value:null;
+  const safeStatus=value=>Number.isInteger(value)&&value>=100&&value<=599?value:null;
+  try {
+    openResponse=await fetchImpl(new URL(userRegistrationProbePaths.open,origin),{
+      method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${bearer}`},
+      body:JSON.stringify({creationRequestId}),redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(12000),
+    });
+    const status=safeStatus(openResponse.status);
+    if(status>=200&&status<300){
+      try{openSnapshot=await openResponse.json()}catch{openSnapshot=null}
+      const operationId=typeof openSnapshot?.operationId==='string'&&/^[0-9a-f-]{36}$/iu.test(openSnapshot.operationId)?openSnapshot.operationId:null;
+      const conversationId=typeof openSnapshot?.conversationId==='string'&&/^[0-9a-f-]{36}$/iu.test(openSnapshot.conversationId)?openSnapshot.conversationId:null;
+      const viewId=typeof openSnapshot?.viewId==='string'&&/^[0-9a-f-]{36}$/iu.test(openSnapshot.viewId)?openSnapshot.viewId:null;
+      const revision=Number.isInteger(openSnapshot?.revision)&&openSnapshot.revision>0?openSnapshot.revision:null;
+      if(!operationId||!conversationId||!viewId||revision===null)return{status,code:'CORRELATION_MISSING',durationMs:Math.max(0,Math.round(now()-started)),cancelStatus:null,cancelCode:null,cancelState:'NOT_ATTEMPTED',cancelSameOperation:false};
+      let cancelStatus=null,cancelCode=null,cancelState='UNVERIFIED',cancelSameOperation=false;
+      for(let attempt=0;attempt<2;attempt++){
+        try{
+          cancelResponse=await fetchImpl(new URL(userRegistrationProbePaths.cancel,origin),{
+            method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${bearer}`},
+            body:JSON.stringify({operationId,conversationId,viewId,revision}),redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(12000),
+          });
+          cancelStatus=safeStatus(cancelResponse.status);
+          try{cancelSnapshot=await cancelResponse.json()}catch{cancelSnapshot=null}
+          cancelCode=safeCode(cancelSnapshot?.code);
+          cancelSameOperation=typeof cancelSnapshot?.operationId==='string'&&typeof cancelSnapshot?.conversationId==='string'&&typeof cancelSnapshot?.viewId==='string'
+            &&cancelSnapshot.operationId.toLowerCase()===operationId.toLowerCase()&&cancelSnapshot.conversationId.toLowerCase()===conversationId.toLowerCase()&&cancelSnapshot.viewId.toLowerCase()===viewId.toLowerCase();
+          cancelState=['CANCELLED','COMMITTED','EXPIRED','PENDING'].includes(cancelSnapshot?.status)?cancelSnapshot.status:'UNKNOWN';
+          if(isSuccess(cancelStatus)&&cancelSameOperation&&cancelState!=='PENDING'&&cancelState!=='UNKNOWN')break;
+        }catch{cancelSameOperation=false;cancelState='UNVERIFIED'}
+        await cancelResponse?.body?.cancel().catch(()=>undefined);
+        if(cancelSnapshot&&typeof cancelSnapshot==='object')for(const key of Object.keys(cancelSnapshot))cancelSnapshot[key]=null;
+        cancelResponse=null;cancelSnapshot=null;
+      }
+      return{status,code:null,durationMs:Math.max(0,Math.round(now()-started)),cancelStatus,cancelCode,cancelState,cancelSameOperation};
+    }
+    let code=null;try{openSnapshot=await openResponse.json();code=safeCode(openSnapshot?.code)}catch{openSnapshot=null}
+    return{status,code,durationMs:Math.max(0,Math.round(now()-started)),cancelStatus:null,cancelCode:null,cancelState:'NOT_APPLICABLE',cancelSameOperation:null};
+  }catch{return{status:safeStatus(openResponse?.status),code:'REQUEST_FAILED',durationMs:Math.max(0,Math.round(now()-started)),cancelStatus:safeStatus(cancelResponse?.status),cancelCode:null,cancelState:cancelResponse?'UNVERIFIED':'NOT_APPLICABLE',cancelSameOperation:false}}
+  finally{
+    await openResponse?.body?.cancel().catch(()=>undefined);await cancelResponse?.body?.cancel().catch(()=>undefined);
+    if(openSnapshot&&typeof openSnapshot==='object')for(const key of Object.keys(openSnapshot))openSnapshot[key]=null;
+    if(cancelSnapshot&&typeof cancelSnapshot==='object')for(const key of Object.keys(cancelSnapshot))cancelSnapshot[key]=null;
+    bearer='';openResponse=null;cancelResponse=null;openSnapshot=null;cancelSnapshot=null;
+  }
+}
+
+/** SPEC013 focal authorization probe: only the exact synthetic pair supplied by
+ * the caller is used; Bearer remains in memory and both endpoints are observed. */
+export async function probeCompanyApplicationLinkAuthorization({ alias, accessToken, companyId, applicationId, fetchImpl = fetch, now = Date.now } = {}) {
+  if (!negativeProbeAliases.has(alias) || typeof accessToken !== 'string' || !accessToken ||
+      !/^[0-9a-f-]{36}$/iu.test(companyId ?? '') || !/^[0-9a-f-]{36}$/iu.test(applicationId ?? '') ||
+      typeof fetchImpl !== 'function' || typeof now !== 'function') throw new Error('COMPANY_LINK_PROBE_PRECONDITION_FAILED');
+  let bearer = accessToken;
+  const results = {};
+  try {
+    for (const [name, path] of Object.entries(companyApplicationLinkAuthorizationProbePaths)) {
+      const started = now();
+      let response;
+      try {
+        response = await fetchImpl(new URL(path, origin), {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${bearer}` },
+          body: JSON.stringify({ companyId, applicationId }), redirect: 'manual', cache: 'no-store',
+          signal: AbortSignal.timeout(12000),
+        });
+        await response.body?.cancel();
+        results[name] = { status: Number.isInteger(response.status) ? response.status : null, durationMs: Math.max(0, Math.round(now() - started)) };
+      } catch {
+        results[name] = { status: null, durationMs: Math.max(0, Math.round(now() - started)) };
+      } finally { response = null; }
+    }
+    return results;
+  } finally { bearer = ''; }
+}
+
+/** SPEC014 negative identity probe. SAVE uses impossible positive INT IDs, so a
+ * missing authorization check still cannot identify or mutate a real pair. */
+export async function probeRoleScreenLinkAuthorization({ alias, accessToken, fetchImpl = fetch, now = Date.now } = {}) {
+  if (!negativeProbeAliases.has(alias) || typeof accessToken !== 'string' || !accessToken || typeof fetchImpl !== 'function' || typeof now !== 'function') {
+    throw new Error('ROLE_SCREEN_LINK_PROBE_PRECONDITION_FAILED');
+  }
+  let bearer = accessToken;
+  const marker = `SPEC014_AUTHZ_${randomUUID()}`;
+  const result = {};
+  const bodies = {
+    roles: { query: marker }, screens: { query: marker },
+    status: { roleId: 2147483647, screenId: 2147483647 },
+    save: { roleId: 2147483647, screenId: 2147483647 },
+  };
+  try {
+    for (const [name, path] of Object.entries(roleScreenLinkAuthorizationProbePaths)) {
+      const started = now();
+      let response;
+      try {
+        response = await fetchImpl(new URL(path, origin), {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${bearer}` },
+          body: JSON.stringify(bodies[name]), redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(12000),
+        });
+        result[name] = { status: Number.isInteger(response.status) ? response.status : null, durationMs: Math.max(0, Math.round(now() - started)) };
+        await response.body?.cancel().catch(() => undefined);
+      } catch {
+        result[name] = { status: null, durationMs: Math.max(0, Math.round(now() - started)) };
+      } finally { response = null; }
+    }
+    result.authorization = Object.values(result).length === 4 && Object.values(result).every(value => value.status === 403)
+      ? 'ALL_ROUTES_DENIED' : 'NOT_FULLY_DENIED';
+    result.pass = result.authorization === 'ALL_ROUTES_DENIED';
+    return result;
+  } finally {
+    for (const body of Object.values(bodies)) for (const key of Object.keys(body)) body[key] = '';
+    bearer = '';
+  }
+}
+
+/** SPEC015 negative identity probe; SAVE uses a synthetic missing pair. */
+export async function probeUserRoleLinkAuthorization({ alias, accessToken, fetchImpl = fetch, now = Date.now } = {}) {
+  if (!negativeProbeAliases.has(alias) || typeof accessToken !== 'string' || !accessToken || typeof fetchImpl !== 'function' || typeof now !== 'function') {
+    throw new Error('USER_ROLE_LINK_PROBE_PRECONDITION_FAILED');
+  }
+  let bearer=accessToken;
+  const marker=`SPEC015_AUTHZ_${randomUUID()}`;
+  const syntheticUserId=randomUUID();
+  const bodies={users:{query:marker},roles:{query:marker},status:{userId:syntheticUserId,roleId:2147483647},save:{userId:syntheticUserId,roleId:2147483647}};
+  const result={};
+  try {
+    for(const [name,path] of Object.entries(userRoleLinkAuthorizationProbePaths)){
+      const started=now();let response;
+      try{
+        response=await fetchImpl(new URL(path,origin),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${bearer}`},body:JSON.stringify(bodies[name]),redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(12000)});
+        result[name]={status:Number.isInteger(response.status)?response.status:null,durationMs:Math.max(0,Math.round(now()-started))};
+        await response.body?.cancel().catch(()=>undefined);
+      }catch{result[name]={status:null,durationMs:Math.max(0,Math.round(now()-started))};}
+      finally{response=null;}
+    }
+    result.authorization=Object.values(result).length===4&&Object.values(result).every(value=>value.status===403)?'ALL_ROUTES_DENIED':'NOT_FULLY_DENIED';
+    result.pass=result.authorization==='ALL_ROUTES_DENIED';
+    return result;
+  }finally{
+    bearer='';
+    for(const body of Object.values(bodies))for(const key of Object.keys(body))body[key]='';
+  }
+}
+
 export function classifyNegativeAuthorization(loginStatus, probes) {
   const authenticated = isSuccess(loginStatus);
   const historyStatus = Number.isInteger(probes?.history?.status) ? probes.history.status : null;
@@ -296,6 +578,111 @@ export function classifyNegativeAuthorization(loginStatus, probes) {
               : 'AUTHORIZATION_NOT_VERIFIED';
   return { authentication: authenticated ? 'AUTHENTICATED' : 'NOT_VERIFIED', authorization,
     pass: authenticated && historyStatus === 403 && confirmStatus === 403 };
+}
+
+const appProbeCodeAllowlist = new Set(['APPLICATION_NOT_ELIGIBLE', 'FORBIDDEN', 'UNAUTHORIZED', 'REQUEST_FAILED']);
+const isGuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(value);
+const responseCode = body => {
+  const code = body?.code ?? body?.Code ?? body?.errorCode ?? body?.ErrorCode;
+  return appProbeCodeAllowlist.has(code) ? code : null;
+};
+
+/** Opt-in T020 Application eligibility probe. All identifiers and bodies stay in memory. */
+export async function probeRoleRegistrationApplicationEligibility({ alias, accessToken, fetchImpl = fetch } = {}) {
+  if (alias !== 'A-CHAT' || typeof accessToken !== 'string' || !accessToken || typeof fetchImpl !== 'function') {
+    throw new Error('ROLE_REGISTRATION_APPLICATION_PROBE_PRECONDITION_FAILED');
+  }
+  const result = { openAttempts: 0, openStatus: null, openCode: null, openState: 'NOT_RUN',
+    captureStatus: null, captureCode: null, captureExpected: false,
+    cancelAttempts: 0, cancelStatus: null, cancelCode: null, cancelState: 'NOT_ATTEMPTED', cancelSameOperation: null };
+  let bearer = accessToken;
+  let creationRequestId = randomUUID();
+  let invalidApplicationId = randomUUID();
+  let correlation = null;
+  let openResponse = null;
+  let captureResponse = null;
+  let cancelResponse = null;
+  const post = async (route, body) => fetchImpl(new URL(route, origin), {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${bearer}` },
+    body: JSON.stringify(body), redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(12000),
+  });
+  const cancelExact = async () => {
+    const body = { operationId: correlation.operationId, conversationId: correlation.conversationId, viewId: correlation.viewId };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      result.cancelAttempts++;
+      try {
+        cancelResponse = await post(roleRegistrationProbePaths.cancel, body);
+        result.cancelStatus = cancelResponse.status;
+        let payload;
+        try { payload = await cancelResponse.json(); } catch { payload = null; }
+        result.cancelCode = responseCode(payload);
+        const same = payload?.operationId?.toLowerCase() === correlation.operationId.toLowerCase()
+          && payload?.conversationId?.toLowerCase() === correlation.conversationId.toLowerCase()
+          && payload?.viewId?.toLowerCase() === correlation.viewId.toLowerCase();
+        result.cancelSameOperation = same;
+        result.cancelState = ['CANCELLED', 'COMMITTED', 'EXPIRED', 'PENDING'].includes(payload?.status) ? payload.status : 'UNKNOWN';
+        erasePayload(payload); payload = null;
+        await cancelResponse.body?.cancel().catch(() => undefined); cancelResponse = null;
+        if (result.cancelStatus === 200 && result.cancelState === 'CANCELLED' && same) return true;
+      } catch { result.cancelCode = 'REQUEST_FAILED'; cancelResponse = null; }
+    }
+    result.cancelState = 'UNVERIFIED';
+    return false;
+  };
+  try {
+    const openBody = { creationRequestId };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      result.openAttempts++;
+      let payload;
+      try {
+        openResponse = await post(roleRegistrationProbePaths.open, openBody);
+        result.openStatus = openResponse.status;
+        if (openResponse.status < 200 || openResponse.status >= 300) {
+          try { payload = await openResponse.json(); } catch { payload = null; }
+          result.openCode = responseCode(payload);
+          erasePayload(payload); payload = null;
+          await openResponse.body?.cancel().catch(() => undefined); openResponse = null;
+          if (result.openStatus >= 500 && attempt === 0) { result.openState = 'UNCERTAIN'; continue; }
+          result.openState = result.openStatus >= 500 ? 'UNVERIFIED' : 'REJECTED';
+          return result;
+        }
+        payload = await openResponse.json();
+        const candidate = { operationId: payload?.operationId, conversationId: payload?.conversationId,
+          viewId: payload?.viewId, revision: payload?.revision };
+        if (isGuid(candidate.operationId) && isGuid(candidate.conversationId) && isGuid(candidate.viewId)
+          && Number.isInteger(candidate.revision) && candidate.revision > 0) {
+          correlation = candidate;
+          result.openState = 'CORRELATED';
+          erasePayload(payload); payload = null;
+          await openResponse.body?.cancel().catch(() => undefined); openResponse = null;
+          break;
+        }
+        erasePayload(payload); payload = null;
+        await openResponse.body?.cancel().catch(() => undefined); openResponse = null;
+        result.openState = 'UNCERTAIN';
+      } catch {
+        result.openCode = 'REQUEST_FAILED';
+        await openResponse?.body?.cancel().catch(() => undefined); openResponse = null;
+        result.openState = 'UNCERTAIN';
+      }
+    }
+    if (!correlation) { result.openState = 'UNVERIFIED'; return result; }
+    try {
+      captureResponse = await post(roleRegistrationProbePaths.capture, { ...correlation, field: 'APPLICATION', value: invalidApplicationId });
+      result.captureStatus = captureResponse.status;
+      let payload;
+      try { payload = await captureResponse.json(); } catch { payload = null; }
+      result.captureCode = responseCode(payload);
+      result.captureExpected = result.captureStatus === 404 && result.captureCode === 'APPLICATION_NOT_ELIGIBLE';
+      erasePayload(payload); payload = null;
+    } catch { result.captureCode = 'REQUEST_FAILED'; }
+    finally { await captureResponse?.body?.cancel().catch(() => undefined); captureResponse = null; }
+    await cancelExact();
+    return result;
+  } finally {
+    bearer = ''; creationRequestId = ''; invalidApplicationId = '';
+    correlation = null; openResponse = null; captureResponse = null; cancelResponse = null;
+  }
 }
 
 function erasePayload(value) {
@@ -367,9 +754,62 @@ async function evidenceDirectory(spec, runId) {
 
 /** Open a fresh QA session. The caller can continue authorized cases in session.page,
  * then must call session.close() in finally. No session storage is imported. */
-export async function openDevQaSession({ alias = 'A-CHAT', headless = true, allowedEndpoints = [] } = {}) {
+export async function probeUserCompanyLinkAuthorization({ alias, accessToken } = {}) {
+  if (!negativeProbeAliases.has(alias) || typeof accessToken !== 'string' || !accessToken) throw new Error('PROBE_PRECONDITION_FAILED');
+  const ids = { generalCompanyId: randomUUID(), applicationId: randomUUID(), userId: randomUUID() };
+  const base = '/api/RAG-MarVirtual/user-company-application-link/v1';
+  const result = {};
+  try {
+    for (const path of ['companies/search','applications/search','users/search','status','save']) {
+      const body = path === 'companies/search' ? { query: 'SPEC017_' + randomUUID() } :
+        path === 'applications/search' ? { query: 'SPEC017_' + randomUUID(), generalCompanyId: ids.generalCompanyId } :
+        path === 'users/search' ? { query: 'SPEC017_' + randomUUID(), generalCompanyId: ids.generalCompanyId, applicationId: ids.applicationId } : ids;
+      const response = await fetch(new URL(base + '/' + path, origin), { method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + accessToken},
+        body:JSON.stringify(body), redirect:'manual', cache:'no-store', signal:AbortSignal.timeout(12000) });
+      result[path] = response.status;
+      await response.body?.cancel().catch(() => undefined);
+    }
+    return result;
+  } finally { accessToken = ''; }
+}
+
+export async function openDevQaSession({ alias = 'A-CHAT', headless = true, allowedEndpoints = [], roleRegistrationAuthorizationProbe = false, roleRegistrationApplicationEligibilityProbe = false, userRegistrationAuthorizationProbe = false, companyApplicationLinkAuthorizationProbe = null, roleScreenLinkAuthorizationProbe = false, userRoleLinkAuthorizationProbe = false, userCompanyLinkAuthorizationProbe = false } = {}) {
+  if (userCompanyLinkAuthorizationProbe && (!negativeProbeAliases.has(alias) || roleRegistrationAuthorizationProbe ||
+      roleRegistrationApplicationEligibilityProbe || userRegistrationAuthorizationProbe || companyApplicationLinkAuthorizationProbe !== null ||
+      roleScreenLinkAuthorizationProbe || userRoleLinkAuthorizationProbe || allowedEndpoints.length !== 5 ||
+      ['companies/search','applications/search','users/search','status','save'].some(path =>
+        !allowedEndpoints.includes('POST /api/RAG-MarVirtual/user-company-application-link/v1/' + path)))) throw new Error('USER_COMPANY_LINK_PROBE_SCOPE_INVALID');
   if (!Object.hasOwn(identitySelectors, alias)) throw new Error('IDENTITY_ALIAS_INVALID');
   if (!Array.isArray(allowedEndpoints) || !allowedEndpoints.every(value => /^(GET|POST|PUT|PATCH|DELETE) \/api\/[a-z0-9/_-]+$/i.test(value))) throw new Error('ENDPOINT_SCOPE_INVALID');
+  if (typeof roleRegistrationAuthorizationProbe !== 'boolean') throw new Error('ROLE_REGISTRATION_PROBE_OPTION_INVALID');
+  if (typeof roleRegistrationApplicationEligibilityProbe !== 'boolean') throw new Error('ROLE_REGISTRATION_APPLICATION_PROBE_OPTION_INVALID');
+  if (typeof userRegistrationAuthorizationProbe !== 'boolean') throw new Error('USER_REGISTRATION_PROBE_OPTION_INVALID');
+  if (typeof roleScreenLinkAuthorizationProbe !== 'boolean') throw new Error('ROLE_SCREEN_LINK_PROBE_OPTION_INVALID');
+  if (typeof userRoleLinkAuthorizationProbe !== 'boolean') throw new Error('USER_ROLE_LINK_PROBE_OPTION_INVALID');
+  if (userRoleLinkAuthorizationProbe && (!negativeProbeAliases.has(alias) || roleRegistrationAuthorizationProbe || roleRegistrationApplicationEligibilityProbe || userRegistrationAuthorizationProbe || companyApplicationLinkAuthorizationProbe !== null || roleScreenLinkAuthorizationProbe || allowedEndpoints.length !== userRoleLinkAuthorizationProbeScope.length || userRoleLinkAuthorizationProbeScope.some(path => !allowedEndpoints.some(value => value.toLowerCase() === path.toLowerCase())))) throw new Error('USER_ROLE_LINK_PROBE_SCOPE_INVALID');
+  if (roleScreenLinkAuthorizationProbe && (!negativeProbeAliases.has(alias) || roleRegistrationAuthorizationProbe || roleRegistrationApplicationEligibilityProbe || userRegistrationAuthorizationProbe || companyApplicationLinkAuthorizationProbe !== null || allowedEndpoints.length !== roleScreenLinkAuthorizationProbeScope.length
+    || roleScreenLinkAuthorizationProbeScope.some(path => !allowedEndpoints.some(value => value.toLowerCase() === path.toLowerCase())))) {
+    throw new Error('ROLE_SCREEN_LINK_PROBE_SCOPE_INVALID');
+  }
+  if (companyApplicationLinkAuthorizationProbe !== null && (!negativeProbeAliases.has(alias) || roleRegistrationAuthorizationProbe || userRegistrationAuthorizationProbe ||
+      !companyApplicationLinkAuthorizationProbe || !/^[0-9a-f-]{36}$/iu.test(companyApplicationLinkAuthorizationProbe.companyId ?? '') ||
+      !/^[0-9a-f-]{36}$/iu.test(companyApplicationLinkAuthorizationProbe.applicationId ?? '') ||
+      allowedEndpoints.length !== 2 || Object.values(companyApplicationLinkAuthorizationProbePaths).some(path => !allowedEndpoints.some(value => value.toLowerCase() === `post ${path}`.toLowerCase())))) {
+    throw new Error('COMPANY_LINK_PROBE_SCOPE_INVALID');
+  }
+  if (roleRegistrationAuthorizationProbe && (!negativeProbeAliases.has(alias)
+    || !allowedEndpoints.some(value => value.toLowerCase() === `post ${roleRegistrationProbePaths.open}`.toLowerCase())
+    || !allowedEndpoints.some(value => value.toLowerCase() === `post ${roleRegistrationProbePaths.cancel}`.toLowerCase()))) {
+    throw new Error('ROLE_REGISTRATION_PROBE_SCOPE_INVALID');
+  }
+  if (roleRegistrationApplicationEligibilityProbe && (alias !== 'A-CHAT' || roleRegistrationAuthorizationProbe || allowedEndpoints.length !== roleRegistrationApplicationProbePaths.length
+    || roleRegistrationApplicationProbePaths.some(value => !allowedEndpoints.some(allowed => allowed.toLowerCase() === value.toLowerCase())))) {
+    throw new Error('ROLE_REGISTRATION_APPLICATION_PROBE_SCOPE_INVALID');
+  }
+  if (userRegistrationAuthorizationProbe && (!negativeProbeAliases.has(alias) || roleRegistrationAuthorizationProbe || roleRegistrationApplicationEligibilityProbe || allowedEndpoints.length !== userRegistrationAuthorizationProbePaths.length
+    || userRegistrationAuthorizationProbePaths.some(value => !allowedEndpoints.some(allowed => allowed.toLowerCase() === value.toLowerCase())))) {
+    throw new Error('USER_REGISTRATION_PROBE_SCOPE_INVALID');
+  }
   delete process.env.DEBUG;
   delete process.env.NODE_DEBUG;
   delete process.env.PWDEBUG;
@@ -378,7 +818,8 @@ export async function openDevQaSession({ alias = 'A-CHAT', headless = true, allo
     schemaVersion: 1, scope: 'login DEV local; no acredita QA global', alias,
     loginUrl: DEV_LOGIN_URL, startedAt: new Date().toISOString(), nodeVersion: process.versions.node,
     browserVersion: null, stage: 'browser-bootstrap', submitCount: 0,
-    authentication: 'NOT_RUN', authorization: 'NOT_EVALUATED', events: [],
+    authentication: 'NOT_RUN', authorization: 'NOT_EVALUATED', roleRegistrationAuthorizationProbeResult: null, roleScreenLinkAuthorizationProbeResult: null, userRoleLinkAuthorizationProbeResult: null,
+    roleRegistrationApplicationEligibilityProbeResult: null, userRegistrationAuthorizationProbeResult: null, events: [],
     formHttpStatus: null,
     formDiagnostics: { localPath: null, usernameVisible: null, passwordVisible: null, passwordTypeIsPassword: null, failureCode: 'NONE' },
     myScreensCount: null, myScreensDurationMs: null, protectedApiProbes: null,
@@ -532,7 +973,7 @@ export async function openDevQaSession({ alias = 'A-CHAT', headless = true, allo
       result.observedRuntime = await fingerprintRuntimeScripts(origin, scripts);
     } catch { result.runtimeFingerprint = 'UNAVAILABLE'; }
     result.stage = 'read-identity';
-    credential = await readIdentity(resolve(repoRoot, '.secrets/Credenciales.env'), alias);
+    credential = await readIdentity(await localCredentialPath(), alias);
     const login = responseFor('login');
     const screens = responseFor('my-screens');
     result.stage = 'submit-login';
@@ -556,9 +997,37 @@ export async function openDevQaSession({ alias = 'A-CHAT', headless = true, allo
       }
       finally { if (payload && typeof payload === 'object') for (const key of Object.keys(payload)) payload[key] = null; payload = null; }
       if (negativeProbeAliases.has(alias) && ownAccessToken) {
-        result.stage = 'negative-authorization-probes';
-        result.protectedApiProbes = await probeNegativeAuthorization({ alias, accessToken: ownAccessToken });
-        result.authorizationProbe = classifyNegativeAuthorization(result.loginStatus, result.protectedApiProbes);
+        if (userCompanyLinkAuthorizationProbe) {
+          result.stage = 'negative-authorization-probes';
+          result.userCompanyLinkAuthorizationProbeResult = await probeUserCompanyLinkAuthorization({ alias, accessToken: ownAccessToken });
+          ownAccessToken = '';
+        } else if (companyApplicationLinkAuthorizationProbe) {
+          result.stage = 'negative-authorization-probes';
+          result.companyApplicationLinkAuthorizationProbeResult = await probeCompanyApplicationLinkAuthorization({ alias, accessToken: ownAccessToken, ...companyApplicationLinkAuthorizationProbe });
+          ownAccessToken = '';
+        } else if (userRoleLinkAuthorizationProbe) {
+          result.stage = 'user-role-link-authorization-probe';
+          result.userRoleLinkAuthorizationProbeResult = await probeUserRoleLinkAuthorization({ alias, accessToken: ownAccessToken });
+        } else if (roleScreenLinkAuthorizationProbe) {
+          result.stage = 'role-screen-link-authorization-probe';
+          result.roleScreenLinkAuthorizationProbeResult = await probeRoleScreenLinkAuthorization({ alias, accessToken: ownAccessToken });
+          ownAccessToken = '';
+        } else if (userRegistrationAuthorizationProbe) {
+          result.stage = 'user-registration-authorization-probe';
+          result.userRegistrationAuthorizationProbeResult = await probeUserRegistrationAuthorization({ alias, accessToken: ownAccessToken });
+        } else if (roleRegistrationAuthorizationProbe) {
+          result.stage = 'role-registration-authorization-probe';
+          result.roleRegistrationAuthorizationProbeResult = await probeRoleRegistrationAuthorization({ alias, accessToken: ownAccessToken });
+        } else {
+          result.stage = 'negative-authorization-probes';
+          result.protectedApiProbes = await probeNegativeAuthorization({ alias, accessToken: ownAccessToken });
+          result.authorizationProbe = classifyNegativeAuthorization(result.loginStatus, result.protectedApiProbes);
+        }
+        ownAccessToken = '';
+      }
+      if (roleRegistrationApplicationEligibilityProbe && alias === 'A-CHAT' && ownAccessToken) {
+        result.stage = 'role-registration-application-eligibility-probe';
+        result.roleRegistrationApplicationEligibilityProbeResult = await probeRoleRegistrationApplicationEligibility({ alias, accessToken: ownAccessToken });
         ownAccessToken = '';
       }
       const screensResponse = await screens;

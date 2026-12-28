@@ -1,0 +1,1313 @@
+{
+  "fecha": "2026-12-17T02:56:41.794872+00:00",
+  "cuenta": "marvirtualweb",
+  "contenedor": "$web",
+  "prefijo": "ElFaro/",
+  "respaldo": "tmp/spec015-web-release/respaldo-anterior",
+  "archivos": [
+    {
+      "name": "ElFaro/Test.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ElFaro/assets/branding/elfaro.png",
+      "bytes": 1139501,
+      "sha256": "e850bca52fd46cf72d195e07f546ab0b9a4d78f2863d0a0a3e4684984fafda59"
+    },
+    {
+      "name": "ElFaro/assets/branding/logo.png",
+      "bytes": 15511,
+      "sha256": "8337d27d903f3fc4fca841662021187655a0c12795a2c5fa6185149e40fb37e8"
+    },
+    {
+      "name": "ElFaro/assets/branding/logo2.png",
+      "bytes": 37613,
+      "sha256": "3740e00b8fc368f1ecf0a823d4ece5aca02f77953228bb381163272881fc1472"
+    },
+    {
+      "name": "ElFaro/assets/figma/login/email.svg",
+      "bytes": 2225,
+      "sha256": "942f5dbc8ff4f686175b53fd7e89bc5064444151d8fff3e19d6f1d7ef9b6d584"
+    },
+    {
+      "name": "ElFaro/assets/figma/login/external-link.svg",
+      "bytes": 749,
+      "sha256": "f4d6fac353d66d5fe9156cfa2bb5385364608871b6993920d3c47d70636daac7"
+    },
+    {
+      "name": "ElFaro/assets/figma/login/password-eye.svg",
+      "bytes": 1774,
+      "sha256": "148196490ff9584eda0cb804456c7994bf2990427d19728f9299e6bd14edfe31"
+    },
+    {
+      "name": "ElFaro/assets/figma/login/password-lock.svg",
+      "bytes": 1950,
+      "sha256": "ae91565b004e20f39cf0d338c8df32c09fa1d47d204fc120a3280d234c6b8941"
+    },
+    {
+      "name": "ElFaro/assets/figma/login/submit-arrow.svg",
+      "bytes": 373,
+      "sha256": "72be58003413352f98cc4595f78c9dffb624ce7672ce04d79cf2c6a557975b29"
+    },
+    {
+      "name": "ElFaro/assets/figma/login/support-shield.svg",
+      "bytes": 840,
+      "sha256": "1055d44411ab9e58468e460fbeebebc938bcadd33708fcb4c4492decd9eafb68"
+    },
+    {
+      "name": "ElFaro/assets/template/bootstrap.min.css",
+      "bytes": 232115,
+      "sha256": "4f6c98cb884cb70e6cdd04297fc286a4298236e709b573f420145ae12e2b3f73"
+    },
+    {
+      "name": "ElFaro/assets/template/company-registration-preclinic.scss",
+      "bytes": 3905,
+      "sha256": "63676ac541ada11071a16bb48d9ab61be53657593515269e6b5a7d9b14d23752"
+    },
+    {
+      "name": "ElFaro/assets/template/fonts/tabler-icons.woff2",
+      "bytes": 462200,
+      "sha256": "c9df3377cc2f7b2196c57a240ff01bad34d7039abbaf7380fcfb21f6d7d8eee7"
+    },
+    {
+      "name": "ElFaro/assets/template/icons/google-logo.svg",
+      "bytes": 1232,
+      "sha256": "8a9c766ec7400dfc5cb0eebd26084e0cfb8c006b14e5d75d0640267789661bb3"
+    },
+    {
+      "name": "ElFaro/assets/template/tabler-icons.css",
+      "bytes": 1485,
+      "sha256": "586a0101a0b1f1c44d6272b9ea18b12ac04328563e73f2283e740e148ef0d7e8"
+    },
+    {
+      "name": "ElFaro/assets/template/users/user-01.jpg",
+      "bytes": 34161,
+      "sha256": "1fafe2c5abd0e266069781d8d0e8ed9bb1b6bf30ebf198335a2a28ecaf5e178a"
+    },
+    {
+      "name": "ElFaro/chunk-5QEDZ755.js",
+      "bytes": 13949,
+      "sha256": "5853c56b3fe498af7dfb32a89fce651ede36378d9440c34e1fbb1556b8c681d3"
+    },
+    {
+      "name": "ElFaro/chunk-RJ7FGH3S.js",
+      "bytes": 274571,
+      "sha256": "9b1ddd0bfc987cd2f6e66f4c9e0ecad59c5ef82780c1d3e5eb0b79fe1831273f"
+    },
+    {
+      "name": "ElFaro/chunk-UJZXTT3J.js",
+      "bytes": 266967,
+      "sha256": "813ddce1d39a4c07155f7a881deda81758430d8a9e4b8fbca433cba77a61300d"
+    },
+    {
+      "name": "ElFaro/index.html",
+      "bytes": 9835,
+      "sha256": "33d11d41426e0b1edb66b90b7c6f7c667b2d448b62d6ca41adaf1b10180d7b2e"
+    },
+    {
+      "name": "ElFaro/main-DD5XS437.js",
+      "bytes": 1279,
+      "sha256": "3a4096de722e334550bdc3553d1c25a3d83c95276d49845bdb3e9b31aa3c27fb"
+    },
+    {
+      "name": "ElFaro/media/tabler-icons-U72NZS6W.woff2",
+      "bytes": 462200,
+      "sha256": "c9df3377cc2f7b2196c57a240ff01bad34d7039abbaf7380fcfb21f6d7d8eee7"
+    },
+    {
+      "name": "ElFaro/styles-3RQZ4DF6.css",
+      "bytes": 279182,
+      "sha256": "ae347867f19fb670cbbcbbfcb662917be1365c0f7e51e4edf2cb0864ee81fa25"
+    }
+  ],
+  "otrosPrefijos": [
+    {
+      "bytes": 25185,
+      "etag": "0x8DF3E7DDA6FC7C4",
+      "name": "HINEBA/3rdpartylicenses.txt"
+    },
+    {
+      "bytes": 190,
+      "etag": "0x8DF48025335F216",
+      "name": "HINEBA/chunk-1nuNUlqK.js"
+    },
+    {
+      "bytes": 381058,
+      "etag": "0x8DF3EDD4993BDE2",
+      "name": "HINEBA/chunk-2SwkURxC.js"
+    },
+    {
+      "bytes": 22279,
+      "etag": "0x8DF3EDD49A4E8BE",
+      "name": "HINEBA/chunk-2ynz-PJi.js"
+    },
+    {
+      "bytes": 183,
+      "etag": "0x8DF3C518B86B633",
+      "name": "HINEBA/chunk-33hjeyFU.js"
+    },
+    {
+      "bytes": 156,
+      "etag": "0x8DF4379F5A0BC7C",
+      "name": "HINEBA/chunk-B3ZpSxTT.js"
+    },
+    {
+      "bytes": 45652,
+      "etag": "0x8DF3F3972406EDE",
+      "name": "HINEBA/chunk-B8DxJ7OB.js"
+    },
+    {
+      "bytes": 21975,
+      "etag": "0x8DF4379F5BED12E",
+      "name": "HINEBA/chunk-BAggwa81.js"
+    },
+    {
+      "bytes": 156,
+      "etag": "0x8DF49D7DA767655",
+      "name": "HINEBA/chunk-BF0pCeMW.js"
+    },
+    {
+      "bytes": 22967,
+      "etag": "0x8DF3C518B979346",
+      "name": "HINEBA/chunk-BFYS9_UE.js"
+    },
+    {
+      "bytes": 45155,
+      "etag": "0x8DF49D7DA94640F",
+      "name": "HINEBA/chunk-BHynCt7h.js"
+    },
+    {
+      "bytes": 1291151,
+      "etag": "0x8DF4D8EEF4079EC",
+      "name": "HINEBA/chunk-BK9yAPF5.js"
+    },
+    {
+      "bytes": 190,
+      "etag": "0x8DF4D8EEF4F0F8B",
+      "name": "HINEBA/chunk-BMCk9dT6.js"
+    },
+    {
+      "bytes": 21976,
+      "etag": "0x8DF4D8EEF60137B",
+      "name": "HINEBA/chunk-BOtPiPhM.js"
+    },
+    {
+      "bytes": 1281188,
+      "etag": "0x8DF480253CBC549",
+      "name": "HINEBA/chunk-BUrjXA8n.js"
+    },
+    {
+      "bytes": 381974,
+      "etag": "0x8DF3F397286C5B0",
+      "name": "HINEBA/chunk-BUtImgIe.js"
+    },
+    {
+      "bytes": 45157,
+      "etag": "0x8DF44F5F58524AD",
+      "name": "HINEBA/chunk-BcNxSQZA.js"
+    },
+    {
+      "bytes": 21975,
+      "etag": "0x8DF44F5F59601AD",
+      "name": "HINEBA/chunk-Bd0nzzFS.js"
+    },
+    {
+      "bytes": 22987,
+      "etag": "0x8DF3E7DDA80094F",
+      "name": "HINEBA/chunk-BdmxMJQe.js"
+    },
+    {
+      "bytes": 172,
+      "etag": "0x8DF4D8EEE4E4293",
+      "name": "HINEBA/chunk-BfVmp5VP.js"
+    },
+    {
+      "bytes": 43355,
+      "etag": "0x8DF3B89B13C77AE",
+      "name": "HINEBA/chunk-BhR_buO6.js"
+    },
+    {
+      "bytes": 1277006,
+      "etag": "0x8DF44F5F5FE4250",
+      "name": "HINEBA/chunk-BipDKa2C.js"
+    },
+    {
+      "bytes": 1290900,
+      "etag": "0x8DF49D7DAF5F4AD",
+      "name": "HINEBA/chunk-BmEprNRr.js"
+    },
+    {
+      "bytes": 21976,
+      "etag": "0x8DF49D7DB05C16E",
+      "name": "HINEBA/chunk-Bpe31Bmd.js"
+    },
+    {
+      "bytes": 45685,
+      "etag": "0x8DF4379F5D873C3",
+      "name": "HINEBA/chunk-C9cvUkGo.js"
+    },
+    {
+      "bytes": 128,
+      "etag": "0x8DF3EDD49B3511D",
+      "name": "HINEBA/chunk-CBJ5AdXL.js"
+    },
+    {
+      "bytes": 46318,
+      "etag": "0x8DF3E7DDA915B05",
+      "name": "HINEBA/chunk-CCmj5dsm.js"
+    },
+    {
+      "bytes": 144,
+      "etag": "0x8DF3B89B13B19BA",
+      "name": "HINEBA/chunk-CDookffZ.js"
+    },
+    {
+      "bytes": 144,
+      "etag": "0x8DF3EDD49C2153E",
+      "name": "HINEBA/chunk-CJCyeibk.js"
+    },
+    {
+      "bytes": 156,
+      "etag": "0x8DF4802541180C6",
+      "name": "HINEBA/chunk-CPgeHMrp.js"
+    },
+    {
+      "bytes": 21947,
+      "etag": "0x8DF3F3972972E0E",
+      "name": "HINEBA/chunk-CZWRiKJa.js"
+    },
+    {
+      "bytes": 183,
+      "etag": "0x8DF3E7DDA9F5527",
+      "name": "HINEBA/chunk-CZigTtSL.js"
+    },
+    {
+      "bytes": 144,
+      "etag": "0x8DF3E7DDAABCA57",
+      "name": "HINEBA/chunk-C_qrsC4v.js"
+    },
+    {
+      "bytes": 45157,
+      "etag": "0x8DF480253EA27B9",
+      "name": "HINEBA/chunk-CaAbmh9M.js"
+    },
+    {
+      "bytes": 43355,
+      "etag": "0x8DF3C518BA932CA",
+      "name": "HINEBA/chunk-CeRU0qYG.js"
+    },
+    {
+      "bytes": 172,
+      "etag": "0x8DF49D7DB13D41F",
+      "name": "HINEBA/chunk-CgGkAG3A.js"
+    },
+    {
+      "bytes": 21975,
+      "etag": "0x8DF480253FEF7ED",
+      "name": "HINEBA/chunk-CossBoTE.js"
+    },
+    {
+      "bytes": 190,
+      "etag": "0x8DF4379F5F4A628",
+      "name": "HINEBA/chunk-DH6qR6P_.js"
+    },
+    {
+      "bytes": 124547,
+      "etag": "0x8DF3C518BC627AE",
+      "name": "HINEBA/chunk-DKQNWHOx.js"
+    },
+    {
+      "bytes": 22967,
+      "etag": "0x8DF3B89B138F92F",
+      "name": "HINEBA/chunk-DQpfPNSp.js"
+    },
+    {
+      "bytes": 144,
+      "etag": "0x8DF3C518BD558E6",
+      "name": "HINEBA/chunk-DRa3ftCr.js"
+    },
+    {
+      "bytes": 190,
+      "etag": "0x8DF44F5F62C7176",
+      "name": "HINEBA/chunk-DVHwZ9qn.js"
+    },
+    {
+      "bytes": 172,
+      "etag": "0x8DF44F5F63A6B8A",
+      "name": "HINEBA/chunk-D_jWH6cH.js"
+    },
+    {
+      "bytes": 156,
+      "etag": "0x8DF4D8EEF6EF6F3",
+      "name": "HINEBA/chunk-DakfynZM.js"
+    },
+    {
+      "bytes": 1689,
+      "etag": "0x8DF4D8EEF83795C",
+      "name": "HINEBA/chunk-DeDXbtnN.js"
+    },
+    {
+      "bytes": 162,
+      "etag": "0x8DF3EDD49CFC191",
+      "name": "HINEBA/chunk-DjwJEfL2.js"
+    },
+    {
+      "bytes": 1275261,
+      "etag": "0x8DF4379F6611F32",
+      "name": "HINEBA/chunk-DkjBWpeO.js"
+    },
+    {
+      "bytes": 156,
+      "etag": "0x8DF44F5F61C3009",
+      "name": "HINEBA/chunk-DnennEKK.js"
+    },
+    {
+      "bytes": 123399,
+      "etag": "0x8DF3B89B14FB023",
+      "name": "HINEBA/chunk-DnkFpdTt.js"
+    },
+    {
+      "bytes": 245892,
+      "etag": "0x8DF3E7DDAD34A6E",
+      "name": "HINEBA/chunk-DxZFenBU.js"
+    },
+    {
+      "bytes": 162,
+      "etag": "0x8DF3F3972A43EB4",
+      "name": "HINEBA/chunk-Hs-0mrty.js"
+    },
+    {
+      "bytes": 183,
+      "etag": "0x8DF3B89B13D1346",
+      "name": "HINEBA/chunk-J4TRgNEg.js"
+    },
+    {
+      "bytes": 128,
+      "etag": "0x8DF3F3972B25FA2",
+      "name": "HINEBA/chunk-PvWzKNEW.js"
+    },
+    {
+      "bytes": 144,
+      "etag": "0x8DF3F3972BF496C",
+      "name": "HINEBA/chunk-_P5Iwaju.js"
+    },
+    {
+      "bytes": 45155,
+      "etag": "0x8DF4D8EEF97127D",
+      "name": "HINEBA/chunk-kDTHLROv.js"
+    },
+    {
+      "bytes": 190,
+      "etag": "0x8DF49D7DB34A4C3",
+      "name": "HINEBA/chunk-nGwk2Hf6.js"
+    },
+    {
+      "bytes": 45649,
+      "etag": "0x8DF3EDD49E5A211",
+      "name": "HINEBA/chunk-u4exFrrP.js"
+    },
+    {
+      "bytes": 172,
+      "etag": "0x8DF480254377694",
+      "name": "HINEBA/chunk-uGnuNYse.js"
+    },
+    {
+      "bytes": 172,
+      "etag": "0x8DF4379F66ECB7C",
+      "name": "HINEBA/chunk-vyBhD6uN.js"
+    },
+    {
+      "bytes": 15086,
+      "etag": "0x8DF4D8EEFA8FFCD",
+      "name": "HINEBA/favicon.ico"
+    },
+    {
+      "bytes": 1926,
+      "etag": "0x8DF4D8EF265C567",
+      "name": "HINEBA/images/figma/consulta-catalogo/README.md"
+    },
+    {
+      "bytes": 705,
+      "etag": "0x8DF4D8EF01704EC",
+      "name": "HINEBA/images/figma/consulta-catalogo/brand.svg"
+    },
+    {
+      "bytes": 100090,
+      "etag": "0x8DF4D8EF032846C",
+      "name": "HINEBA/images/figma/consulta-catalogo/engrane.png"
+    },
+    {
+      "bytes": 34569,
+      "etag": "0x8DF4D8EF04167DD",
+      "name": "HINEBA/images/figma/consulta-catalogo/excel.png"
+    },
+    {
+      "bytes": 1042,
+      "etag": "0x8DF4D8EF04FAFC8",
+      "name": "HINEBA/images/figma/consulta-catalogo/family.svg"
+    },
+    {
+      "bytes": 3621,
+      "etag": "0x8DF4D8EF06211C0",
+      "name": "HINEBA/images/figma/consulta-catalogo/hineba-header-logo.png"
+    },
+    {
+      "bytes": 1118,
+      "etag": "0x8DF4D8EF076BB1F",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-01.svg"
+    },
+    {
+      "bytes": 822,
+      "etag": "0x8DF4D8EF085779B",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-02.svg"
+    },
+    {
+      "bytes": 988,
+      "etag": "0x8DF4D8EF0934ACD",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-04.svg"
+    },
+    {
+      "bytes": 1780,
+      "etag": "0x8DF4D8EF0A144E6",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-05.svg"
+    },
+    {
+      "bytes": 1123,
+      "etag": "0x8DF4D8EF0AF3201",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-06.svg"
+    },
+    {
+      "bytes": 695,
+      "etag": "0x8DF4D8EF0BDA0D5",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-08.svg"
+    },
+    {
+      "bytes": 902,
+      "etag": "0x8DF4D8EF0CB4D19",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-10.svg"
+    },
+    {
+      "bytes": 1458,
+      "etag": "0x8DF4D8EF0D96E07",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-12.svg"
+    },
+    {
+      "bytes": 1109,
+      "etag": "0x8DF4D8EF0EABFD3",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-17.svg"
+    },
+    {
+      "bytes": 1588,
+      "etag": "0x8DF4D8EF0FAB376",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-18.svg"
+    },
+    {
+      "bytes": 894,
+      "etag": "0x8DF4D8EF10838E1",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-19.svg"
+    },
+    {
+      "bytes": 1588,
+      "etag": "0x8DF4D8EF116CE92",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-20.svg"
+    },
+    {
+      "bytes": 307,
+      "etag": "0x8DF4D8EF124A1BB",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-21.svg"
+    },
+    {
+      "bytes": 331,
+      "etag": "0x8DF4D8EF1324E0B",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-add-detail.svg"
+    },
+    {
+      "bytes": 287,
+      "etag": "0x8DF4D8EF1404829",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-add-product.svg"
+    },
+    {
+      "bytes": 1240,
+      "etag": "0x8DF4D8EF14DF479",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-brand-selector.svg"
+    },
+    {
+      "bytes": 713,
+      "etag": "0x8DF4D8EF15C3C60",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-delete-disabled.svg"
+    },
+    {
+      "bytes": 2422,
+      "etag": "0x8DF4D8EF16A55A8",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-detail-section.svg"
+    },
+    {
+      "bytes": 270,
+      "etag": "0x8DF4D8EF17832FD",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-edit.svg"
+    },
+    {
+      "bytes": 285,
+      "etag": "0x8DF4D8EF18B099B",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-filter-chevron.svg"
+    },
+    {
+      "bytes": 822,
+      "etag": "0x8DF4D8EF197CC97",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-filter-heading.svg"
+    },
+    {
+      "bytes": 261,
+      "etag": "0x8DF4D8EF1A578EC",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-logout.svg"
+    },
+    {
+      "bytes": 368,
+      "etag": "0x8DF4D8EF1B372FA",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-page-first.svg"
+    },
+    {
+      "bytes": 374,
+      "etag": "0x8DF4D8EF1C11F58",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-page-last.svg"
+    },
+    {
+      "bytes": 345,
+      "etag": "0x8DF4D8EF1CF4042",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-page-next.svg"
+    },
+    {
+      "bytes": 333,
+      "etag": "0x8DF4D8EF1DD3A5C",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-page-prev.svg"
+    },
+    {
+      "bytes": 345,
+      "etag": "0x8DF4D8EF1EB8238",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-recent-check.svg"
+    },
+    {
+      "bytes": 1356,
+      "etag": "0x8DF4D8EF1F9F108",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-recent-clock.svg"
+    },
+    {
+      "bytes": 1123,
+      "etag": "0x8DF4D8EF20B699B",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-search-button.svg"
+    },
+    {
+      "bytes": 423,
+      "etag": "0x8DF4D8EF2193CCC",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-search-clear.svg"
+    },
+    {
+      "bytes": 902,
+      "etag": "0x8DF4D8EF22626A8",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-search-field.svg"
+    },
+    {
+      "bytes": 324,
+      "etag": "0x8DF4D8EF23425BC",
+      "name": "HINEBA/images/figma/consulta-catalogo/icon-select-chevron.svg"
+    },
+    {
+      "bytes": 431,
+      "etag": "0x8DF4D8EF28475A5",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-close-detail.svg"
+    },
+    {
+      "bytes": 431,
+      "etag": "0x8DF4D8EF29B1897",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-close-product.svg"
+    },
+    {
+      "bytes": 943,
+      "etag": "0x8DF4D8EF2A8EBC8",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-code-qr.svg"
+    },
+    {
+      "bytes": 330,
+      "etag": "0x8DF4D8EF2B64A4F",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-family-option.svg"
+    },
+    {
+      "bytes": 760,
+      "etag": "0x8DF4D8EF2C59444",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-family-select.svg"
+    },
+    {
+      "bytes": 1287,
+      "etag": "0x8DF4D8EF2D33A5C",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-price-list-detail.svg"
+    },
+    {
+      "bytes": 355,
+      "etag": "0x8DF4D8EF2E0E6AB",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-price-list-heading.svg"
+    },
+    {
+      "bytes": 976,
+      "etag": "0x8DF4D8EF2EF5566",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-reference-chip.svg"
+    },
+    {
+      "bytes": 976,
+      "etag": "0x8DF4D8EF2FC3F3F",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-reference-detail.svg"
+    },
+    {
+      "bytes": 1537,
+      "etag": "0x8DF4D8EF30A1270",
+      "name": "HINEBA/images/figma/consulta-catalogo/popups/popup-save-plus.svg"
+    },
+    {
+      "bytes": 910,
+      "etag": "0x8DF4D8EF2447FFC",
+      "name": "HINEBA/images/figma/consulta-catalogo/product.svg"
+    },
+    {
+      "bytes": 836,
+      "etag": "0x8DF4D8EF317E5AC",
+      "name": "HINEBA/images/figma/login/brand-promise.svg"
+    },
+    {
+      "bytes": 1179,
+      "etag": "0x8DF4D8EF32591FB",
+      "name": "HINEBA/images/figma/login/catalog-benefit.svg"
+    },
+    {
+      "bytes": 2225,
+      "etag": "0x8DF4D8EF334756B",
+      "name": "HINEBA/images/figma/login/email.svg"
+    },
+    {
+      "bytes": 749,
+      "etag": "0x8DF4D8EF342965F",
+      "name": "HINEBA/images/figma/login/external-link.svg"
+    },
+    {
+      "bytes": 611,
+      "etag": "0x8DF4D8EF35042AD",
+      "name": "HINEBA/images/figma/login/footer-mark.svg"
+    },
+    {
+      "bytes": 729387,
+      "etag": "0x8DF4D8EF3B7741D",
+      "name": "HINEBA/images/figma/login/hineba-hero.png"
+    },
+    {
+      "bytes": 201039,
+      "etag": "0x8DF4D8EF3DD961F",
+      "name": "HINEBA/images/figma/login/hineba-wordmark.png"
+    },
+    {
+      "bytes": 1774,
+      "etag": "0x8DF4D8EF3EBDDF3",
+      "name": "HINEBA/images/figma/login/password-eye.svg"
+    },
+    {
+      "bytes": 1950,
+      "etag": "0x8DF4D8EF3F9B123",
+      "name": "HINEBA/images/figma/login/password-lock.svg"
+    },
+    {
+      "bytes": 999,
+      "etag": "0x8DF4D8EF409F2A7",
+      "name": "HINEBA/images/figma/login/portal-badge.svg"
+    },
+    {
+      "bytes": 1117,
+      "etag": "0x8DF4D8EF417ECB1",
+      "name": "HINEBA/images/figma/login/quality-benefit.svg"
+    },
+    {
+      "bytes": 373,
+      "etag": "0x8DF4D8EF425E6C7",
+      "name": "HINEBA/images/figma/login/submit-arrow.svg"
+    },
+    {
+      "bytes": 840,
+      "etag": "0x8DF4D8EF433931E",
+      "name": "HINEBA/images/figma/login/support-shield.svg"
+    },
+    {
+      "bytes": 1517,
+      "etag": "0x8DF4D8EEFBA03BF",
+      "name": "HINEBA/index.html"
+    },
+    {
+      "bytes": 297523,
+      "etag": "0x8DF3E7DDB001F4A",
+      "name": "HINEBA/main-3QIICTHS.js"
+    },
+    {
+      "bytes": 290121,
+      "etag": "0x8DF3C518C06924C",
+      "name": "HINEBA/main-4T2XD4SI.js"
+    },
+    {
+      "bytes": 306847,
+      "etag": "0x8DF3F3973159F2C",
+      "name": "HINEBA/main-5GXCPKRH.js"
+    },
+    {
+      "bytes": 306560,
+      "etag": "0x8DF4379F6B2822C",
+      "name": "HINEBA/main-76EZ4WGC.js"
+    },
+    {
+      "bytes": 290121,
+      "etag": "0x8DF3B89B172FA8F",
+      "name": "HINEBA/main-GPY5HFNR.js"
+    },
+    {
+      "bytes": 306560,
+      "etag": "0x8DF48025486C44B",
+      "name": "HINEBA/main-J4BP73B6.js"
+    },
+    {
+      "bytes": 306569,
+      "etag": "0x8DF49D7DB7CCE88",
+      "name": "HINEBA/main-M66KD6HL.js"
+    },
+    {
+      "bytes": 306569,
+      "etag": "0x8DF4D8EEFFA0082",
+      "name": "HINEBA/main-PAAJDQYI.js"
+    },
+    {
+      "bytes": 306560,
+      "etag": "0x8DF44F5F6A5048E",
+      "name": "HINEBA/main-PQATAGXS.js"
+    },
+    {
+      "bytes": 305721,
+      "etag": "0x8DF3EDD4A2F2A11",
+      "name": "HINEBA/main-USKH2HTA.js"
+    },
+    {
+      "bytes": 25960,
+      "etag": "0x8DF4D8EF44201DB",
+      "name": "HINEBA/media/inter-cyrillic-ext-wght-normal-IYF56FF6.woff2"
+    },
+    {
+      "bytes": 18748,
+      "etag": "0x8DF4D8EF4503E22",
+      "name": "HINEBA/media/inter-cyrillic-wght-normal-JEOLYBOO.woff2"
+    },
+    {
+      "bytes": 11232,
+      "etag": "0x8DF4D8EF45F62ED",
+      "name": "HINEBA/media/inter-greek-ext-wght-normal-EOVOK2B5.woff2"
+    },
+    {
+      "bytes": 18996,
+      "etag": "0x8DF4D8EF46F569D",
+      "name": "HINEBA/media/inter-greek-wght-normal-IRE366VL.woff2"
+    },
+    {
+      "bytes": 85068,
+      "etag": "0x8DF4D8EF4899EFC",
+      "name": "HINEBA/media/inter-latin-ext-wght-normal-HA22NDSG.woff2"
+    },
+    {
+      "bytes": 48256,
+      "etag": "0x8DF4D8EF49AC9CF",
+      "name": "HINEBA/media/inter-latin-wght-normal-NRMW37G5.woff2"
+    },
+    {
+      "bytes": 10252,
+      "etag": "0x8DF4D8EF4AA21EA",
+      "name": "HINEBA/media/inter-vietnamese-wght-normal-CE5GGD3W.woff2"
+    },
+    {
+      "bytes": 10109,
+      "etag": "0x8DF3C518C13C9E0",
+      "name": "HINEBA/styles-6QJ6EWXO.css"
+    },
+    {
+      "bytes": 14722,
+      "etag": "0x8DF4D8EF0090AD3",
+      "name": "HINEBA/styles-6TMJQFTT.css"
+    },
+    {
+      "bytes": 10934,
+      "etag": "0x8DF3E7DDB0EB507",
+      "name": "HINEBA/styles-THSOS6E4.css"
+    },
+    {
+      "bytes": 17983,
+      "etag": "0x8DF1F155490BA1C",
+      "name": "NuestrasCreaciones.html"
+    },
+    {
+      "bytes": 0,
+      "etag": "0x8DF5B01D27C9497",
+      "name": "ZonaAzul/Test.txt"
+    },
+    {
+      "bytes": 36714,
+      "etag": "0x8DF5B0F4A904148",
+      "name": "ZonaAzul/assets/corazon.png"
+    },
+    {
+      "bytes": 41072,
+      "etag": "0x8DF5B0F4A9E890F",
+      "name": "ZonaAzul/assets/perfil.webp"
+    },
+    {
+      "bytes": 809,
+      "etag": "0x8DF5B0F89742342",
+      "name": "ZonaAzul/index.html"
+    },
+    {
+      "bytes": 143398,
+      "etag": "0x8DF5B0F4A64A72A",
+      "name": "ZonaAzul/main-6FHHATMN.js"
+    },
+    {
+      "bytes": 143477,
+      "etag": "0x8DF5B0549B7A2DC",
+      "name": "ZonaAzul/main-J3R5EQWQ.js"
+    },
+    {
+      "bytes": 143485,
+      "etag": "0x8DF5B0B4D5E998C",
+      "name": "ZonaAzul/main-JPCI6YY6.js"
+    },
+    {
+      "bytes": 143490,
+      "etag": "0x8DF5B0BB75C8878",
+      "name": "ZonaAzul/main-XHDHMAJC.js"
+    },
+    {
+      "bytes": 36714,
+      "etag": "0x8DF5B0F4AAD1EBE",
+      "name": "ZonaAzul/media/corazon-NWDJX7JZ.png"
+    },
+    {
+      "bytes": 34585,
+      "etag": "0x8DF5B0F4A755D51",
+      "name": "ZonaAzul/polyfills-5CFQRCPP.js"
+    },
+    {
+      "bytes": 173,
+      "etag": "0x8DF5B0F4A81F978",
+      "name": "ZonaAzul/styles-ZNCSS7TR.css"
+    },
+    {
+      "bytes": 6083,
+      "etag": "0x8DF1F0CEFC3FE09",
+      "name": "css/legal.css"
+    },
+    {
+      "bytes": 111207,
+      "etag": "0x8DF1F0FE43E4779",
+      "name": "css/main.css"
+    },
+    {
+      "bytes": 57631,
+      "etag": "0x8DF1F0CEFCEA080",
+      "name": "css/vendor.css"
+    },
+    {
+      "bytes": 1707457,
+      "etag": "0x8DF1F0D8A78492B",
+      "name": "img/Soluciones/RUTTO/RUTTOCaja-1140x640.png"
+    },
+    {
+      "bytes": 1979877,
+      "etag": "0x8DF1F0D8A802F8B",
+      "name": "img/Soluciones/RUTTO/RUTTOCaja.png"
+    },
+    {
+      "bytes": 1337006,
+      "etag": "0x8DF1F0D9A3BD0F3",
+      "name": "img/Soluciones/TPREFACCIONES/CajaSoftware-1140x640.png"
+    },
+    {
+      "bytes": 2658637,
+      "etag": "0x8DF1F0D9B51AC5A",
+      "name": "img/Soluciones/TPREFACCIONES/CajaSoftware.png"
+    },
+    {
+      "bytes": 444419,
+      "etag": "0x8DF1F0D9A071962",
+      "name": "img/Soluciones/TPREFACCIONES/ImagenAppStore-07.png"
+    },
+    {
+      "bytes": 430260,
+      "etag": "0x8DF1F0D9A1D47AD",
+      "name": "img/Soluciones/TPREFACCIONES/ImagenAppStore-13.png"
+    },
+    {
+      "bytes": 462258,
+      "etag": "0x8DF1F0D9A1ECC8C",
+      "name": "img/Soluciones/TPREFACCIONES/ImagenAppStore-14.png"
+    },
+    {
+      "bytes": 468662,
+      "etag": "0x8DF1F0D9A467367",
+      "name": "img/Soluciones/TPREFACCIONES/ImagenAppStore-15.png"
+    },
+    {
+      "bytes": 496923,
+      "etag": "0x8DF1F0D9A6D30E4",
+      "name": "img/Soluciones/TPREFACCIONES/ImagenAppStore-16.png"
+    },
+    {
+      "bytes": 669194,
+      "etag": "0x8DF1F0D9A7A1ABF",
+      "name": "img/Soluciones/TPREFACCIONES/LapTop.png"
+    },
+    {
+      "bytes": 1602818,
+      "etag": "0x8DF1F0DAAB22A94",
+      "name": "img/Soluciones/TURNNO/TurnnoCaja-1140x640.png"
+    },
+    {
+      "bytes": 1724095,
+      "etag": "0x8DF1F0DAA771C91",
+      "name": "img/Soluciones/TURNNO/TurnnoCaja.png"
+    },
+    {
+      "bytes": 71010,
+      "etag": "0x8DF1F0D1F5A87BF",
+      "name": "img/assets/Icon/Soluciones.png"
+    },
+    {
+      "bytes": 9335,
+      "etag": "0x8DF1F0D1F32933A",
+      "name": "img/assets/Icon/cloud_icon.png"
+    },
+    {
+      "bytes": 8551,
+      "etag": "0x8DF1F0D1F32BA1A",
+      "name": "img/assets/Icon/colaboracion_icon.png"
+    },
+    {
+      "bytes": 11340,
+      "etag": "0x8DF1F0D1F341824",
+      "name": "img/assets/Icon/enfoque_icon.png"
+    },
+    {
+      "bytes": 5528,
+      "etag": "0x8DF1F0D1F33F142",
+      "name": "img/assets/Icon/grafica_icon.png"
+    },
+    {
+      "bytes": 9421,
+      "etag": "0x8DF1F0D1F3307E3",
+      "name": "img/assets/Icon/ia_icon.png"
+    },
+    {
+      "bytes": 11808,
+      "etag": "0x8DF1F0D1F4BA48B",
+      "name": "img/assets/Icon/innovacion_icon.png"
+    },
+    {
+      "bytes": 10451,
+      "etag": "0x8DF1F0D1F4BF232",
+      "name": "img/assets/Icon/integracion_icon.png"
+    },
+    {
+      "bytes": 4733,
+      "etag": "0x8DF1F0D1F4BCB48",
+      "name": "img/assets/Icon/mobile_icon.png"
+    },
+    {
+      "bytes": 13264,
+      "etag": "0x8DF1F0D1F4C66E0",
+      "name": "img/assets/Icon/software_icon.png"
+    },
+    {
+      "bytes": 10081,
+      "etag": "0x8DF1F0D1F648EAD",
+      "name": "img/assets/Icon/union_icon.png"
+    },
+    {
+      "bytes": 18700,
+      "etag": "0x8DF1F0D32329488",
+      "name": "img/assets/project1/img-1-1.jpg"
+    },
+    {
+      "bytes": 3471,
+      "etag": "0x8DF1F0D3253A3C1",
+      "name": "img/assets/project1/img-1-10.png"
+    },
+    {
+      "bytes": 18712,
+      "etag": "0x8DF1F0D322EC838",
+      "name": "img/assets/project1/img-1-2.jpg"
+    },
+    {
+      "bytes": 18713,
+      "etag": "0x8DF1F0D322F8AB4",
+      "name": "img/assets/project1/img-1-3.jpg"
+    },
+    {
+      "bytes": 47233,
+      "etag": "0x8DF1F0D32318450",
+      "name": "img/assets/project1/img-1-4.jpg"
+    },
+    {
+      "bytes": 10625,
+      "etag": "0x8DF1F0D3232E251",
+      "name": "img/assets/project1/img-1-5.png"
+    },
+    {
+      "bytes": 3471,
+      "etag": "0x8DF1F0D3247173E",
+      "name": "img/assets/project1/img-1-6.png"
+    },
+    {
+      "bytes": 3471,
+      "etag": "0x8DF1F0D3246F05B",
+      "name": "img/assets/project1/img-1-7.png"
+    },
+    {
+      "bytes": 3471,
+      "etag": "0x8DF1F0D32513572",
+      "name": "img/assets/project1/img-1-8.png"
+    },
+    {
+      "bytes": 3471,
+      "etag": "0x8DF1F0D32532F13",
+      "name": "img/assets/project1/img-1-9.png"
+    },
+    {
+      "bytes": 1767519,
+      "etag": "0x8DF1F0D44A0FEA9",
+      "name": "img/assets/projects/MarVirtualHomePage.png"
+    },
+    {
+      "bytes": 2193292,
+      "etag": "0x8DF1F0D4457EF45",
+      "name": "img/assets/projects/MarVirtual_Experiencia.png"
+    },
+    {
+      "bytes": 2275911,
+      "etag": "0x8DF1F0D442CC9FC",
+      "name": "img/assets/projects/MarVirtual_Experiencia2.png"
+    },
+    {
+      "bytes": 2500881,
+      "etag": "0x8DF1F0D455EFDC4",
+      "name": "img/assets/projects/Oficina.png"
+    },
+    {
+      "bytes": 2014298,
+      "etag": "0x8DF1F0D45A5F04A",
+      "name": "img/assets/projects/SolucionesQueImpulsan.png"
+    },
+    {
+      "bytes": 2209429,
+      "etag": "0x8DF1F0D45CD3648",
+      "name": "img/assets/projects/TribuPage.png"
+    },
+    {
+      "bytes": 2254947,
+      "etag": "0x8DF1F0D44857F56",
+      "name": "img/assets/projects/bg-1.png"
+    },
+    {
+      "bytes": 4311523,
+      "etag": "0x8DF1F0D461D1318",
+      "name": "img/assets/projects/bg-2.jpg"
+    },
+    {
+      "bytes": 46001,
+      "etag": "0x8DF1F0D430561D1",
+      "name": "img/assets/projects/bg-7.jpg"
+    },
+    {
+      "bytes": 5523,
+      "etag": "0x8DF1F0D6243D82D",
+      "name": "img/content/android-icon-144x144.png"
+    },
+    {
+      "bytes": 7855,
+      "etag": "0x8DF1F0D625D84FE",
+      "name": "img/content/android-icon-192x192.png"
+    },
+    {
+      "bytes": 1109,
+      "etag": "0x8DF1F0D624315B3",
+      "name": "img/content/android-icon-36x36.png"
+    },
+    {
+      "bytes": 1503,
+      "etag": "0x8DF1F0D62425336",
+      "name": "img/content/android-icon-48x48.png"
+    },
+    {
+      "bytes": 2446,
+      "etag": "0x8DF1F0D6242057E",
+      "name": "img/content/android-icon-72x72.png"
+    },
+    {
+      "bytes": 3443,
+      "etag": "0x8DF1F0D62427A1B",
+      "name": "img/content/android-icon-96x96.png"
+    },
+    {
+      "bytes": 4181,
+      "etag": "0x8DF1F0D627731D9",
+      "name": "img/content/apple-icon-114x114.png"
+    },
+    {
+      "bytes": 4480,
+      "etag": "0x8DF1F0D627AB04A",
+      "name": "img/content/apple-icon-120x120.png"
+    },
+    {
+      "bytes": 5523,
+      "etag": "0x8DF1F0D627B72C8",
+      "name": "img/content/apple-icon-144x144.png"
+    },
+    {
+      "bytes": 5922,
+      "etag": "0x8DF1F0D627E2ED9",
+      "name": "img/content/apple-icon-152x152.png"
+    },
+    {
+      "bytes": 7200,
+      "etag": "0x8DF1F0D628D124E",
+      "name": "img/content/apple-icon-180x180.png"
+    },
+    {
+      "bytes": 1878,
+      "etag": "0x8DF1F0D62610384",
+      "name": "img/content/apple-icon-57x57.png"
+    },
+    {
+      "bytes": 1997,
+      "etag": "0x8DF1F0D626067F8",
+      "name": "img/content/apple-icon-60x60.png"
+    },
+    {
+      "bytes": 2446,
+      "etag": "0x8DF1F0D626067F8",
+      "name": "img/content/apple-icon-72x72.png"
+    },
+    {
+      "bytes": 2663,
+      "etag": "0x8DF1F0D6275ACD6",
+      "name": "img/content/apple-icon-76x76.png"
+    },
+    {
+      "bytes": 7855,
+      "etag": "0x8DF1F0D628E9733",
+      "name": "img/content/apple-icon-precomposed.png"
+    },
+    {
+      "bytes": 7855,
+      "etag": "0x8DF1F0D625F57A6",
+      "name": "img/content/apple-icon.png"
+    },
+    {
+      "bytes": 360,
+      "etag": "0x8DF1F0D62917A2D",
+      "name": "img/content/browserconfig.xml"
+    },
+    {
+      "bytes": 416,
+      "etag": "0x8DF1F0D629AE57D",
+      "name": "img/content/favicon-16x16.png"
+    },
+    {
+      "bytes": 915,
+      "etag": "0x8DF1F0D62A477AF",
+      "name": "img/content/favicon-32x32.png"
+    },
+    {
+      "bytes": 3443,
+      "etag": "0x8DF1F0D62A53A30",
+      "name": "img/content/favicon-96x96.png"
+    },
+    {
+      "bytes": 81164,
+      "etag": "0x8DF1F0D629ABE9C",
+      "name": "img/content/favicon.ico"
+    },
+    {
+      "bytes": 1009,
+      "etag": "0x8DF1F0D62A891CE",
+      "name": "img/content/manifest.json"
+    },
+    {
+      "bytes": 30277,
+      "etag": "0x8DF1F0D62B538D1",
+      "name": "img/content/marvirtual-share.png"
+    },
+    {
+      "bytes": 25533,
+      "etag": "0x8DF1F0D62B3B3DD",
+      "name": "img/content/marvirtual_icon.png"
+    },
+    {
+      "bytes": 5523,
+      "etag": "0x8DF1F0D62BE4A93",
+      "name": "img/content/ms-icon-144x144.png"
+    },
+    {
+      "bytes": 5736,
+      "etag": "0x8DF1F0D62BF81B7",
+      "name": "img/content/ms-icon-150x150.png"
+    },
+    {
+      "bytes": 14188,
+      "etag": "0x8DF1F0D62CBEDE8",
+      "name": "img/content/ms-icon-310x310.png"
+    },
+    {
+      "bytes": 2436,
+      "etag": "0x8DF1F0D62BB8E7D",
+      "name": "img/content/ms-icon-70x70.png"
+    },
+    {
+      "bytes": 179,
+      "etag": "0x8DF1F0D72636707",
+      "name": "img/general/select.png"
+    },
+    {
+      "bytes": 46723,
+      "etag": "0x8DF4BE93275E6C3",
+      "name": "index.html"
+    },
+    {
+      "bytes": 91611,
+      "etag": "0x8DF1F158511CA73",
+      "name": "js/components.js"
+    },
+    {
+      "bytes": 553692,
+      "etag": "0x8DF1F0DBFA5FF98",
+      "name": "js/vendor.js"
+    },
+    {
+      "bytes": 19343,
+      "etag": "0x8DF1F0DCA966173",
+      "name": "politica-privacidad.html"
+    }
+  ],
+  "hinebaHTTP": [
+    {
+      "url": "https://www.mar-virtual.com/HINEBA/",
+      "status": 200,
+      "sha256": "4de5b1ba1e4d2e71e011f0602ec543322b25133c1a07099047c433e44e887584"
+    },
+    {
+      "url": "https://mantarraya-api-dev-eca7dybkh7ayf3fv.canadacentral-01.azurewebsites.net/swagger/Auth/swagger.json",
+      "status": 200,
+      "sha256": "7389efc0bf53984bda0b1558609188da502588690dbb0d0c4ff793b4afad2d74"
+    },
+    {
+      "url": "https://mantarraya-api-dev-eca7dybkh7ayf3fv.canadacentral-01.azurewebsites.net/swagger/RAG-INVENTORY/swagger.json",
+      "status": 200,
+      "sha256": "152590d15cb5914f482c133c13e61c20cbd71ec45cc7895942358d4e72cb1bdc"
+    }
+  ]
+}

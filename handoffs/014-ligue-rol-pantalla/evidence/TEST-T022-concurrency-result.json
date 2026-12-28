@@ -1,0 +1,26 @@
+{
+  "spec": "014-ligue-rol-pantalla",
+  "case": "TP-014-07 concurrent SAVE requests for one synthetic pair",
+  "environment": "SQL DEV through approved tunnel",
+  "marker": "C7864953",
+  "startedAt": "2026-12-16T20:30:04.912Z",
+  "applicationCode": "ELFARO",
+  "saveStates": [
+    "ALREADY_LINKED",
+    "CREATED"
+  ],
+  "requestCount": 2,
+  "postcheck": [
+    1,
+    1
+  ],
+  "exactlyOneRelationship": true,
+  "state": "PASS",
+  "cleanup": {
+    "state": "PASS",
+    "rowsDeleted": 3,
+    "exactOwnership": true,
+    "postcheckAbsent": true
+  },
+  "completedAt": "2026-12-16T20:30:05.660Z"
+}

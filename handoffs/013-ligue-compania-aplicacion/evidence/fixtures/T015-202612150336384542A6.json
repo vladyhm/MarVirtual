@@ -1,0 +1,21 @@
+{
+  "caseId": "TP-013-01",
+  "companyId": "89eb2d18-7c5b-44c5-a9d6-76226797b0b6",
+  "applicationId": "56e15dc7-373f-4d89-9f5b-f35bdbd2f27b",
+  "companyCode": "S13C202612150336384542A6",
+  "applicationCode": "S13A202612150336384542A6",
+  "companyName": "SPEC013 QA Company 202612150336384542A6",
+  "applicationName": "SPEC013 QA Application 202612150336384542A6",
+  "companyIsActive": 1,
+  "applicationIsActive": 1,
+  "state": "READY",
+  "observedCompanyId": "89EB2D18-7C5B-44C5-A9D6-76226797B0B6",
+  "observedApplicationId": "56E15DC7-373F-4D89-9F5B-F35BDBD2F27B",
+  "cleanup": {
+    "state": "CLEAN",
+    "at": "2026-12-15T03:37:42.336Z",
+    "remainingCompany": "0",
+    "remainingApplication": "0",
+    "remainingPair": "0"
+  }
+}

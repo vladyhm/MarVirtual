@@ -1,0 +1,87 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runLocalQaCase } from '../../../../tools/faro-qa-runner/src/local-executor.mjs';
+import { samePathname } from '../../../../tools/faro-qa-runner/src/path-matcher.mjs';
+
+const root=resolve(fileURLToPath(new URL('../../../../',import.meta.url)));
+const output=resolve(root,'handoffs/012-alta-usuario-guiada/evidence/qa/restricted/T026-app-selector-no-results-20261214.json');
+const api='/api/RAG-MarVirtual/user-registration/v1';
+const searchPath='/api/RAG-MarVirtual/application-selector/v1/search';
+const chatPath='/api/RAG-MarVirtual/chat';
+const paths={open:`${api}/open`,capture:`${api}/capture`,roles:`${api}/roles`,cancel:`${api}/cancel`,search:searchPath,chat:chatPath};
+const guid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu.test(v);
+const safe={schemaVersion:1,caseId:'SPEC012 T026 TP-012-04 application selector no results QA',state:'RUNNING',startedAt:new Date().toISOString(),environment:'DEV localhost:4200',fixture:'one synthetic email operation; no account Confirm',noConfirm:true,noSql:true,stages:[],counts:{selectorRequests:0,generalChatRequests:0}};
+let persisted=false;
+let operation=null;
+let cancelAttempted=false;
+const persist=async()=>{await mkdir(resolve(root,'handoffs/012-alta-usuario-guiada/evidence/qa/restricted'),{recursive:true});await writeFile(output,JSON.stringify(safe,null,2)+'\n',persisted?{}:{flag:'wx'});persisted=true;};
+const waitResponse=(page,path)=>page.waitForResponse(r=>r.request().method()==='POST'&&samePathname(new URL(r.url()).pathname,path),{timeout:20000});
+const responseBody=async response=>{try{return await response.json()}catch{return null}};
+const currentUserState=async page=>page.evaluate(()=>{const c=window.ng?.getComponent?.(document.querySelector('app-access-admin-page'));const s=c?.userRegistration?.snapshot?.();return s?{operationId:s.operationId,conversationId:s.conversationId,viewId:s.viewId,revision:s.revision,status:s.status,currentStep:s.currentStep,targetApplicationId:s.targetApplicationId,targetRoleId:s.targetRoleId,applicationCode:s.applicationCode,roleName:s.roleName}:null;});
+
+try{
+ safe.claimedAt=new Date().toISOString();
+ safe.state='CLAIMED_NO_OPEN';
+ await persist();
+ await runLocalQaCase({alias:'A-CHAT',allowedEndpoints:[`POST ${paths.open}`,`POST ${paths.capture}`,`POST ${paths.roles}`,`POST ${paths.cancel}`,`POST ${paths.search}`,`POST ${paths.chat}`]},async(page,session)=>{
+  safe.state='RUNNING';
+  safe.session={authentication:session.authentication,loginStatus:session.loginStatus,formHttpStatus:session.formHttpStatus};
+  await page.setViewportSize({width:1440,height:900});
+  page.on('request',request=>{try{if(request.method()!=='POST')return;const path=new URL(request.url()).pathname;if(samePathname(path,paths.search))safe.counts.selectorRequests++;if(samePathname(path,paths.chat))safe.counts.generalChatRequests++;}catch{}});
+  await page.goto('http://localhost:4200/administracion-accesos',{waitUntil:'domcontentloaded'});
+  await page.getByText('Asistente MarVirtualAI').waitFor({timeout:20000});
+  const input=page.locator('input[name="question"]');
+  const openPromise=waitResponse(page,paths.open);
+  await input.fill('Da de alta un usuario');
+  await page.locator('form').last().getByRole('button').last().click();
+  const openResponse=await openPromise;const openJson=await responseBody(openResponse);
+  await page.getByRole('heading',{name:'Capturando usuario'}).waitFor({timeout:20000});
+  await page.getByText('¿Cuál es el correo del usuario?',{exact:true}).first().waitFor({timeout:20000});
+  operation={operationId:openJson?.operationId,conversationId:openJson?.conversationId,viewId:openJson?.viewId,revision:openJson?.revision};
+  if(!guid(operation.operationId)||!guid(operation.conversationId)||!guid(operation.viewId))throw new Error('OPEN_CORRELATION_INVALID');
+  safe.stages.push('OPEN');safe.open={http:openResponse.status(),status:openJson?.status??null,currentStep:openJson?.currentStep??null,correlation:operation};await persist();
+
+  const email=`spec012-selector-${randomUUID().replaceAll('-','')}@example.invalid`;
+  const cancelCurrent=async()=>{
+   if(cancelAttempted)return;
+   const button=page.getByRole('button',{name:'Cancelar',exact:true});
+   if(!await button.isVisible().catch(()=>false)){safe.cancel={http:null,status:'NOT_ATTEMPTED',operationMatches:false};return;}
+   cancelAttempted=true;
+   const pending=waitResponse(page,paths.cancel).catch(()=>null);
+   await button.click();
+   const response=await pending;const body=await responseBody(response);
+   safe.cancel={http:response?.status()??null,status:body?.status??null,operationMatches:body?.operationId?.toLowerCase()===operation.operationId.toLowerCase()&&body?.conversationId?.toLowerCase()===operation.conversationId.toLowerCase()&&body?.viewId?.toLowerCase()===operation.viewId.toLowerCase()};
+   safe.stages.push('CANCEL_ATTEMPTED_ONCE');await persist();
+  };
+  try{
+  const emailResponsePromise=waitResponse(page,paths.capture);
+  await input.fill(email);await page.locator('form').last().getByRole('button').last().click();
+  const emailResponse=await emailResponsePromise;const emailBody=await responseBody(emailResponse);
+  const afterEmail=await currentUserState(page);
+  safe.emailCapture={http:emailResponse.status(),status:emailBody?.status??null,currentStep:afterEmail?.currentStep??null,operationMatches:afterEmail?.operationId===operation.operationId};
+  if(emailResponse.status()!==200||afterEmail?.currentStep!=='APPLICATION'||afterEmail?.operationId!==operation.operationId)throw new Error('EMAIL_DID_NOT_ADVANCE_TO_APPLICATION');
+  safe.stages.push('EMAIL_CAPTURED');await persist();
+
+  const selectorPromise=waitResponse(page,paths.search);
+  const query='spec012-no-result-'+randomUUID().replaceAll('-','');
+  await input.fill(query);await page.locator('form').last().getByRole('button').last().click();
+  const selectorResponse=await selectorPromise;const selectorBody=await responseBody(selectorResponse);
+  const items=Array.isArray(selectorBody?.items)?selectorBody.items:[];
+  const emptyMessage='No hay aplicaciones activas coincidentes. Intenta otra búsqueda.';
+  await page.getByText(emptyMessage,{exact:true}).waitFor({timeout:20000});
+  safe.applicationSearch={http:selectorResponse.status(),itemsReturned:items.length,empty:items.length===0,visibleMessage:emptyMessage,selectorRequests:safe.counts.selectorRequests,generalChatRequests:safe.counts.generalChatRequests};
+  if(selectorResponse.status()!==200||items.length!==0||safe.counts.selectorRequests!==1||safe.counts.generalChatRequests!==0)throw new Error('NO_RESULTS_SEARCH_ASSERTION_FAILED');
+  safe.stages.push('APPLICATION_NO_RESULTS');await persist();
+  await cancelCurrent();
+  safe.state=safe.cancel.http===200&&safe.cancel.status==='CANCELLED'&&safe.cancel.operationMatches&&safe.applicationSearch.empty&&safe.counts.generalChatRequests===0?'PASS_FOCAL_QA':'PARTIAL';
+  }finally{if(operation&&!cancelAttempted)await cancelCurrent();}
+ });
+}catch(error){safe.error=String(error?.message??error).replace(/[^A-Z0-9_:-]/giu,'_').slice(0,120);if(safe.state==='RUNNING')safe.state='PARTIAL';}
+
+safe.finishedAt=new Date().toISOString();
+await persist();
+const bytes=await readFile(output);
+console.log(JSON.stringify({state:safe.state,session:safe.session,stages:safe.stages,open:safe.open?{http:safe.open.http,status:safe.open.status,currentStep:safe.open.currentStep}:null,emailCapture:safe.emailCapture,applicationSearch:safe.applicationSearch,applicationSelection:safe.applicationSelection,cancel:safe.cancel,noConfirm:true,noSql:true,evidence:output,sha256:createHash('sha256').update(bytes).digest('hex').toUpperCase(),error:safe.error??null}));
+

@@ -1,0 +1,13 @@
+{
+  "scenario": "authenticated-readonly-catalog-summary",
+  "status": 200,
+  "counts": {
+    "applications": 15,
+    "screens": 32,
+    "roles": 28,
+    "users": 72,
+    "devices": 97
+  },
+  "cleanup": "runner-finally",
+  "failure": null
+}

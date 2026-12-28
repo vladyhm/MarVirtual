@@ -1,0 +1,13 @@
+{
+  "spec": "014",
+  "case": "TP-014-04 inactive-after-status postcheck",
+  "database": "MarVirtualDb_Dev",
+  "databaseUser": "marvirtual_dev",
+  "roleCount": "1",
+  "inactiveScreenCount": "1",
+  "pairCount": "0",
+  "totalEdges": "0",
+  "result": "PASS",
+  "completedAt": "2026-12-16T20:32:17.949Z",
+  "secretValuesRecorded": false
+}

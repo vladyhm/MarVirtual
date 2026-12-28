@@ -1,0 +1,12 @@
+{
+  "arquitectura_nativa": "win-x86",
+  "pe_machine": "0x14c",
+  "libSkiaSharp_sha256": "b701349d472e1c18dec53ea73bc1d9bcd5bb462a4507e152ba7a76d4f108e497",
+  "Mantarraya.Auth.Api.dll": true,
+  "Hineba.AlphaInventory.dll": true,
+  "SkiaSharp.dll": true,
+  "ThirdPartyNotices/SkiaSharp/LICENSE.txt": true,
+  "ThirdPartyNotices/SkiaSharp/THIRD-PARTY-NOTICES.txt": true,
+  "Utilerias_html": 6,
+  "ImageSharp_ausente": true
+}

@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-12-16T20:51:49.737619-06:00",
+  "zona": "America/Mexico_City",
+  "estadoTecnico": "LISTA_PARA_PUBLICAR_TEST_DESDE_VISUAL_STUDIO",
+  "publicadaPorEstaRevision": false,
+  "cambiosCodigoNecesarios": false,
+  "suiteRegresion": 350,
+  "contratosSPEC013": 19,
+  "contratosSPEC014": 31,
+  "contratosSPEC015": 30,
+  "erroresBuild": 0,
+  "advertenciasBuild": 54,
+  "SPAzureFirmaYDefinicionCoinciden": true,
+  "permisoExecutePrincipalAPI": true,
+  "skiaNativeX86IdenticaAEntregaAnterior": true,
+  "nuevasRutasFaro": 4,
+  "rutasPreviasTESTConservadas": true,
+  "contratosInventarioHINEBAIdenticos": true,
+  "diferenciaAuthHineba": "Adiciones previas de Google y respuesta documentada 503 para logout; ya presentes en TEST antes de SPEC015. No se eliminan rutas/respuestas/esquemas.",
+  "qaFuncionalAzure": "PENDIENTE_DESPUES_DE_PUBLICAR",
+  "qaSPEC015Original": "PARTIAL; cierre por excepcion PO, sin promover a PASS"
+}

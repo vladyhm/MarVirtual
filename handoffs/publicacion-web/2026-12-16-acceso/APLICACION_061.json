@@ -1,0 +1,6 @@
+{
+  "fecha": "2026-12-16T18:37:47.071Z",
+  "script": "tmp/habilitar-elfaro/apply-061.sql",
+  "sha256": "586c1dd1afd68bc5b96df9c44c7b1e8e08c2084df368fff566055b1c08d8a550",
+  "resultado": "{\"assert_faro_admin_ok\":true,\"filas_sesion_elegible\":1,\"roles_admin_elegibles\":1}\r\nCORRECCION_061_APLICADA_Y_SESION_ELEGIBLE_VERIFICADA"
+}

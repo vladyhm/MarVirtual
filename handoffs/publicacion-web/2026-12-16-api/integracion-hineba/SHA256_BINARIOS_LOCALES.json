@@ -1,0 +1,5 @@
+{
+  "../API_dev/Mantarraya.Auth.Api\\bin\\Release\\net8.0\\Mantarraya.Auth.Api.dll": "9166306100d65c67a99b5aff03812a4444190f8630890b3bf4200b03d4e7f6a7",
+  "../API_dev/Mantarraya.Auth.Api.Tests\\bin\\Release\\net8.0\\Mantarraya.Auth.Api.Tests.dll": "0418152036ef051a54ee9b131f42c3e8d0d4235f4728f90a5f8377aec7d9b22d",
+  "tmp\\hineba-integration\\vs-win-x86\\Mantarraya.Auth.Api.dll": "c1bd7c367a7d50ffb4036a947a381d85e3b4d202833c18498de4abda7edcf8ae"
+}

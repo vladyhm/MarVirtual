@@ -1,0 +1,38 @@
+{
+  "spec": "014",
+  "case": "read-only diagnostic selectable role reference shape",
+  "httpStatus": 200,
+  "roleReferenceCount": 4,
+  "refs": [
+    {
+      "text": "ADMIN · Definido · Descripción: Aplicación RUTTO · Descripción: Este rol sera el encargado de administrar la plataforma",
+      "id": "9d991b87-18bd-4752-b762-e4f3e5908739",
+      "aria": "Seleccionar ADMIN-RUTTO en Roles",
+      "tag": "BUTTON",
+      "disabled": false
+    },
+    {
+      "text": "Administrador · Definido · Descripción: Aplicación RUTTO · Descripción: Administrador de la aplicación RUTTO",
+      "id": "10792ec2-b952-45de-b02a-96894ba8a80d",
+      "aria": "Seleccionar Administrador-RUTTO en Roles",
+      "tag": "BUTTON",
+      "disabled": false
+    },
+    {
+      "text": "CHOFER · Definido · Descripción: Aplicación RUTTO · Descripción: Es un rol de prueba de alta de rol",
+      "id": "7fa637cf-5aab-422d-9f11-32c9fab5cf73",
+      "aria": "Seleccionar CHOFER-RUTTO en Roles",
+      "tag": "BUTTON",
+      "disabled": false
+    },
+    {
+      "text": "Operador · Definido · Descripción: Aplicación RUTTO · Descripción: Operador de la aplicación RUTTO",
+      "id": "2b4f7cd8-30dd-4875-9ced-fa206dc1f28c",
+      "aria": "Seleccionar Operador-RUTTO en Roles",
+      "tag": "BUTTON",
+      "disabled": false
+    }
+  ],
+  "completedAt": "2026-12-16T20:41:12.852Z",
+  "secretValuesRecorded": false
+}

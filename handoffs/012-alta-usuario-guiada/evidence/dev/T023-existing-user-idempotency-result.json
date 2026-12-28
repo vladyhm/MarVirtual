@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T023 / TP-012-02 + TP-012-09",
+  "producer": "Developer",
+  "candidateSha256": "36E432979E081517BB2C450C87F3FF8A00906CD4FD3B8CCBC5D54BBAA4BEA9C8",
+  "startedAt": "2026-12-14T03:56:35.427Z",
+  "url": "http://localhost:4200/administracion-accesos",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "state": "RUNNING",
+  "phases": {
+    "activeHinebaRoles": []
+  },
+  "eventStatuses": [
+    {
+      "endpoint": "open",
+      "status": 200,
+      "at": "2026-12-14T03:56:37.781Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:56:37.872Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:56:38.067Z"
+    },
+    {
+      "endpoint": "roles",
+      "status": 200,
+      "at": "2026-12-14T03:56:38.168Z"
+    },
+    {
+      "endpoint": "cancel",
+      "status": 200,
+      "at": "2026-12-14T03:56:38.214Z"
+    }
+  ],
+  "qaSession": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "formHttpStatus": 200
+  },
+  "failureStage": "FIRST_OPERATION_APPLICATION",
+  "failure": "NO_ACTIVE_HINEBA_ROLE_WITH_SCREENS",
+  "cancelOwnActiveOperation": {
+    "status": null
+  },
+  "completedAt": "2026-12-14T03:56:53.384Z",
+  "accountCorrelation": {
+    "userId": null,
+    "email": "spec012-t023-73c5574ffc1044b69dc2eafa906d2b49@example.invalid"
+  },
+  "candidateAttribution": "SHA declared in authorized handoff; runtime tag/digest not independently observed"
+}

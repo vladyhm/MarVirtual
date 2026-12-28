@@ -41,3 +41,18 @@ El PO informó que el ajuste de la segunda alta de Pantallas ya funciona y que r
  
 El cierre es directo por orden del PO. No cambia estados anteriores a PASS, no reabre ni repite pruebas y no autoriza cambios de SQL/API, despliegue, commit o push.
 
+## Cierre formal del seguimiento posterior — PO-010-013 — 2026-12-13
+
+El PO ordenó: «Listo entonces cerremos este SPEC». SPEC010 permanece `CLOSED`; esta orden consolida el cierre después del trabajo de seguimiento posterior, sin borrar ni sustituir el cierre histórico PO-010-009.
+
+### Resultado nuevo incorporado
+
+| Referencia | Responsable | Estado conservado | Evidencia y límite |
+|---|---|---|---|
+| T050 — consulta de Pantallas por Rol | Developer | `OBSERVED_FOCAL` | La frase exacta `treme las pantallas del rol HINADMIN-HINEBA` devolvió `ConsultaCatalogo`, `Familias` y `Marcas`; HTTP 200 y texto visible coincidente. Prueba determinística focal 1/1 PASS y publicación DEV del paquete SHA `F0341458298C9739054C08CD9B0F09C4317A894B98510513C3716BEA6B0FD288`. No representa QA independiente ni PASS global. `evidence/T050-role-screen-query-20261213/result.md`. |
+| T049 — búsqueda singular de Aplicación por nombre/código | Developer | `PASS_FOCAL_LOCAL_AND_DEV_PUBLISHED`; respuesta runtime `NOT_RUN` | Prueba determinística 1/1 y paquete enviado; no se observó respuesta funcional runtime para esa frase. `evidence/T049-busqueda-aplicacion-nombre-20261213.md`. |
+| T034/T038 — frases de Pantallas TURNNO y Aplicaciones por compañía | Developer | `NOT_RUN` | Se conservan los límites y el resultado histórico. T050 no reejecutó ni acredita esas consultas. |
+| QA L3 independiente | Tester | `NOT_RUN`, excluida por PO-010-002 | No se emite dictamen independiente ni QA PASS. |
+
+El T050 se ejecutó con una conversación QA sintética propia y de solo lectura; las sesiones del runner se cerraron. No hubo SQL, altas, cambios de datos, producción ni escrituras de catálogo. Los dictámenes previos —incluidos T019 `PARTIAL`, T021/T023 con sus resultados no ejecutados, T034/T038 `NOT_RUN`, T044 `PO_REPORTED_WORKS` y las exclusiones ya registradas— permanecen intactos. La orden PO-010-013 cierra el seguimiento sin convertir ninguna brecha en PASS y no autoriza nuevas actividades dentro de SPEC010.
+

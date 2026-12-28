@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 fixture preparation",
+  "state": "PASS",
+  "startedAt": "2026-12-14T05:37:26.947Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "applicationCode": "HINEBA",
+  "syntheticCodes": {
+    "roleName": "T26_F7506EC497E44E80B0",
+    "screenCode": "T26F7506EC497E44E80B0",
+    "route": "/spec012/t026/f7506ec497e44e80b0"
+  },
+  "fixture": {
+    "roleId": 2070,
+    "screenId": 2069,
+    "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+    "mappingCount": 1,
+    "screenActive": true,
+    "userCreated": false,
+    "userRoleCount": 0,
+    "screenOperationReferences": 0
+  },
+  "error": null,
+  "cleanupScript": "T026-fixture-cleanup.mjs",
+  "cleanupGuard": "exact roleId/screenId/applicationId/name/code/route; no UserRoles; no ScreenRegistrationOperations.ResultScreenId; delete mapping then Role then Screen in one transaction"
+}

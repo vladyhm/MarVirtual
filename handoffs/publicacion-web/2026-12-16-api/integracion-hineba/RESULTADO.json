@@ -1,0 +1,29 @@
+{
+  "fecha": "2026-12-16T11:47:47.344967-06:00",
+  "zona": "America/Mexico_City",
+  "estado": "FUENTES_LISTAS_PARA_VISUAL_STUDIO",
+  "build": {
+    "errores": 0,
+    "advertencias": 54
+  },
+  "suite_completa": {
+    "pass": 337,
+    "fail": 0
+  },
+  "image_regression_win_x86": {
+    "pass": 121,
+    "fail": 0
+  },
+  "contrato_hineba": {
+    "rutas": 21,
+    "schemas": 51,
+    "diferencias": 0
+  },
+  "fuentes_faro_skia_preservadas": 18,
+  "publicado": false,
+  "sql_modificado": false,
+  "administrador_faro": "PENDIENTE_POR_ORDEN_PO",
+  "permisos_api": "PENDIENTE_POR_ORDEN_PO",
+  "integracion_runtime_azure": "NO_EJECUTADA",
+  "perfil_visual_studio": "mantarraya-api-dev - Web Deploy"
+}

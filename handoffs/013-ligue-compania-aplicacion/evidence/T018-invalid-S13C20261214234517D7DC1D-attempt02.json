@@ -1,0 +1,11 @@
+{
+  "caseId": "TP-013-04",
+  "producer": "Tester",
+  "state": "FAIL_QA",
+  "companyCode": "S13C20261214234517D7DC1D",
+  "applicationCode": "S13A20261214234517D7DC1D",
+  "probes": [],
+  "failureStage": "SESSION",
+  "failureCode": "SESSION_NOT_AUTHENTICATED",
+  "completedAt": "2026-12-15T02:33:02.464Z"
+}

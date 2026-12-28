@@ -1,0 +1,42 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "2359B447B2F440039D0BD45BFDFA5A70",
+  "state": "PASS",
+  "case": "TP-015-12 warning uses default warning variant at desktop and mobile",
+  "viewports": [
+    {
+      "loginStatus": 200,
+      "authentication": "AUTHENTICATED",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "alert": {
+        "className": "alert mb-3 alert-warning",
+        "backgroundColor": "rgb(254, 251, 245)",
+        "color": "rgb(226, 185, 59)",
+        "borderColor": "rgb(254, 251, 245)"
+      },
+      "saveHidden": true,
+      "documentOverflow": false
+    },
+    {
+      "loginStatus": 200,
+      "authentication": "AUTHENTICATED",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "alert": {
+        "className": "alert mb-3 alert-warning",
+        "backgroundColor": "rgb(254, 251, 245)",
+        "color": "rgb(226, 185, 59)",
+        "borderColor": "rgb(254, 251, 245)"
+      },
+      "saveHidden": true,
+      "documentOverflow": false
+    }
+  ],
+  "createdAt": "2026-12-16T23:27:19.513Z"
+}

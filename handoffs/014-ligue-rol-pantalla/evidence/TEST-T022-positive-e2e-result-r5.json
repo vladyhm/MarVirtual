@@ -1,0 +1,58 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Angular localhost:4200 -> API proxy/tunnel -> SQL DEV",
+  "fixture": {
+    "marker": "A8FAE0DA",
+    "applicationCode": "RUTTO",
+    "roleId": 4063,
+    "screenId": 4064
+  },
+  "case": "TP-014-01 independent positive E2E",
+  "login": "A-CHAT",
+  "summaryContainsFixture": true,
+  "saveStatus": 201,
+  "successNotice": true,
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200,
+      "state": null,
+      "code": null,
+      "count": 1,
+      "first": {
+        "name": "SPEC014_QA_A8FAE0DA",
+        "title": null,
+        "code": null,
+        "applicationCode": "RUTTO"
+      }
+    },
+    {
+      "path": "/screens/search",
+      "status": 200,
+      "state": null,
+      "code": null,
+      "count": 1,
+      "first": {
+        "name": null,
+        "title": "SPEC014 QA A8FAE0DA",
+        "code": "SPEC014_QA_A8FAE0DA",
+        "applicationCode": "RUTTO"
+      }
+    },
+    {
+      "path": "/status",
+      "status": 200,
+      "state": "MISSING",
+      "code": null
+    },
+    {
+      "path": "/save",
+      "status": 201,
+      "state": "CREATED",
+      "code": null
+    }
+  ],
+  "completedAt": "2026-12-16T20:18:09.378Z",
+  "secretValuesRecorded": false
+}

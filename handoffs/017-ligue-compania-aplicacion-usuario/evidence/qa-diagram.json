@@ -1,0 +1,15 @@
+{
+  "spec": "SPEC017",
+  "checks": [
+    {
+      "viewport": 1280,
+      "alignment": "PASS",
+      "stems": 3
+    },
+    {
+      "viewport": 390,
+      "alignment": "PASS",
+      "stems": 3
+    }
+  ]
+}

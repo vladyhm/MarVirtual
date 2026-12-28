@@ -1,0 +1,44 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "case": "TP-015-12 corrected ineligible role alert and responsive Warning style",
+  "fixtureMarker": "1B0C60BC9BCE46FAA19ADD034947986A",
+  "results": [
+    {
+      "loginStatus": 200,
+      "authentication": "AUTHENTICATED",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "alert": {
+        "text": "El rol seleccionado no está disponible para asignación. Solo se pueden asignar roles de aplicaciones activas que tengan al menos una pantalla activa; revisa el vínculo Rol–Pantalla o elige otro rol.",
+        "classes": "alert mb-3 alert-warning",
+        "color": "rgb(226, 185, 59)",
+        "backgroundColor": "rgb(254, 251, 245)"
+      },
+      "saveHidden": true,
+      "horizontalOverflow": false,
+      "cancelled": true
+    },
+    {
+      "loginStatus": 200,
+      "authentication": "AUTHENTICATED",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "alert": {
+        "text": "El rol seleccionado no está disponible para asignación. Solo se pueden asignar roles de aplicaciones activas que tengan al menos una pantalla activa; revisa el vínculo Rol–Pantalla o elige otro rol.",
+        "classes": "alert mb-3 alert-warning",
+        "color": "rgb(226, 185, 59)",
+        "backgroundColor": "rgb(254, 251, 245)"
+      },
+      "saveHidden": true,
+      "horizontalOverflow": false,
+      "cancelled": true
+    }
+  ],
+  "state": "PASS focal",
+  "savedAt": "2026-12-17T01:03:23.248Z"
+}

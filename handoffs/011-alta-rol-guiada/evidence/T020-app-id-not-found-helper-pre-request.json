@@ -1,0 +1,12 @@
+{
+  "caseId": "TP-011-09-APPLICATION-ID-NOT-FOUND",
+  "sqlPreflight": "PASS",
+  "runner": "official openDevQaSession",
+  "alias": "A-CHAT",
+  "allowedOperations": [
+    "open",
+    "capture",
+    "cancel"
+  ],
+  "businessRequestsSent": false
+}

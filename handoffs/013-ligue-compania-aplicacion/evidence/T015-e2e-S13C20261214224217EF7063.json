@@ -1,0 +1,11 @@
+{
+  "caseId": "TP-013-01",
+  "producer": "Development",
+  "state": "FAIL_DEV",
+  "companyCode": "S13C20261214224217EF7063",
+  "applicationCode": "S13A20261214224217EF7063",
+  "linkResponses": [],
+  "failureStage": "CHAT_SEARCH",
+  "failureCode": "locator_waitFor:_Timeout_20000ms_exceeded__Call_log:___2m__-_waiting_for_locator___data-selectable-e",
+  "completedAt": "2026-12-14T22:44:53.565Z"
+}

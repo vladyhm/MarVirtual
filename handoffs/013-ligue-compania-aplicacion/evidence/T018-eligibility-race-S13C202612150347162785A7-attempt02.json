@@ -1,0 +1,24 @@
+{
+  "caseId": "TP-013-04",
+  "producer": "Tester",
+  "scenario": "APPLICATION_BECOMES_INACTIVE_AFTER_REVIEW",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C202612150347162785A7",
+  "applicationCode": "S13A202612150347162785A7",
+  "reviewState": "MISSING",
+  "saveHttp": 404,
+  "saveErrorCode": "ENTITY_NOT_ELIGIBLE",
+  "dangerAlert": {
+    "className": "alert mb-3 alert-danger",
+    "backgroundColor": "rgb(254, 244, 244)",
+    "color": "rgb(239, 30, 30)",
+    "text": "La selección ya no corresponde a una compañía y aplicación activas. Revisa las selecciones antes de guardar."
+  },
+  "postcheck": {
+    "readOnly": true,
+    "companyRows": "1",
+    "inactiveApplicationRows": "1",
+    "pairRows": "0"
+  },
+  "completedAt": "2026-12-15T03:47:30.100Z"
+}

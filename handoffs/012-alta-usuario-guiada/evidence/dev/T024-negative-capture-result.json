@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 / TP-012-05 + TP-012-06 + TP-012-10",
+  "startedAt": "2026-12-14T04:16:54.517Z",
+  "state": "NEGATIVE_CAPTURE_CASES_COMPLETE",
+  "cases": [
+    {
+      "id": "ROLE_FROM_OTHER_APPLICATION",
+      "expectedHttp": 404,
+      "roleCaptureHttp": 404,
+      "roleCaptureCode": "ROLE_NOT_ELIGIBLE",
+      "roleRejected": true,
+      "cancelHttp": 200,
+      "cancelState": "CANCELLED",
+      "cleanupVerified": true,
+      "openHttp": 200,
+      "emailCaptureHttp": 200,
+      "applicationCaptureHttp": 200
+    },
+    {
+      "id": "ROLE_WITHOUT_ACTIVE_SCREENS",
+      "expectedHttp": 404,
+      "roleCaptureHttp": 404,
+      "roleCaptureCode": "ROLE_NOT_ELIGIBLE",
+      "roleRejected": true,
+      "cancelHttp": 200,
+      "cancelState": "CANCELLED",
+      "cleanupVerified": true,
+      "openHttp": 200,
+      "emailCaptureHttp": 200,
+      "applicationCaptureHttp": 200
+    }
+  ],
+  "cleanup": [
+    {
+      "caseId": "ROLE_FROM_OTHER_APPLICATION",
+      "operationId": "2f4c1e23-3f54-48d7-b96b-5d0d65261b14",
+      "state": "CANCELLED_EXACT_OPERATION"
+    },
+    {
+      "caseId": "ROLE_WITHOUT_ACTIVE_SCREENS",
+      "operationId": "01ebe00d-de87-4b4e-9b16-8e03703931b3",
+      "state": "CANCELLED_EXACT_OPERATION"
+    }
+  ],
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "formHttpStatus": 200
+  },
+  "completedAt": "2026-12-14T04:16:57.343Z"
+}

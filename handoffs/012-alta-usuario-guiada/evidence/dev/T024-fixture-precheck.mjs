@@ -1,0 +1,7 @@
+import {spawnSync} from 'node:child_process';
+import {readDatabaseCredential} from '../../../../tools/faro-qa-runner/src/secret-reader.mjs';
+const{password}=await readDatabaseCredential(new URL('../../../../.secrets/Credenciales.env',import.meta.url),'DB-DEV');
+const sql=`SET NOCOUNT ON; IF DB_NAME()<>N'MarVirtualDb_Dev' OR USER_NAME()<>N'marvirtual_dev' OR SUSER_SNAME()<>N'marvirtual_dev' THROW 51420,'T024 SQL identity mismatch.',1;
+SELECT t.name,c.name,c.is_identity,dc.definition,c.is_nullable,ty.name,c.max_length FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id JOIN sys.columns c ON c.object_id=t.object_id JOIN sys.types ty ON ty.user_type_id=c.user_type_id LEFT JOIN sys.default_constraints dc ON dc.parent_object_id=c.object_id AND dc.parent_column_id=c.column_id WHERE s.name=N'security' AND t.name IN(N'Roles',N'Screens',N'RoleScreens') ORDER BY t.name,c.column_id;`;
+const env={...process.env,SQLCMDPASSWORD:password};const r=spawnSync('sqlcmd.exe',['-S','127.0.0.1,11433','-U','marvirtual_dev','-d','MarVirtualDb_Dev','-b','-h','-1','-W','-s','|','-Q',sql],{env,encoding:'utf8',windowsHide:true,timeout:45000,maxBuffer:1024*1024});env.SQLCMDPASSWORD='';delete env.SQLCMDPASSWORD;
+if(r.error||r.status!==0){console.log(JSON.stringify({state:'BLOCKED',exitCode:r.status??null,error:r.error?.code??'SQLCMD_FAILED'}));process.exitCode=1}else{const rows=String(r.stdout??'').split(/\r?\n/u).map(x=>x.trim()).filter(Boolean);console.log(JSON.stringify({state:'PASS',database:'MarVirtualDb_Dev',principal:'marvirtual_dev',rows}));}

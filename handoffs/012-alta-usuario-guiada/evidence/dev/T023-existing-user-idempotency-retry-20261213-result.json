@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T023 / TP-012-02 + TP-012-09",
+  "producer": "Developer",
+  "candidateSha256": "36E432979E081517BB2C450C87F3FF8A00906CD4FD3B8CCBC5D54BBAA4BEA9C8",
+  "startedAt": "2026-12-14T03:59:27.087Z",
+  "url": "http://localhost:4200/administracion-accesos",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "state": "PARTIAL",
+  "phases": {
+    "roleOptions": [
+      {
+        "name": "HINADMIN",
+        "screenCount": 3,
+        "screenText": "3 pantallas activas"
+      },
+      {
+        "name": "HINVENTAS",
+        "screenCount": 1,
+        "screenText": "1 pantallas activas"
+      },
+      {
+        "name": "SPEC006CHAT68QA_ADMIN",
+        "screenCount": 1,
+        "screenText": "1 pantallas activas"
+      }
+    ],
+    "activeHinebaRoles": [
+      {
+        "name": "HINADMIN",
+        "screenCount": 3
+      },
+      {
+        "name": "HINVENTAS",
+        "screenCount": 1
+      },
+      {
+        "name": "SPEC006CHAT68QA_ADMIN",
+        "screenCount": 1
+      }
+    ],
+    "firstRole": {
+      "name": "HINADMIN",
+      "activeScreenCount": 3
+    },
+    "firstReview": {
+      "newAccount": true,
+      "emailMatches": true,
+      "firstRoleMatches": true,
+      "nameMatches": true,
+      "phoneMatches": true
+    },
+    "firstPasswordFieldMasked": true,
+    "firstPasswordInTranscript": false,
+    "firstConfirmHttp": null,
+    "firstConfirmState": "UNKNOWN"
+  },
+  "eventStatuses": [
+    {
+      "endpoint": "open",
+      "status": 200,
+      "at": "2026-12-14T03:59:29.329Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:59:29.410Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:59:29.548Z"
+    },
+    {
+      "endpoint": "roles",
+      "status": 200,
+      "at": "2026-12-14T03:59:29.569Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:59:29.698Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:59:29.779Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T03:59:29.846Z"
+    },
+    {
+      "endpoint": "confirm",
+      "status": 200,
+      "at": "2026-12-14T03:59:30.112Z"
+    }
+  ],
+  "qaSession": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "formHttpStatus": 200
+  },
+  "failureStage": "FIRST_CONFIRM",
+  "failure": "FIRST_CONFIRM_NOT_COMMITTED",
+  "completedAt": "2026-12-14T04:00:00.215Z",
+  "accountCorrelation": {
+    "userId": null,
+    "email": "spec012-t023-fe018cbc88ad4b92bbc72aab7251e0ac@example.invalid"
+  },
+  "candidateAttribution": "SHA declared in authorized handoff; runtime tag/digest not independently observed"
+}

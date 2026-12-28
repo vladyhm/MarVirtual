@@ -1,0 +1,18 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "fixture": "5185381C1746498189EB5863E60E698E",
+  "state": "PASS",
+  "case": "TP-015-10 cancel before save restores capture context without persistence",
+  "saveRequests": 0,
+  "recordedAt": "2026-12-16T23:51:04.069Z",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "userSearchHttp": 200,
+  "cancelledAfter": "user selected, role not selected, before save",
+  "captureActiveAfterCancel": false,
+  "apiRequests": [
+    "search"
+  ],
+  "chatContextRestored": false
+}

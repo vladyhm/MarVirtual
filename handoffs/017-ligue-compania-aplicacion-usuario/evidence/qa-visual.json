@@ -1,0 +1,56 @@
+{
+  "spec": "SPEC017",
+  "results": [
+    {
+      "viewport": 1280,
+      "before": {
+        "color": "rgb(255, 193, 7)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 193, 7)",
+        "radius": "50%",
+        "classes": "btn btn-outline-warning company-user-connector"
+      },
+      "existing": {
+        "color": "rgb(255, 193, 7)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 193, 7)",
+        "radius": "50%",
+        "classes": "relationship-connector btn btn-outline-warning"
+      },
+      "alertStyle": {
+        "color": "rgb(47, 128, 237)",
+        "background": "rgb(244, 249, 254)",
+        "border": "rgb(244, 249, 254)",
+        "radius": "5px",
+        "classes": "alert alert-info"
+      },
+      "cancelled": true
+    },
+    {
+      "viewport": 390,
+      "before": {
+        "color": "rgb(255, 193, 7)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 193, 7)",
+        "radius": "50%",
+        "classes": "btn btn-outline-warning company-user-connector"
+      },
+      "existing": {
+        "color": "rgb(255, 193, 7)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 193, 7)",
+        "radius": "50%",
+        "classes": "relationship-connector btn btn-outline-warning"
+      },
+      "alertStyle": {
+        "color": "rgb(47, 128, 237)",
+        "background": "rgb(244, 249, 254)",
+        "border": "rgb(244, 249, 254)",
+        "radius": "5px",
+        "classes": "alert alert-info"
+      },
+      "cancelled": true
+    }
+  ],
+  "limitation": "Se verifican estilos iniciales, activación y cancelación; los demás tipos de alerta requieren casos específicos."
+}

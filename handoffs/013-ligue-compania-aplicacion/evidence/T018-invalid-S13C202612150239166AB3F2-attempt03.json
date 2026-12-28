@@ -1,0 +1,48 @@
+{
+  "caseId": "TP-013-04",
+  "producer": "Tester",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C202612150239166AB3F2",
+  "applicationCode": "S13A202612150239166AB3F2",
+  "companyIsActive": 0,
+  "applicationIsActive": 1,
+  "probes": [
+    {
+      "method": "status",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    },
+    {
+      "method": "save",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    },
+    {
+      "method": "status",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    },
+    {
+      "method": "save",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    },
+    {
+      "method": "status",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    },
+    {
+      "method": "save",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    }
+  ],
+  "completedAt": "2026-12-15T02:39:29.205Z"
+}

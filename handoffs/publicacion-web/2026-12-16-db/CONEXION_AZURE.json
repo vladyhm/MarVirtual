@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-16T10:30:14.804387-06:00",
+  "zona": "America/Mexico_City",
+  "estado": "CONEXION_OK",
+  "base": "MarVirtualDb",
+  "engine_edition": 5,
+  "tls": true,
+  "certificado_validado": true,
+  "alcance": "Consulta de contexto y permisos; ningún script de migración ejecutado",
+  "permisos_observados": {
+    "VIEW DEFINITION": true,
+    "CREATE TABLE": true,
+    "CREATE PROCEDURE": true,
+    "CREATE SCHEMA": true,
+    "ALTER SCHEMA security": true
+  },
+  "limites": "No acredita permisos exhaustivos del paquete, respaldo, preflight de compatibilidad ni autorización de migración.",
+  "metodo": "Campos explícitos del archivo autorizado, en memoria; credenciales y cadena omitidas"
+}

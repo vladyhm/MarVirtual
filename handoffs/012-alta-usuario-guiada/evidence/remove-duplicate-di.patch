@@ -1,0 +1,8 @@
+diff --git a/Mantarraya.Auth.Api/Program.cs b/Mantarraya.Auth.Api/Program.cs
+--- a/Mantarraya.Auth.Api/Program.cs
++++ b/Mantarraya.Auth.Api/Program.cs
+@@ -89,4 +89,3 @@
+ builder.Services.AddScoped<RoleRegistrationRepository>();
+ builder.Services.AddScoped<UserRegistrationRepository>();
+-builder.Services.AddScoped<UserRegistrationRepository>();
+ builder.Services.AddHttpContextAccessor();

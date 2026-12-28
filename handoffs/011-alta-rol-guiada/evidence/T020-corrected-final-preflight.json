@@ -1,0 +1,10 @@
+{
+  "dateUtc": "2026-12-12T18:49:08.672Z",
+  "caseId": "AC-011-08",
+  "preflight": {
+    "http": 200,
+    "formVisible": true,
+    "error": null
+  },
+  "scope": "A-SIN-CHAT/A-MFRIOS via normal Faro UI; POST role-registration/v1/open; cancel only same operation if open returns 2xx"
+}

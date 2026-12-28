@@ -1,0 +1,67 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "TP-015-08/09 inactive membership and inconsistent existing UserRole rejected without repair",
+  "marker": "7513D130D20A4DA6B56B39A322FF6D9F",
+  "applicationId": "311C433E-F36B-1410-89CA-007ABD9C3A9B",
+  "roleId": 4080,
+  "screenId": 4087,
+  "loginStatus": 200,
+  "results": {
+    "available": true,
+    "loginStatus": 200,
+    "inactive": {
+      "status": {
+        "status": 200,
+        "state": "MISSING",
+        "membershipState": "INACTIVE"
+      },
+      "save": {
+        "status": 409,
+        "code": "MEMBERSHIP_INACTIVE"
+      }
+    },
+    "inconsistent": {
+      "status": {
+        "status": 200,
+        "state": "INTEGRITY_CONFLICT",
+        "membershipState": "MISSING"
+      },
+      "save": {
+        "status": 409,
+        "code": "INTEGRITY_CONFLICT"
+      }
+    },
+    "events": [
+      {
+        "route": "status",
+        "status": 200
+      },
+      {
+        "route": "save",
+        "status": 409
+      },
+      {
+        "route": "status",
+        "status": 200
+      },
+      {
+        "route": "save",
+        "status": 409
+      }
+    ]
+  },
+  "postcheck": {
+    "inactiveMembershipRemains": 1,
+    "inactiveUserRoles": 0,
+    "inconsistentUserRoleRemains": 1,
+    "inconsistentMembershipRemainsAbsent": true
+  },
+  "recordedAt": "2026-12-17T00:12:12.324Z",
+  "cleanup": {
+    "state": "PASS",
+    "exactIdsAndMarker": true,
+    "postcheck": "zero rows"
+  }
+}

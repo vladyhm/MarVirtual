@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 recovery read-only exact own synthetic prefix",
+  "state": "PASS",
+  "identity": {
+    "database": "MarVirtualDb_Dev",
+    "principal": "marvirtual_dev"
+  },
+  "rows": []
+}

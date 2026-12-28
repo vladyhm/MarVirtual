@@ -1,0 +1,18 @@
+{
+  "dateUtc": "2026-12-12T18:49:10.392Z",
+  "caseId": "AC-011-08",
+  "alias": "A-SIN-CHAT",
+  "preflight": {
+    "http": 200,
+    "formVisible": true,
+    "error": null
+  },
+  "login": {
+    "status": 200,
+    "authentication": "AUTHENTICATED",
+    "stage": "login-completed"
+  },
+  "stage": "PRE_REQUEST_GATE",
+  "requestSent": false,
+  "route": "POST role-registration/v1/open"
+}

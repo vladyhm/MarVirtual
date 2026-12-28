@@ -1,0 +1,22 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Faro DEV localhost:4200 -> API proxy/tunnel -> SQL DEV",
+  "case": "TP-014-03 only-screen preselection",
+  "screenLabel": "Oeradores y Unidades",
+  "screenCardLabel": "Oeradores y Unidades",
+  "screenCardIdPresent": true,
+  "summaryText": "Revisa el rol y la pantalla\n\nRol: CHOFER · RUTTO WEB (RUTTO) Editar\n\nPantalla: Oeradores y Unidades (Operadores) · RUTTO WEB (RUTTO) Editar\n\nEste rol ya tiene asignada esa pantalla; no se duplicó.",
+  "summaryContainsScreen": true,
+  "summaryContainsRole": true,
+  "status": {
+    "path": "/status",
+    "status": 200,
+    "state": "LINKED"
+  },
+  "saveAvailable": false,
+  "saveRequests": [],
+  "completedAt": "2026-12-16T20:51:46.624Z",
+  "businessWrites": 0,
+  "secretValuesRecorded": false
+}

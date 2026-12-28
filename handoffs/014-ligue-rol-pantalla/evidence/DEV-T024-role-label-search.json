@@ -1,0 +1,58 @@
+{
+  "spec": "014",
+  "environment": "Angular DEV -> API proxy/tunnel -> SQL DEV",
+  "case": "Exact descriptive role label search with selected screen",
+  "screenLabel": "Programacion de viajes · RUTTO",
+  "queries": [
+    {
+      "query": "Administrador · Definido · Descripción: RUTTO",
+      "screenId": 4075
+    },
+    {
+      "query": "Administrador",
+      "screenId": 4075
+    }
+  ],
+  "requests": [
+    {
+      "path": "/screens/search",
+      "status": 200,
+      "state": null,
+      "count": 1
+    },
+    {
+      "path": "/roles/search",
+      "status": 200,
+      "state": null,
+      "count": 0
+    },
+    {
+      "path": "/roles/search",
+      "status": 200,
+      "state": null,
+      "count": 1
+    },
+    {
+      "path": "/status",
+      "status": 200,
+      "state": "MISSING",
+      "count": null
+    }
+  ],
+  "summaryVisible": true,
+  "summaryText": "Revisa el rol y la pantalla\n\nRol: Administrador · RUTTO WEB (RUTTO) Editar\n\nPantalla: Programacion de viajes (ProgramacionViajes) · RUTTO WEB (RUTTO) Editar\n\nGuardar",
+  "status": {
+    "path": "/status",
+    "status": 200,
+    "state": "MISSING",
+    "count": null
+  },
+  "saveVisible": true,
+  "roleOptions": 0,
+  "noRoleAlert": null,
+  "saveRequests": [],
+  "canceled": true,
+  "completedAt": "2026-12-16T21:07:19.215Z",
+  "businessWrites": 0,
+  "secretValuesRecorded": false
+}

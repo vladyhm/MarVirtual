@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 authorized login runner regression",
+  "command": "node --test test/user-registration-authz-probe.test.mjs test/local-executor.test.mjs test/login-dev.test.mjs",
+  "result": "PASS",
+  "passed": 7,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "date": "2026-12-13",
+  "timezone": "America/Mexico_City"
+}

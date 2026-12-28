@@ -1,0 +1,28 @@
+{
+  "fecha": "2026-12-16T11:53:11.483974-06:00",
+  "zona": "America/Mexico_City",
+  "dictamen": "SIN_INCOMPATIBILIDADES_ADICIONALES_DE_CONTRATO; PUBLICACION_DIRECTA_CON_VENTANA_DE_INDISPONIBILIDAD",
+  "api_operaciones": 28,
+  "schemas_inventory_alpha": 58,
+  "schemas_auth": 3,
+  "cambio_aditivo": "logout respuesta503",
+  "pruebas_web": {
+    "pass": 119,
+    "fail": 0
+  },
+  "pruebas_movil": {
+    "pass": 126,
+    "fail": 3,
+    "omitidas": 0,
+    "causa": "NORMALIZADOR_LOCAL_DE_VOZ_SIN_DEPENDENCIA_API"
+  },
+  "pruebas_api_multiapp": {
+    "pass": 5,
+    "fail": 0
+  },
+  "arranque_real_x86": true,
+  "fuentes_preservadas": 22,
+  "publicado": false,
+  "codigo_modificado": false,
+  "qa_azure_integral": "NO_EJECUTADA"
+}

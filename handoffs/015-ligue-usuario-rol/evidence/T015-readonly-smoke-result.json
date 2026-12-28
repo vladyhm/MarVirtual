@@ -1,0 +1,21 @@
+{
+  "spec": "015",
+  "task": "T015",
+  "observedAt": "2026-12-16T16:35:00-06:00",
+  "environment": "Angular localhost:4200 + Mantarraya DEV through local proxy/tunnel",
+  "apiPackageSha256": "C4DEE07342B55A8B83EAAEB4714A1C47241467D9F4CA3F7B1D5A7BAF290147D7",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "connectorVisible": true,
+  "promptVisible": true,
+  "operation": "POST /api/RAG-MarVirtual/user-role-link/v1/users/search",
+  "queryKind": "synthetic-no-match",
+  "httpStatus": 200,
+  "resultCount": 0,
+  "cancelReturnedToIdle": true,
+  "businessWrites": 0,
+  "limits": [
+    "Read-only smoke only; does not prove successful assignment or transaction rollback.",
+    "Result observed against DEV; image identity is based on deploy runbook output and package hash."
+  ]
+}

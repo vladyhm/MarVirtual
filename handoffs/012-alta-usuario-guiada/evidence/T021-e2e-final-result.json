@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "caseId": "TP-012-01",
+  "state": "PASS_FOCAL_DEV",
+  "candidateSha256": "36E432979E081517BB2C450C87F3FF8A00906CD4FD3B8CCBC5D54BBAA4BEA9C8",
+  "statuses": [
+    {
+      "endpoint": "open",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "roles",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "confirm",
+      "status": 200
+    }
+  ],
+  "account": {
+    "email": "spec012-5948e088f7c649ffa83dcd5aab0e0009@example.invalid",
+    "userId": "c06393ab-cbb4-49b9-ae56-ef0249bd088f"
+  },
+  "applicationCode": "HINEBA",
+  "roleName": "HINVENTAS",
+  "expectedScreen": "ConsultaCatalogo",
+  "unrelatedScreen": "CatalogoFamilias",
+  "passwordInTranscript": false,
+  "applicationLoginStatus": 200,
+  "myScreensStatus": 200,
+  "screenCodes": [
+    "ConsultaCatalogo"
+  ],
+  "expectedScreenVisible": true,
+  "unrelatedScreenVisible": false,
+  "logoutStatus": 200,
+  "cleanup": "CLEANED",
+  "cleanupEvidence": "T021-cleanup-result.json",
+  "correlation": {
+    "operationId": "eb8587b5-5f53-49f8-9f31-3351ff14b30b",
+    "conversationId": "cd574db1-327f-46a6-91c4-96b5165c57a1",
+    "viewId": "864a8747-49af-410c-affd-62ff041999f4"
+  },
+  "passwordPrompt": "Escribe la contraseña inicial (mínimo 8 caracteres). Se enviará de forma segura y no aparecerá en el chat.",
+  "review": {
+    "newAccount": true,
+    "emailMatches": true,
+    "applicationMatches": true,
+    "roleMatches": true,
+    "assignedScreenMatches": true,
+    "inputType": "password"
+  },
+  "confirmState": "COMMITTED",
+  "operationId": "eb8587b5-5f53-49f8-9f31-3351ff14b30b"
+}

@@ -1,0 +1,20 @@
+{
+  "caseId": "TP-013-03",
+  "producer": "Tester",
+  "scenario": "INACTIVE_EXISTING_LINK",
+  "state": "FAIL_QA",
+  "companyCode": "S13C20261215034535FB561D",
+  "applicationCode": "S13A20261215034535FB561D",
+  "saveRequests": 0,
+  "statusHttp": 200,
+  "statusState": "INACTIVE",
+  "warningAlert": {
+    "className": "alert py-2 px-3 mb-0 alert-info",
+    "backgroundColor": "rgb(244, 249, 254)",
+    "color": "rgb(47, 128, 237)",
+    "text": "Vínculo en curso · No se guarda hasta que pulses Guardar"
+  },
+  "failureStage": "ASSERT_INACTIVE_NO_SAVE",
+  "failureCode": "WARNING_ALERT_STYLE_MISMATCH",
+  "completedAt": "2026-12-15T03:46:01.007Z"
+}

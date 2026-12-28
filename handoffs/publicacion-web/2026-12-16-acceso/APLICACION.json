@@ -1,0 +1,6 @@
+{
+  "fecha": "2026-12-16T18:17:43.965Z",
+  "script": "handoffs/publicacion-web/2026-12-16-web/PROPUESTA_050_ACCESO_NO_EJECUTAR.sql",
+  "sha256": "8126595b3d2f8f19db66fd4edb531b922d0c48b0a687c56bd9244c3b6826370e",
+  "resultado": "ACCESO_APROVISIONADO_NO_EQUIVALE_LOGIN_VERIFICADO"
+}

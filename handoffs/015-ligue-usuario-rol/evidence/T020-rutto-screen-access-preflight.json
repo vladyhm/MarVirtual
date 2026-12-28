@@ -1,0 +1,15 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "case": "read-only RUTTO client and role screen-access preflight",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "result": "BLOCKED",
+  "activeApplicationCount": 1,
+  "administratorRoleCount": 1,
+  "activeScreensGrantedToAdministrator": 0,
+  "activeScreensOutsideAdministrator": 6,
+  "activeCompanyApplicationLinks": 1,
+  "credentialOrConfigurationValuesEmitted": false,
+  "recordedAt": "2026-12-17T01:55:55.287Z"
+}

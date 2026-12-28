@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 synthetic fixture cleanup after uncorrelated attempt",
+  "state": "CLEANED_POSTCHECK_ZERO",
+  "source": "T024-retired-screen-result.json",
+  "fixture": {
+    "applicationCode": "HINEBA",
+    "roleId": 2065,
+    "screenId": 2064,
+    "roleName": "T24_3B6059D8E5654517B6",
+    "screenCode": "T243B6059D8E5654517B6"
+  },
+  "cleanup": {
+    "transactional": true,
+    "ownershipGuards": ["ApplicationId", "RoleId and exact Name", "ScreenId and exact Code/Route", "RoleScreen mapping", "zero UserRoles grants"],
+    "deleted": ["RoleScreen mapping", "synthetic Role", "synthetic Screen"],
+    "postcheckRows": 0
+  },
+  "cleanupScript": "T024-cleanup-orphan-fixture.mjs"
+}

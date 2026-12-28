@@ -12,6 +12,22 @@ import { ApplicationRegistrationFlow } from '../services/application-registratio
 import { ApplicationRegistrationApiService } from '../services/application-registration-api.service';
 import { ScreenRegistrationApiService } from '../services/screen-registration-api.service';
 import { ScreenRegistrationFlow } from '../services/screen-registration-flow';
+import { RoleRegistrationApiService } from '../services/role-registration-api.service';
+import { RoleRegistrationFlow } from '../services/role-registration-flow';
+import { RoleApplicationOption, RoleRegistrationField } from '../models/role-registration.models';
+import { UserRegistrationApplication, UserRegistrationField, UserRegistrationRole } from '../models/user-registration.models';
+import { UserRegistrationApiService } from '../services/user-registration-api.service';
+import { resolveUserRegistrationRole } from '../services/user-registration-role-resolution';
+import { UserRegistrationFlow } from '../services/user-registration-flow';
+import { CompanyApplicationLinkApiService } from '../services/company-application-link-api.service';
+import { CompanyApplicationLinkEntity, CompanyApplicationLinkSnapshot } from '../models/company-application-link.models';
+import { RoleScreenLinkRole, RoleScreenLinkScreen, RoleScreenLinkSnapshot } from '../models/role-screen-link.models';
+import { RoleScreenLinkApiService } from '../services/role-screen-link-api.service';
+import { UserRoleLinkApiService } from '../services/user-role-link-api.service';
+import { UserCompanyLinkApiService } from '../services/user-company-link-api.service';
+import { UserCompanyLinkFlow } from '../services/user-company-link-flow';
+import { CompanyLinkOption } from '../models/user-company-link.models';
+import { UserRoleLinkRole, UserRoleLinkSnapshot, UserRoleLinkUser } from '../models/user-role-link.models';
 import {
   CompanyRegistrationActionRequest,
   CompanyRegistrationSnapshot,
@@ -27,6 +43,7 @@ import {
   RagChatMessage,
   RagChatRichText,
   RagChatSelectableContent,
+  RagCatalogSummary,
 } from '../models/access-admin-chat.models';
 
 type ClipboardSlots = Readonly<Record<ClipboardEntityType, ClipboardEntityReference | null>>;
@@ -35,6 +52,8 @@ type RegistrationChatTurn = Readonly<{ role: 'user' | 'assistant'; content: stri
 const USER_EMAIL_WITH_NAME = /^([^@\s]+@[^@\s]+\.[^@\s]+)(?:\s+\([^()]+\))?(?:\s*[·•]\s*.+)?$/u;
 const APPLICATION_REGISTRATION_COMMAND = 'Dar de alta una aplicación';
 const SCREEN_REGISTRATION_COMMAND = 'Da de alta una pantalla';
+const ROLE_REGISTRATION_COMMAND = 'Da de alta un rol';
+const USER_REGISTRATION_COMMAND = 'Da de alta un usuario';
 const CP1252_EXTENDED_BYTES = new Map<number, number>([
   [0x20ac, 0x80], [0x201a, 0x82], [0x0192, 0x83], [0x201e, 0x84], [0x2026, 0x85],
   [0x2020, 0x86], [0x2021, 0x87], [0x02c6, 0x88], [0x2030, 0x89], [0x0160, 0x8a],
@@ -144,6 +163,8 @@ export class AccessAdminPage implements OnInit, OnDestroy {
   readonly registration: CompanyRegistrationFlow;
   readonly applicationRegistration: ApplicationRegistrationFlow;
   readonly screenRegistration: ScreenRegistrationFlow;
+  readonly roleRegistration: RoleRegistrationFlow;
+  readonly userRegistration: UserRegistrationFlow;
   @ViewChild('chatScroll') private chatScroll?: ElementRef<HTMLElement>;
   @ViewChild('questionInput') private questionInput?: ElementRef<HTMLInputElement>;
   readonly sidebarCollapsed = signal(true);
@@ -157,11 +178,67 @@ export class AccessAdminPage implements OnInit, OnDestroy {
   readonly registrationActive = signal(false);
   readonly applicationRegistrationActive = signal(false);
   readonly screenRegistrationActive = signal(false);
+  readonly roleRegistrationActive = signal(false);
+  readonly userRegistrationActive = signal(false);
+  readonly companyApplicationLinkActive = signal(false);
+  readonly companyApplicationLinkStep = signal<'COMPANY' | 'APPLICATION' | 'REVIEW' | 'UNCERTAIN'>('COMPANY');
+  readonly companyApplicationLinkCompanies = signal<readonly CompanyApplicationLinkEntity[]>([]);
+  readonly companyApplicationLinkApplications = signal<readonly CompanyApplicationLinkEntity[]>([]);
+  readonly selectedLinkCompany = signal<(CompanyApplicationLinkEntity & { readonly displayLabel: string }) | null>(null);
+  readonly selectedLinkApplication = signal<(CompanyApplicationLinkEntity & { readonly displayLabel: string }) | null>(null);
+  readonly companyApplicationLinkTurns = signal<RegistrationChatTurn[]>([]);
+  readonly companyApplicationLinkSearchLoading = signal(false);
+  readonly companyApplicationLinkSaving = signal(false);
+  readonly companyApplicationLinkStatusLoading = signal(false);
+  readonly companyApplicationLinkInputError = signal<string | null>(null);
+  readonly companyApplicationLinkNotice = signal<{ readonly type: 'info' | 'warning' | 'danger' | 'success'; readonly text: string } | null>(null);
+  readonly companyApplicationLinkStatusChecked = signal(false);
+  readonly companyApplicationLinkSaved = signal(false);
+  readonly companyApplicationLinkSnapshot = signal<CompanyApplicationLinkSnapshot | null>(null);
+  readonly roleScreenLinkActive = signal(false);
+  readonly roleScreenLinkStep = signal<'ROLE' | 'SCREEN' | 'REVIEW' | 'UNCERTAIN'>('ROLE');
+  readonly roleScreenLinkRoles = signal<readonly RoleScreenLinkRole[]>([]);
+  readonly roleScreenLinkScreens = signal<readonly RoleScreenLinkScreen[]>([]);
+  readonly selectedRoleScreenRole = signal<RoleScreenLinkRole | null>(null);
+  readonly selectedRoleScreenScreen = signal<RoleScreenLinkScreen | null>(null);
+  readonly roleScreenLinkTurns = signal<RegistrationChatTurn[]>([]);
+  readonly roleScreenLinkSearchLoading = signal(false);
+  readonly roleScreenLinkSaving = signal(false);
+  readonly roleScreenLinkStatusLoading = signal(false);
+  readonly roleScreenLinkInputError = signal<string | null>(null);
+  readonly roleScreenLinkNotice = signal<{ readonly type: 'info' | 'warning' | 'danger' | 'success'; readonly text: string } | null>(null);
+  readonly roleScreenLinkStatusChecked = signal(false);
+  readonly roleScreenLinkSaved = signal(false);
+  readonly roleScreenLinkSnapshot = signal<RoleScreenLinkSnapshot | null>(null);
+  readonly companyUserFlow = new UserCompanyLinkFlow({
+    search: (...args) => this.userCompanyLinkApi.search(...args),
+    status: ids => this.userCompanyLinkApi.status(ids),
+    save: ids => this.userCompanyLinkApi.save(ids),
+  } as UserCompanyLinkApiService);
+  readonly companyUserTurns = signal<RegistrationChatTurn[]>([]);
+  private companyUserReturn: { question: string; clipboard: ClipboardSlots } | null = null;
+  readonly userRoleLinkActive = signal(false);
+  readonly userRoleLinkStep = signal<'USER' | 'ROLE' | 'REVIEW' | 'UNCERTAIN'>('USER');
+  readonly userRoleLinkUsers = signal<readonly UserRoleLinkUser[]>([]);
+  readonly userRoleLinkRoles = signal<readonly UserRoleLinkRole[]>([]);
+  readonly selectedUserRoleLinkUser = signal<UserRoleLinkUser | null>(null);
+  readonly selectedUserRoleLinkRole = signal<UserRoleLinkRole | null>(null);
+  readonly userRoleLinkTurns = signal<RegistrationChatTurn[]>([]);
+  readonly userRoleLinkSearchLoading = signal(false);
+  readonly userRoleLinkSaving = signal(false);
+  readonly userRoleLinkStatusLoading = signal(false);
+  readonly userRoleLinkInputError = signal<string | null>(null);
+  readonly userRoleLinkNotice = signal<{ readonly type: 'info' | 'warning' | 'danger' | 'success'; readonly text: string } | null>(null);
+  readonly userRoleLinkStatusChecked = signal(false);
+  readonly userRoleLinkSaved = signal(false);
+  readonly userRoleLinkSnapshot = signal<UserRoleLinkSnapshot | null>(null);
   readonly screenRegistrationSaved = signal(false);
-  readonly guidedRegistrationActive = computed(() => this.registrationActive() || this.applicationRegistrationActive() || this.screenRegistrationActive());
-  readonly registrationAlertSuccess = computed(() => this.screenRegistrationActive()
+  readonly guidedRegistrationActive = computed(() => this.companyUserFlow.active() || this.registrationActive() || this.applicationRegistrationActive() || this.screenRegistrationActive() || this.roleRegistrationActive() || this.userRegistrationActive() || this.companyApplicationLinkActive() || this.roleScreenLinkActive() || this.userRoleLinkActive());
+  readonly registrationAlertSuccess = computed(() => this.companyUserFlow.saved() || this.companyApplicationLinkSaved() || this.roleScreenLinkSaved() || this.userRoleLinkSaved()
+    || (this.roleRegistrationActive() ? this.roleRegistration.snapshot()?.status === 'COMMITTED'
+    : this.screenRegistrationActive()
     ? this.screenRegistration.snapshot()?.status === 'COMMITTED'
-    : this.screenRegistrationSaved() || (this.registrationActive() || this.applicationRegistrationActive()));
+    : this.roleRegistrationSaved() || this.screenRegistrationSaved() || (this.registrationActive() || this.applicationRegistrationActive())));
   readonly registrationOpening = signal(false);
   readonly registrationStep = signal<'name' | 'code' | 'review'>('name');
   readonly registrationName = signal<string | null>(null);
@@ -179,6 +256,30 @@ export class AccessAdminPage implements OnInit, OnDestroy {
   readonly screenRegistrationInputError = signal<string | null>(null);
   readonly screenEditingField = signal<ScreenRegistrationField | null>(null);
   readonly screenSelectorLoading = signal(false);
+  readonly roleRegistrationChatTurns = signal<RegistrationChatTurn[]>([]);
+  readonly roleApplications = signal<readonly RoleApplicationOption[]>([]);
+  readonly selectedRoleApplication = signal<RoleApplicationOption | null>(null);
+  readonly roleRegistrationInputError = signal<string | null>(null);
+  readonly roleRegistrationFieldInvalid = signal(false);
+  readonly roleRegistrationSaved = signal(false);
+  readonly roleEditingField = signal<RoleRegistrationField | null>(null);
+  readonly roleSelectorLoading = signal(false);
+  readonly userRegistrationChatTurns = signal<RegistrationChatTurn[]>([]);
+  readonly userApplications = signal<readonly UserRegistrationApplication[]>([]);
+  readonly selectedUserApplication = signal<UserRegistrationApplication | null>(null);
+  readonly userRoles = signal<readonly UserRegistrationRole[]>([]);
+  readonly selectedUserRole = signal<UserRegistrationRole | null>(null);
+  readonly userSelectorLoading = signal(false);
+  readonly userRegistrationInputError = signal<string | null>(null);
+  readonly userRegistrationFieldInvalid = signal(false);
+  readonly userEditingField = signal<UserRegistrationField | null>(null);
+  readonly userPassword = signal('');
+  readonly userPasswordInvalid = signal(false);
+  readonly userRegistrationSteps: readonly { readonly field: UserRegistrationField; readonly label: string }[] = [
+    { field: 'EMAIL', label: 'Correo' }, { field: 'APPLICATION', label: 'Aplicación' },
+    { field: 'ROLE', label: 'Rol' }, { field: 'NAME', label: 'Nombre (cuenta nueva)' },
+    { field: 'PHONE', label: 'Teléfono (cuenta nueva)' },
+  ];
   readonly conversationSearch = signal('');
   readonly selectedConversationId = signal<string | null>(null);
   readonly loadingHistory = signal(false);
@@ -186,6 +287,8 @@ export class AccessAdminPage implements OnInit, OnDestroy {
   readonly sendingMessage = signal(false);
   readonly errorMessage = signal<string | null>(null);
   readonly clipboard = signal<ClipboardSlots>(emptyClipboardSlots());
+  readonly catalogSummary = signal<RagCatalogSummary | null>(null);
+  readonly catalogSummaryLoading = signal(true);
   readonly filteredConversations = computed(() => {
     const term = this.conversationSearch().trim().toLocaleLowerCase();
     const items = this.conversations();
@@ -200,10 +303,18 @@ export class AccessAdminPage implements OnInit, OnDestroy {
     private readonly chatService: AccessAdminChatService,
     private readonly applicationRegistrationApi: ApplicationRegistrationApiService,
     private readonly screenRegistrationApi: ScreenRegistrationApiService,
+    private readonly roleRegistrationApi: RoleRegistrationApiService,
+    private readonly userRegistrationApi: UserRegistrationApiService,
+    private readonly companyApplicationLinkApi: CompanyApplicationLinkApiService,
+    private readonly roleScreenLinkApi: RoleScreenLinkApiService,
+    private readonly userRoleLinkApi: UserRoleLinkApiService,
+    private readonly userCompanyLinkApi: UserCompanyLinkApiService,
   ) {
     this.registration = new CompanyRegistrationFlow(chatService);
     this.applicationRegistration = new ApplicationRegistrationFlow(applicationRegistrationApi);
     this.screenRegistration = new ScreenRegistrationFlow(screenRegistrationApi);
+    this.roleRegistration = new RoleRegistrationFlow(roleRegistrationApi);
+    this.userRegistration = new UserRegistrationFlow(userRegistrationApi);
   }
 
   private savedCaret: SavedCaret | null = null;
@@ -214,6 +325,9 @@ export class AccessAdminPage implements OnInit, OnDestroy {
   private registrationReturnConversations: RagChatConversation[] = [];
   private applicationRegistrationTemporary = false;
   private screenCreationRequestId: string | null = null;
+  private roleCreationRequestId: string | null = null;
+  private userCreationRequestId: string | null = null;
+  private userRoleLinkPreviousClipboard: ClipboardSlots | null = null;
   private pendingRegistrationStart: {
     readonly clientViewNonce: string;
     readonly clientRequestId: string;
@@ -225,13 +339,846 @@ export class AccessAdminPage implements OnInit, OnDestroy {
     ? window.matchMedia('(max-width: 560px)')
     : null;
   private readonly onMobilePlaceholderChange = (event: MediaQueryListEvent): void => this.mobileViewport.set(event.matches);
+  private readonly onViewportResize = (): void => this.scrollToLatestMessage();
+
+  async startCompanyUserLink() {
+    if (!this.pageActive || this.guidedRegistrationActive() || this.sendingMessage() || this.loadingConversation()) return;
+    this.companyUserReturn = { question: this.question(), clipboard: this.clipboard() };
+    this.question.set('');
+    this.companyUserTurns.set([{ role: 'user', content: 'Vincular compañía, aplicación y usuario' }]);
+    await this.companyUserFlow.start(this.clipboard());
+    if (this.companyUserFlow.active() && this.companyUserFlow.step() !== 'REVIEW')
+      this.companyUserTurns.update(t => [...t, { role: 'assistant', content: this.companyUserFlow.prompt() }]);
+  }
+
+  async searchCompanyUserLink(query: string) {
+    this.companyUserTurns.update(t => [...t, { role: 'user', content: query }]);
+    await this.companyUserFlow.search(query);
+  }
+
+  async selectCompanyUserLink(option: CompanyLinkOption) {
+    await this.companyUserFlow.select(option);
+    this.companyUserTurns.update(t => [...t, { role: 'assistant', content: this.companyUserFlow.prompt() }]);
+  }
+
+  closeCompanyUserLink() {
+    if (this.companyUserFlow.busy()) return;
+    const saved = this.companyUserFlow.saved();
+    this.companyUserFlow.close();
+    if (!saved && this.companyUserReturn) {
+      this.question.set(this.companyUserReturn.question);
+      this.clipboard.set(this.companyUserReturn.clipboard);
+    }
+    this.companyUserReturn = null;
+    this.companyUserTurns.set([]);
+  }
+
+  async startUserRoleLink(): Promise<void> {
+    if (!this.pageActive || this.guidedRegistrationActive() || this.sendingMessage() || this.loadingConversation()) return;
+    const user = this.clipboard().USER;
+    const role = this.clipboard().ROLE;
+    this.registrationReturnQuestion = this.question();
+    this.registrationReturnDraft = this.savedCaret && this.savedCaret.value === this.registrationReturnQuestion
+      ? { ...this.savedCaret }
+      : { value: this.registrationReturnQuestion, start: this.registrationReturnQuestion.length, end: this.registrationReturnQuestion.length };
+    this.registrationReturnConversationId = this.selectedConversationId();
+    this.registrationReturnMessages = [...this.messages()];
+    this.registrationReturnConversations = [...this.conversations()];
+    this.userRoleLinkPreviousClipboard = this.clipboard();
+    this.userRoleLinkActive.set(true);
+    this.userRoleLinkSaved.set(false);
+    this.userRoleLinkSnapshot.set(null);
+    this.userRoleLinkStatusChecked.set(false);
+    this.userRoleLinkInputError.set(null);
+    this.userRoleLinkNotice.set({ type: 'info', text: 'Selecciona el usuario y el rol que deseas vincular.' });
+    this.userRoleLinkTurns.set([{ role: 'user', content: 'Vincular usuario con rol' }]);
+    this.question.set('');
+    this.savedCaret = null;
+    this.selectedUserRoleLinkUser.set(null);
+    this.selectedUserRoleLinkRole.set(null);
+    this.userRoleLinkUsers.set([]);
+    this.userRoleLinkRoles.set([]);
+
+    const [resolvedUser, resolvedRole] = await Promise.all([
+      user ? this.resolveClipboardUserRoleUser(user.entityId, user.insertionText) : Promise.resolve(null),
+      role ? this.resolveClipboardUserRole(role.entityId, role.insertionText) : Promise.resolve(null),
+    ]);
+    if (!this.userRoleLinkActive()) return;
+    this.selectedUserRoleLinkUser.set(resolvedUser);
+    this.selectedUserRoleLinkRole.set(resolvedRole);
+    this.userRoleLinkStep.set(resolvedUser ? (resolvedRole ? 'REVIEW' : 'ROLE') : 'USER');
+    if (!resolvedUser) this.userRoleLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Qué usuario existente deseas asignar?' }]);
+    else if (!resolvedRole) this.userRoleLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Qué rol deseas asignar?' }]);
+    if (resolvedUser && resolvedRole) await this.checkUserRoleLinkStatus();
+    else if ((user && !resolvedUser) || (role && !resolvedRole)) {
+      this.userRoleLinkNotice.set({ type: 'warning', text: role && !resolvedRole
+        ? 'El rol seleccionado no está disponible para asignación. Solo se pueden asignar roles de aplicaciones activas que tengan al menos una pantalla activa; revisa el vínculo Rol–Pantalla o elige otro rol.'
+        : 'El usuario seleccionado no está disponible para asignación. Elige una cuenta vigente del catálogo.' });
+    }
+    this.scrollToLatestMessage();
+    this.focusQuestionInput(0);
+  }
+
+  private async resolveClipboardUserRoleUser(id: string, label: string): Promise<UserRoleLinkUser | null> {
+    try {
+      const candidates = /^[0-9a-f-]{36}$/i.test(id) ? await this.userRoleLinkApi.userById(id) : await this.userRoleLinkApi.searchUsers(label);
+      const normalize = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase();
+      const exact = candidates.filter((candidate) => [candidate.email, candidate.userName, candidate.name].some((value) => normalize(value) === normalize(label)) || candidate.userId.toLocaleLowerCase() === id.toLocaleLowerCase());
+      if (exact.length === 1) return exact[0];
+      const parsedEmail = /[\w.!#$%&'*+/=?^`{|}~-]+@[\w.-]+\.[A-Za-z]{2,}/u.exec(label)?.[0];
+      if (parsedEmail && !candidates.length) {
+        const byEmail = await this.userRoleLinkApi.searchUsers(parsedEmail);
+        const matches = byEmail.filter((candidate) => normalize(candidate.email) === normalize(parsedEmail));
+        if (matches.length === 1) return matches[0];
+      }
+      return null;
+    } catch { return null; }
+  }
+
+  private async resolveClipboardUserRole(id: string, label: string): Promise<UserRoleLinkRole | null> {
+    try {
+      const numericId = Number(id);
+      const candidates = Number.isSafeInteger(numericId) && numericId > 0
+        ? await this.userRoleLinkApi.roleById(numericId)
+        : await this.userRoleLinkApi.searchRoles(label);
+      const normalize = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase();
+      const exact = candidates.filter((candidate) => candidate.roleId === numericId || [candidate.name, `${candidate.name} · ${candidate.applicationName} (${candidate.applicationCode})`, `${candidate.name}-${candidate.applicationCode}`, `${candidate.name}-${candidate.applicationName}`].some((value) => normalize(value) === normalize(label)));
+      return exact.length === 1 ? exact[0] : null;
+    } catch { return null; }
+  }
+
+  userRoleLinkPrompt(): string {
+    if (this.userRoleLinkStep() === 'USER') return '¿Qué usuario existente deseas asignar? Escribe para buscar y selecciona una coincidencia.';
+    if (this.userRoleLinkStep() === 'ROLE') return '¿Qué rol deseas asignar? Escribe para buscar y selecciona una coincidencia.';
+    return 'Revisa el usuario y el rol antes de Guardar.';
+  }
+
+  userRoleLinkUserLabel(user: UserRoleLinkUser | null): string {
+    return user ? `${user.name} · ${user.email || user.userName}` : 'Pendiente';
+  }
+
+  userRoleLinkRoleLabel(role: UserRoleLinkRole | null): string {
+    return role ? `${role.name} · ${role.applicationName} (${role.applicationCode})` : 'Pendiente';
+  }
+
+  async searchUserRoleLink(query: string): Promise<void> {
+    const step = this.userRoleLinkStep();
+    if (!this.userRoleLinkActive() || (step !== 'USER' && step !== 'ROLE')) return;
+    this.question.set('');
+    this.userRoleLinkInputError.set(null);
+    this.userRoleLinkSearchLoading.set(true);
+    try {
+      const items = step === 'USER' ? await this.userRoleLinkApi.searchUsers(query) : await this.userRoleLinkApi.searchRoles(query);
+      if (!this.pageActive || !this.userRoleLinkActive()) return;
+      if (step === 'USER') this.userRoleLinkUsers.set(items as readonly UserRoleLinkUser[]);
+      else this.userRoleLinkRoles.set(items as readonly UserRoleLinkRole[]);
+      const answer = items.length ? `Coincidencias: ${items.length}. Selecciona la opción correcta.`
+        : step === 'USER' ? 'No encontré usuarios elegibles coincidentes.' : 'No encontré roles elegibles coincidentes. Deben pertenecer a una aplicación activa y tener al menos una pantalla activa.';
+      this.userRoleLinkTurns.update((turns) => [...turns, { role: 'user', content: query }, { role: 'assistant', content: answer }]);
+      if (!items.length) this.userRoleLinkNotice.set({ type: 'warning', text: answer });
+      this.scrollToLatestMessage();
+    } catch (error: unknown) {
+      if (!this.pageActive) return;
+      this.userRoleLinkTurns.update((turns) => [...turns, { role: 'user', content: query }]);
+      this.userRoleLinkInputError.set(this.getErrorMessage(error, 'No fue posible buscar coincidencias. Intenta otra vez.'));
+    } finally { this.userRoleLinkSearchLoading.set(false); }
+  }
+
+  async selectUserRoleLinkUser(user: UserRoleLinkUser): Promise<void> {
+    this.selectedUserRoleLinkUser.set(user);
+    this.userRoleLinkUsers.set([]);
+    this.userRoleLinkTurns.update((turns) => [...turns, { role: 'user', content: this.userRoleLinkUserLabel(user) }, { role: 'assistant', content: 'Usuario seleccionado.' }]);
+    this.userRoleLinkStep.set(this.selectedUserRoleLinkRole() ? 'REVIEW' : 'ROLE');
+    this.userRoleLinkNotice.set({ type: 'info', text: 'Selecciona un rol elegible para continuar.' });
+    if (this.selectedUserRoleLinkRole()) await this.checkUserRoleLinkStatus();
+  }
+
+  async selectUserRoleLinkRole(role: UserRoleLinkRole): Promise<void> {
+    this.selectedUserRoleLinkRole.set(role);
+    this.userRoleLinkRoles.set([]);
+    this.userRoleLinkTurns.update((turns) => [...turns, { role: 'user', content: this.userRoleLinkRoleLabel(role) }, { role: 'assistant', content: 'Rol seleccionado.' }]);
+    this.userRoleLinkStep.set(this.selectedUserRoleLinkUser() ? 'REVIEW' : 'USER');
+    this.userRoleLinkNotice.set({ type: 'info', text: 'Revisa el usuario y el rol antes de Guardar.' });
+    if (this.selectedUserRoleLinkUser()) await this.checkUserRoleLinkStatus();
+  }
+
+  async editUserRoleLink(field: 'USER' | 'ROLE'): Promise<void> {
+    this.userRoleLinkSnapshot.set(null);
+    this.userRoleLinkStatusChecked.set(false);
+    this.userRoleLinkNotice.set({ type: 'info', text: 'Elige una coincidencia del catálogo.' });
+    if (field === 'USER') {
+      this.selectedUserRoleLinkUser.set(null);
+      this.userRoleLinkStep.set('USER');
+      this.userRoleLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Qué usuario existente deseas asignar?' }]);
+    } else {
+      this.selectedUserRoleLinkRole.set(null);
+      this.userRoleLinkStep.set('ROLE');
+      this.userRoleLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Qué rol deseas asignar?' }]);
+    }
+  }
+
+  async checkUserRoleLinkStatus(): Promise<void> {
+    const user = this.selectedUserRoleLinkUser();
+    const role = this.selectedUserRoleLinkRole();
+    if (!user || !role || this.userRoleLinkStatusLoading()) return;
+    this.userRoleLinkStatusLoading.set(true);
+    this.userRoleLinkInputError.set(null);
+    try {
+      const snapshot = await this.userRoleLinkApi.status(user.userId, role.roleId);
+      if (!this.pageActive || !this.userRoleLinkActive()) return;
+      this.userRoleLinkSnapshot.set(snapshot);
+      this.userRoleLinkStatusChecked.set(true);
+      this.userRoleLinkStep.set('REVIEW');
+      this.userRoleLinkNotice.set(snapshot.state === 'ASSIGNED'
+        ? { type: 'warning', text: 'Este usuario ya tiene asignado ese rol; no se duplicará.' }
+        : snapshot.state === 'INTEGRITY_CONFLICT'
+          ? { type: 'danger', text: 'La relación existente tiene un estado inconsistente. No se modificará automáticamente.' }
+          : snapshot.membershipState === 'INACTIVE'
+            ? { type: 'warning', text: 'La membresía de la aplicación está inactiva. Este flujo no la reactiva.' }
+            : snapshot.membershipState === 'MISSING'
+              ? { type: 'info', text: 'Al Guardar se creará la membresía de la aplicación junto con la asignación del rol.' }
+              : { type: 'info', text: 'Revisa los datos y pulsa Guardar para asignar el rol.' });
+    } catch (error: unknown) {
+      if (!this.pageActive) return;
+      this.userRoleLinkStep.set('UNCERTAIN');
+      this.userRoleLinkSnapshot.set(null);
+      this.userRoleLinkStatusChecked.set(false);
+      this.userRoleLinkNotice.set({ type: 'danger', text: 'No se pudo consultar el estado del vínculo. Verifica el estado antes de guardar.' });
+      this.userRoleLinkInputError.set(this.getErrorMessage(error, 'No fue posible consultar el vínculo.'));
+    } finally { this.userRoleLinkStatusLoading.set(false); }
+  }
+
+  async confirmUserRoleLink(): Promise<void> {
+    const user = this.selectedUserRoleLinkUser();
+    const role = this.selectedUserRoleLinkRole();
+    if (!user || !role || this.userRoleLinkSaving() || this.userRoleLinkSnapshot()?.state !== 'MISSING' || this.userRoleLinkSnapshot()?.membershipState === 'INACTIVE') return;
+    this.userRoleLinkSaving.set(true);
+    this.userRoleLinkInputError.set(null);
+    try {
+      const result = await this.userRoleLinkApi.save(user.userId, role.roleId);
+      if (!this.pageActive) return;
+      this.userRoleLinkSnapshot.set(result);
+      if (result.state === 'CREATED') {
+        this.userRoleLinkSaved.set(true);
+        await this.finishUserRoleLink(true);
+      } else if (result.state === 'ALREADY_ASSIGNED') {
+        await this.finishUserRoleLink(false, 'El usuario ya tenía ese rol asignado; no se duplicó.');
+      }
+    } catch (error: unknown) {
+      if (!this.pageActive) return;
+      if (error instanceof HttpErrorResponse && error.error?.code === 'MEMBERSHIP_INACTIVE') {
+        this.userRoleLinkSnapshot.update((snapshot) => snapshot ? { ...snapshot, membershipState: 'INACTIVE' } : snapshot);
+        this.userRoleLinkNotice.set({ type: 'warning', text: 'La membresía de la aplicación está inactiva. Este flujo no la reactiva.' });
+        return;
+      }
+      if (error instanceof HttpErrorResponse && error.error?.code === 'ENTITY_NOT_ELIGIBLE') {
+        this.userRoleLinkStep.set('REVIEW');
+        this.userRoleLinkSnapshot.set(null);
+        this.userRoleLinkStatusChecked.set(false);
+        this.userRoleLinkNotice.set({ type: 'danger', text: 'El usuario, rol, aplicación o pantallas ya no son elegibles. Revisa el catálogo.' });
+        return;
+      }
+      if (error instanceof HttpErrorResponse && error.error?.code === 'INTEGRITY_CONFLICT') {
+        this.userRoleLinkStep.set('REVIEW');
+        this.userRoleLinkSnapshot.set({ ...(this.userRoleLinkSnapshot() as UserRoleLinkSnapshot), state: 'INTEGRITY_CONFLICT' });
+        this.userRoleLinkNotice.set({ type: 'danger', text: 'La relación previa es inconsistente. No se realizaron cambios.' });
+        return;
+      }
+      this.userRoleLinkStep.set('UNCERTAIN');
+      this.userRoleLinkSnapshot.set(null);
+      this.userRoleLinkStatusChecked.set(false);
+      this.userRoleLinkNotice.set({ type: 'warning', text: 'No se confirmó el guardado. Consulta el estado de la misma pareja antes de reintentar.' });
+      this.userRoleLinkInputError.set(this.getErrorMessage(error, 'No fue posible confirmar el vínculo.'));
+    } finally { this.userRoleLinkSaving.set(false); }
+  }
+
+  async cancelUserRoleLink(): Promise<void> {
+    if (this.userRoleLinkSaving()) return;
+    await this.finishUserRoleLink(false);
+  }
+
+  private async finishUserRoleLink(saved: boolean, completionMessage?: string): Promise<void> {
+    const priorMessages = [...this.registrationReturnMessages];
+    const user = this.selectedUserRoleLinkUser();
+    const role = this.selectedUserRoleLinkRole();
+    if (!saved && this.userRoleLinkPreviousClipboard) this.clipboard.set(this.userRoleLinkPreviousClipboard);
+    this.restoreRegistrationContext();
+    this.userRoleLinkActive.set(false);
+    this.userRoleLinkTurns.set([]);
+    this.userRoleLinkUsers.set([]);
+    this.userRoleLinkRoles.set([]);
+    this.userRoleLinkSnapshot.set(null);
+    this.userRoleLinkStep.set('USER');
+    this.userRoleLinkNotice.set(null);
+    this.userRoleLinkInputError.set(null);
+    this.question.set(this.registrationReturnQuestion);
+    this.savedCaret = this.registrationReturnDraft;
+    this.clearRegistrationReturnContext();
+    this.userRoleLinkPreviousClipboard = null;
+    if ((saved || completionMessage) && user && role) {
+      const content = saved ? `Vínculo creado: ${user.name} con ${role.name} (${role.applicationCode}).` : completionMessage!;
+      this.messages.set([...priorMessages, { role: 'assistant', content, presentation: null, intent: null, createdAt: new Date().toISOString() }]);
+      this.scrollToLatestMessage();
+    }
+    if (this.savedCaret) this.focusQuestionInput(this.savedCaret.start);
+  }
+
+  async startRoleScreenLink(): Promise<void> {
+    if (!this.pageActive || this.guidedRegistrationActive() || this.sendingMessage() || this.loadingConversation()) return;
+    const role = this.clipboard().ROLE;
+    const screen = this.clipboard().SCREEN;
+    this.registrationReturnQuestion = this.question();
+    this.registrationReturnDraft = this.savedCaret && this.savedCaret.value === this.registrationReturnQuestion
+      ? { ...this.savedCaret }
+      : { value: this.registrationReturnQuestion, start: this.registrationReturnQuestion.length, end: this.registrationReturnQuestion.length };
+    this.registrationReturnConversationId = this.selectedConversationId();
+    this.registrationReturnMessages = [...this.messages()];
+    this.registrationReturnConversations = [...this.conversations()];
+    this.roleScreenLinkActive.set(true);
+    this.roleScreenLinkSaved.set(false);
+    this.roleScreenLinkSnapshot.set(null);
+    this.roleScreenLinkStatusChecked.set(false);
+    this.roleScreenLinkInputError.set(null);
+    this.roleScreenLinkNotice.set({ type: 'info', text: 'Selecciona el rol y la pantalla que deseas vincular.' });
+    this.roleScreenLinkTurns.set([{ role: 'user', content: 'Vincular rol con pantalla' }]);
+    this.question.set('');
+    this.savedCaret = null;
+    this.selectedRoleScreenRole.set(null);
+    this.selectedRoleScreenScreen.set(null);
+    this.roleScreenLinkRoles.set([]);
+    this.roleScreenLinkScreens.set([]);
+    const [resolvedRoleByReference, resolvedScreen] = await Promise.all([
+      role ? this.resolveClipboardRoleScreen('ROLE', role.insertionText, role.entityId) : Promise.resolve(null),
+      screen ? this.resolveClipboardRoleScreen('SCREEN', screen.insertionText, screen.entityId) : Promise.resolve(null),
+    ]);
+    // Chat references can carry a descriptive label and a RAG UUID instead of
+    // the numeric catalog key. If that label is ambiguous globally, retry the
+    // canonical role name within the selected screen's application.
+    const resolvedScreenId = resolvedScreen && 'screenId' in resolvedScreen ? resolvedScreen.screenId : undefined;
+    const resolvedRole = resolvedRoleByReference ?? (role && resolvedScreenId
+      ? await this.resolveClipboardRoleScreen('ROLE', role.insertionText, role.entityId, resolvedScreenId)
+      : null);
+    if (!this.roleScreenLinkActive()) return;
+    const mismatchedApplications = !!resolvedRole && !!resolvedScreen && resolvedRole.applicationId !== resolvedScreen.applicationId;
+    if (mismatchedApplications) {
+      this.clipboard.update((current) => ({ ...current, ROLE: null }));
+    }
+    this.selectedRoleScreenRole.set(mismatchedApplications ? null : resolvedRole as RoleScreenLinkRole | null);
+    this.selectedRoleScreenScreen.set(resolvedScreen as RoleScreenLinkScreen | null);
+    this.roleScreenLinkStep.set(!mismatchedApplications && resolvedRole ? (resolvedScreen ? 'REVIEW' : 'SCREEN') : 'ROLE');
+    if (mismatchedApplications) this.roleScreenLinkNotice.set({ type: 'warning', text: 'El rol seleccionado pertenece a otra aplicación. Selecciona un rol de la aplicación de la pantalla.' });
+    if (!resolvedRole || mismatchedApplications) this.roleScreenLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Qué rol deseas vincular?' }]);
+    else if (!resolvedScreen) this.roleScreenLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Qué pantalla deseas asignar al rol?' }]);
+    if (resolvedRole && resolvedScreen && !mismatchedApplications) await this.checkRoleScreenLinkStatus();
+    else if ((role && !resolvedRole) || (screen && !resolvedScreen)) {
+      this.roleScreenLinkNotice.set({ type: 'warning', text: 'No se pudo validar una de las selecciones superiores. Elige una coincidencia del catálogo para continuar.' });
+    }
+    this.scrollToLatestMessage();
+    this.focusQuestionInput(0);
+  }
+
+  private async resolveClipboardRoleScreen(
+    type: 'ROLE' | 'SCREEN',
+    label: string,
+    rawId: string,
+    screenContextId?: number,
+  ): Promise<RoleScreenLinkRole | RoleScreenLinkScreen | null> {
+    const id = Number(rawId);
+    try {
+      if (Number.isSafeInteger(id) && id > 0) {
+        const matches = type === 'ROLE'
+          ? await this.roleScreenLinkApi.searchRoleById(id)
+          : await this.roleScreenLinkApi.searchScreenById(id);
+        const exact = matches.filter((item) => (type === 'ROLE' ? (item as RoleScreenLinkRole).roleId : (item as RoleScreenLinkScreen).screenId) === id);
+        if (exact.length === 1) return exact[0];
+      }
+      const normalize = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase();
+      const value = label.trim();
+      const queries = [...new Set([value, value.split('·', 1)[0].trim()].filter(Boolean))];
+      for (const query of queries) {
+        const matches = type === 'ROLE'
+          ? screenContextId
+            ? await this.roleScreenLinkApi.searchRoles(query, screenContextId)
+            : await this.roleScreenLinkApi.searchRoles(query)
+          : await this.roleScreenLinkApi.searchScreens(query);
+        const normalizedQuery = normalize(query);
+        const exact = matches.filter((item) => {
+          const variants = type === 'ROLE'
+            ? (() => {
+                const candidate = item as RoleScreenLinkRole;
+                return [candidate.name, `${candidate.name}-${candidate.applicationName}`, `${candidate.name}-${candidate.applicationCode}`, `${candidate.name} · ${candidate.applicationName} (${candidate.applicationCode})`];
+              })()
+            : (() => {
+                const candidate = item as RoleScreenLinkScreen;
+                const title = candidate.title || candidate.code;
+                return [candidate.code, title, `${title} (${candidate.code})`, `${title} (${candidate.code}) · ${candidate.applicationName} (${candidate.applicationCode})`, `${title} (${candidate.code}) · ${candidate.applicationName}`];
+              })();
+          return variants.some((variant) => normalize(variant) === normalizedQuery);
+        });
+        if (exact.length === 1) return exact[0];
+      }
+      return null;
+    } catch { return null; }
+  }
+
+  roleScreenLinkPrompt(): string {
+    if (this.roleScreenLinkStep() === 'ROLE') return '¿Qué rol deseas vincular? Escribe para buscar y selecciona una coincidencia.';
+    if (this.roleScreenLinkStep() === 'SCREEN') return '¿Qué pantalla deseas asignar al rol? Escribe para buscar y selecciona una coincidencia.';
+    return 'Revisa el rol y la pantalla antes de Guardar.';
+  }
+
+  roleScreenRoleLabel(role: RoleScreenLinkRole | null): string {
+    return role ? `${role.name} · ${role.applicationName} (${role.applicationCode})` : 'Pendiente';
+  }
+
+  roleScreenScreenLabel(screen: RoleScreenLinkScreen | null): string {
+    return screen ? `${screen.title || screen.code} (${screen.code}) · ${screen.applicationName} (${screen.applicationCode})` : 'Pendiente';
+  }
+
+  async searchRoleScreenLink(query: string): Promise<void> {
+    const step = this.roleScreenLinkStep();
+    if (!this.roleScreenLinkActive() || (step !== 'ROLE' && step !== 'SCREEN')) return;
+    this.question.set('');
+    this.roleScreenLinkInputError.set(null);
+    this.roleScreenLinkSearchLoading.set(true);
+    try {
+      const role = this.selectedRoleScreenRole();
+      const screen = this.selectedRoleScreenScreen();
+      let items = step === 'ROLE'
+        ? await this.roleScreenLinkApi.searchRoles(query, screen?.screenId)
+        : await this.roleScreenLinkApi.searchScreens(query, role?.roleId);
+      if (!items.length) {
+        const fallback = this.roleScreenLinkFallbackQuery(step, query, screen);
+        if (fallback && fallback !== query.trim()) {
+          items = step === 'ROLE'
+            ? await this.roleScreenLinkApi.searchRoles(fallback, screen?.screenId)
+            : await this.roleScreenLinkApi.searchScreens(fallback, role?.roleId);
+        }
+      }
+      if (!this.pageActive || !this.roleScreenLinkActive()) return;
+      if (step === 'ROLE' && items.length === 1) {
+        this.roleScreenLinkTurns.update((turns) => [...turns,
+          { role: 'user', content: query },
+          { role: 'assistant', content: 'Rol seleccionado.' },
+        ]);
+        await this.selectRoleScreenRole((items as readonly RoleScreenLinkRole[])[0], false);
+        return;
+      }
+      if (step === 'ROLE') this.roleScreenLinkRoles.set(items as readonly RoleScreenLinkRole[]);
+      else this.roleScreenLinkScreens.set(items as readonly RoleScreenLinkScreen[]);
+      this.roleScreenLinkTurns.update((turns) => [...turns, { role: 'user', content: query }, { role: 'assistant', content: items.length
+        ? `Coincidencias: ${items.length}. Selecciona la opción correcta.`
+        : step === 'ROLE' ? 'No encontré roles elegibles coincidentes.' : 'No encontré pantallas activas de la aplicación del rol.' }]);
+      if (!items.length) this.roleScreenLinkNotice.set({ type: 'warning', text: step === 'ROLE' ? 'No hay roles elegibles coincidentes.' : 'No hay pantallas activas coincidentes para la aplicación del rol.' });
+      this.scrollToLatestMessage();
+    } catch (error: unknown) {
+      if (!this.pageActive) return;
+      this.roleScreenLinkTurns.update((turns) => [...turns, { role: 'user', content: query }]);
+      this.roleScreenLinkInputError.set(this.getErrorMessage(error, 'No fue posible buscar coincidencias. Intenta otra vez.'));
+    } finally { this.roleScreenLinkSearchLoading.set(false); }
+  }
+
+  private roleScreenLinkFallbackQuery(
+    step: 'ROLE' | 'SCREEN',
+    query: string,
+    screen: RoleScreenLinkScreen | null,
+  ): string | null {
+    const value = query.trim();
+    if (step === 'SCREEN') {
+      const leftLabel = value.split('·', 1)[0].trim();
+      const code = leftLabel.match(/\(([^()]*)\)\s*$/)?.[1]?.trim();
+      return code || null;
+    }
+    if (!screen) return null;
+    const roleName = value.split('·', 1)[0].trim();
+    if (roleName && roleName !== value) return roleName;
+    const suffixes = [screen.applicationName, screen.applicationCode]
+      .filter((suffix): suffix is string => Boolean(suffix?.trim()))
+      .sort((left, right) => right.length - left.length);
+    for (const suffix of suffixes) {
+      const escaped = suffix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const match = value.match(new RegExp(`^(.+?)[\\s-]+${escaped}(?:\\s*\\([^()]*\\))?$`, 'i'));
+      if (match?.[1]?.trim()) return match[1].trim();
+    }
+    return null;
+  }
+
+  async selectRoleScreenRole(role: RoleScreenLinkRole, announce = true): Promise<void> {
+    this.selectedRoleScreenRole.set(role);
+    this.roleScreenLinkRoles.set([]);
+    if (announce) this.roleScreenLinkTurns.update((turns) => [...turns, { role: 'user', content: this.roleScreenRoleLabel(role) }, { role: 'assistant', content: 'Rol seleccionado.' }]);
+    this.roleScreenLinkStep.set(this.selectedRoleScreenScreen() ? 'REVIEW' : 'SCREEN');
+    this.roleScreenLinkNotice.set({ type: 'info', text: 'Selecciona una pantalla activa de la misma aplicación.' });
+    if (this.selectedRoleScreenScreen()) await this.checkRoleScreenLinkStatus();
+  }
+
+  async selectRoleScreenScreen(screen: RoleScreenLinkScreen): Promise<void> {
+    this.selectedRoleScreenScreen.set(screen);
+    this.roleScreenLinkScreens.set([]);
+    this.roleScreenLinkTurns.update((turns) => [...turns, { role: 'user', content: this.roleScreenScreenLabel(screen) }, { role: 'assistant', content: 'Pantalla seleccionada.' }]);
+    this.roleScreenLinkStep.set(this.selectedRoleScreenRole() ? 'REVIEW' : 'ROLE');
+    this.roleScreenLinkNotice.set({ type: 'info', text: 'Revisa el vínculo antes de Guardar.' });
+    if (this.selectedRoleScreenRole()) await this.checkRoleScreenLinkStatus();
+  }
+
+  async editRoleScreenLink(field: 'ROLE' | 'SCREEN'): Promise<void> {
+    this.roleScreenLinkSnapshot.set(null);
+    this.roleScreenLinkStatusChecked.set(false);
+    this.roleScreenLinkNotice.set({ type: 'info', text: 'Elige una coincidencia del catálogo.' });
+    if (field === 'ROLE') {
+      this.selectedRoleScreenRole.set(null);
+      this.roleScreenLinkStep.set('ROLE');
+      this.roleScreenLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Qué rol deseas vincular?' }]);
+    } else {
+      this.selectedRoleScreenScreen.set(null);
+      this.roleScreenLinkStep.set('SCREEN');
+      this.roleScreenLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Qué pantalla deseas asignar al rol?' }]);
+    }
+  }
+
+  async checkRoleScreenLinkStatus(): Promise<void> {
+    const roleId = this.selectedRoleScreenRole()?.roleId;
+    const screenId = this.selectedRoleScreenScreen()?.screenId;
+    if (!roleId || !screenId || this.roleScreenLinkStatusLoading()) return;
+    this.roleScreenLinkStatusLoading.set(true);
+    this.roleScreenLinkInputError.set(null);
+    try {
+      const snapshot = await this.roleScreenLinkApi.status(roleId, screenId);
+      if (!this.pageActive || !this.roleScreenLinkActive()) return;
+      this.roleScreenLinkSnapshot.set(snapshot);
+      this.roleScreenLinkStatusChecked.set(true);
+      this.roleScreenLinkStep.set('REVIEW');
+      this.roleScreenLinkNotice.set(snapshot.state === 'LINKED'
+        ? { type: 'warning', text: 'Este rol ya tiene asignada esa pantalla; no se duplicará.' }
+        : { type: 'info', text: 'Revisa los datos y pulsa Guardar para asignar la pantalla.' });
+    } catch (error: unknown) {
+      if (!this.pageActive) return;
+      this.roleScreenLinkStep.set('UNCERTAIN');
+      this.roleScreenLinkSnapshot.set(null);
+      this.roleScreenLinkStatusChecked.set(false);
+      this.roleScreenLinkNotice.set({ type: 'danger', text: 'No se pudo consultar el estado del vínculo. Verifica el estado antes de guardar.' });
+      this.roleScreenLinkInputError.set(this.getErrorMessage(error, 'No fue posible consultar el vínculo.'));
+    } finally { this.roleScreenLinkStatusLoading.set(false); }
+  }
+
+  async confirmRoleScreenLink(): Promise<void> {
+    const role = this.selectedRoleScreenRole();
+    const screen = this.selectedRoleScreenScreen();
+    if (!role || !screen || this.roleScreenLinkSaving() || this.roleScreenLinkSnapshot()?.state !== 'MISSING') return;
+    this.roleScreenLinkSaving.set(true);
+    this.roleScreenLinkInputError.set(null);
+    try {
+      const result = await this.roleScreenLinkApi.save(role.roleId, screen.screenId);
+      if (!this.pageActive) return;
+      this.roleScreenLinkSnapshot.set(result);
+      if (result.state === 'CREATED') {
+        this.roleScreenLinkSaved.set(true);
+        this.roleScreenLinkNotice.set({ type: 'success', text: 'La pantalla quedó asignada al rol.' });
+        await this.finishRoleScreenLink(true);
+      } else if (result.state === 'ALREADY_LINKED') {
+        await this.finishRoleScreenLink(false, 'La pantalla ya estaba asignada a ese rol; no se duplicó.');
+      }
+    } catch (error: unknown) {
+      if (!this.pageActive) return;
+      if (error instanceof HttpErrorResponse && error.status === 404 && error.error?.code === 'ENTITY_NOT_ELIGIBLE') {
+        this.roleScreenLinkStep.set('REVIEW');
+        this.roleScreenLinkSnapshot.set(null);
+        this.roleScreenLinkStatusChecked.set(false);
+        this.roleScreenLinkNotice.set({ type: 'danger', text: 'El rol y la pantalla ya no son elegibles para vincularse. Revisa el catálogo.' });
+        return;
+      }
+      this.roleScreenLinkStep.set('UNCERTAIN');
+      this.roleScreenLinkSnapshot.set(null);
+      this.roleScreenLinkStatusChecked.set(false);
+      this.roleScreenLinkNotice.set({ type: 'warning', text: 'No se confirmó el guardado. Consulta el estado de la misma pareja antes de reintentar.' });
+      this.roleScreenLinkInputError.set(this.getErrorMessage(error, 'No fue posible confirmar el vínculo.'));
+    } finally { this.roleScreenLinkSaving.set(false); }
+  }
+
+  async cancelRoleScreenLink(): Promise<void> {
+    if (this.roleScreenLinkSaving()) return;
+    await this.finishRoleScreenLink(false);
+  }
+
+  private async finishRoleScreenLink(saved: boolean, completionMessage?: string): Promise<void> {
+    const priorMessages = [...this.registrationReturnMessages];
+    const role = this.selectedRoleScreenRole();
+    const screen = this.selectedRoleScreenScreen();
+    if (!saved) this.clipboard.update((current) => ({ ...current, ROLE: null, SCREEN: null }));
+    this.restoreRegistrationContext();
+    this.roleScreenLinkActive.set(false);
+    this.roleScreenLinkTurns.set([]);
+    this.roleScreenLinkRoles.set([]);
+    this.roleScreenLinkScreens.set([]);
+    this.roleScreenLinkSnapshot.set(null);
+    this.roleScreenLinkStep.set('ROLE');
+    this.roleScreenLinkNotice.set(null);
+    this.roleScreenLinkInputError.set(null);
+    this.question.set(this.registrationReturnQuestion);
+    this.savedCaret = this.registrationReturnDraft;
+    this.clearRegistrationReturnContext();
+    if ((saved || completionMessage) && role && screen) {
+      const content = saved ? `Vínculo creado: ${role.name} con ${screen.title || screen.code}.` : completionMessage!;
+      this.messages.set([...priorMessages, { role: 'assistant', content, presentation: null, intent: null, createdAt: new Date().toISOString() }]);
+      this.scrollToLatestMessage();
+    }
+    if (this.savedCaret) this.focusQuestionInput(this.savedCaret.start);
+  }
+
+  async startCompanyApplicationLink(): Promise<void> {
+    if (!this.pageActive || this.guidedRegistrationActive() || this.sendingMessage() || this.loadingConversation()) return;
+    const company = this.clipboard().COMPANY;
+    const application = this.clipboard().APPLICATION;
+    this.registrationReturnQuestion = this.question();
+    this.registrationReturnDraft = this.savedCaret && this.savedCaret.value === this.registrationReturnQuestion
+      ? { ...this.savedCaret }
+      : { value: this.registrationReturnQuestion, start: this.registrationReturnQuestion.length, end: this.registrationReturnQuestion.length };
+    this.registrationReturnConversationId = this.selectedConversationId();
+    this.registrationReturnMessages = [...this.messages()];
+    this.registrationReturnConversations = [...this.conversations()];
+    this.companyApplicationLinkActive.set(true);
+    this.companyApplicationLinkSaved.set(false);
+    this.companyApplicationLinkSnapshot.set(null);
+    this.companyApplicationLinkStatusChecked.set(false);
+    this.companyApplicationLinkInputError.set(null);
+    this.companyApplicationLinkNotice.set({ type: 'info', text: 'Selecciona la compañía y la aplicación que deseas vincular.' });
+    this.companyApplicationLinkTurns.set([{ role: 'user', content: 'Vincular compañía con aplicación' }]);
+    this.question.set('');
+    this.savedCaret = null;
+    this.selectedLinkCompany.set(null);
+    this.selectedLinkApplication.set(null);
+    this.companyApplicationLinkCompanies.set([]);
+    this.companyApplicationLinkApplications.set([]);
+    const [resolvedCompany, resolvedApplication] = await Promise.all([
+      company ? this.resolveClipboardLinkEntity('COMPANY', company.displayLabel) : Promise.resolve(null),
+      application ? this.resolveClipboardLinkEntity('APPLICATION', application.displayLabel) : Promise.resolve(null),
+    ]);
+    if (!this.companyApplicationLinkActive()) return;
+    this.selectedLinkCompany.set(resolvedCompany);
+    this.selectedLinkApplication.set(resolvedApplication);
+    this.companyApplicationLinkStep.set(resolvedCompany ? (resolvedApplication ? 'REVIEW' : 'APPLICATION') : 'COMPANY');
+    if (!resolvedCompany) this.companyApplicationLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Seleccione la compañía?' }]);
+    else if (!resolvedApplication) this.companyApplicationLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Seleccione la aplicación?' }]);
+    if (resolvedCompany && resolvedApplication) await this.checkCompanyApplicationLinkStatus();
+    else if ((company && !resolvedCompany) || (application && !resolvedApplication)) {
+      this.companyApplicationLinkNotice.set({ type: 'warning', text: 'La selección superior no coincide con un registro activo del catálogo. Elige una coincidencia vigente para continuar.' });
+    }
+    this.scrollToLatestMessage();
+    this.focusQuestionInput(0);
+  }
+
+  private async resolveClipboardLinkEntity(entityType: 'COMPANY' | 'APPLICATION', label: string): Promise<(CompanyApplicationLinkEntity & { readonly displayLabel: string }) | null> {
+    const match = /^(.*?)(?:\s+\(([^()]*)\))?$/.exec(label.trim());
+    const name = match?.[1]?.trim() || label;
+    const code = match?.[2]?.trim() || '';
+    try {
+      const candidates = entityType === 'COMPANY'
+        ? await this.companyApplicationLinkApi.searchCompanies(name)
+        : await this.companyApplicationLinkApi.searchApplications(name);
+      const normalize = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase();
+      const exact = candidates.filter((candidate) => normalize(candidate.name) === normalize(name) && (!code || normalize(candidate.code) === normalize(code)));
+      if (exact.length !== 1) {
+        if (exact.length > 1) {
+          if (entityType === 'COMPANY') this.companyApplicationLinkCompanies.set(exact);
+          else this.companyApplicationLinkApplications.set(exact);
+        }
+        return null;
+      }
+      const entity = exact[0];
+      return { ...entity, displayLabel: entity.code ? `${entity.name} (${entity.code})` : entity.name };
+    } catch {
+      return null;
+    }
+  }
+
+  companyApplicationLinkPrompt(): string {
+    if (this.companyApplicationLinkStep() === 'COMPANY') return '¿Seleccione la compañía? Escribe para buscar y elige una coincidencia.';
+    if (this.companyApplicationLinkStep() === 'APPLICATION') return '¿Seleccione la aplicación? Escribe para buscar y elige una coincidencia.';
+    return 'Revisa el vínculo y pulsa Guardar.';
+  }
+
+  async searchCompanyApplicationLink(query: string): Promise<void> {
+    const step = this.companyApplicationLinkStep();
+    if (!this.companyApplicationLinkActive() || (step !== 'COMPANY' && step !== 'APPLICATION')) return;
+    this.question.set('');
+    this.companyApplicationLinkInputError.set(null);
+    this.companyApplicationLinkSearchLoading.set(true);
+    try {
+      const items = step === 'COMPANY'
+        ? await this.companyApplicationLinkApi.searchCompanies(query)
+        : await this.companyApplicationLinkApi.searchApplications(query);
+      if (!this.pageActive || !this.companyApplicationLinkActive()) return;
+      if (step === 'COMPANY') this.companyApplicationLinkCompanies.set(items);
+      else this.companyApplicationLinkApplications.set(items);
+      const answer = items.length
+        ? `Coincidencias: ${items.length}. Selecciona la opción correcta por nombre y código.`
+        : step === 'COMPANY' ? 'No encontré compañías activas coincidentes.' : 'No encontré aplicaciones activas coincidentes.';
+      this.companyApplicationLinkTurns.update((turns) => [...turns, { role: 'user', content: query }, { role: 'assistant', content: answer }]);
+      if (!items.length) this.companyApplicationLinkNotice.set({ type: 'warning', text: answer });
+      this.scrollToLatestMessage();
+    } catch (error: unknown) {
+      if (!this.pageActive) return;
+      this.companyApplicationLinkTurns.update((turns) => [...turns, { role: 'user', content: query }]);
+      this.companyApplicationLinkInputError.set(this.getErrorMessage(error, 'No fue posible buscar coincidencias. Intenta otra vez.'));
+    } finally { this.companyApplicationLinkSearchLoading.set(false); }
+  }
+
+  async selectLinkCompany(company: CompanyApplicationLinkEntity): Promise<void> {
+    this.selectedLinkCompany.set({ ...company, displayLabel: `${company.name} (${company.code})` });
+    this.companyApplicationLinkCompanies.set([]);
+    this.companyApplicationLinkTurns.update((turns) => [...turns, { role: 'user', content: `${company.name} (${company.code})` }, { role: 'assistant', content: 'Compañía seleccionada.' }]);
+    this.companyApplicationLinkStep.set(this.selectedLinkApplication() ? 'REVIEW' : 'APPLICATION');
+    this.companyApplicationLinkNotice.set({ type: 'info', text: 'Selecciona una aplicación activa para continuar.' });
+    if (this.selectedLinkApplication()) await this.checkCompanyApplicationLinkStatus();
+  }
+
+  async selectLinkApplication(application: CompanyApplicationLinkEntity): Promise<void> {
+    this.selectedLinkApplication.set({ ...application, displayLabel: `${application.name} (${application.code})` });
+    this.companyApplicationLinkApplications.set([]);
+    this.companyApplicationLinkTurns.update((turns) => [...turns, { role: 'user', content: `${application.name} (${application.code})` }, { role: 'assistant', content: 'Aplicación seleccionada.' }]);
+    this.companyApplicationLinkStep.set(this.selectedLinkCompany() ? 'REVIEW' : 'COMPANY');
+    if (this.selectedLinkCompany()) await this.checkCompanyApplicationLinkStatus();
+  }
+
+  async editCompanyApplicationLink(field: 'COMPANY' | 'APPLICATION'): Promise<void> {
+    this.companyApplicationLinkSnapshot.set(null);
+    this.companyApplicationLinkStatusChecked.set(false);
+    this.companyApplicationLinkNotice.set({ type: 'info', text: 'Elige una coincidencia activa del catálogo.' });
+    if (field === 'COMPANY') {
+      this.selectedLinkCompany.set(null);
+      this.companyApplicationLinkStep.set('COMPANY');
+      this.companyApplicationLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Seleccione la compañía?' }]);
+    } else {
+      this.selectedLinkApplication.set(null);
+      this.companyApplicationLinkStep.set('APPLICATION');
+      this.companyApplicationLinkTurns.update((turns) => [...turns, { role: 'assistant', content: '¿Seleccione la aplicación?' }]);
+    }
+  }
+
+  async checkCompanyApplicationLinkStatus(): Promise<void> {
+    const companyId = this.selectedLinkCompany()?.id;
+    const applicationId = this.selectedLinkApplication()?.id;
+    if (!companyId || !applicationId || this.companyApplicationLinkStatusLoading()) return;
+    this.companyApplicationLinkStatusLoading.set(true);
+    this.companyApplicationLinkInputError.set(null);
+    try {
+      const snapshot = await this.companyApplicationLinkApi.status(companyId, applicationId);
+      if (!this.pageActive || !this.companyApplicationLinkActive()) return;
+      this.companyApplicationLinkSnapshot.set(snapshot);
+      this.companyApplicationLinkStatusChecked.set(true);
+      this.companyApplicationLinkStep.set('REVIEW');
+      if (snapshot.state === 'ACTIVE' || snapshot.state === 'ALREADY_ACTIVE') {
+        this.companyApplicationLinkNotice.set({ type: 'warning', text: 'Esta relación ya está activa; no se harán cambios.' });
+      } else if (snapshot.state === 'INACTIVE') {
+        this.companyApplicationLinkNotice.set({ type: 'warning', text: 'La relación existe, pero está inactiva. No se reactivará desde este flujo.' });
+      } else {
+        this.companyApplicationLinkNotice.set({ type: 'info', text: 'Revisa los datos y pulsa Guardar para registrar el vínculo.' });
+      }
+    } catch (error: unknown) {
+      if (this.pageActive) {
+        this.companyApplicationLinkStep.set('UNCERTAIN');
+        this.companyApplicationLinkSnapshot.set(null);
+        this.companyApplicationLinkStatusChecked.set(false);
+        const notEligible = error instanceof HttpErrorResponse && error.error?.code === 'ENTITY_NOT_ELIGIBLE';
+        this.companyApplicationLinkNotice.set({ type: 'danger', text: notEligible
+          ? 'La selección ya no corresponde a una compañía y aplicación activas. Revisa las selecciones antes de guardar.'
+          : 'No se pudo confirmar el estado del vínculo. Verifica el estado antes de intentar guardar.' });
+        this.companyApplicationLinkInputError.set(notEligible
+          ? this.getErrorMessage(error, 'La compañía y la aplicación deben existir y estar activas.')
+          : null);
+      }
+    } finally { this.companyApplicationLinkStatusLoading.set(false); }
+  }
+
+  async confirmCompanyApplicationLink(): Promise<void> {
+    const companyId = this.selectedLinkCompany()?.id;
+    const applicationId = this.selectedLinkApplication()?.id;
+    if (!companyId || !applicationId || this.companyApplicationLinkSaving() || this.companyApplicationLinkSnapshot()?.state !== 'MISSING') return;
+    this.companyApplicationLinkSaving.set(true);
+    this.companyApplicationLinkInputError.set(null);
+    try {
+      const result = await this.companyApplicationLinkApi.save(companyId, applicationId);
+      if (!this.pageActive) return;
+      this.companyApplicationLinkSnapshot.set(result);
+      if (result.state === 'CREATED') {
+        this.companyApplicationLinkSaved.set(true);
+        await this.finishCompanyApplicationLink(true);
+      } else if (result.state === 'ALREADY_ACTIVE') {
+        this.companyApplicationLinkNotice.set({ type: 'warning', text: 'El vínculo ya estaba activo; no se duplicó.' });
+        await this.finishCompanyApplicationLink(false, 'El vínculo ya estaba activo; no se duplicó.');
+      } else if (result.state === 'INACTIVE') {
+        this.companyApplicationLinkNotice.set({ type: 'warning', text: 'El vínculo existe, pero está inactivo y no se reactivó.' });
+      }
+    } catch (error: unknown) {
+      if (!this.pageActive) return;
+      if (error instanceof HttpErrorResponse && error.status === 409 && error.error?.code === 'LINK_INACTIVE') {
+        this.companyApplicationLinkSnapshot.set({ state: 'INACTIVE', companyId, applicationId });
+        this.companyApplicationLinkNotice.set({ type: 'warning', text: 'El vínculo existe, pero está inactivo y no se reactivó.' });
+        return;
+      }
+      if (error instanceof HttpErrorResponse && error.status === 404 && error.error?.code === 'ENTITY_NOT_ELIGIBLE') {
+        this.companyApplicationLinkStep.set('REVIEW');
+        this.companyApplicationLinkSnapshot.set(null);
+        this.companyApplicationLinkStatusChecked.set(false);
+        this.companyApplicationLinkNotice.set({ type: 'danger', text: 'La selección ya no corresponde a una compañía y aplicación activas. Revisa las selecciones antes de guardar.' });
+        this.companyApplicationLinkInputError.set(this.getErrorMessage(error, 'La compañía y la aplicación deben existir y estar activas.'));
+        return;
+      }
+      this.companyApplicationLinkStep.set('UNCERTAIN');
+      this.companyApplicationLinkSnapshot.set(null);
+      this.companyApplicationLinkStatusChecked.set(false);
+      this.companyApplicationLinkNotice.set({ type: 'warning', text: 'No se confirmó el guardado. Consulta el estado antes de volver a intentarlo.' });
+      this.companyApplicationLinkInputError.set(this.getErrorMessage(error, 'No fue posible confirmar el vínculo.'));
+    } finally { this.companyApplicationLinkSaving.set(false); }
+  }
+
+  async cancelCompanyApplicationLink(): Promise<void> {
+    if (this.companyApplicationLinkSaving()) return;
+    await this.finishCompanyApplicationLink(false);
+  }
+
+  private async finishCompanyApplicationLink(saved: boolean, completionMessage?: string): Promise<void> {
+    const priorMessages = [...this.registrationReturnMessages];
+    const company = this.selectedLinkCompany();
+    const application = this.selectedLinkApplication();
+    this.restoreRegistrationContext();
+    this.companyApplicationLinkActive.set(false);
+    this.companyApplicationLinkTurns.set([]);
+    this.companyApplicationLinkCompanies.set([]);
+    this.companyApplicationLinkApplications.set([]);
+    this.companyApplicationLinkSnapshot.set(null);
+    this.companyApplicationLinkStep.set('COMPANY');
+    this.companyApplicationLinkNotice.set(null);
+    this.companyApplicationLinkInputError.set(null);
+    this.question.set(this.registrationReturnQuestion);
+    this.savedCaret = this.registrationReturnDraft;
+    this.clearRegistrationReturnContext();
+    if ((saved || completionMessage) && company && application) {
+      const content = saved ? `Vínculo creado: ${company.displayLabel} con ${application.displayLabel}.` : completionMessage!;
+      this.messages.set([...priorMessages, { role: 'assistant', content, presentation: null, intent: null, createdAt: new Date().toISOString() }]);
+      this.scrollToLatestMessage();
+    }
+    if (this.savedCaret) this.focusQuestionInput(this.savedCaret.start);
+  }
 
   ngOnInit(): void {
+    if (typeof window !== 'undefined') window.addEventListener('resize', this.onViewportResize);
     if (this.mobilePlaceholderQuery) {
       this.mobileViewport.set(this.mobilePlaceholderQuery.matches);
       this.mobilePlaceholderQuery.addEventListener('change', this.onMobilePlaceholderChange);
     }
     void this.loadConversations();
+    void this.loadCatalogSummary();
+  }
+
+  async loadCatalogSummary(): Promise<void> {
+    try {
+      this.catalogSummary.set(await this.chatService.catalogSummary());
+    } catch {
+      this.catalogSummary.set(null);
+    } finally {
+      this.catalogSummaryLoading.set(false);
+    }
   }
 
   async loadConversations(): Promise<void> {
@@ -274,8 +1221,9 @@ export class AccessAdminPage implements OnInit, OnDestroy {
 
   async sendMessage(event: Event): Promise<void> {
     event.preventDefault();
-    const enteredValue = this.question().trim();
-    if (!this.pageActive || !enteredValue || this.sendingMessage() || this.registration.busy() || this.applicationRegistration.busy() || this.screenRegistration.busy() || this.screenSelectorLoading() || enteredValue.length > 2000) return;
+    const rawValue = this.question();
+    const enteredValue = this.isUserPasswordStep() ? rawValue : rawValue.trim();
+    if (!this.pageActive || !enteredValue || this.sendingMessage() || this.registration.busy() || this.applicationRegistration.busy() || this.screenRegistration.busy() || this.roleRegistration.busy() || this.userRegistration.busy() || this.screenSelectorLoading() || this.roleSelectorLoading() || this.userSelectorLoading() || this.userRoleLinkSearchLoading() || this.userRoleLinkSaving() || (enteredValue.length > 2000 && !this.isUserPasswordStep())) return;
 
     if (!this.guidedRegistrationActive() && enteredValue === APPLICATION_REGISTRATION_COMMAND) {
       this.question.set('');
@@ -289,6 +1237,12 @@ export class AccessAdminPage implements OnInit, OnDestroy {
       this.savedCaret = null;
       await this.startScreenRegistration();
       return;
+    }
+    if (!this.guidedRegistrationActive() && enteredValue.toLocaleLowerCase() === ROLE_REGISTRATION_COMMAND.toLocaleLowerCase()) {
+      this.question.set(''); this.savedCaret = null; await this.startRoleRegistration(); return;
+    }
+    if (!this.guidedRegistrationActive() && enteredValue.toLocaleLowerCase() === USER_REGISTRATION_COMMAND.toLocaleLowerCase()) {
+      this.question.set(''); this.savedCaret = null; await this.startUserRegistration(); return;
     }
 
     if (!this.guidedRegistrationActive() && enteredValue === COMPANY_REGISTRATION_COMMAND) {
@@ -309,6 +1263,34 @@ export class AccessAdminPage implements OnInit, OnDestroy {
     if (this.screenRegistrationActive()) {
       if (this.screenCurrentStep() === 'APPLICATION' || this.screenEditingField() === 'APPLICATION') await this.searchScreenApplications(enteredValue);
       else await this.captureScreenRegistrationValue(enteredValue);
+      return;
+    }
+    if (this.roleRegistrationActive()) {
+      if (this.roleRegistration.snapshot()?.currentStep === 'APPLICATION' || this.roleEditingField() === 'APPLICATION') await this.searchRoleApplications(enteredValue);
+      else await this.captureRoleRegistrationValue(enteredValue);
+      return;
+    }
+    if (this.userRegistrationActive()) {
+      const step = this.userRegistration.snapshot()?.currentStep;
+      if (step === 'APPLICATION' || this.userEditingField() === 'APPLICATION') await this.searchUserApplications(enteredValue);
+      else if (step === 'ROLE' || this.userEditingField() === 'ROLE') await this.captureUserRole(enteredValue);
+      else await this.captureUserRegistrationValue(enteredValue);
+      return;
+    }
+    if (this.companyUserFlow.active()) {
+      await this.searchCompanyUserLink(enteredValue);
+      return;
+    }
+    if (this.userRoleLinkActive()) {
+      await this.searchUserRoleLink(enteredValue);
+      return;
+    }
+    if (this.roleScreenLinkActive()) {
+      await this.searchRoleScreenLink(enteredValue);
+      return;
+    }
+    if (this.companyApplicationLinkActive()) {
+      await this.searchCompanyApplicationLink(enteredValue);
       return;
     }
 
@@ -472,6 +1454,47 @@ export class AccessAdminPage implements OnInit, OnDestroy {
       return;
     }
     await this.startScreenRegistration();
+  }
+
+  async prepareRoleRegistration(): Promise<void> {
+    if (!this.pageActive || this.registrationOpening() || this.guidedRegistrationActive() || this.loadingConversation() || this.sendingMessage()) return;
+    if (this.question().length > 0) {
+      this.companyRegistrationNotice.set('Tienes un borrador. Envíalo manualmente o vacía el campo para iniciar el alta de rol.');
+      this.focusQuestionInput(this.question().length);
+      return;
+    }
+    await this.startRoleRegistration();
+  }
+
+  async startRoleRegistration(): Promise<void> {
+    if (!this.pageActive || this.registrationOpening() || this.guidedRegistrationActive() || this.sendingMessage()) return;
+    const clipboardApplication = this.clipboard().APPLICATION;
+    this.registrationOpening.set(true);
+    this.roleRegistrationInputError.set(null); this.roleRegistrationFieldInvalid.set(false); this.roleRegistrationSaved.set(false); this.roleApplications.set([]);
+    this.selectedRoleApplication.set(null); this.roleEditingField.set(null); this.roleRegistration.reset();
+    this.registrationReturnQuestion = this.question();
+    this.registrationReturnDraft = this.savedCaret && this.savedCaret.value === this.registrationReturnQuestion
+      ? { ...this.savedCaret }
+      : { value: this.registrationReturnQuestion, start: this.registrationReturnQuestion.length, end: this.registrationReturnQuestion.length };
+    this.registrationReturnConversationId = this.selectedConversationId();
+    this.registrationReturnMessages = [...this.messages()]; this.registrationReturnConversations = [...this.conversations()];
+    try {
+      this.roleCreationRequestId ??= crypto.randomUUID();
+      const opened = await this.roleRegistration.open(this.roleCreationRequestId);
+      if (!this.pageActive) return;
+      if (!opened || opened.status !== 'PENDING') { this.errorMessage.set(this.roleRegistration.notice() || 'No se pudo iniciar el alta del rol.'); return; }
+      this.roleCreationRequestId = null;
+      this.selectedConversationId.set(opened.conversationId);
+      this.roleRegistrationChatTurns.set([{ role: 'user', content: ROLE_REGISTRATION_COMMAND }, { role: 'assistant', content: opened.message }]);
+      this.roleRegistrationActive.set(true); this.question.set(''); this.savedCaret = null;
+      if (clipboardApplication) {
+        this.selectedRoleApplication.set({ applicationId: clipboardApplication.entityId, name: clipboardApplication.displayLabel, code: '' });
+        await this.selectRoleApplication({ applicationId: clipboardApplication.entityId, name: clipboardApplication.displayLabel, code: '' }, false);
+      }
+      this.scrollToLatestMessage(); this.focusQuestionInput(0);
+    } catch (error: unknown) {
+      if (this.pageActive) this.errorMessage.set(this.getErrorMessage(error, 'No fue posible iniciar el alta del rol.'));
+    } finally { this.registrationOpening.set(false); }
   }
 
   async startScreenRegistration(): Promise<void> {
@@ -770,6 +1793,324 @@ export class AccessAdminPage implements OnInit, OnDestroy {
     if (draft) this.focusQuestionInput(draft.start);
   }
 
+  roleCurrentStep(): string | null { return this.roleEditingField() ? 'REVIEW' : this.roleRegistration.snapshot()?.currentStep ?? null; }
+  roleApplicationLabel(application: RoleApplicationOption | null): string { return application ? `${application.name} (${application.code})` : 'Pendiente'; }
+  roleRegistrationPrompt(): string {
+    if (this.roleEditingField()) return this.roleEditingField() === 'APPLICATION' ? '¿En qué aplicación?' : `Corrige ${this.roleEditingField() === 'NAME' ? 'el nombre' : 'la descripción'}.`;
+    switch (this.roleRegistration.snapshot()?.currentStep) {
+      case 'APPLICATION': return '¿En qué aplicación? Escribe para buscar y selecciona una coincidencia.';
+      case 'NAME': return '¿Cuál es el nombre del rol?';
+      case 'DESCRIPTION': return '¿Qué descripción tendrá el rol? (Opcional)';
+      default: return 'Revisa la aplicación y los datos antes de Guardar.';
+    }
+  }
+
+  async searchRoleApplications(query: string): Promise<void> {
+    if (!this.roleRegistrationActive() || this.roleSelectorLoading() || !query.trim()) return;
+    this.roleSelectorLoading.set(true); this.roleApplications.set([]); this.roleRegistrationInputError.set(null);
+    try {
+      const items = await this.roleRegistrationApiSearch(query.trim());
+      if (!this.pageActive || !this.roleRegistrationActive()) return;
+      this.roleApplications.set(items);
+      this.roleRegistrationChatTurns.update((turns) => [...turns, { role: 'user', content: query.trim() }]);
+      this.question.set('');
+      if (items.length === 1) { await this.selectRoleApplication(items[0], false); return; }
+      this.roleRegistrationChatTurns.update((turns) => [...turns, { role: 'assistant', content: items.length ? 'Selecciona la aplicación correcta por nombre y código.' : 'No hay aplicaciones activas coincidentes. Intenta otra búsqueda.' }]);
+      this.scrollToLatestMessage();
+    } catch (error: unknown) { this.roleRegistrationInputError.set(this.getErrorMessage(error, 'No fue posible buscar aplicaciones.')); }
+    finally { this.roleSelectorLoading.set(false); }
+  }
+
+  private roleRegistrationApiSearch(query: string): Promise<readonly RoleApplicationOption[]> {
+    return this.roleRegistrationApi.searchApplications(query);
+  }
+
+  async selectRoleApplication(application: RoleApplicationOption, recordUserSelection = true): Promise<void> {
+    if (!this.roleRegistrationActive() || this.roleRegistration.busy()) return;
+    const state = await this.roleRegistration.capture('APPLICATION', application.applicationId);
+    if (!this.pageActive || !state) return;
+    if (state.currentStep !== 'NAME' || state.targetApplicationId?.toLowerCase() !== application.applicationId.toLowerCase()) {
+      this.roleRegistrationInputError.set('El servidor no confirmó la aplicación. Selecciona una aplicación activa.'); return;
+    }
+    this.selectedRoleApplication.set({ ...application, applicationId: state.targetApplicationId });
+    this.roleApplications.set([]); this.roleRegistrationInputError.set(null); this.roleEditingField.set(null); this.question.set('');
+    this.roleRegistrationChatTurns.update((turns) => [...turns,
+      ...(recordUserSelection ? [{ role: 'user' as const, content: this.roleApplicationLabel(application) }] : []),
+      { role: 'assistant', content: state.message },
+    ]);
+    this.scrollToLatestMessage(); this.focusQuestionInput(0);
+  }
+
+  async captureRoleRegistrationValue(value: string): Promise<void> {
+    if (!this.roleRegistrationActive() || this.roleRegistration.busy()) return;
+    const field = this.roleEditingField() ?? (this.roleRegistration.snapshot()?.currentStep === 'NAME' ? 'NAME' : this.roleRegistration.snapshot()?.currentStep === 'DESCRIPTION' ? 'DESCRIPTION' : null);
+    if (!field || field === 'APPLICATION') return;
+    const normalized = value.trim();
+    const max = field === 'NAME' ? 50 : 200;
+    if (field === 'NAME' && !normalized) { this.roleRegistrationInputError.set('El nombre del rol es obligatorio.'); this.roleRegistrationFieldInvalid.set(true); return; }
+    if (normalized.length > max) { this.roleRegistrationInputError.set(`${field === 'NAME' ? 'El nombre' : 'La descripción'} admite hasta ${max} caracteres.`); this.roleRegistrationFieldInvalid.set(true); return; }
+    const result = await this.roleRegistration.capture(field, normalized);
+    if (!this.pageActive || !result) return;
+    this.roleRegistrationInputError.set(null); this.roleRegistrationFieldInvalid.set(false); this.roleEditingField.set(null); this.question.set('');
+    this.roleRegistrationChatTurns.update((turns) => [...turns,
+      { role: 'user', content: normalized }, { role: 'assistant', content: result.message },
+    ]);
+    this.scrollToLatestMessage();
+  }
+
+  async omitRoleDescription(): Promise<void> {
+    const result = await this.roleRegistration.capture('DESCRIPTION', null);
+    if (!this.pageActive || !result) return;
+    this.question.set(''); this.roleEditingField.set(null); this.roleRegistrationInputError.set(null); this.roleRegistrationFieldInvalid.set(false);
+    this.roleRegistrationChatTurns.update((turns) => [...turns, { role: 'assistant', content: result.message }]); this.scrollToLatestMessage();
+  }
+
+  editRoleField(field: RoleRegistrationField): void {
+    const state = this.roleRegistration.snapshot();
+    if (!state || state.status !== 'PENDING' || state.currentStep !== 'REVIEW') return;
+    this.roleEditingField.set(field); this.roleRegistrationInputError.set(null); this.roleRegistrationFieldInvalid.set(false); this.roleApplications.set([]); this.question.set('');
+    this.roleRegistrationChatTurns.update((turns) => [...turns, { role: 'assistant', content: this.roleRegistrationPrompt() }]); this.focusQuestionInput(0);
+  }
+
+  async confirmRoleRegistration(): Promise<void> {
+    const result = await this.roleRegistration.confirm();
+    if (!this.pageActive || !result) return;
+    if (result.status === 'COMMITTED') { this.roleRegistrationSaved.set(true); await this.finishRoleRegistration(true, result); }
+  }
+
+  async recoverRoleRegistrationStatus(): Promise<void> {
+    const result = await this.roleRegistration.status();
+    if (!this.pageActive || !result) return;
+    if (result.status === 'COMMITTED') { this.roleRegistrationSaved.set(true); await this.finishRoleRegistration(true, result); }
+    else if (result.status === 'CANCELLED' || result.status === 'EXPIRED') await this.finishRoleRegistration(false, result);
+  }
+
+  async recoverRoleCapture(): Promise<void> {
+    const before = this.roleRegistration.snapshot()?.revision; const submitted = this.question().trim();
+    const result = await this.roleRegistration.view(); if (!this.pageActive || !result) return;
+    if (before !== null && before !== undefined && result.revision !== null && result.revision > before && submitted) {
+      this.roleRegistrationChatTurns.update((turns) => [...turns, { role: 'user', content: submitted }, { role: 'assistant', content: result.message }]); this.question.set('');
+    } else this.roleRegistration.notice.set('El dato no avanzó en el servidor. Puedes corregirlo o enviarlo de nuevo.');
+    this.scrollToLatestMessage();
+  }
+
+  async cancelRoleRegistration(): Promise<void> {
+    const result = await this.roleRegistration.cancel(); if (!this.pageActive || !result) return;
+    if (result.status === 'COMMITTED') { await this.finishRoleRegistration(true, result); return; }
+    await this.finishRoleRegistration(false, result);
+  }
+
+  async startUserRegistration(): Promise<void> {
+    if (!this.pageActive || this.registrationOpening() || this.guidedRegistrationActive() || this.sendingMessage()) return;
+    this.registrationOpening.set(true);
+    this.userRegistrationInputError.set(null); this.userRegistrationFieldInvalid.set(false);
+    this.userApplications.set([]); this.userRoles.set([]); this.selectedUserApplication.set(null); this.selectedUserRole.set(null);
+    this.userEditingField.set(null); this.userPassword.set(''); this.userPasswordInvalid.set(false); this.userRegistration.reset();
+    this.registrationReturnQuestion = this.question();
+    this.registrationReturnDraft = this.savedCaret && this.savedCaret.value === this.registrationReturnQuestion
+      ? { ...this.savedCaret }
+      : { value: this.registrationReturnQuestion, start: this.registrationReturnQuestion.length, end: this.registrationReturnQuestion.length };
+    this.registrationReturnConversationId = this.selectedConversationId();
+    this.registrationReturnMessages = [...this.messages()]; this.registrationReturnConversations = [...this.conversations()];
+    try {
+      this.userCreationRequestId ??= crypto.randomUUID();
+      const opened = await this.userRegistration.open(this.userCreationRequestId);
+      if (!this.pageActive) return;
+      if (!opened || opened.status !== 'PENDING') { this.errorMessage.set(this.userRegistration.notice() || 'No se pudo iniciar el alta del usuario.'); return; }
+      this.userCreationRequestId = null;
+      this.selectedConversationId.set(opened.conversationId);
+      this.userRegistrationChatTurns.set([{ role: 'user', content: USER_REGISTRATION_COMMAND }, { role: 'assistant', content: opened.message }]);
+      this.userRegistrationActive.set(true); this.question.set(''); this.savedCaret = null;
+      this.scrollToLatestMessage(); this.focusQuestionInput(0);
+    } catch (error: unknown) {
+      if (this.pageActive) this.errorMessage.set(this.getErrorMessage(error, 'No fue posible iniciar el alta del usuario.'));
+    } finally { this.registrationOpening.set(false); }
+  }
+
+  async prepareUserRegistration(): Promise<void> {
+    if (!this.pageActive || this.registrationOpening() || this.guidedRegistrationActive() || this.loadingConversation() || this.sendingMessage()) return;
+    if (this.question().length > 0) {
+      this.companyRegistrationNotice.set('Tienes un borrador. Envíalo manualmente o vacía el campo para iniciar el alta de usuario.');
+      this.focusQuestionInput(this.question().length);
+      return;
+    }
+    await this.startUserRegistration();
+  }
+
+  userRegistrationPrompt(): string {
+    if (this.userEditingField()) return `Corrige ${this.userFieldLabel(this.userEditingField()!)}.`;
+    const state = this.userRegistration.snapshot();
+    if (state?.currentStep === 'REVIEW' && state.existingUser === false) return 'Escribe la contraseña inicial (mínimo 8 caracteres). Se enviará de forma segura y no aparecerá en el chat.';
+    switch (state?.currentStep) {
+      case 'EMAIL': return '¿Cuál es el correo del usuario?';
+      case 'APPLICATION': return '¿A qué aplicación tendrá acceso? Escribe para buscar y selecciona una coincidencia.';
+      case 'ROLE': return '¿Qué rol debe asignarse?';
+      case 'NAME': return '¿Cuál es el nombre de la cuenta nueva?';
+      case 'PHONE': return '¿Cuál es el teléfono de la cuenta nueva?';
+      default: return 'Revisa los datos y el acceso antes de Guardar.';
+    }
+  }
+
+  userFieldLabel(field: UserRegistrationField): string {
+    return ({ EMAIL: 'el correo', APPLICATION: 'la aplicación', ROLE: 'el rol', NAME: 'el nombre', PHONE: 'el teléfono' })[field];
+  }
+
+  async searchUserApplications(query: string): Promise<void> {
+    if (!this.userRegistrationActive() || this.userSelectorLoading() || !query.trim()) return;
+    this.userSelectorLoading.set(true); this.userApplications.set([]); this.userRegistrationInputError.set(null);
+    try {
+      const items = await this.userRegistrationApi.searchApplications(query.trim());
+      if (!this.pageActive || !this.userRegistrationActive()) return;
+      this.userApplications.set(items); this.userRegistrationChatTurns.update((turns) => [...turns, { role: 'user', content: query.trim() }]); this.question.set('');
+      if (items.length === 1) { await this.selectUserApplication(items[0], false); return; }
+      this.userRegistrationChatTurns.update((turns) => [...turns, { role: 'assistant', content: items.length ? 'Selecciona la aplicación correcta por nombre y código.' : 'No hay aplicaciones activas coincidentes. Intenta otra búsqueda.' }]);
+      this.scrollToLatestMessage();
+    } catch (error: unknown) { this.userRegistrationInputError.set(this.getErrorMessage(error, 'No fue posible buscar aplicaciones.')); }
+    finally { this.userSelectorLoading.set(false); }
+  }
+
+  async selectUserApplication(application: UserRegistrationApplication, recordUserSelection = true): Promise<void> {
+    if (!this.userRegistrationActive() || this.userRegistration.busy()) return;
+    const result = await this.userRegistration.capture('APPLICATION', application.applicationId);
+    if (!this.pageActive) return;
+    if (!result) { this.userRegistrationInputError.set(this.userRegistration.notice() ?? 'No se confirmó la aplicación.'); return; }
+    if (result.targetApplicationId?.toLowerCase() !== application.applicationId.toLowerCase() || result.currentStep !== 'ROLE') {
+      this.userRegistrationInputError.set('El servidor no confirmó la aplicación. Selecciona una aplicación activa.'); return;
+    }
+    this.selectedUserApplication.set(application); this.userApplications.set([]); this.userRegistrationInputError.set(null); this.userEditingField.set(null); this.question.set('');
+    this.userRegistrationChatTurns.update((turns) => [
+      ...turns,
+      ...(recordUserSelection ? [{ role: 'user' as const, content: `${application.name} (${application.code})` }] : []),
+      { role: 'assistant', content: result.message },
+    ]);
+    try {
+      this.userRoles.set(await this.userRegistrationApi.roles(application.applicationId));
+      if (!this.userRoles().length) this.userRegistrationInputError.set('Esta aplicación no tiene roles con pantallas activas. Cambia de aplicación o cancela el alta.');
+      else {
+        const reference = this.clipboard().ROLE;
+        const role = reference && resolveUserRegistrationRole(this.userRoles(), application, reference.insertionText || reference.displayLabel, reference);
+        if (role) await this.selectUserRole(role, false);
+      }
+    } catch (error: unknown) { this.userRegistrationInputError.set(this.getErrorMessage(error, 'No fue posible cargar los roles elegibles.')); }
+    this.scrollToLatestMessage(); this.focusQuestionInput(0);
+  }
+
+  async captureUserRole(value: string): Promise<void> {
+    const application = this.selectedUserApplication();
+    const role = application ? resolveUserRegistrationRole(this.userRoles(), application, value) : null;
+    if (!role) { this.userRegistrationInputError.set('Selecciona un rol de la lista de la aplicación.'); return; }
+    await this.selectUserRole(role);
+  }
+
+  async selectUserRole(role: UserRegistrationRole, recordUserSelection = true): Promise<void> {
+    if (!this.userRegistrationActive() || this.userRegistration.busy()) return;
+    const result = await this.userRegistration.capture('ROLE', String(role.roleId));
+    if (!this.pageActive) return;
+    if (!result) { this.userRegistrationInputError.set(this.userRegistration.notice() ?? 'No se confirmó el rol.'); return; }
+    if (result.targetRoleId !== role.roleId || result.currentStep === 'ROLE') { this.userRegistrationInputError.set('El servidor no confirmó el rol. Selecciona un rol elegible.'); return; }
+    this.selectedUserRole.set(role); this.userRegistrationInputError.set(null); this.userRegistrationFieldInvalid.set(false); this.userEditingField.set(null); this.question.set('');
+    this.userRegistrationChatTurns.update((turns) => [...turns, ...(recordUserSelection ? [{ role: 'user' as const, content: role.name }] : []), { role: 'assistant', content: result.message }]);
+    this.scrollToLatestMessage(); this.focusQuestionInput(0);
+  }
+
+  async captureUserRegistrationValue(value: string): Promise<void> {
+    if (!this.userRegistrationActive() || this.userRegistration.busy()) return;
+    const state = this.userRegistration.snapshot();
+    if (state?.currentStep === 'REVIEW' && state.existingUser === false && !this.userEditingField()) {
+      if (value.length < 8) { this.userPasswordInvalid.set(true); this.userRegistrationInputError.set('La contraseña debe tener al menos 8 caracteres.'); return; }
+      this.userPassword.set(value); this.userRegistration.allowConfirm(); this.userPasswordInvalid.set(false); this.userRegistrationInputError.set(null); this.question.set('');
+      this.userRegistrationChatTurns.update((turns) => [...turns, { role: 'assistant', content: 'Contraseña capturada de forma segura. Revisa el resumen antes de Guardar.' }]);
+      this.scrollToLatestMessage(); return;
+    }
+    const field = this.userEditingField() ?? state?.currentStep;
+    if (!field || !['EMAIL', 'NAME', 'PHONE'].includes(field)) return;
+    const normalized = value.trim();
+    if (!normalized) { this.userRegistrationInputError.set('El dato es obligatorio.'); this.userRegistrationFieldInvalid.set(true); return; }
+    if (field === 'EMAIL' && normalized.length > 256) { this.userRegistrationInputError.set('El correo admite hasta 256 caracteres.'); this.userRegistrationFieldInvalid.set(true); return; }
+    if (field === 'NAME' && normalized.length > 150) { this.userRegistrationInputError.set('El nombre admite hasta 150 caracteres.'); this.userRegistrationFieldInvalid.set(true); return; }
+    if (field === 'PHONE' && normalized.length > 30) { this.userRegistrationInputError.set('El teléfono admite hasta 30 caracteres.'); this.userRegistrationFieldInvalid.set(true); return; }
+    const result = await this.userRegistration.capture(field as UserRegistrationField, normalized);
+    if (!this.pageActive) return;
+    if (!result) { this.userRegistrationInputError.set(this.userRegistration.notice() ?? 'No se confirmó el dato.'); this.userRegistrationFieldInvalid.set(true); return; }
+    if (field === 'EMAIL') { this.userPassword.set(''); this.userPasswordInvalid.set(false); }
+    this.userRegistrationInputError.set(null); this.userRegistrationFieldInvalid.set(false); this.userEditingField.set(null); this.question.set('');
+    this.userRegistrationChatTurns.update((turns) => [...turns, { role: 'user', content: normalized }, { role: 'assistant', content: result.message }]);
+    this.scrollToLatestMessage();
+  }
+
+  editUserField(field: UserRegistrationField): void {
+    const state = this.userRegistration.snapshot();
+    if (!state || state.status !== 'PENDING' || state.currentStep !== 'REVIEW') return;
+    this.userEditingField.set(field); this.userRegistrationInputError.set(null); this.userRegistrationFieldInvalid.set(false); this.userApplications.set([]); this.question.set('');
+    if (field === 'ROLE' && state.targetApplicationId) void this.refreshUserRoles(state.targetApplicationId);
+    this.userRegistrationChatTurns.update((turns) => [...turns, { role: 'assistant', content: this.userRegistrationPrompt() }]); this.focusQuestionInput(0);
+  }
+
+  private async refreshUserRoles(applicationId: string): Promise<void> {
+    this.userSelectorLoading.set(true);
+    try { this.userRoles.set(await this.userRegistrationApi.roles(applicationId)); }
+    catch (error: unknown) { this.userRegistrationInputError.set(this.getErrorMessage(error, 'No fue posible cargar los roles elegibles.')); }
+    finally { this.userSelectorLoading.set(false); }
+  }
+
+  changeUserApplication(): void {
+    const state = this.userRegistration.snapshot();
+    if (!state || state.status !== 'PENDING' || !['ROLE', 'REVIEW'].includes(state.currentStep ?? '')) return;
+    this.userEditingField.set('APPLICATION'); this.userRegistrationInputError.set(null); this.userApplications.set([]); this.userRegistrationChatTurns.update((turns) => [...turns, { role: 'assistant', content: '¿A qué aplicación tendrá acceso? Escribe para buscar y selecciona una coincidencia.' }]); this.focusQuestionInput(0);
+  }
+
+  async confirmUserRegistration(): Promise<void> {
+    const state = this.userRegistration.snapshot();
+    if (state?.existingUser === false && !this.userPassword()) { this.userRegistrationInputError.set('Captura la contraseña inicial antes de Guardar.'); this.userPasswordInvalid.set(true); return; }
+    const result = await this.userRegistration.confirm(state?.existingUser === false ? this.userPassword() : null);
+    this.userPassword.set('');
+    if (!this.pageActive || !result) return;
+    if (result.status === 'COMMITTED') await this.finishUserRegistration(true, result);
+  }
+
+  async recoverUserRegistrationStatus(): Promise<void> {
+    const result = await this.userRegistration.status();
+    this.userPassword.set('');
+    if (!this.pageActive || !result) return;
+    if (result.status === 'COMMITTED') await this.finishUserRegistration(true, result);
+    else if (result.status === 'CANCELLED' || result.status === 'EXPIRED') await this.finishUserRegistration(false, result);
+  }
+
+  async recoverUserCapture(): Promise<void> {
+    const before = this.userRegistration.snapshot()?.revision; const submitted = this.question().trim();
+    const result = await this.userRegistration.view(); if (!this.pageActive || !result) return;
+    if (before !== null && before !== undefined && result.revision !== null && result.revision > before && submitted) {
+      this.userRegistrationChatTurns.update((turns) => [...turns, { role: 'user', content: submitted }, { role: 'assistant', content: result.message }]); this.question.set('');
+    } else this.userRegistration.notice.set('El dato no avanzó en el servidor. Puedes corregirlo o enviarlo de nuevo.');
+    this.scrollToLatestMessage();
+  }
+
+  async cancelUserRegistration(): Promise<void> {
+    const result = await this.userRegistration.cancel(); if (!this.pageActive || !result) return;
+    if (result.status === 'COMMITTED') { await this.finishUserRegistration(true, result); return; }
+    await this.finishUserRegistration(false, result);
+  }
+
+  private async finishUserRegistration(saved: boolean, result: import('../models/user-registration.models').UserRegistrationSnapshot | null): Promise<void> {
+    if (saved && result?.status !== 'COMMITTED') return;
+    const previous = [...this.registrationReturnMessages];
+    this.userPassword.set(''); this.restoreRegistrationContext(); this.userRegistrationActive.set(false); this.userRegistrationChatTurns.set([]);
+    this.userApplications.set([]); this.userRoles.set([]); this.selectedUserApplication.set(null); this.selectedUserRole.set(null); this.userRegistrationInputError.set(null); this.userEditingField.set(null);
+    const draft = this.registrationReturnDraft; this.question.set(this.registrationReturnQuestion); this.savedCaret = draft; this.clearRegistrationReturnContext(); this.userRegistration.reset(); this.userCreationRequestId = null;
+    if (saved && result?.resultUserId) { this.messages.set([...previous, { role: 'assistant', content: 'Usuario registrado y acceso concedido.', presentation: null, intent: null, createdAt: new Date().toISOString() }]); this.scrollToLatestMessage(); }
+    await this.loadConversations(); if (draft) this.focusQuestionInput(draft.start);
+  }
+
+  private async finishRoleRegistration(saved: boolean, result: import('../models/role-registration.models').RoleRegistrationSnapshot | null): Promise<void> {
+    if (saved && result?.status !== 'COMMITTED') return;
+    const previous = [...this.registrationReturnMessages];
+    this.restoreRegistrationContext(); this.roleRegistrationActive.set(false); this.roleRegistrationChatTurns.set([]);
+    this.roleApplications.set([]); this.selectedRoleApplication.set(null); this.roleRegistrationInputError.set(null); this.roleEditingField.set(null);
+    const draft = this.registrationReturnDraft; this.question.set(this.registrationReturnQuestion); this.savedCaret = draft; this.clearRegistrationReturnContext(); this.roleRegistration.reset(); this.roleCreationRequestId = null;
+    if (saved && result?.resultRoleId) { this.messages.set([...previous, { role: 'assistant', content: `Rol ${result.name ?? ''} registrado.`, presentation: null, intent: null, createdAt: new Date().toISOString() }]); this.scrollToLatestMessage(); }
+    await this.loadConversations(); if (draft) this.focusQuestionInput(draft.start);
+  }
+
   async startApplicationRegistration(): Promise<void> {
     if (!this.pageActive || this.registrationOpening() || this.guidedRegistrationActive() ||
         this.sendingMessage() || this.registration.busy() || this.applicationRegistration.busy()) return;
@@ -980,9 +2321,56 @@ export class AccessAdminPage implements OnInit, OnDestroy {
   }
 
   activeRegistrationPrompt(): string {
-    return this.screenRegistrationActive()
+    if (this.companyUserFlow.active()) return this.companyUserFlow.prompt() + ' Escribe para buscar y selecciona una coincidencia.';
+    return this.userRoleLinkActive()
+      ? this.userRoleLinkPrompt()
+      : this.roleScreenLinkActive()
+      ? this.roleScreenLinkPrompt()
+      : this.companyApplicationLinkActive()
+      ? this.companyApplicationLinkPrompt()
+      : this.userRegistrationActive()
+      ? this.userRegistrationPrompt()
+      : this.roleRegistrationActive()
+      ? this.roleRegistrationPrompt()
+      : this.screenRegistrationActive()
       ? this.screenRegistrationPrompt()
       : this.applicationRegistrationActive() ? this.applicationRegistrationPrompt() : this.registrationPrompt();
+  }
+
+  isUserPasswordStep(): boolean {
+    const state = this.userRegistration.snapshot();
+    return this.userRegistrationActive() && state?.currentStep === 'REVIEW' && state.existingUser === false && !this.userEditingField();
+  }
+
+  userApplicationLabel(application: UserRegistrationApplication | null): string {
+    return application ? `${application.name} (${application.code})` : 'Pendiente';
+  }
+
+  userStepComplete(step: UserRegistrationField): boolean {
+    const state = this.userRegistration.snapshot();
+    switch (step) {
+      case 'EMAIL': return !!state?.email;
+      case 'APPLICATION': return !!state?.targetApplicationId;
+      case 'ROLE': return !!state?.targetRoleId;
+      case 'NAME': return state?.existingUser === true || !!state?.name;
+      case 'PHONE': return state?.existingUser === true || !!state?.phone;
+    }
+  }
+
+  userStepValue(step: UserRegistrationField): string {
+    const state = this.userRegistration.snapshot();
+    if (!state) return 'Pendiente';
+    if (step === 'EMAIL') return state.email ?? 'Pendiente';
+    if (step === 'APPLICATION') return this.userApplicationLabel(this.selectedUserApplication());
+    if (step === 'ROLE') return state.roleName ?? 'Pendiente';
+    if (step === 'NAME') return state.existingUser ? 'No se modifica' : state.name ?? 'Pendiente';
+    return state.existingUser ? 'No se modifica' : state.phone ?? 'Pendiente';
+  }
+
+  editUserPassword(): void {
+    if (!this.userRegistrationActive() || this.userRegistration.snapshot()?.existingUser !== false) return;
+    this.userPassword.set(''); this.userPasswordInvalid.set(false); this.userRegistrationInputError.set(null); this.question.set('');
+    this.userRegistrationChatTurns.update((turns) => [...turns, { role: 'assistant', content: this.userRegistrationPrompt() }]); this.focusQuestionInput(0);
   }
 
   applicationRegistrationStepComplete(field: 'name' | 'code'): boolean {
@@ -1012,8 +2400,25 @@ export class AccessAdminPage implements OnInit, OnDestroy {
 
   updateQuestion(value: string): void {
     this.question.set(value);
+    if (this.userRegistrationActive() && this.userRegistrationFieldInvalid()) {
+      const field = this.userEditingField() ?? this.userRegistration.snapshot()?.currentStep;
+      const max = field === 'EMAIL' ? 256 : field === 'NAME' ? 150 : field === 'PHONE' ? 30 : 0;
+      if (max > 0 && value.trim().length <= max && value.trim().length > 0) {
+        this.userRegistrationFieldInvalid.set(false); this.userRegistrationInputError.set(null);
+      }
+      if (field === 'REVIEW' && value.length >= 8) { this.userPasswordInvalid.set(false); this.userRegistrationInputError.set(null); }
+    }
+    if (this.roleRegistrationFieldInvalid() && this.roleRegistrationActive()) {
+      const field = this.roleEditingField() ?? this.roleRegistration.snapshot()?.currentStep;
+      const normalized = value.trim();
+      const max = field === 'NAME' ? 50 : field === 'DESCRIPTION' ? 200 : 0;
+      if (max > 0 && normalized.length <= max && (field !== 'NAME' || normalized.length > 0)) {
+        this.roleRegistrationFieldInvalid.set(false);
+        this.roleRegistrationInputError.set(null);
+      }
+    }
     this.registrationInputError.set(null);
-    this.registration.draftChanged(value);
+    if (!this.isUserPasswordStep()) this.registration.draftChanged(value);
     this.companyRegistrationNotice.set(null);
   }
 
@@ -1293,6 +2698,7 @@ export class AccessAdminPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (typeof window !== 'undefined') window.removeEventListener('resize', this.onViewportResize);
     this.mobilePlaceholderQuery?.removeEventListener('change', this.onMobilePlaceholderChange);
     this.pageActive = false;
     this.savedCaret = null;
@@ -1303,6 +2709,9 @@ export class AccessAdminPage implements OnInit, OnDestroy {
     this.registration.reset();
     this.applicationRegistration.reset();
     this.screenRegistration.reset();
+    this.roleRegistration.reset();
+    this.userPassword.set('');
+    this.userRegistration.reset();
   }
 
   async confirmCompanyRegistration(rendered?: CompanyRegistrationActionRequest): Promise<void> {
@@ -1370,11 +2779,11 @@ export class AccessAdminPage implements OnInit, OnDestroy {
     requestAnimationFrame(() => {
       const viewport = this.chatScroll?.nativeElement;
       if (!viewport) return;
-      viewport.scrollTop = viewport.scrollHeight;
+      viewport.scrollTop = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
       // Recheck after the chat turn has completed its layout update.
       requestAnimationFrame(() => {
         const renderedViewport = this.chatScroll?.nativeElement;
-        if (renderedViewport) renderedViewport.scrollTop = renderedViewport.scrollHeight;
+        if (renderedViewport) renderedViewport.scrollTop = Math.max(0, renderedViewport.scrollHeight - renderedViewport.clientHeight);
       });
     });
   }
@@ -1485,7 +2894,11 @@ export class AccessAdminPage implements OnInit, OnDestroy {
     const insertionText = value['insertionText'];
     const types: readonly string[] = ['COMPANY', 'APPLICATION', 'SCREEN', 'ROLE', 'USER', 'DEVICE'];
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-    if (typeof type !== 'string' || !types.includes(type) || typeof id !== 'string' || !uuid.test(id) ||
+    const numericCatalogId = typeof id === 'string' && /^[1-9]\d*$/.test(id) && Number.isSafeInteger(Number(id));
+    const validId = (type === 'ROLE' || type === 'SCREEN')
+      ? numericCatalogId || (typeof id === 'string' && uuid.test(id))
+      : typeof id === 'string' && uuid.test(id);
+    if (typeof type !== 'string' || !types.includes(type) || typeof id !== 'string' || !validId ||
       typeof displayLabel !== 'string' || !displayLabel.trim() || displayLabel.length > 2000 ||
       typeof insertionText !== 'string' || !insertionText.trim() || insertionText.length > 2000) return null;
     return {

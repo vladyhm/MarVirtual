@@ -1,0 +1,13 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=resolve(fileURLToPath(new URL('../../../../',import.meta.url)));
+const dir=resolve(root,'handoffs/012-alta-usuario-guiada/evidence/dev/restricted');
+const attempt=JSON.parse(await readFile(resolve(dir,'T026-existing-account-fixture-retry-attempt.json'),'utf8'));
+const recovered=JSON.parse(await readFile(resolve(dir,'T026-existing-fixture-recovery-retry.json'),'utf8'));
+const guards=JSON.parse(await readFile(resolve(dir,'T026-existing-fixture-ownership-guard.json'),'utf8'));
+if(attempt.state!=='ATTEMPTING'||recovered.state!=='ONE_COMPLETE_FIXTURE'||guards.state!=='PASS'||!recovered.account)throw new Error('T026 exact recovery or cleanup guard missing; no receipt composed.');
+const a=recovered.account;
+if(a.email!==attempt.fixtureEmail||a.phone!==attempt.phone||!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu.test(a.applicationId))throw new Error('T026 attempt/recovery identity mismatch.');
+const receipt={schemaVersion:1,caseId:'SPEC012 T026 existing-user fixture for TP-012-02/09',state:'PASS',recoveredAt:new Date().toISOString(),database:'MarVirtualDb_Dev',principal:'marvirtual_dev',preparation:'synthetic user row recovered from exact attempt key after SQLCMD output parse loss; PasswordHasher helper used only in memory; no password/hash/salt values retained',account:{userId:a.userId,email:a.email,userName:attempt.userName,name:attempt.name,phone:a.phone,companyId:null,isActive:true,emailActivated:true,emailActivatedAtSet:true,salesActivationStatus:1,passwordHashBytes:a.passwordHashBytes,passwordSaltBytes:a.passwordSaltBytes,applicationCode:'HINEBA',applicationId:a.applicationId,previousRoleName:'HINADMIN',previousRoleId:a.previousRoleId,membershipCount:a.membershipCount,userRoleCount:a.userRoleCount},ownershipAndCleanupGuard:{state:'PASS',evidence:'T026-existing-fixture-ownership-guard.json',allForeignReferencesZero:true,cleanupScript:'../T026-existing-account-fixture.mjs cleanup',expectedPostTesterRoles:['HINADMIN','HINVENTAS'],exactMemberships:1,exactUserRoles:2},testerLimits:'Tester may add HINVENTAS and replay only; no password capture/login; do not cleanup until both checks are done.'};
+const out=resolve(dir,'T026-existing-account-fixture-recovered.json');await writeFile(out,JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({state:receipt.state,applicationCode:'HINEBA',email:a.email,evidence:out,guard:'PASS'}));

@@ -1,0 +1,12 @@
+{
+  "search": "SCREEN_RESULTS_EMPTY_OR_UNRENDERED",
+  "selectionPath": "ROLE_SEARCH",
+  "roleLabel": "CHOFER (RUTTO WEB · RUTTO)",
+  "screenSearchVisible": true,
+  "visibleScreenMessage": [],
+  "visibleScreenButtons": [
+    "Cancelar"
+  ],
+  "scope": "A-CHAT DEV: UI search by composite role/screen labels and status only; no save or fixture",
+  "completedAt": "2026-12-16T15:23:00.384Z"
+}

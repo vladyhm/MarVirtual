@@ -1,0 +1,32 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "DEV localhost:4200 -> tunnel API -> SQL DEV",
+  "case": "TP-014-06 negative authorization",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "authorization": "ALL_ROUTES_DENIED",
+  "routes": {
+    "roles": {
+      "status": 403,
+      "durationMs": 36
+    },
+    "screens": {
+      "status": 403,
+      "durationMs": 15
+    },
+    "status": {
+      "status": 403,
+      "durationMs": 17
+    },
+    "save": {
+      "status": 403,
+      "durationMs": 19
+    },
+    "authorization": "ALL_ROUTES_DENIED",
+    "pass": true
+  },
+  "writes": 0,
+  "completedAt": "2026-12-16T20:11:52.665Z",
+  "secretValuesRecorded": false
+}

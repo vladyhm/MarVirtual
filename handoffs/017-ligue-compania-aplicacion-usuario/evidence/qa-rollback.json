@@ -1,0 +1,9 @@
+{
+  "spec": "SPEC017",
+  "results": [
+    "FIXTURE_READY",
+    "TRANSACTION|LOCK_TIMEOUT_1222\r\nPOSTCHECK|NO_LINK",
+    "CLEAN"
+  ],
+  "limitation": "Fallo SQL dentro de la transacción durante validación; no simula fallo posterior al INSERT."
+}

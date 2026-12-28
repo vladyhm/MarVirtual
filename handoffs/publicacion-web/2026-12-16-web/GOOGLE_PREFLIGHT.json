@@ -1,0 +1,12 @@
+[
+  {
+    "origen": "https://mar-virtual.com",
+    "status": 401,
+    "error": "GOOGLE_LOGIN_DENIED"
+  },
+  {
+    "origen": "https://marvirtualweb.z9.web.core.windows.net",
+    "status": 401,
+    "error": "GOOGLE_LOGIN_DENIED"
+  }
+]

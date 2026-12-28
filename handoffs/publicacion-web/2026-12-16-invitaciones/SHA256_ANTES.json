@@ -1,0 +1,9 @@
+{
+  "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualUserRegistrationController.cs": "71a5e06909a3016b8fcc6c6082f45a8f7f0b0a8019a28984aecb3b930673dcc7",
+  "Mantarraya.Auth.Api/Program.cs": "94358212026eddb0e73d9d101e7640ab76569f84dd4ae58aee3472e6ca176310",
+  "Mantarraya.Auth.Api.Tests/Program.cs": "054c1a2c86e85f40a827b4da231fede5f54b23c8dae5fb21d5898dec29ec053c",
+  "Mantarraya.Auth.Api/Data/FaroGoogleInvitationRepository.cs": null,
+  "Mantarraya.Auth.Api/Services/FaroGoogleInvitationService.cs": null,
+  "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualGoogleInvitationsController.cs": null,
+  "Mantarraya.Auth.Api.Tests/FaroGoogleInvitationTests.cs": null
+}

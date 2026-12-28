@@ -1,0 +1,191 @@
+[
+  {
+    "schema": "INVENTORY",
+    "name": "Catalog_Search",
+    "definition": "CREATE PROCEDURE INVENTORY.Catalog_Search\n @GeneralCompanyId uniqueidentifier,\n @UserId uniqueidentifier,\n @Text nvarchar(500),\n @FamilyId int=NULL,\n @BrandId int=NULL,\n @SoloVariasOpciones bit,\n @SoloConCosto bit,\n @Activo bit,\n @Pagina int,\n @TamanoPagina int,\n @RegistrarBusqueda bit,\n @ModoConsulta varchar(10)='inicial', @SoloInventarioPendiente bit=0, @ApplicationId uniqueidentifier=NULL\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n SET ANSI_PADDING ON;\n SET ANSI_WARNINGS ON;\n SET CONCAT_NULL_YIELDS_NULL ON;\n SET ARITHABORT ON;\n SET NUMERIC_ROUNDABORT OFF;\n DECLARE @CompanyId uniqueidentifier=NULL;\n DECLARE @Now datetime2(0)=SYSUTCDATETIME();\n DECLARE @ModoAplicado varchar(10)=LOWER(TRIM(COALESCE(@ModoConsulta,'')));\n DECLARE @TextTrim nvarchar(500)=CASE WHEN @ModoAplicado='texto' THEN TRIM(COALESCE(@Text,N'')) ELSE N'' END;\n DECLARE @Normalized nvarchar(500)=UPPER(@TextTrim COLLATE Latin1_General_100_CI_AS_SC);\n DECLARE @Pattern nvarchar(2000),@TotalGrupos int,@Offset bigint;\n /* SPEC027-MULTIEMPRESA-SEARCH */\n IF @ApplicationId IS NULL\n BEGIN\n  SET @CompanyId='F0710ED6-B1D7-F111-BF5B-000D3AFBE155';\n  IF @GeneralCompanyId IS NULL OR @GeneralCompanyId<>@CompanyId\n     OR NOT EXISTS(SELECT 1 FROM security.GeneralCompanies WHERE Id=@CompanyId)\n   THROW 50650, 'Ambito de empresa no autorizado.', 1;\n  IF @UserId IS NULL OR @UserId='00000000-0000-0000-0000-000000000000'\n   THROW 50651, 'Identidad de usuario requerida.', 1;\n END\n ELSE\n BEGIN\n  IF @ApplicationId='00000000-0000-0000-0000-000000000000' OR @GeneralCompanyId IS NOT NULL\n   THROW 50883, 'Aplicacion o ambito no autorizado.', 1;\n  IF @UserId IS NULL OR @UserId='00000000-0000-0000-0000-000000000000'\n   THROW 50884, 'Identidad de usuario requerida.', 1;\n  IF NOT EXISTS(SELECT 1 FROM security.Applications a WHERE a.Id=@ApplicationId AND a.IsActive=1)\n   THROW 50883, 'Aplicacion no disponible.', 1;\n  IF NOT EXISTS(SELECT 1 FROM security.Users u JOIN security.ApplicationUsers au\n      ON au.UserId=u.Id AND au.ApplicationId=@ApplicationId AND au.IsActive=1\n      WHERE u.Id=@UserId AND u.IsActive=1 AND u.IsDeleted=0 AND u.IsBlocked=0)\n   THROW 50884, 'Usuario no autorizado para la aplicacion.', 1;\n      /* SPEC027-SCREEN-GATE-REMOVED-SEARCH */\nDECLARE @CompanyMappingCount bigint;\n  SELECT @CompanyMappingCount=COUNT_BIG(*) FROM security.CompanyApplications ca\n   WHERE ca.ApplicationId=@ApplicationId AND ca.IsActive=1;\n  IF @CompanyMappingCount<>1\n   THROW 50886, 'La aplicacion no tiene una compania activa unica.', 1;\n  SELECT TOP (1) @CompanyId=ca.GeneralCompanyId FROM security.CompanyApplications ca\n   JOIN security.GeneralCompanies gc ON gc.Id=ca.GeneralCompanyId AND gc.IsActive=1\n   WHERE ca.ApplicationId=@ApplicationId AND ca.IsActive=1;\n  IF @CompanyId IS NULL THROW 50886, 'La compania asociada no esta activa.', 1;\n  SET @GeneralCompanyId=@CompanyId;\n END\nIF @ModoAplicado NOT IN ('inicial','texto','filtros')\n  THROW 50665, 'Modo de consulta invalido.', 1;\n IF @Pagina IS NULL OR @Pagina<1 OR @TamanoPagina IS NULL OR\n    @TamanoPagina<1 OR @TamanoPagina>100 OR @SoloVariasOpciones IS NULL OR\n    @SoloConCosto IS NULL OR @Activo IS NULL OR @RegistrarBusqueda IS NULL OR @SoloInventarioPendiente IS NULL\n  THROW 50652, 'Criterios de consulta invalidos.', 1;\n IF @ModoAplicado='texto' AND @TextTrim=N''\n  THROW 50653, 'El modo texto requiere un termino.', 1;\n IF @RegistrarBusqueda=1 AND @ModoAplicado<>'texto'\n  THROW 50666, 'Solo el modo texto explicito puede registrar busqueda.', 1;\n IF @ModoAplicado='filtros' AND @FamilyId IS NOT NULL AND NOT EXISTS(SELECT 1 FROM INVENTORY.Family\n  WHERE GeneralCompanyId=@CompanyId AND FamilyId=@FamilyId AND IsActive=1)\n  THROW 50654, 'Familia fuera del ambito o inactiva.', 1;\n IF @ModoAplicado='filtros' AND @BrandId IS NOT NULL AND NOT EXISTS(SELECT 1 FROM INVENTORY.Brand\n  WHERE GeneralCompanyId=@CompanyId AND BrandId=@BrandId AND IsActive=1)\n  THROW 50655, 'Marca fuera del ambito o inactiva.', 1;\n IF @ModoAplicado='filtros' AND EXISTS(SELECT 1 FROM INVENTORY.FamilyPriceLists m\n  LEFT JOIN INVENTORY.Family f ON f.FamilyId=m.FamilyId\n  LEFT JOIN INVENTORY.PriceLists pl ON pl.PriceListId=m.PriceListId\n  WHERE m.GeneralCompanyId=@CompanyId AND\n   (f.FamilyId IS NULL OR pl.PriceListId IS NULL OR\n    f.GeneralCompanyId<>@CompanyId OR pl.GeneralCompanyId<>@CompanyId))\n  THROW 50663, 'Mapa familia-lista cruza empresa o esta roto.', 1;\n IF @ModoAplicado='filtros' AND EXISTS(SELECT 1 FROM INVENTORY.Family f WHERE f.GeneralCompanyId=@CompanyId AND f.IsActive=1\n  AND NOT EXISTS(SELECT 1 FROM INVENTORY.FamilyPriceLists m\n   JOIN INVENTORY.PriceLists pl ON pl.PriceListId=m.PriceListId\n    AND pl.GeneralCompanyId=@CompanyId AND pl.IsActive=1\n   WHERE m.GeneralCompanyId=@CompanyId AND m.FamilyId=f.FamilyId))\n  THROW 50656, 'Familia sin lista aplicable activa.', 1;\n IF @ModoAplicado='filtros' AND EXISTS(SELECT 1 FROM INVENTORY.Prices pr WHERE pr.GeneralCompanyId=@CompanyId\n  AND pr.IsActive=1 AND pr.ValidFrom<=@Now AND\n   (pr.ValidTo IS NULL OR @Now<pr.ValidTo)\n  GROUP BY pr.ProductId,pr.PriceListId HAVING COUNT_BIG(*)>1)\n  THROW 50657, 'Precios vigentes superpuestos.', 1;\n\n SET @Pattern=N'%' + REPLACE(REPLACE(REPLACE(REPLACE(@TextTrim,\n  N'~',N'~~'),N'%',N'~%'),N'_',N'~_'),N'[',N'~[') + N'%';\n SET @Offset=(CONVERT(bigint,@Pagina)-1)*@TamanoPagina;\n\n BEGIN TRY\n  BEGIN TRANSACTION;\n  CREATE TABLE #Filtered(\n   ProductId int NOT NULL PRIMARY KEY, Codigo nvarchar(100) NOT NULL,\n   Descripcion nvarchar(500) NOT NULL, CodeBytes varbinary(200) NOT NULL,\n   DescBytes varbinary(1000) NOT NULL, FamilyId int NOT NULL, BrandId int NOT NULL);\n  IF @ModoAplicado<>'inicial'\n  BEGIN\n   INSERT #Filtered(ProductId,Codigo,Descripcion,CodeBytes,DescBytes,FamilyId,BrandId)\n   SELECT p.ProductId,p.PartCode,p.Description,\n    CONVERT(varbinary(200),p.PartCode),CONVERT(varbinary(1000),p.Description),\n    f.FamilyId,b.BrandId\n   FROM INVENTORY.Products p\n   JOIN INVENTORY.ProductsFamilies pf ON pf.ProductFamilyId=p.ProductFamilyId\n    AND pf.GeneralCompanyId=@CompanyId\n   JOIN INVENTORY.Family f ON f.FamilyId=pf.FamilyId\n    AND f.GeneralCompanyId=@CompanyId\n   JOIN INVENTORY.Brand b ON b.BrandId=p.BrandId\n    AND b.GeneralCompanyId=@CompanyId\n   WHERE p.GeneralCompanyId=@CompanyId AND p.IsActive=@Activo AND (@SoloInventarioPendiente=0 OR EXISTS(SELECT 1 FROM INVENTORY.StockMovements latest WHERE latest.GeneralCompanyId=@CompanyId AND latest.ProductId=p.ProductId AND latest.MovementId=(SELECT MAX(newer.MovementId) FROM INVENTORY.StockMovements newer WHERE newer.GeneralCompanyId=@CompanyId AND newer.ProductId=p.ProductId) AND latest.DocumentReference=N'Actualizacion desde app. Pendiente de validar' AND (latest.ReviewedByUserId IS NULL OR latest.ReviewedAt IS NULL)))\n    AND (@ModoAplicado<>'filtros' OR @FamilyId IS NULL OR f.FamilyId=@FamilyId)\n    AND (@ModoAplicado<>'filtros' OR @BrandId IS NULL OR b.BrandId=@BrandId)\n    AND (@ModoAplicado<>'texto' OR (INVENTORY.NormalizeCatalogSearchCode(p.PartCode) LIKE INVENTORY.NormalizeCatalogSearchCode(@Pattern) ESCAPE N'~' OR\n         p.Description LIKE @Pattern ESCAPE N'~' OR\n         b.Name LIKE @Pattern ESCAPE N'~'))\n    AND (@ModoAplicado<>'filtros' OR ((@SoloConCosto=1 AND NOT EXISTS(\n      SELECT 1 FROM INVENTORY.FamilyPriceLists m\n      JOIN INVENTORY.PriceLists pl ON pl.PriceListId=m.PriceListId\n       AND pl.GeneralCompanyId=@CompanyId AND pl.IsActive=1\n      WHERE m.GeneralCompanyId=@CompanyId AND m.FamilyId=f.FamilyId\n       AND NOT EXISTS(SELECT 1 FROM INVENTORY.Prices pr\n        WHERE pr.GeneralCompanyId=@CompanyId AND pr.ProductId=p.ProductId\n         AND pr.PriceListId=m.PriceListId AND pr.IsActive=1\n         AND pr.ValidFrom<=@Now AND (pr.ValidTo IS NULL OR @Now<pr.ValidTo)\n         AND pr.Cost>0)))\n     OR (@SoloConCosto=0 AND EXISTS(\n      SELECT 1 FROM INVENTORY.FamilyPriceLists m\n      JOIN INVENTORY.PriceLists pl ON pl.PriceListId=m.PriceListId\n       AND pl.GeneralCompanyId=@CompanyId AND pl.IsActive=1\n      WHERE m.GeneralCompanyId=@CompanyId AND m.FamilyId=f.FamilyId\n       AND NOT EXISTS(SELECT 1 FROM INVENTORY.Prices pr\n        WHERE pr.GeneralCompanyId=@CompanyId AND pr.ProductId=p.ProductId\n         AND pr.PriceListId=m.PriceListId AND pr.IsActive=1\n         AND pr.ValidFrom<=@Now AND (pr.ValidTo IS NULL OR @Now<pr.ValidTo)\n         AND pr.Cost>0)))));\n  END;\n\n  SELECT CodeBytes,DescBytes,MIN(Codigo) AS Codigo,\n   MIN(Descripcion) AS Descripcion,COUNT(*) AS TotalOpciones,\n   COUNT(DISTINCT BrandId) AS TotalMarcas\n  INTO #Groups FROM #Filtered GROUP BY CodeBytes,DescBytes\n  HAVING @ModoAplicado<>'filtros' OR @SoloVariasOpciones=0 OR COUNT(*)>=2;\n  SELECT @TotalGrupos=COUNT(*) FROM #Groups;\n  /* SPEC021-B1-GROUP-GENERAL-QUANTITY */\n  ALTER TABLE #Groups ADD GeneralQuantity decimal(18,8) NULL;\n  ;WITH GroupRows AS\n  (\n   SELECT DISTINCT g.CodeBytes, g.DescBytes, pf.ProductFamilyId, pf.GeneralQuantity\n    FROM INVENTORY.Products p\n    JOIN #Groups g\n     ON CONVERT(varbinary(200), p.PartCode) = g.CodeBytes\n     AND CONVERT(varbinary(1000), p.Description) = g.DescBytes\n    JOIN INVENTORY.ProductsFamilies pf\n     ON pf.ProductFamilyId = p.ProductFamilyId AND pf.GeneralCompanyId = @CompanyId\n   WHERE p.GeneralCompanyId = @CompanyId\n  ), GroupQuantities AS\n  (\n   SELECT CodeBytes, DescBytes,\n    CASE WHEN COUNT_BIG(*) > 0\n              AND COUNT(GeneralQuantity) = COUNT_BIG(*)\n              AND MIN(GeneralQuantity) = MAX(GeneralQuantity)\n         THEN MIN(GeneralQuantity) ELSE NULL END AS GeneralQuantity\n   FROM GroupRows\n   GROUP BY CodeBytes, DescBytes\n  )\n  UPDATE g\n   SET GeneralQuantity = q.GeneralQuantity\n  FROM #Groups g\n  JOIN GroupQuantities q ON q.CodeBytes = g.CodeBytes AND q.DescBytes = g.DescBytes;\n  SELECT ROW_NUMBER() OVER(ORDER BY CodeBytes,DescBytes) AS Rn,\n   CodeBytes,DescBytes,Codigo,Descripcion,TotalOpciones,TotalMarcas,GeneralQuantity\n  INTO #Page FROM #Groups;\n\n  IF @ModoAplicado='texto' AND @RegistrarBusqueda=1\n  BEGIN\n   DECLARE @LockKey nvarchar(255)=N'SPEC006|' +\n    CONVERT(varchar(64),HASHBYTES('SHA2_256',\n     CONVERT(varbinary(max),CONVERT(nvarchar(36),@CompanyId)+N'|'+\n      CONVERT(nvarchar(36),@UserId))),2);\n   DECLARE @LockResult int;\n   EXEC @LockResult=sys.sp_getapplock @Resource=@LockKey,\n    @LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=10000;\n   IF @LockResult<0 THROW 50664, 'No se obtuvo bloqueo de historial.', 1;\n   UPDATE rs WITH (UPDLOCK,SERIALIZABLE)\n    SET [Text]=@TextTrim,NormalizedText=@Normalized,LastQueriedAt=@Now\n   FROM INVENTORY.RecentSearches rs\n   WHERE rs.GeneralCompanyId=@CompanyId AND rs.UserId=@UserId\n    AND rs.NormalizedTextCatalog=@Normalized;\n   IF @@ROWCOUNT=0\n    INSERT INVENTORY.RecentSearches\n     (GeneralCompanyId,SessionId,UserId,[Text],NormalizedText,LastQueriedAt)\n    VALUES(@CompanyId,NEWID(),@UserId,@TextTrim,@Normalized,@Now);\n  END;\n\n  -- Los siete conjuntos mantienen el orden y aliases del contrato aprobado.\n  SELECT\n   (SELECT COUNT(*) FROM INVENTORY.Products WHERE GeneralCompanyId=@CompanyId AND IsActive=1) AS Productos,\n   (SELECT COUNT(*) FROM INVENTORY.Family WHERE GeneralCompanyId=@CompanyId AND IsActive=1) AS Familias,\n   (SELECT COUNT(*) FROM INVENTORY.Brand WHERE GeneralCompanyId=@CompanyId AND IsActive=1) AS Marcas;\n  SELECT FamilyId AS Id,Name AS Nombre FROM INVENTORY.Family\n   WHERE GeneralCompanyId=@CompanyId AND IsActive=1 ORDER BY Name,FamilyId;\n  SELECT BrandId AS Id,Name AS Nombre FROM INVENTORY.Brand\n   WHERE GeneralCompanyId=@CompanyId AND IsActive=1 ORDER BY Name,BrandId;\n  SELECT @ModoAplicado AS ModoConsulta,@Pagina AS Pagina,@TamanoPagina AS TamanoPagina,@TotalGrupos AS TotalGrupos,\n   CONVERT(int,CEILING(CONVERT(decimal(18,2),@TotalGrupos)/@TamanoPagina)) AS TotalPaginas;\n  SELECT Codigo,Descripcion,TotalOpciones,TotalMarcas,GeneralQuantity FROM #Page\n   WHERE Rn>@Offset AND Rn<=@Offset+@TamanoPagina ORDER BY Rn;\n  SELECT pg.Codigo,pg.Descripcion,f.FamilyId AS Id,f.Name AS Nombre\n   FROM #Page pg JOIN INVENTORY.Family f ON f.GeneralCompanyId=@CompanyId\n   WHERE pg.Rn>@Offset AND pg.Rn<=@Offset+@TamanoPagina\n    AND EXISTS(SELECT 1 FROM #Filtered x WHERE x.CodeBytes=pg.CodeBytes\n     AND x.DescBytes=pg.DescBytes AND x.FamilyId=f.FamilyId)\n   ORDER BY pg.Rn,f.FamilyId;\n  SELECT pg.Codigo,pg.Descripcion,b.BrandId AS Id,b.Name AS Nombre\n   FROM #Page pg JOIN INVENTORY.Brand b ON b.GeneralCompanyId=@CompanyId\n   WHERE pg.Rn>@Offset AND pg.Rn<=@Offset+@TamanoPagina\n    AND EXISTS(SELECT 1 FROM #Filtered x WHERE x.CodeBytes=pg.CodeBytes\n     AND x.DescBytes=pg.DescBytes AND x.BrandId=b.BrandId)\n   ORDER BY pg.Rn,b.BrandId;\n  SELECT pg.Codigo,pg.Descripcion,CONVERT(varchar(20),latest.MovementId) AS MovementId, COALESCE(NULLIF(LTRIM(RTRIM(u.Name)),N''),u.UserName) AS ActorName\n  FROM #Page pg JOIN INVENTORY.Products p ON p.GeneralCompanyId=@CompanyId\n   AND CONVERT(varbinary(200),p.PartCode)=pg.CodeBytes\n  CROSS APPLY(SELECT TOP(1) sm.MovementId,sm.DocumentReference,sm.ActorUserId,sm.ReviewedByUserId,sm.ReviewedAt\n   FROM INVENTORY.StockMovements sm WHERE sm.GeneralCompanyId=@CompanyId AND sm.ProductId=p.ProductId\n   ORDER BY sm.MovementId DESC) latest\n  LEFT JOIN security.Users u ON u.Id=latest.ActorUserId\n  WHERE latest.DocumentReference=N'Actualizacion desde app. Pendiente de validar'\n   AND (latest.ReviewedByUserId IS NULL OR latest.ReviewedAt IS NULL)\n  ORDER BY pg.CodeBytes,pg.DescBytes,p.ProductId;\n  /* HINEBA-REFERENCE-IDENTITY-20261128: noveno resultset, solo pagina actual. */\r\n  SELECT DISTINCT pg.Codigo,pg.Descripcion,pf.ProductFamilyId\r\n  FROM #Page pg\r\n  JOIN INVENTORY.Products p ON p.GeneralCompanyId=@CompanyId\r\n   AND CONVERT(varbinary(200),p.PartCode)=pg.CodeBytes\r\n   AND CONVERT(varbinary(1000),p.Description)=pg.DescBytes\r\n  JOIN INVENTORY.ProductsFamilies pf ON pf.ProductFamilyId=p.ProductFamilyId\r\n   AND pf.GeneralCompanyId=@CompanyId\r\n  WHERE pg.Rn>@Offset AND pg.Rn<=@Offset+@TamanoPagina\r\n   AND EXISTS(SELECT 1 FROM #Filtered scope WHERE scope.CodeBytes=pg.CodeBytes\r\n    AND scope.DescBytes=pg.DescBytes AND scope.FamilyId=pf.FamilyId)\r\n  ORDER BY pg.Codigo,pg.Descripcion,pf.ProductFamilyId;\r\n  COMMIT TRANSACTION;\n END TRY\n BEGIN CATCH\n  IF @@TRANCOUNT>0 ROLLBACK TRANSACTION;\n  THROW;\n END CATCH;\nEND;\n",
+    "parameters": [
+      {
+        "name": "@GeneralCompanyId",
+        "type": "uniqueidentifier",
+        "max_length": 16,
+        "is_output": false
+      },
+      {
+        "name": "@UserId",
+        "type": "uniqueidentifier",
+        "max_length": 16,
+        "is_output": false
+      },
+      {
+        "name": "@Text",
+        "type": "nvarchar",
+        "max_length": 1000,
+        "is_output": false
+      },
+      {
+        "name": "@FamilyId",
+        "type": "int",
+        "max_length": 4,
+        "is_output": false
+      },
+      {
+        "name": "@BrandId",
+        "type": "int",
+        "max_length": 4,
+        "is_output": false
+      },
+      {
+        "name": "@SoloVariasOpciones",
+        "type": "bit",
+        "max_length": 1,
+        "is_output": false
+      },
+      {
+        "name": "@SoloConCosto",
+        "type": "bit",
+        "max_length": 1,
+        "is_output": false
+      },
+      {
+        "name": "@Activo",
+        "type": "bit",
+        "max_length": 1,
+        "is_output": false
+      },
+      {
+        "name": "@Pagina",
+        "type": "int",
+        "max_length": 4,
+        "is_output": false
+      },
+      {
+        "name": "@TamanoPagina",
+        "type": "int",
+        "max_length": 4,
+        "is_output": false
+      },
+      {
+        "name": "@RegistrarBusqueda",
+        "type": "bit",
+        "max_length": 1,
+        "is_output": false
+      },
+      {
+        "name": "@ModoConsulta",
+        "type": "varchar",
+        "max_length": 10,
+        "is_output": false
+      },
+      {
+        "name": "@SoloInventarioPendiente",
+        "type": "bit",
+        "max_length": 1,
+        "is_output": false
+      },
+      {
+        "name": "@ApplicationId",
+        "type": "uniqueidentifier",
+        "max_length": 16,
+        "is_output": false
+      }
+    ]
+  },
+  {
+    "schema": "INVENTORY",
+    "name": "Catalog_SetReferenceCode",
+    "definition": "CREATE PROCEDURE [INVENTORY].[Catalog_SetReferenceCode]\r\n    @GeneralCompanyId uniqueidentifier,\r\n    @UserId uniqueidentifier,\r\n    @PartCode nvarchar(100),\r\n    @FamilyId int,\r\n    @NewPartCode nvarchar(100),\r\n    @ProductFamilyIds nvarchar(max)=NULL,\r\n    @ExpectedDescription nvarchar(500)=NULL\r\nAS\r\nBEGIN\r\n    SET NOCOUNT ON;\r\n    SET XACT_ABORT ON;\r\n    DECLARE @ExpectedCompany uniqueidentifier='F0710ED6-B1D7-F111-BF5B-000D3AFBE155';\r\n    DECLARE @NewCode nvarchar(100)=TRIM(@NewPartCode),@UpdatedProducts int=0;\r\n\r\n    IF @GeneralCompanyId IS NULL OR @GeneralCompanyId<>@ExpectedCompany\r\n       OR NOT EXISTS(SELECT 1 FROM security.GeneralCompanies WHERE Id=@GeneralCompanyId AND IsActive=1)\r\n        THROW 52210, 'Ambito HINEBA no autorizado.', 1;\r\n    IF @UserId IS NULL OR NOT EXISTS\r\n    (\r\n        SELECT 1 FROM security.Users u\r\n        JOIN security.ApplicationUsers au ON au.UserId=u.Id AND au.IsActive=1\r\n        JOIN security.Applications a ON a.Id=au.ApplicationId AND a.Code=N'HINEBA' AND a.IsActive=1\r\n        JOIN security.CompanyApplications ca ON ca.ApplicationId=a.Id AND ca.GeneralCompanyId=@GeneralCompanyId AND ca.IsActive=1\r\n        JOIN security.UserRoles ur ON ur.UserId=u.Id AND ur.ApplicationId=a.Id\r\n        JOIN security.Roles r ON r.Id=ur.RoleId AND r.ApplicationId=a.Id AND r.Name=N'HINADMIN'\r\n        JOIN security.RoleScreens rs ON rs.RoleId=r.Id\r\n        JOIN security.Screens s ON s.Id=rs.ScreenId AND s.ApplicationId=a.Id AND s.Code=N'ConsultaCatalogo' AND s.IsActive=1\r\n        WHERE u.Id=@UserId AND u.IsActive=1 AND u.IsDeleted=0 AND u.IsBlocked=0\r\n    ) THROW 52210, 'Se requiere HINADMIN activo con acceso a ConsultaCatalogo.', 1;\r\n    IF @PartCode IS NULL OR LEN(TRIM(@PartCode))=0 OR LEN(TRIM(@PartCode))>100\r\n       OR @FamilyId IS NULL OR @FamilyId<=0\r\n       OR @NewCode IS NULL OR LEN(@NewCode)=0 OR LEN(@NewCode)>100\r\n        THROW 52211, 'Código o familia inválidos.', 1;\r\n\r\n\r\n    /* HINEBA-REFERENCE-IDENTITY-20261128 */\r\n    IF @ExpectedDescription IS NULL OR LEN(@ExpectedDescription)=0\r\n       OR @ProductFamilyIds IS NULL OR DATALENGTH(@ProductFamilyIds)>40000\r\n       OR ISJSON(@ProductFamilyIds)<>1 OR LEFT(LTRIM(@ProductFamilyIds),1)<>N'['\r\n        THROW 52401, 'Se requieren los IDs y la descripcion original de la referencia; actualice la aplicacion.', 1;\r\n    IF EXISTS(SELECT 1 FROM OPENJSON(@ProductFamilyIds)\r\n              WHERE type<>2 OR TRY_CONVERT(int,value) IS NULL OR TRY_CONVERT(int,value)<=0)\r\n        THROW 52401, 'IDs de referencia invalidos.', 1;\r\n    CREATE TABLE #TargetFamilies(ProductFamilyId int NOT NULL PRIMARY KEY);\r\n    IF (SELECT COUNT(*) FROM OPENJSON(@ProductFamilyIds)) NOT BETWEEN 1 AND 1000\r\n       OR (SELECT COUNT(*) FROM OPENJSON(@ProductFamilyIds))\r\n            <>(SELECT COUNT(DISTINCT TRY_CONVERT(int,value)) FROM OPENJSON(@ProductFamilyIds))\r\n        THROW 52401, 'IDs vacios, duplicados o fuera del limite.', 1;\r\n    INSERT #TargetFamilies SELECT CONVERT(int,value) FROM OPENJSON(@ProductFamilyIds);\r\n    DECLARE @IdentityLock int, @IdentityResource nvarchar(255)=\r\n        N'HINEBA|REFERENCE_CODE|' + CONVERT(nvarchar(36),@GeneralCompanyId);\r\n\r\n    BEGIN TRY\r\n        BEGIN TRANSACTION;\r\n\r\n        EXEC @IdentityLock=sys.sp_getapplock @Resource=@IdentityResource,@LockMode=N'Exclusive',\r\n             @LockOwner=N'Transaction',@LockTimeout=10000;\r\n        IF @IdentityLock<0 THROW 52404, 'No se obtuvo el bloqueo del catalogo; reintente.', 1;\r\n        IF NOT EXISTS(SELECT 1 FROM INVENTORY.Family WITH(UPDLOCK,HOLDLOCK)\r\n                      WHERE GeneralCompanyId=@GeneralCompanyId AND FamilyId=@FamilyId AND IsActive=1)\r\n            THROW 52402, 'La referencia ya no esta disponible; actualice los resultados.', 1;\r\n        IF (SELECT COUNT(*) FROM INVENTORY.ProductsFamilies pf WITH(UPDLOCK,HOLDLOCK)\r\n            JOIN #TargetFamilies t ON t.ProductFamilyId=pf.ProductFamilyId\r\n            WHERE pf.GeneralCompanyId=@GeneralCompanyId AND pf.FamilyId=@FamilyId\r\n              AND CONVERT(varbinary(200),pf.SearchCode)=CONVERT(varbinary(200),TRIM(@PartCode))\r\n              AND CONVERT(varbinary(1000),pf.GeneralDescription)=CONVERT(varbinary(1000),@ExpectedDescription))\r\n             <>(SELECT COUNT(*) FROM #TargetFamilies)\r\n            THROW 52402, 'IDs ajenos o referencia modificada; actualice los resultados.', 1;\r\n        IF EXISTS(SELECT 1 FROM #TargetFamilies t WHERE NOT EXISTS\r\n           (SELECT 1 FROM INVENTORY.Products p WITH(UPDLOCK,HOLDLOCK)\r\n            WHERE p.GeneralCompanyId=@GeneralCompanyId AND p.ProductFamilyId=t.ProductFamilyId))\r\n           OR EXISTS(SELECT 1 FROM INVENTORY.Products p WITH(UPDLOCK,HOLDLOCK)\r\n            JOIN #TargetFamilies t ON t.ProductFamilyId=p.ProductFamilyId\r\n            WHERE p.GeneralCompanyId=@GeneralCompanyId\r\n              AND (CONVERT(varbinary(200),p.PartCode)<>CONVERT(varbinary(200),TRIM(@PartCode))\r\n                OR CONVERT(varbinary(1000),p.Description)<>CONVERT(varbinary(1000),@ExpectedDescription)))\r\n            THROW 52402, 'La cabecera contiene detalles de otra referencia; no se modifico.', 1;\r\n        IF EXISTS(SELECT 1 FROM INVENTORY.Products p WITH(UPDLOCK,HOLDLOCK)\r\n            JOIN INVENTORY.ProductsFamilies pf WITH(UPDLOCK,HOLDLOCK)\r\n              ON pf.ProductFamilyId=p.ProductFamilyId AND pf.GeneralCompanyId=@GeneralCompanyId\r\n            WHERE p.GeneralCompanyId=@GeneralCompanyId AND pf.FamilyId=@FamilyId\r\n              AND CONVERT(varbinary(200),p.PartCode)=CONVERT(varbinary(200),TRIM(@PartCode))\r\n              AND CONVERT(varbinary(1000),p.Description)=CONVERT(varbinary(1000),@ExpectedDescription)\r\n              AND NOT EXISTS(SELECT 1 FROM #TargetFamilies t WHERE t.ProductFamilyId=p.ProductFamilyId))\r\n            THROW 52402, 'Cambio el conjunto de marcas de la referencia; actualice los resultados.', 1;\r\n\r\n        IF EXISTS(SELECT 1 FROM INVENTORY.Products p WITH(UPDLOCK,HOLDLOCK)\r\n            WHERE p.GeneralCompanyId=@GeneralCompanyId\r\n              AND CONVERT(varbinary(200),p.PartCode)=CONVERT(varbinary(200),@NewCode)\r\n              AND NOT EXISTS(SELECT 1 FROM #TargetFamilies t WHERE t.ProductFamilyId=p.ProductFamilyId))\r\n           OR EXISTS(SELECT 1 FROM INVENTORY.ProductsFamilies pf WITH(UPDLOCK,HOLDLOCK)\r\n            WHERE pf.GeneralCompanyId=@GeneralCompanyId\r\n              AND CONVERT(varbinary(200),pf.SearchCode)=CONVERT(varbinary(200),@NewCode)\r\n              AND NOT EXISTS(SELECT 1 FROM #TargetFamilies t WHERE t.ProductFamilyId=pf.ProductFamilyId))\r\n            THROW 52213, 'El nuevo codigo ya pertenece a otra referencia.', 1;\r\n\r\n        UPDATE pf SET SearchCode=@NewCode\r\n        FROM INVENTORY.ProductsFamilies pf JOIN #TargetFamilies t ON t.ProductFamilyId=pf.ProductFamilyId\r\n        WHERE pf.GeneralCompanyId=@GeneralCompanyId AND pf.FamilyId=@FamilyId;\r\n        UPDATE p SET PartCode=@NewCode\r\n        FROM INVENTORY.Products p JOIN #TargetFamilies t ON t.ProductFamilyId=p.ProductFamilyId\r\n        WHERE p.GeneralCompanyId=@GeneralCompanyId;\r\n        SET @UpdatedProducts=@@ROWCOUNT;\r\n        IF @UpdatedProducts=0 THROW 52402, 'La referencia cambio; actualice los resultados.', 1;\r\n        COMMIT TRANSACTION;\r\n        SELECT TRIM(@PartCode) AS Codigo,@FamilyId AS FamilyId,@NewCode AS NuevoCodigo,@UpdatedProducts AS ProductosActualizados;\r\n    END TRY\r\n    BEGIN CATCH\r\n        IF XACT_STATE()<>0 ROLLBACK TRANSACTION;\r\n        THROW;\r\n    END CATCH;\r\nEND;\r\n",
+    "parameters": [
+      {
+        "name": "@GeneralCompanyId",
+        "type": "uniqueidentifier",
+        "max_length": 16,
+        "is_output": false
+      },
+      {
+        "name": "@UserId",
+        "type": "uniqueidentifier",
+        "max_length": 16,
+        "is_output": false
+      },
+      {
+        "name": "@PartCode",
+        "type": "nvarchar",
+        "max_length": 200,
+        "is_output": false
+      },
+      {
+        "name": "@FamilyId",
+        "type": "int",
+        "max_length": 4,
+        "is_output": false
+      },
+      {
+        "name": "@NewPartCode",
+        "type": "nvarchar",
+        "max_length": 200,
+        "is_output": false
+      },
+      {
+        "name": "@ProductFamilyIds",
+        "type": "nvarchar",
+        "max_length": -1,
+        "is_output": false
+      },
+      {
+        "name": "@ExpectedDescription",
+        "type": "nvarchar",
+        "max_length": 1000,
+        "is_output": false
+      }
+    ]
+  },
+  {
+    "schema": "INVENTORY",
+    "name": "Catalog_SetReferenceDescription",
+    "definition": "CREATE PROCEDURE [INVENTORY].[Catalog_SetReferenceDescription]\r\n    @GeneralCompanyId uniqueidentifier,\r\n    @UserId uniqueidentifier,\r\n    @PartCode nvarchar(100),\r\n    @FamilyId int,\r\n    @Description nvarchar(500),\r\n    @ProductFamilyIds nvarchar(max)=NULL,\r\n    @ExpectedDescription nvarchar(500)=NULL\r\nAS\r\nBEGIN\r\n    SET NOCOUNT ON;\r\n    SET XACT_ABORT ON;\r\n\r\n    IF @GeneralCompanyId IS NULL\r\n       OR @GeneralCompanyId <> 'F0710ED6-B1D7-F111-BF5B-000D3AFBE155'\r\n       OR NOT EXISTS\r\n          (SELECT 1 FROM security.GeneralCompanies WHERE Id=@GeneralCompanyId AND IsActive=1)\r\n        THROW 51710, 'Ambito de empresa no autorizado.', 1;\r\n\r\n    IF @UserId IS NULL OR @UserId='00000000-0000-0000-0000-000000000000'\r\n       OR NOT EXISTS\r\n       (\r\n           SELECT 1\r\n           FROM security.Users u\r\n           JOIN security.ApplicationUsers au ON au.UserId=u.Id AND au.IsActive=1\r\n           JOIN security.Applications a ON a.Id=au.ApplicationId AND a.Code=N'HINEBA' AND a.IsActive=1\r\n           JOIN security.CompanyApplications ca ON ca.ApplicationId=a.Id AND ca.GeneralCompanyId=@GeneralCompanyId AND ca.IsActive=1\r\n           JOIN security.UserRoles ur ON ur.UserId=u.Id AND ur.ApplicationId=a.Id\r\n           JOIN security.Roles r ON r.Id=ur.RoleId AND r.ApplicationId=a.Id AND r.Name=N'HINADMIN'\r\n           JOIN security.RoleScreens rs ON rs.RoleId=r.Id\r\n           JOIN security.Screens s ON s.Id=rs.ScreenId AND s.ApplicationId=a.Id\r\n                AND s.Code=N'ConsultaCatalogo' AND s.IsActive=1\r\n           WHERE u.Id=@UserId AND u.IsActive=1 AND u.IsDeleted=0 AND u.IsBlocked=0\r\n       )\r\n        THROW 51711, 'Se requiere usuario activo HINADMIN con acceso a ConsultaCatalogo.', 1;\r\n\r\n    IF @PartCode IS NULL OR LEN(TRIM(@PartCode))=0 OR LEN(TRIM(@PartCode))>100\r\n        THROW 51712, 'Codigo de referencia invalido.', 1;\r\n    IF @FamilyId IS NULL OR @FamilyId<=0\r\n        THROW 51713, 'FamilyId invalido.', 1;\r\n    IF @Description IS NULL OR LEN(TRIM(@Description))=0 OR LEN(TRIM(@Description))>500\r\n        THROW 51712, 'La descripcion es obligatoria y no debe exceder 500 caracteres.', 1;\r\n\r\n    DECLARE @UpdatedProducts int=0;\r\n    DECLARE @NormalizedDescription nvarchar(500)=TRIM(@Description);\r\n\r\n\r\n    /* HINEBA-REFERENCE-IDENTITY-20261128 */\r\n    IF @ExpectedDescription IS NULL OR LEN(@ExpectedDescription)=0\r\n       OR @ProductFamilyIds IS NULL OR DATALENGTH(@ProductFamilyIds)>40000\r\n       OR ISJSON(@ProductFamilyIds)<>1 OR LEFT(LTRIM(@ProductFamilyIds),1)<>N'['\r\n        THROW 52401, 'Se requieren los IDs y la descripcion original de la referencia; actualice la aplicacion.', 1;\r\n    IF EXISTS(SELECT 1 FROM OPENJSON(@ProductFamilyIds)\r\n              WHERE type<>2 OR TRY_CONVERT(int,value) IS NULL OR TRY_CONVERT(int,value)<=0)\r\n        THROW 52401, 'IDs de referencia invalidos.', 1;\r\n    CREATE TABLE #TargetFamilies(ProductFamilyId int NOT NULL PRIMARY KEY);\r\n    IF (SELECT COUNT(*) FROM OPENJSON(@ProductFamilyIds)) NOT BETWEEN 1 AND 1000\r\n       OR (SELECT COUNT(*) FROM OPENJSON(@ProductFamilyIds))\r\n            <>(SELECT COUNT(DISTINCT TRY_CONVERT(int,value)) FROM OPENJSON(@ProductFamilyIds))\r\n        THROW 52401, 'IDs vacios, duplicados o fuera del limite.', 1;\r\n    INSERT #TargetFamilies SELECT CONVERT(int,value) FROM OPENJSON(@ProductFamilyIds);\r\n    DECLARE @IdentityLock int, @IdentityResource nvarchar(255)=\r\n        N'HINEBA|REFERENCE_CODE|' + CONVERT(nvarchar(36),@GeneralCompanyId);\r\n\r\n    BEGIN TRY\r\n        BEGIN TRANSACTION;\r\n\r\n        EXEC @IdentityLock=sys.sp_getapplock @Resource=@IdentityResource,@LockMode=N'Exclusive',\r\n             @LockOwner=N'Transaction',@LockTimeout=10000;\r\n        IF @IdentityLock<0 THROW 52404, 'No se obtuvo el bloqueo del catalogo; reintente.', 1;\r\n        IF NOT EXISTS(SELECT 1 FROM INVENTORY.Family WITH(UPDLOCK,HOLDLOCK)\r\n                      WHERE GeneralCompanyId=@GeneralCompanyId AND FamilyId=@FamilyId AND IsActive=1)\r\n            THROW 52402, 'La referencia ya no esta disponible; actualice los resultados.', 1;\r\n        IF (SELECT COUNT(*) FROM INVENTORY.ProductsFamilies pf WITH(UPDLOCK,HOLDLOCK)\r\n            JOIN #TargetFamilies t ON t.ProductFamilyId=pf.ProductFamilyId\r\n            WHERE pf.GeneralCompanyId=@GeneralCompanyId AND pf.FamilyId=@FamilyId\r\n              AND CONVERT(varbinary(200),pf.SearchCode)=CONVERT(varbinary(200),TRIM(@PartCode))\r\n              AND CONVERT(varbinary(1000),pf.GeneralDescription)=CONVERT(varbinary(1000),@ExpectedDescription))\r\n             <>(SELECT COUNT(*) FROM #TargetFamilies)\r\n            THROW 52402, 'IDs ajenos o referencia modificada; actualice los resultados.', 1;\r\n        IF EXISTS(SELECT 1 FROM #TargetFamilies t WHERE NOT EXISTS\r\n           (SELECT 1 FROM INVENTORY.Products p WITH(UPDLOCK,HOLDLOCK)\r\n            WHERE p.GeneralCompanyId=@GeneralCompanyId AND p.ProductFamilyId=t.ProductFamilyId))\r\n           OR EXISTS(SELECT 1 FROM INVENTORY.Products p WITH(UPDLOCK,HOLDLOCK)\r\n            JOIN #TargetFamilies t ON t.ProductFamilyId=p.ProductFamilyId\r\n            WHERE p.GeneralCompanyId=@GeneralCompanyId\r\n              AND (CONVERT(varbinary(200),p.PartCode)<>CONVERT(varbinary(200),TRIM(@PartCode))\r\n                OR CONVERT(varbinary(1000),p.Description)<>CONVERT(varbinary(1000),@ExpectedDescription)))\r\n            THROW 52402, 'La cabecera contiene detalles de otra referencia; no se modifico.', 1;\r\n        IF EXISTS(SELECT 1 FROM INVENTORY.Products p WITH(UPDLOCK,HOLDLOCK)\r\n            JOIN INVENTORY.ProductsFamilies pf WITH(UPDLOCK,HOLDLOCK)\r\n              ON pf.ProductFamilyId=p.ProductFamilyId AND pf.GeneralCompanyId=@GeneralCompanyId\r\n            WHERE p.GeneralCompanyId=@GeneralCompanyId AND pf.FamilyId=@FamilyId\r\n              AND CONVERT(varbinary(200),p.PartCode)=CONVERT(varbinary(200),TRIM(@PartCode))\r\n              AND CONVERT(varbinary(1000),p.Description)=CONVERT(varbinary(1000),@ExpectedDescription)\r\n              AND NOT EXISTS(SELECT 1 FROM #TargetFamilies t WHERE t.ProductFamilyId=p.ProductFamilyId))\r\n            THROW 52402, 'Cambio el conjunto de marcas de la referencia; actualice los resultados.', 1;\r\n\r\n        IF EXISTS(SELECT 1 FROM INVENTORY.Products p WITH(UPDLOCK,HOLDLOCK)\r\n            WHERE p.GeneralCompanyId=@GeneralCompanyId\r\n              AND CONVERT(varbinary(200),p.PartCode)=CONVERT(varbinary(200),TRIM(@PartCode))\r\n              AND CONVERT(varbinary(1000),p.Description)=CONVERT(varbinary(1000),@NormalizedDescription)\r\n              AND NOT EXISTS(SELECT 1 FROM #TargetFamilies t WHERE t.ProductFamilyId=p.ProductFamilyId))\r\n            THROW 52403, 'Otra referencia ya tiene ese codigo y descripcion; no se fusionaron.', 1;\r\n\r\n        UPDATE pf SET GeneralDescription=@NormalizedDescription\r\n        FROM INVENTORY.ProductsFamilies pf JOIN #TargetFamilies t ON t.ProductFamilyId=pf.ProductFamilyId\r\n        WHERE pf.GeneralCompanyId=@GeneralCompanyId AND pf.FamilyId=@FamilyId;\r\n        UPDATE p SET [Description]=@NormalizedDescription\r\n        FROM INVENTORY.Products p JOIN #TargetFamilies t ON t.ProductFamilyId=p.ProductFamilyId\r\n        WHERE p.GeneralCompanyId=@GeneralCompanyId;\r\n        SET @UpdatedProducts=@@ROWCOUNT;\r\n        IF @UpdatedProducts=0 THROW 52402, 'La referencia cambio; actualice los resultados.', 1;\r\n        COMMIT TRANSACTION;\r\n        SELECT TRIM(@PartCode) AS Codigo,@FamilyId AS FamilyId,@NormalizedDescription AS Descripcion,@UpdatedProducts AS ProductosActualizados;\r\n    END TRY\r\n    BEGIN CATCH\r\n        IF XACT_STATE()<>0 ROLLBACK TRANSACTION;\r\n        THROW;\r\n    END CATCH;\r\nEND;\r\n",
+    "parameters": [
+      {
+        "name": "@GeneralCompanyId",
+        "type": "uniqueidentifier",
+        "max_length": 16,
+        "is_output": false
+      },
+      {
+        "name": "@UserId",
+        "type": "uniqueidentifier",
+        "max_length": 16,
+        "is_output": false
+      },
+      {
+        "name": "@PartCode",
+        "type": "nvarchar",
+        "max_length": 200,
+        "is_output": false
+      },
+      {
+        "name": "@FamilyId",
+        "type": "int",
+        "max_length": 4,
+        "is_output": false
+      },
+      {
+        "name": "@Description",
+        "type": "nvarchar",
+        "max_length": 1000,
+        "is_output": false
+      },
+      {
+        "name": "@ProductFamilyIds",
+        "type": "nvarchar",
+        "max_length": -1,
+        "is_output": false
+      },
+      {
+        "name": "@ExpectedDescription",
+        "type": "nvarchar",
+        "max_length": 1000,
+        "is_output": false
+      }
+    ]
+  }
+]

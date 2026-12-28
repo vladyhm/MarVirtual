@@ -1,0 +1,19 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "action": "exact read-only QA fixture cleanup after prefill/alert checks",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "1B0C60BC9BCE46FAA19ADD034947986A",
+  "deleted": {
+    "users": 2,
+    "memberships": 1,
+    "userRoles": 0,
+    "roles": 1,
+    "screens": 1,
+    "roleScreens": 1
+  },
+  "postcheck": "zero rows remain for receipt IDs and marker scoped catalog values",
+  "recordedAt": "2026-12-17T01:04:08.736Z"
+}

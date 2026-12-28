@@ -1,0 +1,7 @@
+{
+  "caseId": "TP-012-01-INTERRUPTED-OP-CLEANUP",
+  "state": "PARTIAL",
+  "cancelHttp": 400,
+  "cancelState": null,
+  "logoutHttp": 200
+}

@@ -1,0 +1,20 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "post-save SQL verification for chat selection and synthetic role assignment",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "8C51FF15E0134F6FBA0FE3562FBBF981",
+  "counts": {
+    "activeApplication": 1,
+    "eligibleUser": 1,
+    "role": 1,
+    "activeScreen": 1,
+    "roleScreen": 1,
+    "activeMembership": 1,
+    "assignedUserRole": 1,
+    "allUserRolesForFixture": 1
+  },
+  "recordedAt": "2026-12-17T01:39:41.928Z"
+}

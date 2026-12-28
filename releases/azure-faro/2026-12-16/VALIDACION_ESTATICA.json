@@ -1,0 +1,202 @@
+[
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_ApplicationRegistration",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_AssertFaroAdmin",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_CompanyRegistration",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_ContextClear",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_ContextGet",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_ContextSave",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_ExploreAccess",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_GetConversation",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_GuidedConversationLifecycle",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_ListConversations",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_ListEntities",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_RoleRegistration",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_SaveConversationTurn",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.Chat_UserRegistration",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.CompanyApplicationLink_v1",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.RoleScreenLink_v1",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.ScreenRegistration_Cancel",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.ScreenRegistration_Capture",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.ScreenRegistration_Confirm",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.ScreenRegistration_Open",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.ScreenRegistration_SearchApplications",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.ScreenRegistration_Status",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: MARVIRTUAL.ScreenRegistration_View",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: security.Application_Create",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: security.Auth_Google_BootstrapAccess",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: security.Auth_Google_CompleteLogin",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: security.Auth_Google_CreateInvitation",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: security.Auth_Google_GetEligibleSessionUser",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: security.Auth_Google_RevertBootstrapAccess",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Definición vigente: security.Auth_Google_StoreChallenge",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: 000_preflight.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: 000_preflight.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: 010_estructura.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: 010_estructura.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: 020_restricciones.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: 020_restricciones.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: 030_procedimientos.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: 030_procedimientos.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: 040_version_esquema.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: 040_version_esquema.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: 050_aprovisionar_acceso.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: 050_aprovisionar_acceso.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: 060_permisos_api.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: 060_permisos_api.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: 090_verificar.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: 090_verificar.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin sustitución Unicode: INSTALAR.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "Sin destino DEV: INSTALAR.sql",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "30 procedimientos únicos",
+    "resultado": "PASS"
+  },
+  {
+    "comprobacion": "16 tablas",
+    "resultado": "PASS"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Faro DEV localhost:4200",
+  "case": "TP-014-02 preselection",
+  "chips": [],
+  "summaryVisible": false,
+  "summaryText": null,
+  "saveAvailable": false,
+  "responses": [],
+  "saveRequests": [],
+  "completedAt": "2026-12-16T20:25:18.341Z"
+}

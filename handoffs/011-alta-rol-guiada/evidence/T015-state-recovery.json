@@ -1,0 +1,13 @@
+{
+  "readAtUtc": "2026-12-12T18:02:39.796Z",
+  "caseId": "AC-011-01",
+  "roleName": "SPEC011QA_ROLE_20261212172931_B6F6A2",
+  "operationId": "CBB004B7-CDFE-4F04-AEE9-A3A9B313B6B3",
+  "conversationId": "478B2310-344D-4FF9-A602-26BBB9C04A5A",
+  "viewId": "68B2477D-92F1-4BD6-8ED8-BB045197F08B",
+  "status": "COMMITTED",
+  "currentStep": "DONE",
+  "revision": 5,
+  "resultRoleId": 1067,
+  "exactRoleCount": 1
+}

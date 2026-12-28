@@ -1,0 +1,22 @@
+[
+  {
+    "origin": "https://mar-virtual.com",
+    "mainOrigin": "https://mar-virtual.com",
+    "popupHost": "accounts.google.com",
+    "popupPath": "/v3/signin/identifier",
+    "originMismatch": false,
+    "requestOrigin": null,
+    "accountEntryVisible": 0,
+    "oauthError": false
+  },
+  {
+    "origin": "https://www.mar-virtual.com",
+    "mainOrigin": "https://www.mar-virtual.com",
+    "popupHost": "accounts.google.com",
+    "popupPath": "/v3/signin/identifier",
+    "originMismatch": false,
+    "requestOrigin": null,
+    "accountEntryVisible": 0,
+    "oauthError": false
+  }
+]

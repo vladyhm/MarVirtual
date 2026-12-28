@@ -1,0 +1,11 @@
+{
+  "caseId": "TP-013-06",
+  "producer": "Development",
+  "state": "PASS_DEV",
+  "companyCode": "S13C2026121422542736FA3C",
+  "applicationCode": "S13A2026121422542736FA3C",
+  "saveRequests": 0,
+  "chatBeforeCount": 0,
+  "chatRestored": true,
+  "completedAt": "2026-12-14T22:54:38.387Z"
+}

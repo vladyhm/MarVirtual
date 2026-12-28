@@ -1,0 +1,28 @@
+{
+  "caseId": "TP-013-01",
+  "companyId": "e0784424-e24a-4258-877c-ae16abb74146",
+  "applicationId": "4a5cf8aa-fd7c-4fb8-a5d0-de5ba63cdd51",
+  "companyCode": "S13C202612150323124F2B00",
+  "applicationCode": "S13A202612150323124F2B00",
+  "companyName": "SPEC013 QA Company 202612150323124F2B00",
+  "applicationName": "SPEC013 QA Application 202612150323124F2B00",
+  "companyIsActive": 1,
+  "applicationIsActive": 1,
+  "state": "READY",
+  "observedCompanyId": "E0784424-E24A-4258-877C-AE16ABB74146",
+  "observedApplicationId": "4A5CF8AA-FD7C-4FB8-A5D0-DE5BA63CDD51",
+  "rollbackTrigger": {
+    "name": "SPEC013_RB_S13C202612150323124F2B00",
+    "state": "CREATED_THEN_DROPPED_VERIFIED",
+    "at": "2026-12-14T21:26:30-06:00",
+    "note": "La marca de salida CREATE no se conservó. Una consulta read-only encontró el trigger; se retiró de inmediato por nombre y parent_id de security.CompanyApplications, y la consulta posterior confirmó ABSENT. No se hizo POST Guardar."
+  },
+  "cleanup": {
+    "state": "CLEAN",
+    "at": "2026-12-15T03:25:24.886Z",
+    "remainingCompany": "0",
+    "remainingApplication": "0",
+    "remainingPair": "0"
+  },
+  "correction": "Reconciliación del test harness: evidencia read-only de presencia, DROP exacto verificado por salida y ausencia read-only; fixture sin vínculo y luego limpieza 0/0/0."
+}

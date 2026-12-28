@@ -1,0 +1,14 @@
+{
+  "dateLocal": "2026-12-12 · America/Mexico_City",
+  "caseId": "TP-011-11-RESIDUAL",
+  "candidateSha256": "1020A11528F0B41D9570D1E0AEC93125A625D6160969D4D5AB9E2C6169B1E93D",
+  "authentication": "runLocalQaCase callback reached",
+  "stage": "screen-application-selection",
+  "outcome": "RUNNER_TIMEOUT_DISABLED_OPTION",
+  "details": "La opción 11 (1111) apareció deshabilitada y se desprendió del DOM durante el intento de selección. No se capturó status HTTP ni OperationId.",
+  "possibleOpenDraft": "UNRESOLVED_NO_CORRELATION",
+  "confirmOrSaveCalled": false,
+  "cancelCalled": false,
+  "runnerCleanup": "session.close invoked by finally; browser/context close in runner code; logout/context-clear status not captured; exact cleanup unverified",
+  "localSearch": "No se encontró OperationId correlacionable ni recibo de red en la evidencia/runner local ya generados. No se hizo consulta, Open nuevo, ni cleanup amplio."
+}

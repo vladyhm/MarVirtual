@@ -8,6 +8,11 @@ import { RagChatMessage, RagChatPresentation } from '../models/access-admin-chat
 import { AccessAdminChatService } from '../services/access-admin-chat.service';
 import { ApplicationRegistrationApiService } from '../services/application-registration-api.service';
 import { ScreenRegistrationApiService } from '../services/screen-registration-api.service';
+import { RoleRegistrationApiService } from '../services/role-registration-api.service';
+import { UserRegistrationApiService } from '../services/user-registration-api.service';
+import { CompanyApplicationLinkApiService } from '../services/company-application-link-api.service';
+import { RoleScreenLinkApiService } from '../services/role-screen-link-api.service';
+import { UserRoleLinkApiService } from '../services/user-role-link-api.service';
 import { AccessAdminPage } from './access-admin-page';
 
 describe('SPEC005 Angular chat', () => {
@@ -26,12 +31,42 @@ describe('SPEC005 Angular chat', () => {
   const screenRegistrationApi = {
     open: vi.fn(), view: vi.fn(), searchApplications: vi.fn(), capture: vi.fn(), confirm: vi.fn(), status: vi.fn(), cancel: vi.fn(),
   };
+  const userRegistrationApi = {
+    open: vi.fn(), view: vi.fn(), searchApplications: vi.fn(), roles: vi.fn(), capture: vi.fn(), confirm: vi.fn(), status: vi.fn(), cancel: vi.fn(),
+  };
+  const companyApplicationLinkApi = {
+    searchCompanies: vi.fn(), searchApplications: vi.fn(), status: vi.fn(), save: vi.fn(),
+  };
+  const roleScreenLinkApi = {
+    searchRoles: vi.fn(), searchRoleById: vi.fn(), searchScreens: vi.fn(), searchScreenById: vi.fn(), status: vi.fn(), save: vi.fn(),
+  };
+  const userRoleLinkApi = {
+    searchUsers: vi.fn(), userById: vi.fn(), searchRoles: vi.fn(), roleById: vi.fn(), status: vi.fn(), save: vi.fn(),
+  };
   let capturedName = '';
   let capturedCode = '';
 
   beforeEach(() => {
     vi.resetAllMocks();
     chat.listConversations.mockResolvedValue([]);
+    userRegistrationApi.searchApplications.mockResolvedValue([]);
+    userRegistrationApi.roles.mockResolvedValue([]);
+    companyApplicationLinkApi.searchCompanies.mockResolvedValue([]);
+    companyApplicationLinkApi.searchApplications.mockResolvedValue([]);
+    companyApplicationLinkApi.status.mockResolvedValue({ state: 'MISSING', companyId: '00000000-0000-4000-8000-000000000021', applicationId: '00000000-0000-4000-8000-000000000022' });
+    companyApplicationLinkApi.save.mockResolvedValue({ state: 'CREATED', companyId: '00000000-0000-4000-8000-000000000021', applicationId: '00000000-0000-4000-8000-000000000022' });
+    roleScreenLinkApi.searchRoles.mockResolvedValue([]);
+    roleScreenLinkApi.searchRoleById.mockResolvedValue([]);
+    roleScreenLinkApi.searchScreens.mockResolvedValue([]);
+    roleScreenLinkApi.searchScreenById.mockResolvedValue([]);
+    roleScreenLinkApi.status.mockResolvedValue({ state: 'MISSING', roleId: 7, screenId: 8, applicationId: '00000000-0000-4000-8000-000000000022' });
+    roleScreenLinkApi.save.mockResolvedValue({ state: 'CREATED', roleId: 7, screenId: 8, applicationId: '00000000-0000-4000-8000-000000000022' });
+    userRoleLinkApi.searchUsers.mockResolvedValue([]);
+    userRoleLinkApi.userById.mockResolvedValue([]);
+    userRoleLinkApi.searchRoles.mockResolvedValue([]);
+    userRoleLinkApi.roleById.mockResolvedValue([]);
+    userRoleLinkApi.status.mockResolvedValue({ state: 'MISSING', membershipState: 'ACTIVE', userId: '00000000-0000-4000-8000-000000000031', roleId: 7, applicationId: '00000000-0000-4000-8000-000000000022', applicationName: 'RUTTO WEB', applicationCode: 'RUTTO', activeScreenCount: 1 });
+    userRoleLinkApi.save.mockResolvedValue({ state: 'CREATED', membershipState: 'ACTIVE', userId: '00000000-0000-4000-8000-000000000031', roleId: 7, applicationId: '00000000-0000-4000-8000-000000000022', applicationName: 'RUTTO WEB', applicationCode: 'RUTTO', activeScreenCount: 1 });
     chat.cancelGuidedConversation.mockResolvedValue({ state: 'CANCELLED_PRESERVED', replayed: false });
     guidedApi.cancel.mockResolvedValue({ state: 'CANCELLED_PRESERVED', replayed: false });
     guidedApi.openTemporaryConversation.mockImplementation(({ flowKind }) => Promise.resolve({
@@ -101,6 +136,11 @@ describe('SPEC005 Angular chat', () => {
         { provide: AccessAdminChatService, useValue: chat },
         { provide: ApplicationRegistrationApiService, useValue: guidedApi },
         { provide: ScreenRegistrationApiService, useValue: screenRegistrationApi },
+        { provide: UserRegistrationApiService, useValue: userRegistrationApi },
+        { provide: CompanyApplicationLinkApiService, useValue: companyApplicationLinkApi },
+        { provide: RoleScreenLinkApiService, useValue: roleScreenLinkApi },
+        { provide: UserRoleLinkApiService, useValue: userRoleLinkApi },
+      { provide: RoleRegistrationApiService, useValue: { open: vi.fn(), view: vi.fn(), searchApplications: vi.fn(), capture: vi.fn(), confirm: vi.fn(), status: vi.fn(), cancel: vi.fn() } },
       ],
     });
   });
@@ -151,6 +191,270 @@ describe('SPEC005 Angular chat', () => {
     ]);
   });
 
+  it('SPEC014 precarga rol y pantalla de las tarjetas, consulta el estado y guarda una sola vez', async () => {
+    const applicationId = '00000000-0000-4000-8000-000000000022';
+    const role = { roleId: 7, name: 'Operador', description: null, applicationId, applicationName: 'HINEBA', applicationCode: 'HINEBA' };
+    const screen = { screenId: 8, code: 'ORDENES', title: 'Órdenes', route: '/orders', applicationId, applicationName: 'HINEBA', applicationCode: 'HINEBA' };
+    roleScreenLinkApi.searchRoleById.mockResolvedValue([role]);
+    roleScreenLinkApi.searchScreenById.mockResolvedValue([screen]);
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null,
+      ROLE: { entityType: 'ROLE', entityId: '7', displayLabel: 'Operador', insertionText: 'Operador' },
+      SCREEN: { entityType: 'SCREEN', entityId: '8', displayLabel: 'Órdenes', insertionText: 'Órdenes' },
+      USER: null, DEVICE: null,
+    });
+
+    await page.startRoleScreenLink();
+
+    // Las tarjetas se resuelven independientemente para detectar y explicar
+    // aplicaciones incompatibles; /status valida después la pareja completa.
+    expect(roleScreenLinkApi.searchRoleById).toHaveBeenCalledWith(7);
+    expect(roleScreenLinkApi.searchScreenById).toHaveBeenCalledWith(8);
+    expect(roleScreenLinkApi.status).toHaveBeenCalledWith(7, 8);
+    expect(page.roleScreenLinkSnapshot()?.state).toBe('MISSING');
+    expect(page.roleScreenLinkActive()).toBe(true);
+    await page.confirmRoleScreenLink();
+    expect(roleScreenLinkApi.save).toHaveBeenCalledOnce();
+    expect(roleScreenLinkApi.save).toHaveBeenCalledWith(7, 8);
+    expect(page.roleScreenLinkActive()).toBe(false);
+    expect(page.roleScreenLinkSaved()).toBe(true);
+    expect(page.messages().at(-1)?.content).toContain('Vínculo creado: Operador con Órdenes.');
+    fixture.destroy();
+  });
+
+  it('SPEC014 resuelve IDs de las tarjetas sin buscar por etiquetas compuestas de rol y aplicación', async () => {
+    const applicationId = '00000000-0000-4000-8000-000000000022';
+    roleScreenLinkApi.searchRoleById.mockResolvedValue([{ roleId: 17, name: 'CHOFER', description: null, applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' }]);
+    roleScreenLinkApi.searchScreenById.mockResolvedValue([{ screenId: 28, code: 'OPERADORES', title: 'Operadores y Unidades', route: '/operadores', applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' }]);
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null,
+      ROLE: { entityType: 'ROLE', entityId: '17', displayLabel: 'CHOFER-RUTTO WEB', insertionText: 'CHOFER-RUTTO WEB' },
+      SCREEN: { entityType: 'SCREEN', entityId: '28', displayLabel: 'Operadores y Unidades (Operadores) · RUTTO WEB', insertionText: 'Operadores y Unidades (Operadores) · RUTTO WEB' },
+      USER: null, DEVICE: null,
+    });
+
+    await page.startRoleScreenLink();
+
+    expect(roleScreenLinkApi.searchRoleById).toHaveBeenCalledWith(17);
+    expect(roleScreenLinkApi.searchScreenById).toHaveBeenCalledWith(28);
+    expect(roleScreenLinkApi.searchRoles).not.toHaveBeenCalled();
+    expect(roleScreenLinkApi.searchScreens).not.toHaveBeenCalled();
+    expect(page.selectedRoleScreenRole()?.name).toBe('CHOFER');
+    expect(page.selectedRoleScreenScreen()?.code).toBe('OPERADORES');
+    expect(page.roleScreenLinkStep()).toBe('REVIEW');
+    expect(roleScreenLinkApi.status).toHaveBeenCalledWith(17, 28);
+    fixture.destroy();
+  });
+
+  it('SPEC014 recupera el rol de la tarjeta por etiqueta exacta si su ID no devuelve resultado', async () => {
+    const applicationId = '00000000-0000-4000-8000-000000000022';
+    const role = { roleId: 17, name: 'CHOFER', description: null, applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    const screen = { screenId: 28, code: 'OPERADORES', title: 'Operadores y Unidades', route: '/operadores', applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    roleScreenLinkApi.searchRoleById.mockResolvedValue([]);
+    roleScreenLinkApi.searchRoles.mockResolvedValue([role]);
+    roleScreenLinkApi.searchScreenById.mockResolvedValue([screen]);
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null,
+      ROLE: { entityType: 'ROLE', entityId: '17', displayLabel: 'CHOFER-RUTTO', insertionText: 'CHOFER-RUTTO' },
+      SCREEN: { entityType: 'SCREEN', entityId: '28', displayLabel: 'Operadores y Unidades', insertionText: 'Operadores y Unidades' },
+      USER: null, DEVICE: null,
+    });
+
+    await page.startRoleScreenLink();
+
+    expect(roleScreenLinkApi.searchRoleById).toHaveBeenCalledWith(17);
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenCalledWith('CHOFER-RUTTO');
+    expect(page.selectedRoleScreenRole()).toEqual(role);
+    expect(page.roleScreenLinkStep()).toBe('REVIEW');
+    expect(roleScreenLinkApi.status).toHaveBeenCalledWith(17, 28);
+    fixture.destroy();
+  });
+
+  it('SPEC014 precarga una referencia RAG descriptiva por nombre exacto dentro de la aplicación de la pantalla', async () => {
+    const applicationId = '00000000-0000-4000-8000-000000000022';
+    const role = { roleId: 37, name: 'Administrador', description: 'RUTTO', applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    const screen = { screenId: 48, code: 'ProgramacionViajes', title: 'Programacion de viajes', route: '/programacion-viajes', applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    roleScreenLinkApi.searchRoles.mockResolvedValueOnce([]).mockResolvedValueOnce([]).mockResolvedValueOnce([]).mockResolvedValueOnce([role]);
+    roleScreenLinkApi.searchScreens.mockResolvedValue([screen]);
+    roleScreenLinkApi.status.mockResolvedValueOnce({ state: 'MISSING', roleId: 37, screenId: 48, applicationId });
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null,
+      ROLE: { entityType: 'ROLE', entityId: '7fa637cf-5aab-422d-9f11-32c9fab5cf73', displayLabel: 'Administrador · Definido · Descripción: RUTTO', insertionText: 'Administrador · Definido · Descripción: RUTTO' },
+      SCREEN: { entityType: 'SCREEN', entityId: 'e10fa9f6-a1e9-4a4c-b027-cda82ab11f70', displayLabel: 'Programacion de viajes (ProgramacionViajes) · RUTTO WEB (RUTTO)', insertionText: 'Programacion de viajes (ProgramacionViajes) · RUTTO WEB (RUTTO)' },
+      USER: null, DEVICE: null,
+    });
+
+    await page.startRoleScreenLink();
+
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenNthCalledWith(1, 'Administrador · Definido · Descripción: RUTTO');
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenNthCalledWith(2, 'Administrador');
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenNthCalledWith(3, 'Administrador · Definido · Descripción: RUTTO', 48);
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenNthCalledWith(4, 'Administrador', 48);
+    expect(page.selectedRoleScreenRole()).toEqual(role);
+    expect(page.selectedRoleScreenScreen()).toEqual(screen);
+    expect(page.roleScreenLinkSnapshot()?.state).toBe('MISSING');
+    expect(roleScreenLinkApi.status).toHaveBeenCalledWith(37, 48);
+    fixture.destroy();
+  });
+
+  it('SPEC014 reduce una etiqueta descriptiva a nombre de Rol al buscar con la Pantalla seleccionada', async () => {
+    const applicationId = '00000000-0000-4000-8000-000000000022';
+    const screen = { screenId: 48, code: 'ProgramacionViajes', title: 'Programacion de viajes', route: '/programacion-viajes', applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    const role = { roleId: 37, name: 'Administrador', description: 'RUTTO', applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    roleScreenLinkApi.searchScreenById.mockResolvedValueOnce([screen]);
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null, ROLE: null,
+      SCREEN: { entityType: 'SCREEN', entityId: '48', displayLabel: 'Programacion de viajes', insertionText: 'Programacion de viajes' },
+      USER: null, DEVICE: null,
+    });
+    await page.startRoleScreenLink();
+    roleScreenLinkApi.searchRoles.mockResolvedValueOnce([]).mockResolvedValueOnce([role]);
+    roleScreenLinkApi.status.mockResolvedValueOnce({ state: 'MISSING', roleId: 37, screenId: 48, applicationId });
+
+    await page.searchRoleScreenLink('Administrador · Definido · Descripción: RUTTO');
+
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenNthCalledWith(1, 'Administrador · Definido · Descripción: RUTTO', 48);
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenNthCalledWith(2, 'Administrador', 48);
+    expect(page.selectedRoleScreenRole()).toEqual(role);
+    expect(page.selectedRoleScreenScreen()).toEqual(screen);
+    expect(page.roleScreenLinkSnapshot()?.state).toBe('MISSING');
+    expect(roleScreenLinkApi.status).toHaveBeenCalledWith(37, 48);
+    fixture.destroy();
+  });
+
+  it('SPEC014 reintenta la pantalla por código cuando el rótulo compuesto no da coincidencias', async () => {
+    const applicationId = '00000000-0000-4000-8000-000000000022';
+    const role = { roleId: 17, name: 'CHOFER', description: null, applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    const screen = { screenId: 28, code: 'Operadores', title: 'Oeradores y Unidades', route: '/operadores', applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    roleScreenLinkApi.searchRoleById.mockResolvedValue([role]);
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null,
+      ROLE: { entityType: 'ROLE', entityId: '17', displayLabel: 'CHOFER', insertionText: 'CHOFER' },
+      SCREEN: null, USER: null, DEVICE: null,
+    });
+    await page.startRoleScreenLink();
+    roleScreenLinkApi.searchScreens.mockResolvedValueOnce([]).mockResolvedValueOnce([screen]);
+
+    await page.searchRoleScreenLink('Oeradores y Unidades (Operadores) · RUTTO WEB (RUTTO)');
+
+    expect(roleScreenLinkApi.searchScreens).toHaveBeenNthCalledWith(1, 'Oeradores y Unidades (Operadores) · RUTTO WEB (RUTTO)', 17);
+    expect(roleScreenLinkApi.searchScreens).toHaveBeenNthCalledWith(2, 'Operadores', 17);
+    expect(page.roleScreenLinkScreens()).toEqual([screen]);
+    expect(page.roleScreenLinkTurns().at(-1)?.content).toContain('Coincidencias: 1');
+    fixture.destroy();
+  });
+
+  it('SPEC014 no precarga un rol de otra aplicación que la pantalla seleccionada', async () => {
+    const roleApplicationId = '00000000-0000-4000-8000-000000000022';
+    const screenApplicationId = '00000000-0000-4000-8000-000000000023';
+    roleScreenLinkApi.searchRoleById.mockResolvedValue([{ roleId: 17, name: 'CHOFER', description: null, applicationId: roleApplicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' }]);
+    roleScreenLinkApi.searchScreenById.mockResolvedValue([{ screenId: 28, code: 'OPERADORES', title: 'Operadores y Unidades', route: '/operadores', applicationId: screenApplicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' }]);
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null,
+      ROLE: { entityType: 'ROLE', entityId: '17', displayLabel: 'CHOFER-RUTTO WEB', insertionText: 'CHOFER-RUTTO WEB' },
+      SCREEN: { entityType: 'SCREEN', entityId: '28', displayLabel: 'Operadores y Unidades', insertionText: 'Operadores y Unidades' },
+      USER: null, DEVICE: null,
+    });
+
+    await page.startRoleScreenLink();
+
+    expect(page.selectedRoleScreenRole()).toBeNull();
+    expect(page.selectedRoleScreenScreen()?.screenId).toBe(28);
+    expect(page.roleScreenLinkStep()).toBe('ROLE');
+    expect(page.roleScreenLinkNotice()?.text).toContain('otra aplicación');
+    expect(page.clipboard().ROLE).toBeNull();
+    expect(roleScreenLinkApi.status).not.toHaveBeenCalled();
+    fixture.destroy();
+  });
+
+  it('SPEC014 reintenta el rol por su nombre al filtrar por la pantalla seleccionada', async () => {
+    const applicationId = '00000000-0000-4000-8000-000000000022';
+    const screen = { screenId: 28, code: 'Operadores', title: 'Operadores y Unidades', route: '/operadores', applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    const role = { roleId: 17, name: 'CHOFER', description: null, applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO' };
+    roleScreenLinkApi.searchScreenById.mockResolvedValue([screen]);
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null, ROLE: null,
+      SCREEN: { entityType: 'SCREEN', entityId: '28', displayLabel: 'Operadores y Unidades', insertionText: 'Operadores y Unidades (Operadores) · RUTTO WEB (RUTTO)' },
+      USER: null, DEVICE: null,
+    });
+    await page.startRoleScreenLink();
+    roleScreenLinkApi.searchRoles.mockResolvedValueOnce([]).mockResolvedValueOnce([role]);
+    roleScreenLinkApi.status.mockResolvedValueOnce({ state: 'MISSING', roleId: 17, screenId: 28, applicationId });
+
+    await page.searchRoleScreenLink('CHOFER-RUTTO WEB');
+
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenNthCalledWith(1, 'CHOFER-RUTTO WEB', 28);
+    expect(roleScreenLinkApi.searchRoles).toHaveBeenNthCalledWith(2, 'CHOFER', 28);
+    expect(page.selectedRoleScreenRole()).toEqual(role);
+    expect(page.roleScreenLinkRoles()).toHaveLength(0);
+    expect(page.selectedRoleScreenScreen()?.screenId).toBe(28);
+    expect(roleScreenLinkApi.status).toHaveBeenCalledWith(17, 28);
+    expect(page.roleScreenLinkStep()).toBe('REVIEW');
+    expect(page.roleScreenLinkTurns().at(-1)?.content).toBe('Rol seleccionado.');
+    fixture.destroy();
+  });
+
+  it('SPEC014 no guarda pareja ya vinculada y permite cancelar sin escritura', async () => {
+    const applicationId = '00000000-0000-4000-8000-000000000022';
+    roleScreenLinkApi.searchRoleById.mockResolvedValue([{ roleId: 7, name: 'Operador', description: null, applicationId, applicationName: 'HINEBA', applicationCode: 'HINEBA' }]);
+    roleScreenLinkApi.searchScreenById.mockResolvedValue([{ screenId: 8, code: 'ORDENES', title: 'Pantalla', route: '/orders', applicationId, applicationName: 'HINEBA', applicationCode: 'HINEBA' }]);
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    roleScreenLinkApi.status.mockResolvedValue({ state: 'LINKED', roleId: 7, screenId: 8, applicationId });
+    page.clipboard.set({
+      COMPANY: null, APPLICATION: null,
+      ROLE: { entityType: 'ROLE', entityId: '7', displayLabel: 'Operador', insertionText: 'Operador' },
+      SCREEN: { entityType: 'SCREEN', entityId: '8', displayLabel: 'Pantalla', insertionText: 'Pantalla' },
+      USER: null, DEVICE: null,
+    });
+
+    await page.startRoleScreenLink();
+    await page.confirmRoleScreenLink();
+
+    expect(page.roleScreenLinkSnapshot()?.state).toBe('LINKED');
+    expect(roleScreenLinkApi.save).not.toHaveBeenCalled();
+    await page.cancelRoleScreenLink();
+    expect(page.roleScreenLinkActive()).toBe(false);
+    expect(roleScreenLinkApi.save).not.toHaveBeenCalled();
+    expect(page.clipboard().ROLE).toBeNull();
+    expect(page.clipboard().SCREEN).toBeNull();
+    fixture.destroy();
+  });
+
   it('T005-28 mantiene los estados variables junto a cada resultado', async () => {
     const bubble = await send({
       kind: 'results', heading: 'Pantallas por aplicación',
@@ -177,6 +481,115 @@ describe('SPEC005 Angular chat', () => {
     const emptyBubble = await send({ kind: 'empty', heading: empty });
     expect(emptyBubble.textContent.trim()).toBe(empty);
     expect(emptyBubble.querySelectorAll('button.ai-selectable-reference')).toHaveLength(0);
+  });
+
+  it('SPEC012 selecciona automáticamente la única aplicación coincidente', async () => {
+    const application = {
+      applicationId: '00000000-0000-4000-8000-000000000010', name: 'RUTTO WEB', code: 'RUTTO',
+    };
+    userRegistrationApi.searchApplications.mockResolvedValue([application]);
+    userRegistrationApi.capture.mockResolvedValue({
+      version: 1, conversationId: registrationConversationId, viewId: registrationViewId,
+      operationId: registrationOperationId, revision: 3, status: 'PENDING', currentStep: 'ROLE',
+      email: 'usuario@sintetico.invalid', existingUser: false,
+      targetApplicationId: application.applicationId, applicationName: application.name, applicationCode: application.code,
+      targetRoleId: null, roleName: null, name: null, phone: null, screens: [], resultUserId: null,
+      expiresAtUtc: new Date(Date.now() + 900_000).toISOString(), canConfirm: false, message: '¿Qué rol debe asignarse?',
+    });
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.userRegistrationActive.set(true);
+    page.userRegistration.snapshot.set({
+      version: 1, conversationId: registrationConversationId, viewId: registrationViewId,
+      operationId: registrationOperationId, revision: 2, status: 'PENDING', currentStep: 'APPLICATION',
+      email: 'usuario@sintetico.invalid', existingUser: false,
+      targetApplicationId: null, applicationName: null, applicationCode: null,
+      targetRoleId: null, roleName: null, name: null, phone: null, screens: [], resultUserId: null,
+      expiresAtUtc: new Date(Date.now() + 900_000).toISOString(), canConfirm: false, message: '¿A qué aplicación tendrá acceso?',
+    });
+
+    await page.searchUserApplications('RUTTO WEB');
+
+    expect(userRegistrationApi.searchApplications).toHaveBeenCalledWith('RUTTO WEB');
+    expect(userRegistrationApi.capture).toHaveBeenCalledWith(expect.objectContaining({
+      operationId: registrationOperationId,
+    }), 'APPLICATION', application.applicationId);
+    expect(page.userRegistration.snapshot()?.currentStep).toBe('ROLE');
+    expect(page.selectedUserApplication()).toEqual(application);
+    expect(page.userRegistrationChatTurns().at(-1)?.content).toBe('¿Qué rol debe asignarse?');
+    fixture.destroy();
+  });
+
+  it('SPEC012 precarga el rol superior elegible después de confirmar la aplicación', async () => {
+    const application = { applicationId: '00000000-0000-4000-8000-000000000010', name: 'RUTTOAPP', code: 'RUTTOAPP' };
+    const role = { roleId: 7, name: 'Operador', description: null, screens: [] };
+    const state = {
+      version: 1 as const, conversationId: registrationConversationId, viewId: registrationViewId,
+      operationId: registrationOperationId, revision: 3, status: 'PENDING' as const, currentStep: 'ROLE' as const,
+      email: 'usuario@sintetico.invalid', existingUser: false, targetApplicationId: application.applicationId,
+      applicationName: application.name, applicationCode: application.code, targetRoleId: null, roleName: null,
+      name: null, phone: null, screens: [], resultUserId: null, expiresAtUtc: null, canConfirm: false, message: '¿Qué rol debe asignarse?',
+    };
+    userRegistrationApi.roles.mockResolvedValue([role]);
+    userRegistrationApi.capture.mockResolvedValueOnce(state).mockResolvedValueOnce({ ...state, revision: 4, currentStep: 'NAME', targetRoleId: 7, roleName: role.name, message: '¿Cuál es el nombre?' });
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges(); await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.userRegistrationActive.set(true); page.userRegistration.snapshot.set(state);
+    page.clipboard.update(s => ({ ...s, ROLE: { entityType: 'ROLE', entityId: '7', displayLabel: 'Operador-RUTTOAPP', insertionText: 'Operador-RUTTOAPP' } }));
+    await page.selectUserApplication(application);
+    expect(userRegistrationApi.capture).toHaveBeenCalledWith(expect.objectContaining({ currentStep: 'ROLE' }), 'ROLE', '7');
+    expect(page.selectedUserRole()).toEqual(role);
+    fixture.destroy();
+  });
+
+  it('SPEC012 muestra la contraseña como último paso pendiente y usa entrada protegida', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page.userRegistrationActive.set(true);
+    page.userRegistration.snapshot.set({
+      version: 1, conversationId: registrationConversationId, viewId: registrationViewId,
+      operationId: registrationOperationId, revision: 7, status: 'PENDING', currentStep: 'REVIEW',
+      email: 'usuario@sintetico.invalid', existingUser: false,
+      targetApplicationId: '00000000-0000-4000-8000-000000000010', applicationName: 'Aplicación sintética', applicationCode: 'APP-SINT',
+      targetRoleId: 1, roleName: 'Rol sintético', name: 'Usuario sintético', phone: '0000000000', screens: [], resultUserId: null,
+      expiresAtUtc: new Date(Date.now() + 900_000).toISOString(), canConfirm: false, message: 'Revisa los datos.',
+    });
+    fixture.detectChanges();
+
+    const timeline = fixture.nativeElement.querySelector('[aria-label="Seguimiento de captura de usuario"]') as HTMLElement;
+    const finalStep = timeline.lastElementChild as HTMLElement;
+    const passwordInput = fixture.nativeElement.querySelector('input[name="question"]') as HTMLInputElement;
+
+    expect(finalStep.textContent).toContain('Contraseña inicial');
+    expect(finalStep.textContent).toContain('Pendiente de captura');
+    expect(passwordInput.type).toBe('password');
+    expect(passwordInput.getAttribute('aria-label')).toContain('entrada protegida');
+    fixture.destroy();
+  });
+
+  it('SPEC012 presenta los errores de captura con Default Alert de la plantilla', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.componentInstance.userRegistrationActive.set(true);
+    fixture.componentInstance.userRegistrationInputError.set('Escribe un correo válido.');
+    fixture.componentInstance.userRegistration.notice.set('Escribe un correo válido.');
+    fixture.detectChanges();
+
+    const alertScope = fixture.nativeElement.querySelector('.company-registration-visual-surface > #user-registration-input-error') as HTMLElement;
+    const alert = fixture.nativeElement.querySelector('#user-registration-input-error') as HTMLElement;
+    expect(alert.classList.contains('alert')).toBe(true);
+    expect(alert.classList.contains('alert-danger')).toBe(true);
+    expect(alertScope).toBe(alert);
+    expect(alert.getAttribute('role')).toBe('alert');
+    expect(alert.textContent).toContain('Escribe un correo válido.');
+    expect(fixture.nativeElement.textContent.match(/Escribe un correo válido\./gu)).toHaveLength(1);
+    fixture.destroy();
   });
 
   it('T005-30 reabre el formato estructurado guardado en el historial', async () => {
@@ -339,6 +752,27 @@ describe('SPEC005 Angular chat', () => {
       presentation: { ...message.presentation!, selectableContent: { heading: 'invalid' } },
     } as unknown as RagChatMessage;
     expect(page.selectableContent(malformed)).toBeNull();
+  });
+
+  it('SPEC014 conserva referencias estructuradas de Rol y Pantalla con IDs enteros de SQL', async () => {
+    const fixture = TestBed.createComponent(AccessAdminPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    const message: RagChatMessage = {
+      role: 'assistant', content: 'Catálogo', intent: 'ROLE_SCREEN', createdAt: '2026-12-16T00:00:00Z',
+      presentation: {
+        kind: 'results', heading: 'Catálogo', selectionVersion: 1,
+        selectableContent: {
+          heading: [{ text: 'Catálogo' }],
+          items: [[{ text: 'Operador', entity: { entityType: 'ROLE', entityId: '7', displayLabel: 'Operador', insertionText: 'Operador' } }],
+            [{ text: 'Órdenes', entity: { entityType: 'SCREEN', entityId: '8', displayLabel: 'Órdenes', insertionText: 'ORDENES' } }]],
+        },
+      },
+    };
+
+    expect(page.selectableContent(message)?.items?.map((item) => item[0].entity?.entityId)).toEqual(['7', '8']);
+    fixture.destroy();
   });
 
   it('SPEC006 inserts at the saved caret without replacing surrounding text or sending', async () => {
@@ -1247,22 +1681,25 @@ describe('SPEC005 Angular chat', () => {
       fixture.destroy();
     });
 
-    it('SPEC009/SPEC010 exposes native company, application, and screen triggers; other entity icons remain inactive', async () => {
+    it('SPEC009/SPEC010/SPEC011/SPEC012 exposes native guided-registration triggers; other entity icons remain inactive', async () => {
       const fixture = await createReadyFixture();
       const page = fixture.componentInstance;
       const cards: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.entity-card'));
       const entityButtons: HTMLButtonElement[] = Array.from(
-        fixture.nativeElement.querySelectorAll('.entity-card button'),
+        fixture.nativeElement.querySelectorAll('.entity-card button.entity-icon'),
       );
-      const decorativeIcons: HTMLElement[] = cards.slice(3).map((card) => card.querySelector('.entity-icon')!);
+      const decorativeIcons: HTMLElement[] = cards.slice(5).map((card) => card.querySelector('.entity-icon')!);
       const companyDetail = cards[0].querySelector('p')?.textContent?.trim();
       const chatNotice: HTMLElement | null = fixture.nativeElement.querySelector('.ai-main-card .card-header .alert.alert-info');
+      const linkButton: HTMLButtonElement | null = fixture.nativeElement.querySelector('.relationship-connector');
 
-      expect(entityButtons).toHaveLength(3);
+      expect(entityButtons).toHaveLength(5);
       expect(entityButtons.map(button => button.getAttribute('aria-label'))).toEqual([
-        'Dar de alta una compañía', 'Dar de alta una aplicación', 'Dar de alta una pantalla',
+        'Dar de alta una compañía', 'Dar de alta una aplicación', 'Dar de alta una pantalla', 'Dar de alta un rol', 'Dar de alta un usuario',
       ]);
       expect(entityButtons.every(button => button.type === 'button')).toBe(true);
+      expect(linkButton?.getAttribute('aria-label')).toBe('Vincular compañía con aplicación');
+      expect(linkButton?.type).toBe('button');
       expect(companyDetail).toBe('Alta desde el chat');
       expect(chatNotice?.textContent?.trim()).toBe('Consultas y alta de compañías · Sin cambios automáticos');
       expect(chatNotice?.getAttribute('role')).toBe('alert');
@@ -1404,7 +1841,7 @@ describe('SPEC005 Angular chat', () => {
       fixture.destroy();
     });
 
-    it('SPEC008 T019 desplaza el viewport interno al agregar la pregunta y la respuesta', async () => {
+    it('T027 mantiene el último turno visible al renderizar y al reflow móvil del viewport', async () => {
       const flushAnimationFrames = queueAnimationFrames();
       const fixture = await createReadyFixture();
       const page = fixture.componentInstance;
@@ -1418,7 +1855,7 @@ describe('SPEC005 Angular chat', () => {
       Object.defineProperty(chatViewport, 'clientHeight', { configurable: true, value: 480 });
       Object.defineProperty(chatViewport, 'scrollHeight', { configurable: true, value: 820 });
       flushAnimationFrames();
-      expect(chatViewport.scrollTop).toBe(820);
+      expect(chatViewport.scrollTop).toBe(340);
       expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
 
       page.updateQuestion('Nombre sintético T019');
@@ -1429,12 +1866,42 @@ describe('SPEC005 Angular chat', () => {
 
       expect(chatViewport.clientHeight).toBe(480);
       expect(chatViewport.scrollHeight).toBeGreaterThan(chatViewport.clientHeight);
-      expect(chatViewport.scrollTop).toBe(chatViewport.scrollHeight);
+      expect(chatViewport.scrollTop).toBe(chatViewport.scrollHeight - chatViewport.clientHeight);
       expect(chatViewport.textContent).toContain('Nombre sintético T019');
       expect(chatViewport.textContent).toContain('¿Cuál es el código?');
       expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
       expect(page.messages()).toEqual([]);
       expect(chat.sendMessage).not.toHaveBeenCalled();
+
+      // Reflow from desktop to mobile after the latest turn already rendered.
+      Object.defineProperty(chatViewport, 'clientHeight', { configurable: true, value: 115 });
+      Object.defineProperty(chatViewport, 'scrollHeight', { configurable: true, value: 2190 });
+      window.dispatchEvent(new Event('resize'));
+      flushAnimationFrames();
+      expect(chatViewport.scrollTop).toBe(2075);
+      expect(chatViewport.scrollHeight - chatViewport.clientHeight - chatViewport.scrollTop).toBe(0);
+      fixture.destroy();
+    });
+
+    it('T027 mantiene captura y composer dentro de la estructura del panel activo en móvil', async () => {
+      const fixture = await createReadyFixture();
+      const page = fixture.componentInstance;
+      page.mobileViewport.set(true);
+      page.userRegistrationActive.set(true);
+      fixture.detectChanges();
+
+      const workspace: HTMLElement = fixture.nativeElement.querySelector('.workspace.guided-registration-active');
+      const capturePanel: HTMLElement | null = fixture.nativeElement.querySelector('aside[aria-label="Captura de usuario"]');
+      const chat: HTMLElement | null = fixture.nativeElement.querySelector('.ai-main-card .ai-chat');
+      const composer: HTMLElement | null = fixture.nativeElement.querySelector('.ai-main-card > .card-footer form[name]')
+        ?? fixture.nativeElement.querySelector('.ai-main-card > .card-footer form');
+
+      expect(workspace).toBeTruthy();
+      expect(capturePanel?.textContent).toContain('Cancelar');
+      expect(capturePanel?.querySelector('[aria-label="Seguimiento de captura de usuario"]')).toBeTruthy();
+      expect(chat).toBeTruthy();
+      expect(composer?.querySelector('[name="question"]')).toBeTruthy();
+      expect(composer?.querySelector('button[type="submit"]')).toBeTruthy();
       fixture.destroy();
     });
 
@@ -1655,6 +2122,209 @@ describe('SPEC005 Angular chat', () => {
       expect(fixture.nativeElement.textContent).not.toContain('Capturando pantallas');
       expect(fixture.nativeElement.textContent).toContain('respuesta anterior');
       expect(chat.sendMessage).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('SPEC013 usa ambas selecciones estructuradas y consulta el estado antes de habilitar Guardar', async () => {
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.componentInstance;
+      const staleCompanyId = '00000000-0000-4000-8000-000000000023';
+      const staleApplicationId = '00000000-0000-4000-8000-000000000024';
+      const companyId = '00000000-0000-4000-8000-000000000021';
+      const applicationId = '00000000-0000-4000-8000-000000000022';
+      companyApplicationLinkApi.searchCompanies.mockResolvedValue([{ id: companyId, name: 'Transportes El Minero', code: 'TEM' }]);
+      companyApplicationLinkApi.searchApplications.mockResolvedValue([{ id: applicationId, name: 'RUTTO WEB', code: 'RUTTO' }]);
+      page.clipboard.update((current) => ({
+        ...current,
+        COMPANY: { entityType: 'COMPANY', entityId: staleCompanyId, displayLabel: 'Transportes El Minero (TEM)', insertionText: 'Transportes El Minero' },
+        APPLICATION: { entityType: 'APPLICATION', entityId: staleApplicationId, displayLabel: 'RUTTO WEB (RUTTO)', insertionText: 'RUTTO WEB' },
+      }));
+
+      await page.startCompanyApplicationLink();
+      fixture.detectChanges();
+
+      expect(companyApplicationLinkApi.status).toHaveBeenCalledWith(companyId, applicationId);
+      expect(page.selectedLinkCompany()?.id).toBe(companyId);
+      expect(page.selectedLinkApplication()?.id).toBe(applicationId);
+      expect(companyApplicationLinkApi.searchCompanies).toHaveBeenCalledWith('Transportes El Minero');
+      expect(companyApplicationLinkApi.searchApplications).toHaveBeenCalledWith('RUTTO WEB');
+      expect(page.companyApplicationLinkSnapshot()?.state).toBe('MISSING');
+      expect(fixture.nativeElement.querySelector('[aria-label="Vinculando compañía y aplicación"]')).not.toBeNull();
+      expect(fixture.nativeElement.textContent).toContain('Revisa la compañía y la aplicación');
+      expect(fixture.nativeElement.querySelector('.ai-main-card .card-footer button[type="submit"]').disabled).toBe(true);
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('SPEC013 no confía en una selección superior que no coincide con el catálogo activo', async () => {
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.componentInstance;
+      page.clipboard.update((current) => ({
+        ...current,
+        COMPANY: { entityType: 'COMPANY', entityId: '00000000-0000-4000-8000-000000000023', displayLabel: 'Compañía obsoleta', insertionText: 'Compañía obsoleta' },
+      }));
+
+      await page.startCompanyApplicationLink();
+      fixture.detectChanges();
+
+      expect(page.selectedLinkCompany()).toBeNull();
+      expect(page.companyApplicationLinkStatusChecked()).toBe(false);
+      expect(companyApplicationLinkApi.status).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('[aria-label="Compañías encontradas"]')).toBeNull();
+      expect(fixture.nativeElement.textContent).toContain('La selección superior no coincide con un registro activo del catálogo.');
+      fixture.destroy();
+    });
+
+    it('SPEC013 oculta Guardar cuando el catálogo confirma que el vínculo canónico ya está activo', async () => {
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.componentInstance;
+      companyApplicationLinkApi.searchCompanies.mockResolvedValue([
+        { id: '00000000-0000-4000-8000-000000000021', name: 'Transportes El Minero', code: 'TMinero' },
+      ]);
+      companyApplicationLinkApi.searchApplications.mockResolvedValue([
+        { id: '00000000-0000-4000-8000-000000000022', name: 'RUTTO WEB', code: 'RUTTO' },
+      ]);
+      companyApplicationLinkApi.status.mockResolvedValue({
+        state: 'ACTIVE', companyId: '00000000-0000-4000-8000-000000000021', applicationId: '00000000-0000-4000-8000-000000000022',
+      });
+      page.clipboard.update((current) => ({
+        ...current,
+        COMPANY: { entityType: 'COMPANY', entityId: '00000000-0000-4000-8000-000000000023', displayLabel: 'Transportes El Minero', insertionText: 'Transportes El Minero' },
+        APPLICATION: { entityType: 'APPLICATION', entityId: '00000000-0000-4000-8000-000000000024', displayLabel: 'RUTTO WEB', insertionText: 'RUTTO WEB' },
+      }));
+
+      await page.startCompanyApplicationLink();
+      fixture.detectChanges();
+
+      expect(page.companyApplicationLinkSnapshot()?.state).toBe('ACTIVE');
+      expect(fixture.nativeElement.querySelector('[aria-label="Resumen del vínculo"] button.btn-outline-success')).toBeNull();
+      expect(fixture.nativeElement.textContent).toContain('Esta relación ya está activa; no se harán cambios.');
+      expect(companyApplicationLinkApi.save).not.toHaveBeenCalled();
+      fixture.destroy();
+    });
+
+    it('SPEC013 muestra el rechazo de elegibilidad al Guardar sin tratarlo como resultado incierto', async () => {
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.componentInstance;
+      const companyId = '00000000-0000-4000-8000-000000000021';
+      const applicationId = '00000000-0000-4000-8000-000000000022';
+      companyApplicationLinkApi.searchCompanies.mockResolvedValue([{ id: companyId, name: 'Transportes El Minero', code: 'TMinero' }]);
+      companyApplicationLinkApi.searchApplications.mockResolvedValue([{ id: applicationId, name: 'RUTTO WEB', code: 'RUTTO' }]);
+      companyApplicationLinkApi.status.mockResolvedValue({ state: 'MISSING', companyId, applicationId });
+      companyApplicationLinkApi.save.mockRejectedValue(new HttpErrorResponse({ status: 404, error: {
+        code: 'ENTITY_NOT_ELIGIBLE', message: 'La compañía y la aplicación deben existir y estar activas.',
+      } }));
+      page.clipboard.update((current) => ({
+        ...current,
+        COMPANY: { entityType: 'COMPANY', entityId: companyId, displayLabel: 'Transportes El Minero (TMinero)', insertionText: 'Transportes El Minero' },
+        APPLICATION: { entityType: 'APPLICATION', entityId: applicationId, displayLabel: 'RUTTO WEB (RUTTO)', insertionText: 'RUTTO WEB' },
+      }));
+
+      await page.startCompanyApplicationLink();
+      await page.confirmCompanyApplicationLink();
+      fixture.detectChanges();
+
+      expect(page.companyApplicationLinkSnapshot()).toBeNull();
+      expect(page.companyApplicationLinkStatusChecked()).toBe(false);
+      expect(fixture.nativeElement.querySelector('[aria-label="Resumen del vínculo"] button.btn-outline-success')).toBeNull();
+      expect(fixture.nativeElement.querySelector('[aria-label="Resumen del vínculo"] button.btn-outline-primary')).toBeNull();
+      expect(page.companyApplicationLinkStep()).toBe('REVIEW');
+      expect(page.companyApplicationLinkNotice()?.type).toBe('danger');
+      expect(fixture.nativeElement.querySelector('[role="alert"].alert-danger')).not.toBeNull();
+      expect(fixture.nativeElement.textContent).toContain('La compañía y la aplicación deben existir y estar activas.');
+      fixture.destroy();
+    });
+
+    it('SPEC013 busca solo el catálogo de la selección faltante, sin enviar el texto al chat RAG', async () => {
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.componentInstance;
+      companyApplicationLinkApi.searchCompanies.mockResolvedValue([
+        { id: '00000000-0000-4000-8000-000000000023', name: 'Transportes El Minero', code: 'TEM' },
+      ]);
+      await page.startCompanyApplicationLink();
+      page.updateQuestion('Transportes El Minero');
+      await page.sendMessage(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+
+      expect(companyApplicationLinkApi.searchCompanies).toHaveBeenCalledWith('Transportes El Minero');
+      expect(companyApplicationLinkApi.searchApplications).not.toHaveBeenCalled();
+      expect(companyApplicationLinkApi.status).not.toHaveBeenCalled();
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+      expect(page.companyApplicationLinkCompanies()).toHaveLength(1);
+      expect(fixture.nativeElement.textContent).toContain('Selecciona la compañía');
+      fixture.destroy();
+    });
+
+    it('SPEC015 precarga ambos IDs, consulta el estado y guarda una sola asignación de rol', async () => {
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.componentInstance;
+      const userId = '00000000-0000-4000-8000-000000000031';
+      const applicationId = '00000000-0000-4000-8000-000000000022';
+      userRoleLinkApi.userById.mockResolvedValue([{ userId, name: 'Usuario sintético', userName: 'qa.synthetic', email: 'qa.synthetic@example.test' }]);
+      userRoleLinkApi.roleById.mockResolvedValue([{ roleId: 7, name: 'OPERADOR', description: null, applicationId, applicationName: 'RUTTO WEB', applicationCode: 'RUTTO', activeScreenCount: 2 }]);
+      page.clipboard.update((current) => ({
+        ...current,
+        USER: { entityType: 'USER', entityId: userId, displayLabel: 'Usuario sintético (qa.synthetic@example.test)', insertionText: 'qa.synthetic@example.test' },
+        ROLE: { entityType: 'ROLE', entityId: '7', displayLabel: 'OPERADOR · RUTTO WEB (RUTTO)', insertionText: 'OPERADOR · RUTTO WEB (RUTTO)' },
+      }));
+
+      await page.startUserRoleLink();
+      fixture.detectChanges();
+
+      expect(userRoleLinkApi.userById).toHaveBeenCalledWith(userId);
+      expect(userRoleLinkApi.roleById).toHaveBeenCalledWith(7);
+      expect(userRoleLinkApi.status).toHaveBeenCalledWith(userId, 7);
+      expect(page.userRoleLinkStep()).toBe('REVIEW');
+      expect(fixture.nativeElement.querySelector('[aria-label="Resumen del vínculo"] button.btn-outline-success')).not.toBeNull();
+      expect(chat.sendMessage).not.toHaveBeenCalled();
+
+      await page.confirmUserRoleLink();
+      fixture.detectChanges();
+
+      expect(userRoleLinkApi.save).toHaveBeenCalledTimes(1);
+      expect(userRoleLinkApi.save).toHaveBeenCalledWith(userId, 7);
+      expect(page.userRoleLinkActive()).toBe(false);
+      expect(fixture.nativeElement.textContent).toContain('Vínculo creado: Usuario sintético con OPERADOR (RUTTO).');
+      fixture.destroy();
+    });
+
+    it('SPEC015 explica por qué no acepta una selección superior de rol no elegible', async () => {
+      const fixture = TestBed.createComponent(AccessAdminPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.componentInstance;
+      const userId = '00000000-0000-4000-8000-000000000031';
+      userRoleLinkApi.userById.mockResolvedValue([{ userId, name: 'Usuario sintético', userName: 'qa.synthetic', email: 'qa.synthetic@example.test' }]);
+      userRoleLinkApi.roleById.mockResolvedValue([]);
+      page.clipboard.update((current) => ({
+        ...current,
+        USER: { entityType: 'USER', entityId: userId, displayLabel: 'Usuario sintético', insertionText: 'qa.synthetic@example.test' },
+        ROLE: { entityType: 'ROLE', entityId: '1064', displayLabel: 'Operador · RUTTO WEB (RUTTO)', insertionText: 'Operador · RUTTO WEB (RUTTO)' },
+      }));
+
+      await page.startUserRoleLink();
+      fixture.detectChanges();
+
+      expect(page.selectedUserRoleLinkUser()?.userId).toBe(userId);
+      expect(page.selectedUserRoleLinkRole()).toBeNull();
+      expect(page.userRoleLinkStep()).toBe('ROLE');
+      expect(page.userRoleLinkNotice()?.text).toContain('al menos una pantalla activa');
+      expect(page.userRoleLinkNotice()?.text).toContain('vínculo Rol–Pantalla');
+      expect(userRoleLinkApi.status).not.toHaveBeenCalled();
+      expect(userRoleLinkApi.save).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('[role="alert"].alert-warning')).not.toBeNull();
       fixture.destroy();
     });
   });

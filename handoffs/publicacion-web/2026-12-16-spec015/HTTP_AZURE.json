@@ -1,0 +1,109 @@
+{
+  "fecha": "2026-12-17T02:40:50.295Z",
+  "modo": "GET público; sin autenticación ni escrituras",
+  "apis": [
+    {
+      "name": "TEST",
+      "url": "https://mantarraya-auth-api-test-h0h3aqepcjfpg5gv.canadacentral-01.azurewebsites.net",
+      "status": 200,
+      "sha256": "fcaeeb436963ef4f3bef2dcea7e86ea20fb8d68fabf02dd577e03d1adea4b0e7",
+      "totalPaths": 45,
+      "routes": [
+        "/api/RAG-MarVirtual/company-application-link/v1/companies/search",
+        "/api/RAG-MarVirtual/company-application-link/v1/applications/search",
+        "/api/RAG-MarVirtual/company-application-link/v1/status",
+        "/api/RAG-MarVirtual/company-application-link/v1/save",
+        "/api/RAG-MarVirtual/google-invitations/v1/send",
+        "/api/RAG-MarVirtual/role-screen-link/v1/roles/search",
+        "/api/RAG-MarVirtual/role-screen-link/v1/screens/search",
+        "/api/RAG-MarVirtual/role-screen-link/v1/status",
+        "/api/RAG-MarVirtual/role-screen-link/v1/save"
+      ]
+    },
+    {
+      "name": "HINEBA",
+      "url": "https://mantarraya-api-dev-eca7dybkh7ayf3fv.canadacentral-01.azurewebsites.net",
+      "status": 404,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "totalPaths": 0,
+      "routes": []
+    }
+  ],
+  "web": {
+    "url": "https://www.mar-virtual.com/ElFaro/",
+    "status": 200,
+    "indexSha256": "33d11d41426e0b1edb66b90b7c6f7c667b2d448b62d6ca41adaf1b10180d7b2e",
+    "scriptsIndex": [
+      "styles-3RQZ4DF6.css",
+      "styles-3RQZ4DF6.css",
+      "chunk-RJ7FGH3S.js",
+      "main-DD5XS437.js"
+    ],
+    "artifacts": [
+      {
+        "ruta": "chunk-5QEDZ755.js",
+        "status": 200,
+        "sha256": "5853c56b3fe498af7dfb32a89fce651ede36378d9440c34e1fbb1556b8c681d3",
+        "coincidePublicadoAnterior": true,
+        "spec015": false,
+        "googleOnly": true
+      },
+      {
+        "ruta": "chunk-RJ7FGH3S.js",
+        "status": 200,
+        "sha256": "9b1ddd0bfc987cd2f6e66f4c9e0ecad59c5ef82780c1d3e5eb0b79fe1831273f",
+        "coincidePublicadoAnterior": true,
+        "spec015": false,
+        "googleOnly": false
+      },
+      {
+        "ruta": "chunk-UJZXTT3J.js",
+        "status": 200,
+        "sha256": "813ddce1d39a4c07155f7a881deda81758430d8a9e4b8fbca433cba77a61300d",
+        "coincidePublicadoAnterior": true,
+        "spec015": false,
+        "googleOnly": false
+      },
+      {
+        "ruta": "index.html",
+        "status": 200,
+        "sha256": "33d11d41426e0b1edb66b90b7c6f7c667b2d448b62d6ca41adaf1b10180d7b2e",
+        "coincidePublicadoAnterior": true,
+        "spec015": false,
+        "googleOnly": false
+      },
+      {
+        "ruta": "main-DD5XS437.js",
+        "status": 200,
+        "sha256": "3a4096de722e334550bdc3553d1c25a3d83c95276d49845bdb3e9b31aa3c27fb",
+        "coincidePublicadoAnterior": true,
+        "spec015": false,
+        "googleOnly": false
+      },
+      {
+        "ruta": "styles-3RQZ4DF6.css",
+        "status": 200,
+        "sha256": "ae347867f19fb670cbbcbbfcb662917be1365c0f7e51e4edf2cb0864ee81fa25",
+        "coincidePublicadoAnterior": true,
+        "spec015": false,
+        "googleOnly": false
+      },
+      {
+        "ruta": "assets/template/bootstrap.min.css",
+        "status": 200,
+        "sha256": "4f6c98cb884cb70e6cdd04297fc286a4298236e709b573f420145ae12e2b3f73",
+        "coincidePublicadoAnterior": true,
+        "spec015": false,
+        "googleOnly": false
+      },
+      {
+        "ruta": "assets/template/tabler-icons.css",
+        "status": 200,
+        "sha256": "586a0101a0b1f1c44d6272b9ea18b12ac04328563e73f2283e740e148ef0d7e8",
+        "coincidePublicadoAnterior": true,
+        "spec015": false,
+        "googleOnly": false
+      }
+    ]
+  }
+}

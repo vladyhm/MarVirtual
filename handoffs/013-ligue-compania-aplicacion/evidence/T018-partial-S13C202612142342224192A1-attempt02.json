@@ -1,0 +1,16 @@
+{
+  "caseId": "TP-013-02",
+  "producer": "Tester",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C202612142342224192A1",
+  "applicationCode": "S13A202612142342224192A1",
+  "captureRagRequests": 0,
+  "saveRequests": 0,
+  "onlyMissingApplicationAsked": true,
+  "selectedCompanyPreserved": true,
+  "captureSearchUsedLinkCatalog": true,
+  "summaryReached": true,
+  "chatBeforeCaptureCount": 0,
+  "chatRestored": true,
+  "completedAt": "2026-12-14T23:43:33.555Z"
+}

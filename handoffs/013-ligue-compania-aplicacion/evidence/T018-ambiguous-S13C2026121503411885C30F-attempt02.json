@@ -1,0 +1,22 @@
+{
+  "caseId": "TP-013-02",
+  "producer": "Tester",
+  "scenario": "NO_RESULTS_AND_AMBIGUOUS_MATCHES",
+  "state": "PASS_QA_FOCAL",
+  "companyCodes": [
+    "S13C2026121503411885C30F",
+    "S13C202612150341196D5E3F"
+  ],
+  "applicationCodes": [
+    "S13A2026121503411885C30F",
+    "S13A202612150341196D5E3F"
+  ],
+  "saveRequests": 0,
+  "captureRagRequests": 0,
+  "companyMatches": 2,
+  "applicationMatches": 2,
+  "noCompanyMatchVisible": true,
+  "noApplicationMatchVisible": true,
+  "cancelRestored": true,
+  "completedAt": "2026-12-15T03:42:09.967Z"
+}

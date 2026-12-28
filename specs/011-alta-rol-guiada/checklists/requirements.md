@@ -5,8 +5,8 @@
 - [x] Primer caso es alta E2E de DEV con verificación de exactamente una fila.
 - [x] Bordes, autorización servidor, idempotencia, respuesta perdida, cancelación y cleanup están en plan.
 - [x] Proceso de intentos/evidencia incluye tope de dos y evita POST ciego.
-- [ ] Actor y alcance autorizados para la creación resueltos.
-- [ ] Operación de escritura API/propietario confirmados por inventario técnico completo.
-- [ ] Referencia visual exacta cotejada por Development/Tester.
-- [ ] SPEC/Plan/Tasks/test-plan aprobados por PO.
+- [x] Actor y alcance autorizados para la creación resueltos.
+- [x] Contrato nuevo de creación en API compartida documentado; implementación sigue pendiente.
+- [x] Diseño/referencias existentes de Pantallas confirmados por PO; sin cambio visual.
+- [x] SPEC/Plan/Tasks/test-plan aprobados por PO el 2026-12-12; inicio DEV autorizado.
 

@@ -1,0 +1,41 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Angular localhost:4200 -> API proxy/tunnel -> SQL DEV",
+  "fixture": {
+    "marker": "A8FAE0DA",
+    "applicationCode": "RUTTO",
+    "roleId": 4063,
+    "screenId": 4064
+  },
+  "case": "TP-014-01 E2E diagnostic",
+  "summaryReached": false,
+  "visibleAlerts": [
+    "Selecciona el rol y la pantalla que deseas vincular.",
+    "Vinculando rol y pantalla · No se guarda hasta que pulses Guardar"
+  ],
+  "relevantText": [
+    "33 activas",
+    "Roles",
+    "29 definidos",
+    "Usuarios",
+    "74 globales",
+    "Dispositivos",
+    "97 activos",
+    "Capturando vínculo",
+    "Cancelar",
+    "Rol",
+    "Pendiente",
+    "Pantalla",
+    "Pendiente",
+    "Selecciona el rol y la pantalla que deseas vincular.",
+    "Asistente MarVirtualAI",
+    "Vinculando rol y pantalla · No se guarda hasta que pulses Guardar",
+    "Vincular rol con pantalla",
+    "¿Qué rol deseas vincular?"
+  ],
+  "requests": [],
+  "saveInvoked": false,
+  "completedAt": "2026-12-16T20:14:34.465Z",
+  "secretValuesRecorded": false
+}

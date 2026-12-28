@@ -1,0 +1,79 @@
+{
+  "ambiente_host": "Production",
+  "configuracion_hineba": [
+    {
+      "clave": "Jwt:Key",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "Jwt:Issuer",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "Jwt:Audience",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "Jwt:ExpiresMinutes",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "Jwt:RefreshTokenDays",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "Auth:ApplicationId",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "ConnectionStrings:DefaultConnection",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "Sql:ConnectionString",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": false,
+      "origen_candidata": "ARCHIVO_O_DEFAULT"
+    },
+    {
+      "clave": "AzureBlob:ConnectionString",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "AzureBlob:Container",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "AZURE_SPEECH_KEY",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    },
+    {
+      "clave": "AZURE_SPEECH_REGION",
+      "misma_configuracion_efectiva": true,
+      "presente_candidata": true,
+      "origen_candidata": "AZURE_APP_SETTING"
+    }
+  ],
+  "jwt_clave_minimo_32_bytes": true,
+  "sin_valores_secretos": true
+}

@@ -1,0 +1,37 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "case": "TP-015-12 empty-capture info alert, no write, desktop/mobile",
+  "results": [
+    {
+      "loginStatus": 200,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "alert": {
+        "text": "Selecciona el usuario y el rol que deseas vincular.",
+        "classes": "alert mb-3 alert-info"
+      },
+      "saveHidden": true,
+      "horizontalOverflow": false,
+      "cancelled": true
+    },
+    {
+      "loginStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "alert": {
+        "text": "Selecciona el usuario y el rol que deseas vincular.",
+        "classes": "alert mb-3 alert-info"
+      },
+      "saveHidden": true,
+      "horizontalOverflow": false,
+      "cancelled": true
+    }
+  ],
+  "state": "PASS focal",
+  "savedAt": "2026-12-17T01:10:28.924Z"
+}

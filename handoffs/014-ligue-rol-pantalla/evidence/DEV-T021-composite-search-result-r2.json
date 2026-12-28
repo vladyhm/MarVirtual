@@ -1,0 +1,12 @@
+{
+  "state": "PARTIAL",
+  "query": "composite selected role/screen labels from the reported capture",
+  "roleMatches": 1,
+  "screenMatches": 0,
+  "sameApplication": false,
+  "screenCandidates": [
+    "Oeradores y Unidades|Operadores|RUTTO WEB|RUTTO"
+  ],
+  "effect": "read-only stored-procedure searches; no save/status/fixture",
+  "completedAt": "2026-12-16T15:07:46.696Z"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-03 malformed email runtime QA",
+  "state": "PASS_FOCAL_QA",
+  "startedAt": "2026-12-14T06:38:16.581Z",
+  "environment": "DEV localhost:4200",
+  "expectedInputKind": "synthetic malformed email",
+  "noConfirm": true,
+  "noSql": true,
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlationMatches": true,
+    "operation": {
+      "operationId": "40eaa839-8846-45ac-9137-be88e58ce613",
+      "conversationId": "4137d24e-6148-4e0c-888e-59d9a2451a13",
+      "viewId": "bbc0c6ef-9a46-4c38-961b-49d21caf0036",
+      "revision": 1
+    }
+  },
+  "capture": {
+    "http": 400,
+    "code": "INVALID_EMAIL",
+    "message": "Escribe un correo válido de hasta 256 caracteres.",
+    "visibleMessage": "Escribe un correo válido de hasta 256 caracteres.",
+    "requestCount": 1,
+    "operationMatches": true,
+    "remainsInEmail": true
+  },
+  "operation": {
+    "operationId": "40eaa839-8846-45ac-9137-be88e58ce613",
+    "conversationId": "4137d24e-6148-4e0c-888e-59d9a2451a13",
+    "viewId": "bbc0c6ef-9a46-4c38-961b-49d21caf0036",
+    "revision": 1
+  },
+  "cancel": {
+    "http": 200,
+    "code": null,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "finishedAt": "2026-12-14T06:38:19.273Z"
+}

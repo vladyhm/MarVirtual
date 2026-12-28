@@ -1,0 +1,28 @@
+{
+  "fecha": "2026-12-17T12:49:41.087464-06:00",
+  "zona": "America/Mexico_City",
+  "servidor": "sql-mantarraya.database.windows.net",
+  "base": "MarVirtualDb",
+  "procedimiento": "security.Auth_Google_CompleteLogin",
+  "preimagenAzureSHA256_UTF16_PROC_LF": "13BBD29EF4C60B99E18157ED93FED4A969DC9D9B3D103EC19664901061B3652C",
+  "postimagenSHA256_UTF16_PROC_LF": "08060CD7030EE6B27A5F4400872ABB0ED9E4ED9163427206D06B05BC53704404",
+  "normalizacionHash": "CRLF a LF y quitar solo el verbo DDL anterior a PROCEDURE; conserva nombre, firma y cuerpo",
+  "preimagenAzureSHA256_Raw": "363BB98E5D02EB28CDE5AAF0040D6F9DBEA2C5CFA5F40B7A46A19E662C4D2C82",
+  "fuente": "../API_dev/DataBase/Spec016.Auth_Google_CompleteLogin.Dev.Alter.sql",
+  "sha256Fuente": "531fb12e6bdbb25d2c3b50949c3165a2ef3e3a994346d5d7ba800b52272328c8",
+  "scripts": {
+    "001_INSTALAR_SPEC016_MarVirtualDb.sql": "1f0d63073ce7713150b21df3ec26621d32098542b07910e320df6b7ffef80120",
+    "090_REVERTIR_SPEC016_MarVirtualDb.sql": "6260a2e87356b0524ee0286eb24cc84eb804885edfb5f8052c5a423ff912350e",
+    "RESPALDO_Auth_Google_CompleteLogin_AZURE_ANTES.sql.txt": "42295ac970917e9be240e70e27135067283bb99dc4e0cb3535eb45a738776322",
+    "002_VERIFICAR_SPEC016_MarVirtualDb.sql": "d4fdaee67aa7bc17ba07c065221214d6a3277b9b3d0fc07af5896a82016f92dd"
+  },
+  "preparacionEstatica": {
+    "SPnuevoIdenticoDEV": true,
+    "rollbackRestauraPreimagenAzure": true,
+    "rollbackUsaALTER": true,
+    "sinDestinosDEV": true,
+    "guardsBaseServidorPreimagen": true,
+    "transaccionDDL": true
+  },
+  "ejecutadoAzure": false
+}

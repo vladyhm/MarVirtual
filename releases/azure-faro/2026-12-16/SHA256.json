@@ -1,0 +1,19 @@
+{
+  "000_preflight.sql": "c89988666dbc05eed145a376d2e6c688e4687a5a51dd43e24e0ea9dd22ef3326",
+  "010_estructura.sql": "8ea5ed1bc4e85322b0eb8f871714d5b54482d6bb694283959c0821cfb2b1cee9",
+  "020_restricciones.sql": "61f8ad57038bf5c65f7db096cde9bf91660795f659dd38dd46f7c71d8d23292c",
+  "030_procedimientos.sql": "4a714a2ea25861ca6953a5466f6fbf50b4f55001299473ce63b6cb2542a314a0",
+  "040_version_esquema.sql": "896d576080fe56765f8f01effc5f99904ab578aad84de95f3a9a805469455089",
+  "050_aprovisionar_acceso.sql": "ae16ca5db435278663e0016e8633ded4949222916ba63d1df944fe088d38f3fa",
+  "060_permisos_api.sql": "8a552e622328921f4a745b1e3dbf87082cbdad206ed340747b06aca3b7c98474",
+  "090_verificar.sql": "f70590a269a2f144e7068d8a9193342e466720d7f11ba18ebc9080d29ce874b3",
+  "evidencia/dev-objects.json": "bfdc414b84da4ddadd813a46626408e390ab0b8db70f63209d818b0c4ffcb5fb",
+  "evidencia/dev-structure.json": "e99e17482137377cfa2087aca030a0ac8004b8084ef071851d865b19f149f9e4",
+  "evidencia/instalador-expandido.sql": "15060320524f38459a3021ee50018c281d6ef8a0752d4f811f12def5575f2e09",
+  "evidencia/VALIDACION_SINTAXIS.json": "712c936c9ae0075aaf886960bdca56eb1cfd1a9b0dd33457a5296def03fbb59a",
+  "INSTALAR.sql": "491f6fa79e09809d9834f7805899cd91968eeb51f50952386276d72e3dd23c07",
+  "MANIFIESTO.json": "745f91cc2d7ad97756bae1a49b761ce6c38865c2286820bb8c50210f2fdedcfb",
+  "README.md": "18966011171b05436e1a7c4bc0f4fa60b672534be7ec7c1f9392cb9c4dc65f72",
+  "VALIDACION_ESTATICA.json": "da0d7e8ccf0dcba58cfa66e32a6e874020f23d1e4f5569c2ea2deccac58c8e2f",
+  "VALIDACION_SINTAXIS.json": "cf7aa715e99910e847c341372f612d4b556730693179ef78fdd05ded30bc7a0b"
+}

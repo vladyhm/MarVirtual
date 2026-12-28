@@ -1,0 +1,36 @@
+[
+  {
+    "viewport": "desktop",
+    "url": "https://mar-virtual.com/ElFaro/#/login",
+    "passwordFields": 0,
+    "userFields": 0,
+    "status": "¿Necesitas acceso? Contacta al administrador",
+    "overflow": false,
+    "headingFont": "Inter, Arial, Helvetica, sans-serif",
+    "headingColor": "rgb(10, 27, 57)",
+    "challengeStatuses": [
+      200
+    ],
+    "googleOriginRejected": false,
+    "googleButtonHttp": [
+      200
+    ]
+  },
+  {
+    "viewport": "mobile",
+    "url": "https://mar-virtual.com/ElFaro/#/login",
+    "passwordFields": 0,
+    "userFields": 0,
+    "status": "¿Necesitas acceso? Contacta al administrador",
+    "overflow": false,
+    "headingFont": "Inter, Arial, Helvetica, sans-serif",
+    "headingColor": "rgb(10, 27, 57)",
+    "challengeStatuses": [
+      200
+    ],
+    "googleOriginRejected": false,
+    "googleButtonHttp": [
+      200
+    ]
+  }
+]

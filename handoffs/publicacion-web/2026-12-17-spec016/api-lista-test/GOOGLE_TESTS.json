@@ -1,0 +1,9 @@
+{
+  "comando": [
+    "dotnet",
+    "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/bin/Release/net8.0/Mantarraya.Auth.Api.Tests.dll",
+    "--spec003-google-auth"
+  ],
+  "exitCode": 0,
+  "resumen": []
+}

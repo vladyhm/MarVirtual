@@ -1,0 +1,10 @@
+{
+  "search": "BLOCKED_UI_CONNECTOR",
+  "connectorCount": 0,
+  "connectorEnabled": false,
+  "pagePath": "/administracion-accesos",
+  "visibleButtons": [],
+  "visibleText": "",
+  "scope": "Tester independent A-CHAT DEV: UI search by composite role/screen labels and status only; no save or fixture",
+  "completedAt": "2026-12-16T20:10:03.259Z"
+}

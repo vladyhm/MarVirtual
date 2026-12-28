@@ -1,0 +1,138 @@
+{
+  "archivos": [
+    {
+      "ruta": "chunk-5QEDZ755.js",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "application/javascript"
+    },
+    {
+      "ruta": "chunk-RJ7FGH3S.js",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "application/javascript"
+    },
+    {
+      "ruta": "chunk-UJZXTT3J.js",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "application/javascript"
+    },
+    {
+      "ruta": "index.html",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "ruta": "main-DD5XS437.js",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "application/javascript"
+    },
+    {
+      "ruta": "styles-3RQZ4DF6.css",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "text/css"
+    },
+    {
+      "ruta": "media/tabler-icons-U72NZS6W.woff2",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "font/woff2"
+    },
+    {
+      "ruta": "assets/branding/elfaro.png",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/png"
+    },
+    {
+      "ruta": "assets/branding/logo.png",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/png"
+    },
+    {
+      "ruta": "assets/branding/logo2.png",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/png"
+    },
+    {
+      "ruta": "assets/template/bootstrap.min.css",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "text/css"
+    },
+    {
+      "ruta": "assets/template/company-registration-preclinic.scss",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "application/octet-stream"
+    },
+    {
+      "ruta": "assets/template/tabler-icons.css",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "text/css"
+    },
+    {
+      "ruta": "assets/template/fonts/tabler-icons.woff2",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "font/woff2"
+    },
+    {
+      "ruta": "assets/template/icons/google-logo.svg",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "ruta": "assets/template/users/user-01.jpg",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/jpeg"
+    },
+    {
+      "ruta": "assets/figma/login/email.svg",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "ruta": "assets/figma/login/external-link.svg",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "ruta": "assets/figma/login/password-eye.svg",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "ruta": "assets/figma/login/password-lock.svg",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "ruta": "assets/figma/login/submit-arrow.svg",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "ruta": "assets/figma/login/support-shield.svg",
+      "status": 200,
+      "sha256_correcto": true,
+      "content_type": "image/svg+xml"
+    }
+  ],
+  "todos_correctos": true,
+  "indice_hineba_sin_cambios": true
+}

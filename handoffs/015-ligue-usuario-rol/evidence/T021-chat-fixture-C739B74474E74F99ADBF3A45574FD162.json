@@ -1,0 +1,28 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "READY_FOR_CHAT_SELECTION",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "C739B74474E74F99ADBF3A45574FD162",
+  "applicationId": "4A1C433E-F36B-1410-89CA-007ABD9C3A9B",
+  "applicationCode": "Q15R_C739B74474E74F99ADBF3A45574FD162",
+  "applicationName": "QA SPEC015 chat C739B74474E74F99ADBF3A45574FD162",
+  "userIdWithMembership": "005DBF82-D7DB-4B27-B1BA-F718A0E6D0D8",
+  "userName": "qa15r_C739B74474E74F99ADBF3A45574FD162",
+  "roleId": 4083,
+  "roleName": "SPEC015R_C739B74474E74F99ADBF3A45574FD162",
+  "screenId": 4090,
+  "screenCode": "S15R_C739B74474E74F99ADBF3A45574FD162",
+  "baseline": {
+    "applications": 1,
+    "users": 1,
+    "roles": 1,
+    "screens": 1,
+    "roleScreens": 1,
+    "memberships": 1,
+    "userRoles": 0
+  },
+  "credentials": "none stored; random non-loginable password hash/salt",
+  "cleanup": "Exact IDs only in FK-safe order; verify no external references and zero rows for marker after cleanup."
+}

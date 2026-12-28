@@ -1,0 +1,18 @@
+{
+  "caseId": "TP-013-03",
+  "producer": "Tester",
+  "scenario": "INACTIVE_EXISTING_LINK",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C20261215034535FB561D",
+  "applicationCode": "S13A20261215034535FB561D",
+  "saveRequests": 0,
+  "statusHttp": 200,
+  "statusState": "INACTIVE",
+  "warningAlert": {
+    "className": "alert alert-warning mt-3 mb-0",
+    "backgroundColor": "rgb(254, 251, 245)",
+    "color": "rgb(226, 185, 59)",
+    "text": "La relación está inactiva. Este flujo no la reactiva."
+  },
+  "completedAt": "2026-12-15T03:46:40.309Z"
+}

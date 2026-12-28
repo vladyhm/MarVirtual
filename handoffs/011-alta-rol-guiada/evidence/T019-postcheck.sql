@@ -1,0 +1,9 @@
+SET NOCOUNT ON;
+IF DB_NAME()<>N'MarVirtualDb_Dev' THROW 51210,'T019 postcheck destination mismatch.',1;
+DECLARE @App UNIQUEIDENTIFIER='A22F433E-F36B-1410-89C6-007ABD9C3A9B';
+DECLARE @Role INT=1070;
+DECLARE @Operation UNIQUEIDENTIFIER='9AB44585-E123-45BB-9BAB-ABEE4AB3505B';
+IF NOT EXISTS(SELECT 1 FROM security.Applications WHERE Id=@App AND IsActive=1) THROW 51211,'T019 application changed.',1;
+IF EXISTS(SELECT 1 FROM security.Roles WHERE Id=@Role) OR EXISTS(SELECT 1 FROM MARVIRTUAL.RoleRegistrationOperations WHERE OperationId=@Operation) THROW 51212,'T019 cleanup incomplete.',1;
+IF EXISTS(SELECT 1 FROM security.RoleScreens WHERE RoleId=@Role) OR EXISTS(SELECT 1 FROM security.UserRoles WHERE RoleId=@Role) THROW 51213,'T019 assignments remain.',1;
+SELECT N'T019_POSTCHECK_PASS' AS Result;

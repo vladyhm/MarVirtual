@@ -1,0 +1,42 @@
+[
+  {
+    "archivo": "Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj",
+    "referencias": 1,
+    "sha_local": "3f2082f166c58f6775bd23d068838b335ec08ea69b1a6933810d4dd13ed83452",
+    "sha_mac": [
+      "7dba0caca66af95cfa0e00b091375d2b5947b2cd31da24efa9697692f5bfb966"
+    ]
+  },
+  {
+    "archivo": "Mantarraya.Auth.Api/Services/IneOcrService.cs",
+    "referencias": 1,
+    "sha_local": "979d3f3eac2dd341fdb278e83ba3287e48074fe9534ce55fba2358220891d308",
+    "sha_mac": [
+      "979d3f3eac2dd341fdb278e83ba3287e48074fe9534ce55fba2358220891d308"
+    ]
+  },
+  {
+    "archivo": "Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs",
+    "referencias": 1,
+    "sha_local": "d9eeca734b1c6fba1457e263283d96b6ecbf8630322a4a75e11cef11408c29ce",
+    "sha_mac": [
+      "d9eeca734b1c6fba1457e263283d96b6ecbf8630322a4a75e11cef11408c29ce"
+    ]
+  },
+  {
+    "archivo": "Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs",
+    "referencias": 1,
+    "sha_local": "e5f497cd15d20496634e5961ce950ab1896117c62b57d0e431b0b42dd5b8ab4f",
+    "sha_mac": [
+      "e5f497cd15d20496634e5961ce950ab1896117c62b57d0e431b0b42dd5b8ab4f"
+    ]
+  },
+  {
+    "archivo": "Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs",
+    "referencias": 1,
+    "sha_local": "3756bfd4c7fc96839bf15b2625f790759d78fd80332ea07f8ee7b5fef3ad7128",
+    "sha_mac": [
+      "3756bfd4c7fc96839bf15b2625f790759d78fd80332ea07f8ee7b5fef3ad7128"
+    ]
+  }
+]

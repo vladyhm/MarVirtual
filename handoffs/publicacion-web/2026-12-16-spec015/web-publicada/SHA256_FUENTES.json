@@ -1,0 +1,8 @@
+{
+  "MarVirtualWeb/angular.json": "d980b7dccff7d550e96c1d380608ef7220a6db411d9341b0913128f756cedc1d",
+  "MarVirtualWeb/src/app/app.config.ts": "b627812559e1aa19cfd526df07889648b3cd4fa449b043b4459a212e860b3eb5",
+  "MarVirtualWeb/src/app/app.routes.production.ts": "ae088be9f444dc94afe0ae43e7abf810cb3817fcd3c143dd3a12c341aa401f9f",
+  "MarVirtualWeb/src/app/core/config/environment.ts": "67898c2b5e4a0439ec266b23749d71f72bfb02816560c27c25ee2da7a2040fff",
+  "MarVirtualWeb/src/app/features/login/pages/login-page.production.ts": "33ef8082343d234ac6fdd89b9aa8f374693aeaf8c6bd237a704ea7df7f781fde",
+  "MarVirtualWeb/src/app/features/login/pages/login-page.production.html": "21399963d28429a21b43ba2605fe4d79400c23dd19f7811eee90ad95a76fde79"
+}

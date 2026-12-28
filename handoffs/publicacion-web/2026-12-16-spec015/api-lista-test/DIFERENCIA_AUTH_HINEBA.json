@@ -1,0 +1,9 @@
+[
+  {
+    "path": "/post/responses/503",
+    "antes": null,
+    "candidato": {
+      "description": "Service Unavailable"
+    }
+  }
+]

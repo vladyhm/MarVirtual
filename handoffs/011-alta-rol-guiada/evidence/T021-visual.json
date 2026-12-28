@@ -1,0 +1,31 @@
+{
+  "dateUtc": "2026-12-12T18:15:31.239Z",
+  "caseId": "TP-011-11",
+  "candidateSha256": "1020A11528F0B41D9570D1E0AEC93125A625D6160969D4D5AB9E2C6169B1E93D",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "captures": [
+    {
+      "flow": "screen",
+      "desktop": "T021-screen-1440.png",
+      "mobile": "T021-screen-390.png",
+      "viewportDesktop": "1440x900",
+      "viewportMobile": "390x844",
+      "panelVisible": true
+    },
+    {
+      "flow": "role",
+      "desktop": "T021-role-1440.png",
+      "mobile": "T021-role-390.png",
+      "viewportDesktop": "1440x900",
+      "viewportMobile": "390x844",
+      "panelVisible": true
+    }
+  ],
+  "cancelledBoth": true,
+  "cleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  }
+}

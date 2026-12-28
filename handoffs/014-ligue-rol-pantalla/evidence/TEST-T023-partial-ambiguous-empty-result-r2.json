@@ -1,0 +1,41 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Faro DEV localhost:4200 -> API proxy/tunnel",
+  "case": "TP-014-03 partial, ambiguous, empty searches",
+  "rolePrompt": false,
+  "emptyRoleHttp": 200,
+  "emptyRoleAlert": "No hay roles elegibles coincidentes.",
+  "emptyRoleOptions": 0,
+  "ambiguousHttp": 200,
+  "ambiguousCount": 14,
+  "partialRoleOnly": true,
+  "screenPrompt": false,
+  "emptyScreenHttp": 200,
+  "emptyScreenAlert": "No hay pantallas activas coincidentes para la aplicación del rol.",
+  "emptyScreenOptions": 0,
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200,
+      "count": 0,
+      "state": null
+    },
+    {
+      "path": "/roles/search",
+      "status": 200,
+      "count": 14,
+      "state": null
+    },
+    {
+      "path": "/screens/search",
+      "status": 200,
+      "count": 0,
+      "state": null
+    }
+  ],
+  "saveRequests": [],
+  "completedAt": "2026-12-16T20:45:51.677Z",
+  "businessWrites": 0,
+  "secretValuesRecorded": false
+}

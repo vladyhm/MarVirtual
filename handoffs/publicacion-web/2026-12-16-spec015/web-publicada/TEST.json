@@ -1,0 +1,15 @@
+{
+  "comando": [
+    "npm.cmd",
+    "run",
+    "test",
+    "--",
+    "--watch=false"
+  ],
+  "exitCode": 0,
+  "resumen": [
+    "Application bundle generation complete. [4.704 seconds] - 2026-12-17T02:55:44.995Z",
+    " Test Files  18 passed (18)",
+    "      Tests  202 passed (202)"
+  ]
+}

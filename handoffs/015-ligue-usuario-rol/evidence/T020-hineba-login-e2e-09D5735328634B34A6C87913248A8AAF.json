@@ -1,0 +1,96 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "case": "TP-015-01 Faro role assignment followed by HINEBA login and active-screen authorization",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "faroUrl": "http://localhost:4200/administracion-accesos",
+  "targetClientUrl": "http://127.0.0.1:4324/login",
+  "fixtureMarker": "09D5735328634B34A6C87913248A8AAF",
+  "fixtureIds": {
+    "userId": "8fd19531-2d6a-4c4c-9999-ede3d5608260"
+  },
+  "credentialHandling": "Synthetic password and derived hash/salt used only in process memory; none persisted in evidence.",
+  "roleLink": {
+    "userSearchHttp": 200,
+    "roleSearchHttp": 200,
+    "statusHttp": 200,
+    "status": "MISSING",
+    "saveHttp": 201,
+    "successAlert": true,
+    "membershipState": "ACTIVE"
+  },
+  "targetLogin": {
+    "formHttp": 200,
+    "loginHttp": null,
+    "myScreensHttp": null,
+    "userId": null,
+    "applicationId": null,
+    "screens": [],
+    "screenIdsMatchRole": null,
+    "activeScreensOutsideRole": null,
+    "defaultRoute": null,
+    "navigatedToAllowedRoute": null,
+    "logoutHttp": null,
+    "submitEnabled": true,
+    "apiEvents": [
+      {
+        "kind": "request",
+        "method": "POST",
+        "path": "/api/Auth/login"
+      },
+      {
+        "kind": "blocked",
+        "method": "POST",
+        "path": "/api/Auth/login"
+      }
+    ],
+    "networkFailures": [
+      {
+        "method": "POST",
+        "path": "/api/Auth/login",
+        "failureCode": "net::ERR_BLOCKED_BY_CLIENT"
+      }
+    ]
+  },
+  "cleanup": {
+    "attempted": true,
+    "refreshTokensDeleted": 0,
+    "userRolesDeleted": 1,
+    "membershipsDeleted": 1,
+    "usersDeleted": 1,
+    "postcheck": "ZERO_RESIDUE",
+    "failure": null
+  },
+  "state": "PARTIAL",
+  "recordedAt": "2026-12-17T02:24:18.038Z",
+  "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+  "roleId": 15,
+  "expectedRoleScreens": [
+    {
+      "id": 16,
+      "code": "ConsultaCatalogo",
+      "route": "/consulta-catalogo"
+    }
+  ],
+  "activeScreensOutsideRole": 4,
+  "baseline": {
+    "users": 1,
+    "activeMemberships": 1,
+    "userRoles": 0,
+    "eligibleApplication": 1,
+    "eligibleRole": 1,
+    "activeRoleScreens": 1
+  },
+  "sqlPostcheckBeforeLogin": {
+    "userProfileIntact": true,
+    "activeMemberships": 1,
+    "selectedRoleAssignments": 1,
+    "allRoleAssignments": 1,
+    "activeRoleScreens": 1,
+    "activeScreensOutsideRole": 4
+  },
+  "failureStage": "hineba-wait-login-response",
+  "failureCode": "HINEBA_LOGIN_RESPONSE_NOT_OBSERVED",
+  "cleanupFailed": false
+}

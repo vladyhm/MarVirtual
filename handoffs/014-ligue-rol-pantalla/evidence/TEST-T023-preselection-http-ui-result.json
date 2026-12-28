@@ -1,0 +1,28 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Faro DEV localhost:4200 -> API proxy/tunnel -> SQL DEV",
+  "case": "TP-014-02 both upper selections preloaded",
+  "roleSelected": "CHOFER · Definido · Descripción: Aplicación RUTTO · Descripción: Es un rol de prueba de alta de rol",
+  "screenSelected": "Oeradores y Unidades",
+  "roleCardIdMatchesSelected": true,
+  "screenCardIdMatchesSelected": true,
+  "roleCardLabel": "CHOFER-RUTTO",
+  "screenCardLabel": "Oeradores y Unidades",
+  "summaryContainsRole": true,
+  "summaryContainsScreen": true,
+  "summaryText": "Revisa el rol y la pantalla\n\nRol: CHOFER · RUTTO WEB (RUTTO) Editar\n\nPantalla: Oeradores y Unidades (Operadores) · RUTTO WEB (RUTTO) Editar\n\nEste rol ya tiene asignada esa pantalla; no se duplicó.",
+  "status": {
+    "path": "/status",
+    "status": 200,
+    "state": "LINKED"
+  },
+  "rolesSearchCount": 1,
+  "screensSearchCount": 1,
+  "saveAvailable": false,
+  "saveRequests": [],
+  "canceled": true,
+  "completedAt": "2026-12-16T20:42:47.278Z",
+  "businessWrites": 0,
+  "secretValuesRecorded": false
+}

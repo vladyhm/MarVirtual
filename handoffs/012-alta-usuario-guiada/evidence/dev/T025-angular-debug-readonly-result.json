@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 inspección de acceso al flow Angular sin Open",
+  "state": "FLOW_CALLABLE_VIA_ANGULAR_HTTPCLIENT",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "angularDebugAvailable": true,
+  "accessAdminComponentAvailable": true,
+  "userRegistrationFlowAvailable": true,
+  "completedAt": "2026-12-14T04:51:39.191Z"
+}

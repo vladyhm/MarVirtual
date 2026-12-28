@@ -1,0 +1,338 @@
+[
+  {
+    "object": "MARVIRTUAL.ApplicationRegistrationOperations",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\002_ApplicationRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ApplicationRegistrationViews",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\002_ApplicationRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_ApplicationRegistration",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\002_ApplicationRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_AssertFaroAdmin",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\002_RAGMarVirtual_ChatProcedures.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_CompanyRegistration",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC007\\001_CompanyRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_ContextClear",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\003_RAGMarVirtual_Explorer.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_ContextGet",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\003_RAGMarVirtual_Explorer.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_ContextSave",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\003_RAGMarVirtual_Explorer.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_ExploreAccess",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\003_RAGMarVirtual_Explorer.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\004_SPEC005_LikePatternEscaping.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\006_SPEC005_Presentation.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\007_SPEC005_RoleDescriptions.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\008_SPEC005_UserContactDetails.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\010_Q023_CompleteRelations.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\011_Q023_Chat68QueryContracts.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_GetConversation",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\002_RAGMarVirtual_ChatProcedures.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\006_SPEC005_Presentation.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_GuidedConversationLifecycle",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\001_GuidedConversationLifecycle.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_ListConversations",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\002_RAGMarVirtual_ChatProcedures.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_ListEntities",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\009_SPEC006_GeneralCatalogs.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_RoleRegistration",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC011\\001_RoleRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_SaveConversationTurn",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\002_RAGMarVirtual_ChatProcedures.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\006_SPEC005_Presentation.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.Chat_UserRegistration",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC012\\001_UserRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ChatConversationContext",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\003_RAGMarVirtual_Explorer.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ChatConversations",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\001_RAGMarVirtual_ChatTables.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ChatMessages",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\001_RAGMarVirtual_ChatTables.sql",
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\006_SPEC005_Presentation.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.CompanyApplicationLink_v1",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC013\\001_CompanyApplicationLink.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.CompanyRegistrationOperations",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC007\\001_CompanyRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.CompanyRegistrationSchemaVersion",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC007\\001_CompanyRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.CompanyRegistrationViews",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC007\\001_CompanyRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.GuidedConversationCancellations",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\001_GuidedConversationLifecycle.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.GuidedConversationLifecycle",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\001_GuidedConversationLifecycle.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.RoleRegistrationOperations",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC011\\001_RoleRegistration.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.RoleScreenLink_v1",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC014\\001_RoleScreenLink.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ScreenRegistration_Cancel",
+    "type": "P ",
+    "sources": [
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0003-screen-registration-procedures-draft.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ScreenRegistration_Capture",
+    "type": "P ",
+    "sources": [
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0003-screen-registration-procedures-draft.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ScreenRegistration_Confirm",
+    "type": "P ",
+    "sources": [
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0003-screen-registration-procedures-draft.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ScreenRegistration_Open",
+    "type": "P ",
+    "sources": [
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0003-screen-registration-procedures-draft.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ScreenRegistration_SearchApplications",
+    "type": "P ",
+    "sources": [
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0003-screen-registration-procedures-draft.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ScreenRegistration_Status",
+    "type": "P ",
+    "sources": [
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0003-screen-registration-procedures-draft.sql",
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T019-AC010-05-status-projection-20261212\\migration-screenregistration-status.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ScreenRegistration_View",
+    "type": "P ",
+    "sources": [
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0003-screen-registration-procedures-draft.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.ScreenRegistrationOperations",
+    "type": "U ",
+    "sources": [
+      "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0001-create-screen-registration-operations.sql"
+    ]
+  },
+  {
+    "object": "MARVIRTUAL.UserRegistrationOperations",
+    "type": "U ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC012\\001_UserRegistration.sql"
+    ]
+  },
+  {
+    "object": "security.Application_Create",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\002_ApplicationRegistration.sql"
+    ]
+  },
+  {
+    "object": "security.Auth_Google_BootstrapAccess",
+    "type": "P ",
+    "sources": [
+      "specs\\003-login-google-faro\\migrations\\003-google-auth-procedures.sql"
+    ]
+  },
+  {
+    "object": "security.Auth_Google_CompleteLogin",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\security.Auth_Google_Rutto.Dev.Alter.StoredProcedure.sql",
+      "specs\\003-login-google-faro\\migrations\\003-google-auth-procedures.sql"
+    ]
+  },
+  {
+    "object": "security.Auth_Google_CreateInvitation",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\security.Auth_Google_Rutto.Dev.Alter.StoredProcedure.sql",
+      "specs\\003-login-google-faro\\migrations\\003-google-auth-procedures.sql"
+    ]
+  },
+  {
+    "object": "security.Auth_Google_GetEligibleSessionUser",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\security.Auth_Google_Rutto.Dev.Alter.StoredProcedure.sql",
+      "specs\\003-login-google-faro\\migrations\\003-google-auth-procedures.sql"
+    ]
+  },
+  {
+    "object": "security.Auth_Google_RevertBootstrapAccess",
+    "type": "P ",
+    "sources": [
+      "specs\\003-login-google-faro\\migrations\\003-google-auth-procedures.sql"
+    ]
+  },
+  {
+    "object": "security.Auth_Google_StoreChallenge",
+    "type": "P ",
+    "sources": [
+      "D:\\Proyectos\\API_dev\\DataBase\\security.Auth_Google_Rutto.Dev.Alter.StoredProcedure.sql",
+      "specs\\003-login-google-faro\\migrations\\003-google-auth-procedures.sql"
+    ]
+  },
+  {
+    "object": "security.GoogleLoginChallenges",
+    "type": "U ",
+    "sources": [
+      "specs\\003-login-google-faro\\migrations\\002-google-invitation-and-challenge-objects.sql"
+    ]
+  },
+  {
+    "object": "security.GoogleLoginInvitations",
+    "type": "U ",
+    "sources": [
+      "specs\\003-login-google-faro\\migrations\\002-google-invitation-and-challenge-objects.sql"
+    ]
+  },
+  {
+    "object": "security.UserExternalIdentities",
+    "type": "U ",
+    "sources": [
+      "specs\\003-login-google-faro\\migrations\\001-user-external-identities.up.sql"
+    ]
+  }
+]

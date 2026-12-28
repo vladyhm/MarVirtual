@@ -1,0 +1,46 @@
+{
+  "spec": "SPEC015",
+  "task": "T019",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "state": "PASS",
+  "fixtures": [
+    {
+      "marker": "899407C1C3C543BA8EF8507103AE678F",
+      "state": "PASS",
+      "deleted": {
+        "users": 2,
+        "memberships": 2,
+        "userRoles": 2,
+        "roles": 1,
+        "screens": 1,
+        "roleScreens": 1
+      }
+    },
+    {
+      "marker": "2359B447B2F440039D0BD45BFDFA5A70",
+      "state": "PASS",
+      "deleted": {
+        "users": 2,
+        "memberships": 2,
+        "userRoles": 0,
+        "roles": 1,
+        "screens": 1,
+        "roleScreens": 1
+      }
+    },
+    {
+      "marker": "50BD838E33984C81A2892EED4A740DFB",
+      "state": "PASS",
+      "deleted": {
+        "users": 2,
+        "memberships": 2,
+        "userRoles": 1,
+        "roles": 1,
+        "screens": 1,
+        "roleScreens": 1
+      }
+    }
+  ],
+  "createdAt": "2026-12-16T23:30:45.983Z"
+}

@@ -1,0 +1,13 @@
+{
+  "spec": "014",
+  "case": "Angular service injection surface diagnostic",
+  "componentAvailable": true,
+  "serviceKeys": [
+    "roleScreenLinkApi"
+  ],
+  "serviceMethods": true,
+  "selectedRoleType": "function",
+  "selectedScreenType": "function",
+  "completedAt": "2026-12-16T20:49:31.897Z",
+  "secretValuesRecorded": false
+}

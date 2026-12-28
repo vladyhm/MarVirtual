@@ -1,0 +1,306 @@
+diff --git "a/D:\\Proyectos\\MarVirtualPlatform\\tmp\\hineba-integration\\windows-before\\Mantarraya.Auth.Api\\Models\\HinebaCatalog\\CatalogContracts.cs" "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Models\\HinebaCatalog\\CatalogContracts.cs"
+index 65fa267..631e7cf 100644
+--- "a/D:\\Proyectos\\MarVirtualPlatform\\tmp\\hineba-integration\\windows-before\\Mantarraya.Auth.Api\\Models\\HinebaCatalog\\CatalogContracts.cs"
++++ "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Models\\HinebaCatalog\\CatalogContracts.cs"
+@@ -156,7 +156,10 @@ public sealed record CatalogProductGroup(
+     [property: JsonPropertyName("totalMarcas")] int TotalMarcas,
+     [property: JsonPropertyName("generalQuantity")] decimal? GeneralQuantity,
+     [property: JsonPropertyName("movimientosPendientes")] IReadOnlyList<string>? MovimientosPendientes = null,
+-    [property: JsonPropertyName("usuariosOrigen")] IReadOnlyList<string>? UsuariosOrigen = null);
++    [property: JsonPropertyName("usuariosOrigen")] IReadOnlyList<string>? UsuariosOrigen = null,
++    [property: JsonPropertyName("productFamilyIds")] IReadOnlyList<int>? ProductFamilyIds = null);
++
++public sealed record CatalogReferenceIdentityRow(string Codigo, string Descripcion, int ProductFamilyId);
+ 
+ public sealed record CatalogPagination(
+     [property: JsonPropertyName("pagina")] int Pagina,
+@@ -302,6 +305,12 @@ public sealed record CatalogReferenceDetailHeaderRow(string Codigo, string Descr
+ [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+ public sealed class CatalogReferenceDescriptionUpdateRequest : IValidatableObject
+ {
++    [JsonPropertyName("productFamilyIds"), Required, MinLength(1), MaxLength(1000)]
++    public int[]? ProductFamilyIds { get; init; }
++
++    [JsonPropertyName("descripcionActual"), Required, StringLength(500)]
++    public string? DescripcionActual { get; init; }
++
+     [JsonPropertyName("codigo"), Required, StringLength(100)]
+     public string? Codigo { get; init; }
+ 
+@@ -313,6 +322,11 @@ public sealed class CatalogReferenceDescriptionUpdateRequest : IValidatableObjec
+ 
+     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+     {
++        if (ProductFamilyIds is null || ProductFamilyIds.Length == 0 || ProductFamilyIds.Length > 1000
++            || ProductFamilyIds.Any(id => id <= 0) || ProductFamilyIds.Distinct().Count() != ProductFamilyIds.Length)
++            yield return new ValidationResult("Los IDs de referencia deben ser positivos y únicos.", [nameof(ProductFamilyIds)]);
++        if (string.IsNullOrWhiteSpace(DescripcionActual))
++            yield return new ValidationResult("La descripción original es obligatoria.", [nameof(DescripcionActual)]);
+         if (string.IsNullOrWhiteSpace(Codigo))
+             yield return new ValidationResult("El código de referencia es obligatorio.", [nameof(Codigo)]);
+         else if (Codigo.Trim().Length > 100)
+@@ -336,11 +350,18 @@ public sealed record CatalogReferenceDescriptionUpdateRow(
+ [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+ public sealed class CatalogReferenceCodeUpdateRequest : IValidatableObject
+ {
++    [JsonPropertyName("productFamilyIds"), Required, MinLength(1), MaxLength(1000)] public int[]? ProductFamilyIds { get; init; }
++    [JsonPropertyName("descripcionActual"), Required, StringLength(500)] public string? DescripcionActual { get; init; }
+     [JsonPropertyName("codigo"), Required, StringLength(100)] public string? Codigo { get; init; }
+     [JsonPropertyName("familyId"), Required, Range(1, int.MaxValue)] public int? FamilyId { get; init; }
+     [JsonPropertyName("nuevoCodigo"), Required, StringLength(100)] public string? NuevoCodigo { get; init; }
+     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+     {
++        if (ProductFamilyIds is null || ProductFamilyIds.Length == 0 || ProductFamilyIds.Length > 1000
++            || ProductFamilyIds.Any(id => id <= 0) || ProductFamilyIds.Distinct().Count() != ProductFamilyIds.Length)
++            yield return new ValidationResult("Los IDs de referencia deben ser positivos y únicos.", [nameof(ProductFamilyIds)]);
++        if (string.IsNullOrWhiteSpace(DescripcionActual))
++            yield return new ValidationResult("La descripción original es obligatoria.", [nameof(DescripcionActual)]);
+         if (string.IsNullOrWhiteSpace(Codigo) || Codigo.Trim().Length > 100)
+             yield return new ValidationResult("El código actual es obligatorio y no debe exceder 100 caracteres.", [nameof(Codigo)]);
+         if (string.IsNullOrWhiteSpace(NuevoCodigo) || NuevoCodigo.Trim().Length > 100)
+@@ -667,6 +688,23 @@ public sealed class HinebaCatalogOperationException(string code, string message,
+ 
+ public static class CatalogSearchResponseMapper
+ {
++    public static CatalogSearchResponse WithReferenceIdentities(
++        CatalogSearchResponse response, IReadOnlyList<CatalogReferenceIdentityRow> identities)
++    {
++        var identityLookup = identities.GroupBy(row => (row.Codigo, row.Descripcion))
++            .ToDictionary(group => group.Key,
++                group => group.Select(row => row.ProductFamilyId).Distinct().Order().ToArray());
++        return response with
++        {
++            Resultados = response.Resultados.Select(group => group with
++            {
++                ProductFamilyIds = identityLookup.GetValueOrDefault(
++                    (group.Codigo, group.Descripcion), Array.Empty<int>())
++            }).ToArray()
++        };
++    }
++
++
+     public static CatalogSearchResponse Map(
+         CatalogSummaryRow summary, IReadOnlyList<CatalogNamedId> families, IReadOnlyList<CatalogNamedId> brands,
+         CatalogPaginationRow pagination, IReadOnlyList<CatalogGroupRow> groups,
+diff --git "a/D:\\Proyectos\\MarVirtualPlatform\\tmp\\hineba-integration\\windows-before\\Mantarraya.Auth.Api\\Data\\HinebaCatalogRepository.cs" "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Data\\HinebaCatalogRepository.cs"
+index 1dab8d4..fd56bad 100644
+--- "a/D:\\Proyectos\\MarVirtualPlatform\\tmp\\hineba-integration\\windows-before\\Mantarraya.Auth.Api\\Data\\HinebaCatalogRepository.cs"
++++ "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Data\\HinebaCatalogRepository.cs"
+@@ -1,5 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
++using System.Text.Json;
+ using Dapper;
+ using Mantarraya.Auth.Api.Models.HinebaCatalog;
+ using Mantarraya.Auth.Api.Services;
+@@ -166,8 +167,10 @@ public sealed class HinebaCatalogRepository : IHinebaCatalogRepository
+             var groupFamilies = (await results.ReadAsync<CatalogFacetRow>()).AsList();
+             var groupBrands = (await results.ReadAsync<CatalogFacetRow>()).AsList();
+             var pendingMovements = (await results.ReadAsync<CatalogPendingMovementRow>()).AsList();
++            var identities = results.IsConsumed ? Array.Empty<CatalogReferenceIdentityRow>()
++                : (await results.ReadAsync<CatalogReferenceIdentityRow>()).ToArray();
+ 
+-            return CatalogSearchResponseMapper.Map(
++            var response = CatalogSearchResponseMapper.Map(
+                 summary,
+                 families,
+                 brands,
+@@ -177,6 +180,7 @@ public sealed class HinebaCatalogRepository : IHinebaCatalogRepository
+                 groupBrands,
+                 pendingMovements,
+                 request);
++            return CatalogSearchResponseMapper.WithReferenceIdentities(response, identities);
+         }
+         catch (SqlException exception) when (TryMapSqlFailure(exception, out var mapped))
+         {
+@@ -326,7 +330,9 @@ public sealed class HinebaCatalogRepository : IHinebaCatalogRepository
+                     UserId = userId,
+                     PartCode = request.Codigo!.Trim(),
+                     FamilyId = request.FamilyId!.Value,
+-                    Description = request.Descripcion!.Trim()
++                    Description = request.Descripcion!.Trim(),
++                    ProductFamilyIds = JsonSerializer.Serialize(request.ProductFamilyIds),
++                    ExpectedDescription = request.DescripcionActual
+                 },
+                 commandType: CommandType.StoredProcedure, commandTimeout: 30,
+                 cancellationToken: cancellationToken));
+@@ -348,7 +354,9 @@ public sealed class HinebaCatalogRepository : IHinebaCatalogRepository
+             var row = await connection.QuerySingleAsync<CatalogReferenceCodeUpdateRow>(new CommandDefinition(
+                 "[INVENTORY].[Catalog_SetReferenceCode]",
+                 new { GeneralCompanyId = HinebaCompanyId, UserId = userId, PartCode = request.Codigo!.Trim(),
+-                    FamilyId = request.FamilyId!.Value, NewPartCode = request.NuevoCodigo!.Trim() },
++                    FamilyId = request.FamilyId!.Value, NewPartCode = request.NuevoCodigo!.Trim(),
++                    ProductFamilyIds = JsonSerializer.Serialize(request.ProductFamilyIds),
++                    ExpectedDescription = request.DescripcionActual },
+                 commandType: CommandType.StoredProcedure, commandTimeout: 30, cancellationToken: cancellationToken));
+             return new CatalogReferenceCodeUpdateResponse(row.Codigo, row.FamilyId, row.NuevoCodigo, row.ProductosActualizados);
+         }
+diff --git "a/D:\\Proyectos\\MarVirtualPlatform\\tmp\\hineba-integration\\windows-before\\Mantarraya.Auth.Api\\Data\\HinebaCatalogSqlErrorMapper.cs" "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Data\\HinebaCatalogSqlErrorMapper.cs"
+index a6abcb8..d2ba3ef 100644
+--- "a/D:\\Proyectos\\MarVirtualPlatform\\tmp\\hineba-integration\\windows-before\\Mantarraya.Auth.Api\\Data\\HinebaCatalogSqlErrorMapper.cs"
++++ "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api\\Data\\HinebaCatalogSqlErrorMapper.cs"
+@@ -46,6 +46,10 @@ public static class HinebaCatalogSqlErrorMapper
+             52212 or 52223 => ("NOT_FOUND", "La referencia no está disponible.", 404),
+             52213 => ("CONFLICT", "El código ya está asignado a otra referencia.", 409),
+             52214 or 52222 => ("CONFLICT", "El registro cambió; actualice la consulta e inténtelo de nuevo.", 409),
++
++            52401 => ("INVALID_REQUEST", "Se requieren los IDs y la descripción original de la referencia.", 400),
++            52402 or 52403 => ("CONFLICT", "La referencia o sus marcas cambiaron; actualice los resultados.", 409),
++            52404 => ("UNAVAILABLE", "El catálogo está ocupado; inténtelo de nuevo.", 503),
+             _ => (string.Empty, string.Empty, 0)
+         };
+         return status == 0 ? null : new HinebaCatalogOperationException(code, message, status);
+diff --git "a/D:\\Proyectos\\MarVirtualPlatform\\tmp\\hineba-integration\\windows-before\\Mantarraya.Auth.Api.Tests\\HinebaCatalogContractTests.cs" "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api.Tests\\HinebaCatalogContractTests.cs"
+index c00e5fc..4a08f33 100644
+--- "a/D:\\Proyectos\\MarVirtualPlatform\\tmp\\hineba-integration\\windows-before\\Mantarraya.Auth.Api.Tests\\HinebaCatalogContractTests.cs"
++++ "b/D:\\Proyectos\\API_dev\\Mantarraya.Auth.Api.Tests\\HinebaCatalogContractTests.cs"
+@@ -54,7 +54,9 @@ internal static class HinebaCatalogContractTests
+         ("SPEC015 admin catalog maps nullable UTC timestamps, ranges, and status", Spec015AdminResponseMapping),
+         ("SPEC015 SQL errors map to stable status codes without leaking details", Spec015SqlErrorMapping),
+         ("SPEC016 HINVENTAS cannot read admin catalog endpoints", Spec016AdminListingAuthorization),
+-        ("SPEC017 description update identifies a family group by code and familyId", Spec017ReferenceDescriptionGroupContract),
++        ("SPEC034 identity editors require exact IDs and original description", Spec017ReferenceDescriptionGroupContract),
++        ("SPEC034 identity HTTP forwards selected IDs and rejects legacy writes", Spec034IdentityHttpContract),
++        ("SPEC034 identity rejects unsafe bounds and maps SQL concurrency over HTTP", Spec034IdentityValidationAndErrors),
+         ("SPEC017 detail response passes shared group quantity independently from productFamilyId", Spec017GeneralQuantityHeaderContract),
+         ("SPEC017 search contract includes group quantity for a closed header", Spec017ClosedHeaderSearchContract),
+         ("SPEC021 BI class and decimal migrations preserve contracts and safe catalog cardinality", Spec021ClassAndDecimalScripts),
+@@ -99,11 +101,23 @@ internal static class HinebaCatalogContractTests
+     private static void Spec017ReferenceDescriptionGroupContract()
+     {
+         var request = JsonSerializer.Deserialize<CatalogReferenceDescriptionUpdateRequest>(
+-            """{"codigo":"TBC275","familyId":7,"descripcion":"Descripción actualizada"}""");
++            """{"codigo":"TBC275","familyId":7,"descripcion":"Descripción actualizada","productFamilyIds":[11,12],"descripcionActual":"Original"}""");
+         True(request is not null, "Approved body-only request must deserialize");
+         True(ValidateDto(request!).Count == 0, "Code, familyId and description must pass validation");
+         Equal("TBC275", request!.Codigo);
+         Equal(7, request.FamilyId);
++        Equal(2, request.ProductFamilyIds!.Length);
++        True(ValidateDto(new CatalogReferenceDescriptionUpdateRequest
++        { Codigo = "BARRIL", FamilyId = 10, Descripcion = "Nueva" }).Any(), "Legacy writes without IDs must be rejected");
++        foreach (var ids in new[] { Array.Empty<int>(), new[] { 0 }, new[] { 11, 11 } })
++            True(ValidateDto(new CatalogReferenceCodeUpdateRequest
++            { Codigo = "BARRIL", FamilyId = 10, NuevoCodigo = "BARRIL-1/2", DescripcionActual = "BARRIL 1/2", ProductFamilyIds = ids }).Any(),
++                "Empty, invalid or duplicate IDs must be rejected");
++        True(ValidateDto(new CatalogReferenceCodeUpdateRequest
++        { Codigo = "BARRIL", FamilyId = 10, NuevoCodigo = "BARRIL-1/2", DescripcionActual = "BARRIL 1/2", ProductFamilyIds = [11, 12] }).Count == 0,
++            "Exact reference IDs and original description must pass");
++        Equal(400, HinebaCatalogSqlErrorMapper.Map(52401)!.StatusCode);
++        Equal(409, HinebaCatalogSqlErrorMapper.Map(52402)!.StatusCode);
+ 
+         var legacyFieldRejected = false;
+         try
+@@ -115,6 +129,61 @@ internal static class HinebaCatalogContractTests
+         True(legacyFieldRejected, "Old ProductFamilyId body must not be accepted by the new contract");
+     }
+ 
++    private static void Spec034IdentityHttpContract()
++    {
++        using var host = new HinebaCatalogHttpHarness();
++        using var code = host.Client.PutAsJsonAsync("/api/hineba/catalogo/referencias/codigo", new
++        { codigo = "BARRIL", familyId = 10, nuevoCodigo = "BARRIL-1/2", productFamilyIds = new[] { 101, 102 }, descripcionActual = "BARRIL 1/2" }).GetAwaiter().GetResult();
++        Equal(HttpStatusCode.OK, code.StatusCode);
++        True(host.Repository.LastCodeRequest!.ProductFamilyIds!.SequenceEqual(new[] { 101, 102 }), "Selected IDs must be forwarded unchanged");
++        Equal("BARRIL 1/2", host.Repository.LastCodeRequest.DescripcionActual);
++        using var description = host.Client.PutAsJsonAsync("/api/hineba/catalogo/referencias/descripcion-principal", new
++        { codigo = "BARRIL", familyId = 10, descripcion = "Nueva", productFamilyIds = new[] { 101, 102 }, descripcionActual = "BARRIL 1/2" }).GetAwaiter().GetResult();
++        Equal(HttpStatusCode.OK, description.StatusCode);
++        True(host.Repository.LastDescriptionRequest!.ProductFamilyIds!.SequenceEqual(new[] { 101, 102 }), "Description must forward the same IDs");
++        Equal(UserA, host.Repository.LastUserId);
++        using var legacy = host.Client.PutAsJsonAsync("/api/hineba/catalogo/referencias/codigo", new
++        { codigo = "BARRIL", familyId = 10, nuevoCodigo = "OTRO" }).GetAwaiter().GetResult();
++        Equal(HttpStatusCode.BadRequest, legacy.StatusCode);
++        Equal("BARRIL-1/2", host.Repository.LastCodeRequest.NuevoCodigo);
++    }
++
++    private static void Spec034IdentityValidationAndErrors()
++    {
++        foreach (var (ids, description) in new (int[]?, string?)[]
++        {
++            (null, "Original"), ([], "Original"), ([0], "Original"), ([-1], "Original"),
++            ([1, 1], "Original"), (Enumerable.Range(1, 1001).ToArray(), "Original"),
++            ([1], null), ([1], ""), ([1], "  "), ([1], new string('a', 501))
++        })
++        {
++            True(ValidateDto(new CatalogReferenceCodeUpdateRequest
++            { Codigo = "SYN", FamilyId = 1, NuevoCodigo = "NEW", ProductFamilyIds = ids, DescripcionActual = description }).Any(),
++                "Unsafe code identity must be rejected");
++            True(ValidateDto(new CatalogReferenceDescriptionUpdateRequest
++            { Codigo = "SYN", FamilyId = 1, Descripcion = "Nueva", ProductFamilyIds = ids, DescripcionActual = description }).Any(),
++                "Unsafe description identity must be rejected");
++        }
++        True(ValidateDto(new CatalogReferenceCodeUpdateRequest
++        { Codigo = "SYN", FamilyId = 1, NuevoCodigo = "NEW", ProductFamilyIds = Enumerable.Range(1, 1000).ToArray(), DescripcionActual = new string('a', 500) }).Count == 0,
++            "Documented upper bounds must remain valid");
++        foreach (var (number, status) in new[] { (52401, 400), (52402, 409), (52403, 409), (52404, 503) })
++        {
++            using var host = new HinebaCatalogHttpHarness();
++            host.Repository.OperationFailure = HinebaCatalogSqlErrorMapper.Map(number);
++            foreach (var route in new[] { "codigo", "descripcion-principal" })
++            {
++                object payload = route == "codigo"
++                    ? new { codigo = "SYN", familyId = 1, nuevoCodigo = "NEW", productFamilyIds = new[] { 1 }, descripcionActual = "Original" }
++                    : new { codigo = "SYN", familyId = 1, descripcion = "Nueva", productFamilyIds = new[] { 1 }, descripcionActual = "Original" };
++                using var response = host.Client.PutAsJsonAsync("/api/hineba/catalogo/referencias/" + route, payload).GetAwaiter().GetResult();
++                Equal((HttpStatusCode)status, response.StatusCode);
++                var body = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
++                False(body.Contains("5240", StringComparison.Ordinal), "SQL internals must not leak");
++            }
++        }
++    }
++
+     private static void Spec020ExportContract()
+     {
+         var valid = new CatalogExportRequest
+@@ -1092,6 +1161,18 @@ internal static class HinebaCatalogContractTests
+         using var nullGroupJson = JsonDocument.Parse(JsonSerializer.Serialize(response.Resultados[1]));
+         Equal(JsonValueKind.Null, nullGroupJson.RootElement.GetProperty("generalQuantity").ValueKind);
+         Equal(null, response.Resultados[1].GeneralQuantity);
++        var identified = CatalogSearchResponseMapper.WithReferenceIdentities(response,
++        [
++            new("Ab-1", "Bomba ", 12), new("Ab-1", "Bomba ", 11), new("Ab-1", "Bomba ", 12),
++            new("ab-1", "Bomba ", 99), new("Ab-1", "Bomba", 777)
++        ]);
++        True(identified.Resultados[0].ProductFamilyIds!.SequenceEqual(new[] { 11, 12 }), "Exact group IDs sorted and deduplicated");
++        True(identified.Resultados[1].ProductFamilyIds!.SequenceEqual(new[] { 99 }), "Case-distinct groups must remain separate");
++        Equal(5.25m, identified.Resultados[0].GeneralQuantity);
++        using var identityJson = JsonDocument.Parse(JsonSerializer.Serialize(identified.Resultados[0]));
++        Equal(2, identityJson.RootElement.GetProperty("productFamilyIds").GetArrayLength());
++        True(CatalogSearchResponseMapper.WithReferenceIdentities(response, []).Resultados.All(g => g.ProductFamilyIds!.Count == 0),
++            "Missing eighth result set cannot fabricate identity IDs");
+     }
+ 
+     private static void RecentSearchesAndSwaggerContract()
+@@ -1633,6 +1714,8 @@ internal sealed class FakeHinebaInventoryMobileService : IHinebaInventoryMobileS
+ 
+ internal sealed class FakeHinebaCatalogRepository : IHinebaCatalogRepository
+ {
++    public CatalogReferenceCodeUpdateRequest? LastCodeRequest { get; private set; }
++    public CatalogReferenceDescriptionUpdateRequest? LastDescriptionRequest { get; private set; }
+     public Func<CatalogInventoryMobileSqlRequest, CatalogInventoryMobileSqlRow?>? InventoryAction { get; set; }
+     public bool Allowed { get; set; } = true;
+     public bool AdminAllowed { get; set; } = true;
+@@ -1738,6 +1821,7 @@ internal sealed class FakeHinebaCatalogRepository : IHinebaCatalogRepository
+     public Task<CatalogReferenceDescriptionUpdateResponse?> UpdateReferenceDescriptionAsync(Guid userId,
+         Guid applicationId, CatalogReferenceDescriptionUpdateRequest request, CancellationToken cancellationToken)
+     {
++        LastDescriptionRequest = request;
+         LastUserId = userId; LastApplicationId = applicationId;
+         if (OperationFailure is not null) throw OperationFailure;
+         if (ThrowUnavailable) throw new HinebaCatalogUnavailableException();
+@@ -1747,6 +1831,15 @@ internal sealed class FakeHinebaCatalogRepository : IHinebaCatalogRepository
+             : null);
+     }
+ 
++    public Task<CatalogReferenceCodeUpdateResponse?> UpdateReferenceCodeAsync(Guid userId, Guid applicationId,
++        CatalogReferenceCodeUpdateRequest request, CancellationToken cancellationToken)
++    {
++        LastCodeRequest = request; LastUserId = userId; LastApplicationId = applicationId;
++        if (OperationFailure is not null) throw OperationFailure;
++        return Task.FromResult<CatalogReferenceCodeUpdateResponse?>(Allowed && AdminAllowed
++            ? new(request.Codigo!, request.FamilyId!.Value, request.NuevoCodigo!, request.ProductFamilyIds!.Length) : null);
++    }
++
+     public Task<CatalogStockBalanceUpdateResponse?> SetStockBalanceAsync(Guid userId, Guid applicationId,
+         CatalogStockBalanceUpdateRequest request, CancellationToken cancellationToken)
+     {

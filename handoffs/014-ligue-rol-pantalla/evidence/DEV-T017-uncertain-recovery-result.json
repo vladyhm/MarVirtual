@@ -1,0 +1,54 @@
+{
+  "spec": "014-ligue-rol-pantalla",
+  "case": "TP-014-07 save accepted but client response interrupted; recover via status",
+  "environment": "DEV Angular localhost:4200 -> tunnel API localhost:15009 -> SQL DEV",
+  "alias": "A-CHAT",
+  "marker": "D12014C7",
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200
+    },
+    {
+      "path": "/screens/search",
+      "status": 200
+    },
+    {
+      "path": "/status",
+      "status": 200
+    },
+    {
+      "path": "/save",
+      "status": 502
+    },
+    {
+      "path": "/status",
+      "status": 200
+    }
+  ],
+  "writes": 1,
+  "startedAt": "2026-12-16T06:45:49.418Z",
+  "fixture": {
+    "applicationCode": "ELFARO",
+    "roleId": 3067,
+    "screenId": 3072
+  },
+  "upstreamSaveStatus": 201,
+  "uncertainStateShown": true,
+  "recoveredLinkedStateShown": true,
+  "postcheck": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "exactlyOneCommittedLink": true,
+  "state": "PASS",
+  "cleanup": {
+    "state": "PASS",
+    "rowsDeleted": 3,
+    "exactOwnership": true,
+    "postcheckAbsent": true
+  },
+  "completedAt": "2026-12-16T06:45:53.007Z"
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 cleanup FK column check",
+  "state": "BLOCKED",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "rows": []
+}

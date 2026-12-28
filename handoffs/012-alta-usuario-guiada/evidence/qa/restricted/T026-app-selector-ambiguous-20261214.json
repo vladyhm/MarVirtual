@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-04 application selector ambiguous QA",
+  "state": "PASS_FOCAL_QA",
+  "startedAt": "2026-12-14T07:40:35.845Z",
+  "environment": "DEV localhost:4200",
+  "fixture": "one synthetic email operation; no account Confirm",
+  "noConfirm": true,
+  "noSql": true,
+  "stages": [
+    "OPEN",
+    "EMAIL_CAPTURED",
+    "APPLICATION_AMBIGUOUS_NO_SELECTION",
+    "CANCEL_ATTEMPTED_ONCE"
+  ],
+  "counts": {
+    "selectorRequests": 1,
+    "generalChatRequests": 0
+  },
+  "claimedAt": "2026-12-14T07:40:35.845Z",
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "5ecb16cf-aa14-48bc-b6fa-cd9b493c4296",
+      "conversationId": "37b3dd9d-a9b4-49ac-b058-cd68c16385c2",
+      "viewId": "caf1c6b4-bf82-4685-9072-7f82a2511dc4",
+      "revision": 1
+    }
+  },
+  "emailCapture": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "operationMatches": true
+  },
+  "applicationSearch": {
+    "http": 200,
+    "itemsReturned": 2,
+    "ambiguous": true,
+    "visibleMessage": "Selecciona la aplicación correcta por nombre y código.",
+    "selectorRequests": 1,
+    "generalChatRequests": 0,
+    "selectedApplicationId": null,
+    "currentStep": "APPLICATION"
+  },
+  "cancel": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "finishedAt": "2026-12-14T07:40:38.542Z"
+}

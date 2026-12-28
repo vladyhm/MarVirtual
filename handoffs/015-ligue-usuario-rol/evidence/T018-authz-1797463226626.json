@@ -1,0 +1,11 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "state": "PARTIAL",
+  "case": "TP-015-07 authenticated actor without Faro Admin is denied",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "requestIssued": false,
+  "reason": "ADMIN_COMPONENT_NOT_AVAILABLE",
+  "recordedAt": "2026-12-16T23:20:26.626Z"
+}

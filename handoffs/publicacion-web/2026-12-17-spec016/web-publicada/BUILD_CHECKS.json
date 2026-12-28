@@ -1,0 +1,11 @@
+{
+  "apiTEST": true,
+  "googleClientId": true,
+  "baseHref": true,
+  "spec015": true,
+  "spec016": true,
+  "sinInputPassword": true,
+  "sinLoginDEV": true,
+  "sinAPIlocalhost": true,
+  "sinSourceMaps": true
+}

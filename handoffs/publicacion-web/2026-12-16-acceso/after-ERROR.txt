@@ -1,0 +1,4 @@
+Msg 208, Level 16, State 1, Server sql-mantarraya, Procedure security.Auth_Google_GetEligibleSessionUser, Line 9
+Invalid object name 'RUTTO.Operador'.
+{"assert_faro_admin_ok":true,"filas_sesion_elegible":0}
+

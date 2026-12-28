@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 final exact synthetic namespace postcheck",
+  "state": "PASS_ZERO_RESIDUALS",
+  "identity": {
+    "database": "MarVirtualDb_Dev",
+    "principal": "marvirtual_dev"
+  },
+  "counts": {
+    "syntheticUsers": 0,
+    "memberships": 0,
+    "roleGrants": 0,
+    "pendingOwnEmailOperations": 0
+  }
+}

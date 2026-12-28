@@ -1,0 +1,13 @@
+{
+  "readAtUtc": "2026-12-12T18:13:00.142Z",
+  "caseId": "AC-011-08",
+  "roleName": "SPEC011QA_ROLE_20261212_R3_LOST",
+  "operationId": "9AB44585-E123-45BB-9BAB-ABEE4AB3505B",
+  "conversationId": "8E292244-77CF-46E8-A6FA-2733FEC368F0",
+  "viewId": "C26623E9-4D2A-4E52-ABE9-C5F884017B59",
+  "status": "COMMITTED",
+  "currentStep": "DONE",
+  "revision": 5,
+  "resultRoleId": 1070,
+  "exactRoleCount": 1
+}

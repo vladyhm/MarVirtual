@@ -1,0 +1,238 @@
+[
+  {
+    "archivo": "Data/RagMarVirtualRepository.cs",
+    "procedimientos": [
+      {
+        "nombre": "MARVIRTUAL.Chat_AssertFaroAdmin",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_CompanyRegistration",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_ContextClear",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_ContextGet",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_ContextSave",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_ExploreAccess",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_GetConversation",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_ListConversations",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_ListEntities",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_SaveConversationTurn",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      }
+    ]
+  },
+  {
+    "archivo": "Data/ApplicationRegistrationRepository.cs",
+    "procedimientos": [
+      {
+        "nombre": "MARVIRTUAL.Chat_ApplicationRegistration",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.Chat_GuidedConversationLifecycle",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      }
+    ]
+  },
+  {
+    "archivo": "Data/ScreenRegistrationRepository.cs",
+    "procedimientos": [
+      {
+        "nombre": "MARVIRTUAL.ScreenRegistration_Cancel",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.ScreenRegistration_Capture",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.ScreenRegistration_Confirm",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.ScreenRegistration_Open",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.ScreenRegistration_SearchApplications",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.ScreenRegistration_Status",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "MARVIRTUAL.ScreenRegistration_View",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      }
+    ]
+  },
+  {
+    "archivo": "Data/RoleRegistrationRepository.cs",
+    "procedimientos": [
+      {
+        "nombre": "MARVIRTUAL.Chat_RoleRegistration",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      }
+    ]
+  },
+  {
+    "archivo": "Data/UserRegistrationRepository.cs",
+    "procedimientos": [
+      {
+        "nombre": "MARVIRTUAL.Chat_UserRegistration",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      }
+    ]
+  },
+  {
+    "archivo": "Data/CompanyApplicationLinkRepository.cs",
+    "procedimientos": [
+      {
+        "nombre": "MARVIRTUAL.CompanyApplicationLink_v1",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      }
+    ]
+  },
+  {
+    "archivo": "Data/RoleScreenLinkRepository.cs",
+    "procedimientos": [
+      {
+        "nombre": "MARVIRTUAL.RoleScreenLink_v1",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      }
+    ]
+  },
+  {
+    "archivo": "Data/AuthRepository.cs",
+    "procedimientos": [
+      {
+        "nombre": "security.Auth_GetApplicationCodeById",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_GetApplicationIdByCode",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_GetRefreshToken",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_GetUserById",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_GetUserPasswordData",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_GetUserScreens",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_GetUserWithRoles",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_Google_CompleteLogin",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "security.Auth_Google_StoreChallenge",
+        "presencia_azure": "CONFIRMADA_POSTINSTALACION"
+      },
+      {
+        "nombre": "security.Auth_LogLogin",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_RevokeRefreshToken",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.Auth_SaveRefreshToken",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.DeviceRegistration_Upsert",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_ActivateEmail",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_AssignRole",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_Create",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_GeneratePasswordRecoveryCode",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_GetPendingSalesActivation",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_GetSalesActivatedUsers",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_ResetPasswordByRecoveryCode",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_UpdateBlockedStatus",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_UpdateByAction",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_UpdateDeletedStatus",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_UpdatePassword",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_UpdateSalesActivation",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      },
+      {
+        "nombre": "security.User_UpdateUrlConfirmation",
+        "presencia_azure": "EN_EXPORT_AZURE"
+      }
+    ]
+  }
+]

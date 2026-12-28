@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-03 QA: email validation and exact Cancel",
+  "state": "PARTIAL",
+  "startedAt": "2026-12-14T06:26:55.767Z",
+  "environment": "DEV localhost:4200",
+  "stages": [
+    "OPEN_PENDING_EMAIL"
+  ],
+  "emailInputs": [
+    "oversized synthetic invalid email",
+    "malformed synthetic email"
+  ],
+  "captureResults": [],
+  "noConfirm": true,
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "operation": {
+    "operationId": "1366158b-6e7a-4385-8a9d-bbfeb86bb7fe",
+    "conversationId": "4a30a13b-2ddf-4497-91c0-a501140fc535",
+    "viewId": "d610a5e4-1379-49a1-adaa-fd849c796822",
+    "revision": 1,
+    "status": "PENDING",
+    "currentStep": "EMAIL"
+  },
+  "error": "locator_waitFor:_Timeout_15000ms_exceeded__Call_log:___2m__-_waiting_for_getByText__Escribe_un_correo_v_lido_de_hasta_25",
+  "finishedAt": "2026-12-14T06:27:13.417Z"
+}

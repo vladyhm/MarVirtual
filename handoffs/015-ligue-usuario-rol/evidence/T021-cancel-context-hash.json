@@ -1,0 +1,15 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "TP-015-10 cancel restores selected conversation/messages/draft/clipboard",
+  "recordedAt": "2026-12-16T23:53:35.361Z",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "beforeHash": "34f194badbfc85665d9beec2e1e7a2f9f319aed238f651fbb433102a87288207",
+  "afterHash": "34f194badbfc85665d9beec2e1e7a2f9f319aed238f651fbb433102a87288207",
+  "messages": 0,
+  "conversations": 3,
+  "questionLength": 0,
+  "clipboardSelections": 0
+}

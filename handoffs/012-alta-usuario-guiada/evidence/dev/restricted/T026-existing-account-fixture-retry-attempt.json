@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 existing-account fixture attempt",
+  "state": "ATTEMPTING",
+  "createdAt": "2026-12-14T06:15:26.448Z",
+  "database": "MarVirtualDb_Dev",
+  "applicationCode": "HINEBA",
+  "fixtureEmail": "spec012-t026-existing-2513e7e1de5a4a338895d54a4e541afe@example.invalid",
+  "userName": "spec012-t026-existing-2513e7e1de5a4a338895d54a4e541afe@example.invalid",
+  "name": "SPEC012 T026 existing synthetic",
+  "phone": "5555894637",
+  "mutation": "single guarded transaction; helper PasswordHasher in-memory; no secret/hash/salt persisted"
+}

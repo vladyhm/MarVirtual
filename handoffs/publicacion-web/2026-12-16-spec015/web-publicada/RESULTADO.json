@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-16T20:59:44.738049-06:00",
+  "zona": "America/Mexico_City",
+  "resultado": "PUBLICADO_Y_VERIFICADO",
+  "url": "https://www.mar-virtual.com/ElFaro/#/login",
+  "apiTEST": "SPEC015 desplegada: 4 rutas; 401 sin Bearer; contratos y CORS verificados",
+  "angularTests": 202,
+  "archivosPublicados": 22,
+  "httpSHA256Correctos": 44,
+  "soloGoogle": true,
+  "googleChallengeHTTP": 200,
+  "guardSinSesion": "REDIRIGE_LOGIN",
+  "loginGoogleCuentaReal": "NO_EJECUTADO",
+  "saveAutenticadoAzure": "NO_EJECUTADO",
+  "otrosBlobsSinCambios": 234,
+  "hinebaHTTPIdenticoAntesDespues": true,
+  "respaldoPrevioArchivos": 23,
+  "commitPush": false
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "archivo": "Controllers/HinebaCatalogController.cs",
+    "identico": true
+  },
+  {
+    "archivo": "Data/HinebaCatalogRepository.cs",
+    "identico": false
+  },
+  {
+    "archivo": "Data/HinebaCatalogSqlErrorMapper.cs",
+    "identico": false
+  },
+  {
+    "archivo": "Models/HinebaCatalog/CatalogContracts.cs",
+    "identico": false
+  },
+  {
+    "archivo": "Services/HinebaInventoryMobileService.cs",
+    "identico": false
+  },
+  {
+    "archivo": "Services/InventoryContainerValidationGate.cs",
+    "identico": true
+  },
+  {
+    "archivo": "Services/InventoryTiming.cs",
+    "identico": true
+  },
+  {
+    "archivo": "Services/RagAlphaInventoryAccessPolicy.cs",
+    "identico": true
+  }
+]

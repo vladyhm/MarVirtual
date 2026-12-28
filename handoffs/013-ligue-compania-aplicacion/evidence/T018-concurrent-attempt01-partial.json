@@ -1,0 +1,16 @@
+{
+  "caseId": "TP-013-07",
+  "producer": "Tester",
+  "state": "PARTIAL",
+  "fixture": "S13C2026121503112248AE10 / S13A2026121503112248AE10",
+  "stage": "RESPONSE_BODY_CLEANUP_IN_TEST_HARNESS",
+  "observed": {
+    "saveUiRequests": 1,
+    "concurrentApiResponsesReturned": 2,
+    "httpStatusesAndStatesRetained": false,
+    "readOnlyPostcheck": { "companyRows": 1, "applicationRows": 1, "pairRows": 1 }
+  },
+  "cleanup": { "state": "CLEAN", "remainingCompany": 0, "remainingApplication": 0, "remainingPair": 0 },
+  "limits": "No se atribuyen estados HTTP ni el reparto CREATED/ALREADY_ACTIVE al intento; el error del test harness ocurrió al descartar cuerpos de respuesta. No se reusó el fixture; la repetición usa una pareja sintética nueva.",
+  "completedAt": "2026-12-14T21:20:22-06:00"
+}

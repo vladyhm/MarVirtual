@@ -1,0 +1,116 @@
+{
+  "caseId": "T014",
+  "producer": "Development",
+  "state": "PASS_DEV",
+  "url": "http://localhost:4200/administracion-accesos",
+  "observations": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "idleStyle": {
+        "className": "relationship-connector",
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(75, 85, 99)",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "12px",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true,
+        "x": 310,
+        "y": 251,
+        "width": 20,
+        "height": 20,
+        "companyRight": 320,
+        "companyCenterY": 261,
+        "connectorCenterX": 320,
+        "connectorCenterY": 261,
+        "warningToken": "#e2b93b",
+        "textDarkToken": "#0a1b39"
+      },
+      "activeStyle": {
+        "className": "relationship-connector bg-warning text-dark",
+        "background": "rgb(226, 185, 59)",
+        "color": "rgb(10, 27, 57)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "12px",
+        "x": 310,
+        "y": 251,
+        "width": 20,
+        "height": 20,
+        "companyRight": 320,
+        "companyCenterY": 261,
+        "connectorCenterX": 320,
+        "connectorCenterY": 261,
+        "warningToken": "#e2b93b",
+        "textDarkToken": "#0a1b39"
+      },
+      "alertStyle": {
+        "className": "alert mb-3 alert-info",
+        "background": "rgb(244, 249, 254)",
+        "color": "rgb(47, 128, 237)",
+        "text": "Selecciona la compañía y la aplicación que deseas vincular.",
+        "infoToken": "#2F80ED",
+        "infoBackgroundToken": "#F4F9FE"
+      },
+      "keyboardActivation": true
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "idleStyle": {
+        "className": "relationship-connector",
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(75, 85, 99)",
+        "fontFamily": "Inter, Arial, Helvetica, sans-serif",
+        "fontSize": "12px",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true,
+        "x": 200,
+        "y": 333,
+        "width": 20,
+        "height": 20,
+        "companyRight": 210,
+        "companyCenterY": 343,
+        "connectorCenterX": 210,
+        "connectorCenterY": 343,
+        "warningToken": "#e2b93b",
+        "textDarkToken": "#0a1b39"
+      },
+      "activeStyle": {
+        "className": "relationship-connector bg-warning text-dark",
+        "background": "rgb(226, 185, 59)",
+        "color": "rgb(10, 27, 57)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "12px",
+        "x": 200,
+        "y": 333,
+        "width": 20,
+        "height": 20,
+        "companyRight": 210,
+        "companyCenterY": 343,
+        "connectorCenterX": 210,
+        "connectorCenterY": 343,
+        "warningToken": "#e2b93b",
+        "textDarkToken": "#0a1b39"
+      },
+      "alertStyle": {
+        "className": "alert mb-3 alert-info",
+        "background": "rgb(244, 249, 254)",
+        "color": "rgb(47, 128, 237)",
+        "text": "Selecciona la compañía y la aplicación que deseas vincular.",
+        "infoToken": "#2F80ED",
+        "infoBackgroundToken": "#F4F9FE"
+      },
+      "keyboardActivation": true
+    }
+  ],
+  "visualMatches": true,
+  "completedAt": "2026-12-14T23:40:26.731Z"
+}

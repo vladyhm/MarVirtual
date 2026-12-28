@@ -1,0 +1,17 @@
+{
+  "Mantarraya.Auth.Api/Models/HinebaCatalog/CatalogContracts.cs": {
+    "mac_sha256": "c9bb192fdf568fd818b9011b5896af99418c0c1bbf7e83af1894a9f048172a83",
+    "windows_sha256": "c9bb192fdf568fd818b9011b5896af99418c0c1bbf7e83af1894a9f048172a83",
+    "igual": true
+  },
+  "Mantarraya.Auth.Api/Data/HinebaCatalogRepository.cs": {
+    "mac_sha256": "7428f6d322e25608c6c8f129accea115e6b18a1b5f6d4c8303daafd0bca7ac05",
+    "windows_sha256": "7428f6d322e25608c6c8f129accea115e6b18a1b5f6d4c8303daafd0bca7ac05",
+    "igual": true
+  },
+  "Mantarraya.Auth.Api/Data/HinebaCatalogSqlErrorMapper.cs": {
+    "mac_sha256": "cce55cb124a61dda29adf57e9e0f2a0658a07e998c40c09495c79402f53e7bd1",
+    "windows_sha256": "cce55cb124a61dda29adf57e9e0f2a0658a07e998c40c09495c79402f53e7bd1",
+    "igual": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 postdeploy targeted regression",
+  "startedAt": "2026-12-14T04:47:23.268Z",
+  "candidate": {
+    "packageSha256": "FDC76F42F45E8863191338AAEFB290470EF933324C5327D267A9624847F545F2",
+    "imageTag": "mantarraya-dev:rel-fdc76f42f45e8863191338aaefb290470ef933324c5327d267a9624847f545f2"
+  },
+  "preflight": {
+    "sql": "PASS",
+    "database": "MarVirtualDb_Dev",
+    "principal": "marvirtual_dev"
+  },
+  "oversize": {
+    "state": "RUNNING"
+  },
+  "positive": {
+    "state": "RUNNING",
+    "email": "spec012-t025-smoke-b513445e74ca421c817eac0cd56699bc@example.invalid",
+    "application": "HINEBA",
+    "role": "HINVENTAS"
+  },
+  "cleanup": {
+    "state": "NOT_STARTED"
+  },
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200
+  },
+  "state": "PARTIAL",
+  "failure": "OPEN_CORRELATION_MISSING",
+  "completedAt": "2026-12-14T04:47:26.200Z"
+}

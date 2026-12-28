@@ -1,0 +1,21 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "2359B447B2F440039D0BD45BFDFA5A70",
+  "state": "PASS",
+  "cases": [
+    {
+      "case": "TP-015-04 blocked account excluded from search",
+      "http": 200,
+      "resultCount": 0,
+      "ownedStateRestored": true
+    },
+    {
+      "case": "TP-015-06 role excluded when its only screen is inactive",
+      "http": 200,
+      "resultCount": 0,
+      "ownedStateRestored": true
+    }
+  ],
+  "createdAt": "2026-12-16T23:16:25.853Z"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 exact recovery of one uncorrelated pending Open",
+  "startedAt": "2026-12-14T04:26:47.257Z",
+  "state": "BLOCKED",
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200
+  },
+  "status": {
+    "http": 200,
+    "state": "PENDING",
+    "sameOperation": false,
+    "sameConversation": false,
+    "sameView": false
+  },
+  "sqlPostcheck": {
+    "state": "PASS",
+    "row": [
+      "PENDING",
+      "EMAIL",
+      "0",
+      "0"
+    ]
+  },
+  "completedAt": "2026-12-14T04:26:49.922Z"
+}

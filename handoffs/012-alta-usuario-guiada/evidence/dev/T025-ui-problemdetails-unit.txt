@@ -1,0 +1,31 @@
+
+> marvirtual-faro@0.0.0 test
+> ng test --include=src/app/features/access-admin/services/user-registration-flow.spec.ts --watch=false
+
+> Building...
+√ Building...
+Application bundle generation complete. [1.662 seconds] - 2026-12-14T05:04:43.145Z
+
+▲ [WARNING] "@import" is only valid at the top level [invalid-@import]
+
+    src/assets/template/company-registration-preclinic.scss:16:2:
+      16 │   @import url("https://fonts.googleapis.com/css2?family=Inter:ital...
+         ╵   ~~~~~~~
+
+
+▲ [WARNING] "@import" is only valid at the top level [invalid-@import]
+
+    src/assets/template/company-registration-preclinic.scss:1220:2:
+      1220 │   @import url("https://fonts.googleapis.com/css2?family=Inter:it...
+           ╵   ~~~~~~~
+
+
+
+ RUN  v4.1.12 D:/Proyectos/MarVirtualPlatform/MarVirtualWeb
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:04:43
+   Duration  2.47s (transform 59ms, setup 446ms, import 36ms, tests 8ms, environment 1.71s)
+

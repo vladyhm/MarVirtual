@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 / TP-012-02 + TP-012-09 independent QA",
+  "state": "RUNNING_UI",
+  "startedAt": "2026-12-14T06:21:36.868Z",
+  "environment": "DEV localhost:4200 / SQL MarVirtualDb_Dev",
+  "fixtureEmail": "spec012-t026-existing-2513e7e1de5a4a338895d54a4e541afe@example.invalid",
+  "fixtureUserId": "45FEA839-8EEC-499F-B427-71BE508C5339",
+  "applicationCode": "HINEBA",
+  "existingRoleBefore": "HINADMIN",
+  "stages": [],
+  "checks": {
+    "baseline": {
+      "userRows": 1,
+      "profileRows": 1,
+      "appMemberships": 1,
+      "allMemberships": 1,
+      "HINADMIN": 1,
+      "HINVENTAS": 0,
+      "allRoles": 1
+    }
+  },
+  "events": []
+}

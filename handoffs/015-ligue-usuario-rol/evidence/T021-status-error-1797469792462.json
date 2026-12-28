@@ -1,0 +1,45 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "case": "TP-015-12 simulated status-service error uses default Danger and hides Save",
+  "results": [
+    {
+      "loginStatus": 200,
+      "authentication": "AUTHENTICATED",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "simulatedStatusHttp": 503,
+      "alert": {
+        "text": "No se pudo consultar el estado del vínculo. Verifica el estado antes de guardar.",
+        "classes": "alert mb-3 alert-danger",
+        "color": "rgb(239, 30, 30)",
+        "backgroundColor": "rgb(254, 244, 244)"
+      },
+      "saveHidden": true,
+      "horizontalOverflow": false,
+      "cancelled": true
+    },
+    {
+      "loginStatus": 200,
+      "authentication": "AUTHENTICATED",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "simulatedStatusHttp": 503,
+      "alert": {
+        "text": "No se pudo consultar el estado del vínculo. Verifica el estado antes de guardar.",
+        "classes": "alert mb-3 alert-danger",
+        "color": "rgb(239, 30, 30)",
+        "backgroundColor": "rgb(254, 244, 244)"
+      },
+      "saveHidden": true,
+      "horizontalOverflow": false,
+      "cancelled": true
+    }
+  ],
+  "state": "PASS focal (UI error path; mocked API)",
+  "savedAt": "2026-12-17T01:09:52.462Z"
+}

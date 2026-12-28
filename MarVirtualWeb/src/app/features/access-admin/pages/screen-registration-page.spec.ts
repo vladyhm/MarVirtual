@@ -5,6 +5,8 @@ import { AuthSessionService } from '../../../core/auth/auth-session.service';
 import { AccessAdminChatService } from '../services/access-admin-chat.service';
 import { ApplicationRegistrationApiService } from '../services/application-registration-api.service';
 import { ScreenRegistrationApiService } from '../services/screen-registration-api.service';
+import { RoleRegistrationApiService } from '../services/role-registration-api.service';
+import { RoleScreenLinkApiService } from '../services/role-screen-link-api.service';
 import { AccessAdminPage } from './access-admin-page';
 
 const conversationId = '00000000-0000-4000-8000-000000000001';
@@ -27,7 +29,7 @@ describe('SPEC010 alta guiada de pantallas Angular', () => {
       provideRouter([]), { provide: AuthSessionService, useValue: {} },
       { provide: AccessAdminChatService, useValue: chat },
       { provide: ApplicationRegistrationApiService, useValue: {} },
-      { provide: ScreenRegistrationApiService, useValue: {} },
+      { provide: ScreenRegistrationApiService, useValue: {} }, { provide: RoleRegistrationApiService, useValue: {} }, { provide: RoleScreenLinkApiService, useValue: {} },
     ] }).compileComponents();
     const fixture = TestBed.createComponent(AccessAdminPage);
     fixture.detectChanges(); await fixture.whenStable();
@@ -54,7 +56,7 @@ describe('SPEC010 alta guiada de pantallas Angular', () => {
       provideRouter([]), { provide: AuthSessionService, useValue: {} },
       { provide: AccessAdminChatService, useValue: chat },
       { provide: ApplicationRegistrationApiService, useValue: {} },
-      { provide: ScreenRegistrationApiService, useValue: api },
+      { provide: ScreenRegistrationApiService, useValue: api }, { provide: RoleRegistrationApiService, useValue: {} }, { provide: RoleScreenLinkApiService, useValue: {} },
     ] }).compileComponents();
     const fixture = TestBed.createComponent(AccessAdminPage);
     fixture.detectChanges(); await fixture.whenStable();
@@ -89,7 +91,7 @@ describe('SPEC010 alta guiada de pantallas Angular', () => {
       provideRouter([]), { provide: AuthSessionService, useValue: {} },
       { provide: AccessAdminChatService, useValue: chat },
       { provide: ApplicationRegistrationApiService, useValue: {} },
-      { provide: ScreenRegistrationApiService, useValue: api },
+      { provide: ScreenRegistrationApiService, useValue: api }, { provide: RoleRegistrationApiService, useValue: {} }, { provide: RoleScreenLinkApiService, useValue: {} },
     ] }).compileComponents();
     const fixture = TestBed.createComponent(AccessAdminPage);
     fixture.detectChanges(); await fixture.whenStable();
@@ -132,7 +134,7 @@ describe('SPEC010 alta guiada de pantallas Angular', () => {
       provideRouter([]), { provide: AuthSessionService, useValue: {} },
       { provide: AccessAdminChatService, useValue: chat },
       { provide: ApplicationRegistrationApiService, useValue: {} },
-      { provide: ScreenRegistrationApiService, useValue: api },
+      { provide: ScreenRegistrationApiService, useValue: api }, { provide: RoleRegistrationApiService, useValue: {} }, { provide: RoleScreenLinkApiService, useValue: {} },
     ] }).compileComponents();
     const fixture = TestBed.createComponent(AccessAdminPage);
     fixture.detectChanges(); await fixture.whenStable();
@@ -168,7 +170,7 @@ describe('SPEC010 alta guiada de pantallas Angular', () => {
       provideRouter([]), { provide: AuthSessionService, useValue: {} },
       { provide: AccessAdminChatService, useValue: chat },
       { provide: ApplicationRegistrationApiService, useValue: {} },
-      { provide: ScreenRegistrationApiService, useValue: api },
+      { provide: ScreenRegistrationApiService, useValue: api }, { provide: RoleRegistrationApiService, useValue: {} }, { provide: RoleScreenLinkApiService, useValue: {} },
     ] }).compileComponents();
     const fixture = TestBed.createComponent(AccessAdminPage);
     fixture.detectChanges(); await fixture.whenStable();
@@ -203,7 +205,7 @@ describe('SPEC010 alta guiada de pantallas Angular', () => {
       provideRouter([]), { provide: AuthSessionService, useValue: {} },
       { provide: AccessAdminChatService, useValue: chat },
       { provide: ApplicationRegistrationApiService, useValue: {} },
-      { provide: ScreenRegistrationApiService, useValue: api },
+      { provide: ScreenRegistrationApiService, useValue: api }, { provide: RoleRegistrationApiService, useValue: {} }, { provide: RoleScreenLinkApiService, useValue: {} },
     ] }).compileComponents();
     const fixture = TestBed.createComponent(AccessAdminPage);
     fixture.detectChanges(); await fixture.whenStable();
@@ -234,7 +236,7 @@ describe('SPEC010 alta guiada de pantallas Angular', () => {
       provideRouter([]), { provide: AuthSessionService, useValue: {} },
       { provide: AccessAdminChatService, useValue: chat },
       { provide: ApplicationRegistrationApiService, useValue: {} },
-      { provide: ScreenRegistrationApiService, useValue: api },
+      { provide: ScreenRegistrationApiService, useValue: api }, { provide: RoleRegistrationApiService, useValue: {} }, { provide: RoleScreenLinkApiService, useValue: {} },
     ] }).compileComponents();
     const fixture = TestBed.createComponent(AccessAdminPage);
     fixture.detectChanges(); await fixture.whenStable();

@@ -1,0 +1,29 @@
+--- SQL_Azure_antes
++++ propuesta_no_ejecutada
+@@ -5,6 +5,26 @@
+ AS
+ BEGIN
+     SET NOCOUNT ON;
++
++    -- La elegibilidad de ELFARO no depende de tablas de otros módulos.
++    IF EXISTS (SELECT 1 FROM security.Applications WHERE Id=@ApplicationId AND Code=N'ELFARO' AND IsActive=1)
++    BEGIN
++        SELECT u.Id AS UserId, u.UserName, u.Email, r.Name AS RoleName
++        FROM security.Users u
++        INNER JOIN security.ApplicationUsers au
++            ON au.UserId=u.Id AND au.ApplicationId=@ApplicationId AND au.IsActive=1
++        LEFT JOIN security.UserRoles ur
++            ON ur.UserId=u.Id AND ur.ApplicationId=@ApplicationId
++        LEFT JOIN security.Roles r
++            ON r.Id=ur.RoleId AND r.ApplicationId=@ApplicationId
++        WHERE u.Id=@UserId
++          AND u.IsActive=1
++          AND u.IsDeleted=0
++          AND u.IsBlocked=0
++          AND u.EmailActivated=1
++          AND u.SalesActivationStatus=1;
++        RETURN;
++    END;
+ 
+     SELECT u.Id AS UserId, u.UserName, u.Email, r.Name AS RoleName
+     FROM security.Users u

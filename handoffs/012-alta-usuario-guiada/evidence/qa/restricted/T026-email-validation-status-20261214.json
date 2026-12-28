@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-03 exact Status read only",
+  "startedAt": "2026-12-14T06:33:32.414Z",
+  "noOpen": true,
+  "noCapture": true,
+  "noCancel": true,
+  "noSql": true,
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "status": {
+    "http": null,
+    "status": "CANCELLED",
+    "currentStep": "EMAIL",
+    "serviceAvailable": true,
+    "operationIdMatches": true,
+    "conversationIdMatches": true,
+    "viewIdMatches": true,
+    "fullCorrelationMatches": true
+  },
+  "finishedAt": "2026-12-14T06:33:34.920Z",
+  "state": "STATUS_OBSERVED"
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/application-registration/v1/view",
+    "archivo": "RagMarVirtualApplicationRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/application-registration/v1/capture",
+    "archivo": "RagMarVirtualApplicationRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/application-registration/v1/status",
+    "archivo": "RagMarVirtualApplicationRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/application-registration/v1/confirm",
+    "archivo": "RagMarVirtualApplicationRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/application-selector/v1/search",
+    "archivo": "RagMarVirtualApplicationSelectorController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-application-link/v1/companies/search",
+    "archivo": "RagMarVirtualCompanyApplicationLinkController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-application-link/v1/applications/search",
+    "archivo": "RagMarVirtualCompanyApplicationLinkController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-application-link/v1/status",
+    "archivo": "RagMarVirtualCompanyApplicationLinkController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-application-link/v1/save",
+    "archivo": "RagMarVirtualCompanyApplicationLinkController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-registration/v1/view",
+    "archivo": "RagMarVirtualCompanyRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-registration/v1/capture",
+    "archivo": "RagMarVirtualCompanyRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-registration/v1/status",
+    "archivo": "RagMarVirtualCompanyRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-registration/v1/confirm",
+    "archivo": "RagMarVirtualCompanyRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/company-registration/v1/reject",
+    "archivo": "RagMarVirtualCompanyRegistration.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/chat",
+    "archivo": "RagMarVirtualController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/context/clear",
+    "archivo": "RagMarVirtualController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/conversations/list",
+    "archivo": "RagMarVirtualController.cs"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/RAG-MarVirtual/catalog/summary",
+    "archivo": "RagMarVirtualController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/conversations/open",
+    "archivo": "RagMarVirtualController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-registration/v1/open",
+    "archivo": "RagMarVirtualRoleRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-registration/v1/view",
+    "archivo": "RagMarVirtualRoleRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-registration/v1/capture",
+    "archivo": "RagMarVirtualRoleRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-registration/v1/confirm",
+    "archivo": "RagMarVirtualRoleRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-registration/v1/status",
+    "archivo": "RagMarVirtualRoleRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-registration/v1/cancel",
+    "archivo": "RagMarVirtualRoleRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-screen-link/v1/roles/search",
+    "archivo": "RagMarVirtualRoleScreenLinkController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-screen-link/v1/screens/search",
+    "archivo": "RagMarVirtualRoleScreenLinkController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-screen-link/v1/status",
+    "archivo": "RagMarVirtualRoleScreenLinkController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/role-screen-link/v1/save",
+    "archivo": "RagMarVirtualRoleScreenLinkController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/screen-registration/v1/open",
+    "archivo": "RagMarVirtualScreenRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/screen-registration/v1/view",
+    "archivo": "RagMarVirtualScreenRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/screen-registration/v1/capture",
+    "archivo": "RagMarVirtualScreenRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/screen-registration/v1/confirm",
+    "archivo": "RagMarVirtualScreenRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/screen-registration/v1/status",
+    "archivo": "RagMarVirtualScreenRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/screen-registration/v1/cancel",
+    "archivo": "RagMarVirtualScreenRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/user-registration/v1/open",
+    "archivo": "RagMarVirtualUserRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/user-registration/v1/capture",
+    "archivo": "RagMarVirtualUserRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/user-registration/v1/roles",
+    "archivo": "RagMarVirtualUserRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/user-registration/v1/view",
+    "archivo": "RagMarVirtualUserRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/user-registration/v1/confirm",
+    "archivo": "RagMarVirtualUserRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/user-registration/v1/status",
+    "archivo": "RagMarVirtualUserRegistrationController.cs"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/RAG-MarVirtual/user-registration/v1/cancel",
+    "archivo": "RagMarVirtualUserRegistrationController.cs"
+  }
+]

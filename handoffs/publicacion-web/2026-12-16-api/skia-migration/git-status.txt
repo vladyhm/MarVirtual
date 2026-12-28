@@ -1,0 +1,14 @@
+ M Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs
+ M Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs
+ M Mantarraya.Auth.Api.Tests/OcrImageValidation.cs
+ M Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs
+ M Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs
+ M Mantarraya.Auth.Api.Tests/Program.cs
+ M Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs
+ M Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs
+ M Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj
+ M Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs
+ M Mantarraya.Auth.Api/Services/IneOcrService.cs
+?? Mantarraya.Auth.Api.Tests/SkiaImageRegressionTests.cs
+?? Mantarraya.Auth.Api/Services/Imaging/
+?? Mantarraya.Auth.Api/ThirdPartyNotices/

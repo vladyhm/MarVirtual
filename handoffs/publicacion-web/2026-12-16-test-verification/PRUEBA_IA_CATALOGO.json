@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-12-16T19:15:36.941Z",
+  "autenticacion_prueba": "PASSWORD_QA_SECRET_NO_ES_POPUP_GOOGLE",
+  "usuarios_creados": 0,
+  "correos_adicionales_enviados": 0,
+  "pruebas": [
+    {
+      "etapa": "login_qa",
+      "status": 200,
+      "aplicacion_correcta": true,
+      "rol_admin": true
+    },
+    {
+      "etapa": "pantallas_faro",
+      "status": 200,
+      "pantalla_autorizada": true
+    },
+    {
+      "etapa": "invitacion_cuenta_ya_vinculada",
+      "status": 200,
+      "resultado": "ALREADY_LINKED"
+    },
+    {
+      "etapa": "chat_foundry",
+      "intento": 1,
+      "status": 200,
+      "codigo": null,
+      "llamadas_agente": "1",
+      "accion_agente": "reintentar",
+      "reintento_catalogo": "NO_MATCH",
+      "identidad_error": null,
+      "respuesta_presente": true,
+      "intent": "clarify",
+      "conversationId": "b4962b15-85f9-f111-b1a0-0022487a0f5b"
+    },
+    {
+      "etapa": "logout_solo_sesion_qa",
+      "status": 200
+    }
+  ]
+}

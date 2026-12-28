@@ -1,0 +1,14 @@
+{
+  "search": "BLOCKED_UI_START",
+  "connectorCount": 1,
+  "connectorEnabled": true,
+  "activeConnectorCount": 1,
+  "rolePromptVisible": false,
+  "reviewVisible": false,
+  "visibleAlerts": [
+    "Selecciona el rol y la pantalla que deseas vincular.",
+    "Vinculando rol y pantalla · No se guarda hasta que pulses Guardar"
+  ],
+  "scope": "A-CHAT DEV: UI search by composite role/screen labels and status only; no save or fixture",
+  "completedAt": "2026-12-16T15:17:25.190Z"
+}

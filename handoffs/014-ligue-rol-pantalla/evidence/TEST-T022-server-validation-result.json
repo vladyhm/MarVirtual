@@ -1,0 +1,15 @@
+{
+  "state": "PASS",
+  "scope": "Tester independent SQL DEV SP cross-application and inactive-screen validation with synthetic fixture; exact cleanup",
+  "eligibleSameApplicationScreens": 1,
+  "crossApplicationStatus": "ENTITY_NOT_ELIGIBLE",
+  "inactiveScreenStatus": "ENTITY_NOT_ELIGIBLE",
+  "crossApplicationSave": "ENTITY_NOT_ELIGIBLE",
+  "inactiveScreenSave": "ENTITY_NOT_ELIGIBLE",
+  "relationshipRowsBeforeCleanup": 0,
+  "unexpectedFixtureEdgesDeleted": 0,
+  "syntheticCatalogRowsInserted": 4,
+  "syntheticCatalogRowsDeleted": 4,
+  "marker": "3695E6F5",
+  "completedAt": "2026-12-16T20:29:32.373Z"
+}

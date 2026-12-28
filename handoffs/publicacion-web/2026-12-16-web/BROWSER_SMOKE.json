@@ -1,0 +1,30 @@
+[
+  {
+    "viewport": "desktop",
+    "url": "https://mar-virtual.com/ElFaro/#/login",
+    "passwordFields": 0,
+    "userFields": 0,
+    "googleButton": "Continuar con Google",
+    "status": "Mantarraya no encuentra habilitado el acceso a Faro.",
+    "overflow": false,
+    "headingFont": "Inter, Arial, Helvetica, sans-serif",
+    "headingColor": "rgb(10, 27, 57)",
+    "challengeStatuses": [
+      401
+    ]
+  },
+  {
+    "viewport": "mobile",
+    "url": "https://mar-virtual.com/ElFaro/#/login",
+    "passwordFields": 0,
+    "userFields": 0,
+    "googleButton": "Continuar con Google",
+    "status": "Mantarraya no encuentra habilitado el acceso a Faro.",
+    "overflow": false,
+    "headingFont": "Inter, Arial, Helvetica, sans-serif",
+    "headingColor": "rgb(10, 27, 57)",
+    "challengeStatuses": [
+      401
+    ]
+  }
+]

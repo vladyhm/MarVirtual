@@ -1,0 +1,13 @@
+{
+  "spec": "014",
+  "case": "TP-014-08 SQL postcheck before cleanup",
+  "database": "MarVirtualDb_Dev",
+  "databaseUser": "marvirtual_dev",
+  "roleCount": "1",
+  "screenCount": "1",
+  "exactPairCount": "0",
+  "totalFixtureEdges": "0",
+  "result": "PASS",
+  "completedAt": "2026-12-16T20:24:19.718Z",
+  "secretValuesRecorded": false
+}

@@ -1,0 +1,53 @@
+{
+  "suite": {
+    "comando": [
+      "dotnet",
+      "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/bin/Release/net8.0/Mantarraya.Auth.Api.Tests.dll"
+    ],
+    "exitCode": 0,
+    "resumen": [
+      "PASS SPEC013 B2 stock operation maps stable errors without exposing database details",
+      "PASS SPEC018 B2 localhost HTTP enforces bearer, body-only routes, and safe errors",
+      "PASS SPEC018 B2 repository uses one transaction, 100-row TVP batches, and safe errors",
+      "PASS SPEC006 Chat68 failed queries preserve directed filters and typed followups",
+      "PASS SPEC006 Chat68 failed queries preserve context, app filters and selectable homonyms",
+      "350 test(s) passed."
+    ]
+  },
+  "013-company-application-link": {
+    "comando": [
+      "dotnet",
+      "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/bin/Release/net8.0/Mantarraya.Auth.Api.Tests.dll",
+      "--spec013-company-application-link-contract",
+      "D:/Proyectos/API_dev"
+    ],
+    "exitCode": 0,
+    "resumen": [
+      "SPEC013 company-application link contract: 19 passed, 0 failed (contract/source only; no DEV writes)."
+    ]
+  },
+  "014-role-screen-link": {
+    "comando": [
+      "dotnet",
+      "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/bin/Release/net8.0/Mantarraya.Auth.Api.Tests.dll",
+      "--spec014-role-screen-link-contract",
+      "D:/Proyectos/API_dev"
+    ],
+    "exitCode": 0,
+    "resumen": [
+      "SPEC014 role-screen link contract: 31 passed, 0 failed (contract/source only; no DEV writes)."
+    ]
+  },
+  "015-user-role-link": {
+    "comando": [
+      "dotnet",
+      "D:/Proyectos/API_dev/Mantarraya.Auth.Api.Tests/bin/Release/net8.0/Mantarraya.Auth.Api.Tests.dll",
+      "--spec015-user-role-link-contract",
+      "D:/Proyectos/API_dev"
+    ],
+    "exitCode": 0,
+    "resumen": [
+      "SPEC015 user-role link contract: 30 passed, 0 failed (contract/source only; no DEV business writes)."
+    ]
+  }
+}

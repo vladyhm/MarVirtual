@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-16T12:15:56.637818-06:00",
+  "url": "https://mar-virtual.com/ElFaro/#/login",
+  "web_publicada": true,
+  "solo_google": true,
+  "api": "TEST",
+  "pruebas": {
+    "pass": 197,
+    "fail": 0
+  },
+  "http_sha256": {
+    "pass": 22,
+    "fail": 0
+  },
+  "hineba_indice_sin_cambios": true,
+  "login_google": "BLOCKED",
+  "causa": "APLICACION_ELFARO_AUSENTE",
+  "asignacion_cuenta": "PENDIENTE_AUTORIZACION",
+  "sql_modificado": false,
+  "vault_creado": false
+}

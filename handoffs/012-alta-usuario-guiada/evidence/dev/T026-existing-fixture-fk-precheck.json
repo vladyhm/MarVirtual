@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 existing-account fixture FK precheck",
+  "state": "PASS",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "rows": [
+    {
+      "referencingTable": "MARVIRTUAL.ChatConversationContext",
+      "referencingColumn": "OwnerUserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "MARVIRTUAL.ChatConversations",
+      "referencingColumn": "OwnerUserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "MARVIRTUAL.ScreenRegistrationOperations",
+      "referencingColumn": "UserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.ApplicationUsers",
+      "referencingColumn": "UserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.DeviceRegistrations",
+      "referencingColumn": "UserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.GoogleLoginInvitations",
+      "referencingColumn": "UserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.PasswordRecoveryCodes",
+      "referencingColumn": "UserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.RefreshTokens",
+      "referencingColumn": "UserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.UserExternalIdentities",
+      "referencingColumn": "UserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.UserRoles",
+      "referencingColumn": "UserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.Users",
+      "referencingColumn": "BlockedByUserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.Users",
+      "referencingColumn": "DeletedByUserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.Users",
+      "referencingColumn": "SalesActivatedByUserId",
+      "referencedTable": "security.Users",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    }
+  ],
+  "error": null
+}

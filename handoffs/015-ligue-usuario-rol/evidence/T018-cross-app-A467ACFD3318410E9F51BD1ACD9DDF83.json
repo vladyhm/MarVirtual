@@ -1,0 +1,25 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "A467ACFD3318410E9F51BD1ACD9DDF83",
+  "state": "PASS",
+  "case": "TP-015-01/02 administrator can select and assign a role from another active application; membership follows role application",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "userSearchHttp": 200,
+  "roleSearchHttp": 200,
+  "roleApplicationMatches": true,
+  "statusHttp": 200,
+  "saveHttp": 201,
+  "saveState": "CREATED",
+  "membershipState": "ACTIVE",
+  "observedRoutes": 4,
+  "postcheck": {
+    "roleApplicationMemberships": 1,
+    "sourceApplicationMemberships": 0,
+    "userRoles": 1,
+    "roleScreens": 1,
+    "unchangedProfile": 1
+  },
+  "createdAt": "2026-12-16T23:33:00.928Z"
+}

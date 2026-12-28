@@ -1,0 +1,19 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "2359B447B2F440039D0BD45BFDFA5A70",
+  "state": "PASS",
+  "case": "TP-015-08 inactive membership is not reactivated and role is not assigned",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "statusHttp": 200,
+  "saveHttp": 409,
+  "saveErrorCode": "MEMBERSHIP_INACTIVE",
+  "saveButtonVisible": false,
+  "warningVisible": true,
+  "postcheck": {
+    "inactiveMemberships": 1,
+    "userRoles": 0
+  },
+  "createdAt": "2026-12-16T23:17:51.278Z"
+}

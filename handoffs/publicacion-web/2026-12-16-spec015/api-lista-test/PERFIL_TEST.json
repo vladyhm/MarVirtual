@@ -1,0 +1,18 @@
+{
+  "perfil": "mantarraya-auth-api-test - Web Deploy",
+  "sha256": "fec8908bd2279274a83e4ea2b6dcdf8e75a6c047eaba5c19385ece4d78f1ac5b",
+  "propiedades": {
+    "WebPublishMethod": "MSDeploy",
+    "LastUsedBuildConfiguration": "Release",
+    "LastUsedPlatform": "Any CPU",
+    "SiteUrlToLaunchAfterPublish": "https://mantarraya-auth-api-test-h0h3aqepcjfpg5gv.canadacentral-01.azurewebsites.net",
+    "MSDeployServiceURL": "mantarraya-auth-api-test-h0h3aqepcjfpg5gv.scm.canadacentral-01.azurewebsites.net:443",
+    "DeployIisAppPath": "mantarraya-auth-api-test",
+    "RuntimeIdentifier": null,
+    "SelfContained": null,
+    "PublishReadyToRun": null,
+    "SkipExtraFilesOnServer": "true",
+    "DeleteExistingFiles": null,
+    "_TargetId": null
+  }
+}

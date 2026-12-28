@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 existing-account fixture preparation",
+  "state": "BLOCKED",
+  "createdAt": "2026-12-14T06:15:28.106Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "account": null,
+  "error": "FIXTURE_READBACK_PARSE_FAILED",
+  "attemptReceipt": "D:\\Proyectos\\MarVirtualPlatform\\handoffs\\012-alta-usuario-guiada\\evidence\\dev\\restricted\\T026-existing-account-fixture-retry-attempt.json",
+  "cleanupMode": "Requires exactly one HINEBA membership and exactly HINADMIN + HINVENTAS; all other inbound FKs/tokens/references zero."
+}

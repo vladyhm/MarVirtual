@@ -1,0 +1,73 @@
+[
+  {
+    "name": "web-index",
+    "status": 200,
+    "contentType": "text/html",
+    "lastModified": "Sat, 28 Nov 2026 20:34:01 GMT",
+    "etag": "\"0x8DF4D8EEFBA03BF\"",
+    "sha256": "4de5b1ba1e4d2e71e011f0602ec543322b25133c1a07099047c433e44e887584"
+  },
+  {
+    "name": "web-script",
+    "path": "/HINEBA/main-PAAJDQYI.js",
+    "status": 200,
+    "bytes": 306354,
+    "sha256": "dd9d82b2d0ddd766a25b3ce80a04f3bf37c4a7f45cdfae387c052ce1728e3b53"
+  },
+  {
+    "name": "openapi-auth",
+    "status": 200,
+    "contentType": "application/json;charset=utf-8",
+    "lastModified": null,
+    "etag": null,
+    "sha256": "7389efc0bf53984bda0b1558609188da502588690dbb0d0c4ff793b4afad2d74"
+  },
+  {
+    "name": "openapi-hineba",
+    "status": 404,
+    "contentType": null,
+    "lastModified": null,
+    "etag": null,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "openapi-inventory",
+    "status": 200,
+    "contentType": "application/json;charset=utf-8",
+    "lastModified": null,
+    "etag": null,
+    "sha256": "152590d15cb5914f482c133c13e61c20cbd71ec45cc7895942358d4e72cb1bdc"
+  },
+  {
+    "name": "cors-published",
+    "requestedMethod": "GET",
+    "status": 200,
+    "allowOrigin": "https://mar-virtual.com",
+    "allowMethods": null,
+    "allowHeaders": "authorization,content-type"
+  },
+  {
+    "name": "cors-published",
+    "requestedMethod": "POST",
+    "status": 200,
+    "allowOrigin": "https://mar-virtual.com",
+    "allowMethods": null,
+    "allowHeaders": "authorization,content-type"
+  },
+  {
+    "name": "cors-published",
+    "requestedMethod": "PUT",
+    "status": 200,
+    "allowOrigin": "https://mar-virtual.com",
+    "allowMethods": "PUT",
+    "allowHeaders": "authorization,content-type"
+  },
+  {
+    "name": "cors-published",
+    "requestedMethod": "DELETE",
+    "status": 200,
+    "allowOrigin": "https://mar-virtual.com",
+    "allowMethods": "DELETE",
+    "allowHeaders": "authorization,content-type"
+  }
+]

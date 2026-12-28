@@ -1,0 +1,12 @@
+{
+  "caseId": "TP-013-05",
+  "producer": "Tester",
+  "state": "FAIL_QA",
+  "alias": "A-SIN-CHAT",
+  "companyCode": "S13C20261215024908FED588",
+  "applicationCode": "S13A20261215024908FED588",
+  "probes": [],
+  "failureStage": "SESSION",
+  "failureCode": "QA_CASE_SETUP_FAILED",
+  "completedAt": "2026-12-15T02:53:21.908Z"
+}

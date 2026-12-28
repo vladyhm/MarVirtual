@@ -1,0 +1,19 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "state": "PASS",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "fixtureMarker": "8406981353A74183B844DBAAB3FDA3A4",
+  "userId": "5c64de79-62ef-4d66-a640-e307f7fb559a",
+  "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+  "deleted": {
+    "refreshTokens": 0,
+    "userRoles": 1,
+    "memberships": 1,
+    "users": 1
+  },
+  "postcheck": "ZERO_RESIDUE",
+  "credentialHandling": "No credentials, hashes, salts or tokens recorded.",
+  "recordedAt": "2026-12-17T02:23:09.282Z"
+}

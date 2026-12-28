@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { readFile } from 'node:fs/promises';
+const root=resolve('.scratch/spec015-hineba-runtime-2');
+const require=createRequire(resolve(root,'package.json'));
+const {loadProxyConfiguration}=require(resolve(root,'node_modules/@angular/build/src/utils/load-proxy-config.js'));
+const proxy=await loadProxyConfiguration(root,'src/proxy.conf.json');
+const entries=Object.entries(proxy??{}).map(([pattern,value])=>({pattern:String(pattern),target:value?.target??null}));
+const expected=Object.keys(proxy??{}).some(pattern=>new RegExp(pattern).test('/api/Auth/login'));
+console.log(JSON.stringify({state:entries.length&&expected?'CONFIG_MATCHES_PATH':'CONFIG_MISMATCH',root,proxyFile:await readFile(resolve(root,'src/proxy.conf.json'),'utf8'),parsedProxy:proxy,entries,loginPathMatches:expected}));

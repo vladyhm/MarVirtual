@@ -1,0 +1,3 @@
+{"at":"2026-12-14T06:42:24.892Z","stage":"allocated","state":"STARTED"}
+{"at":"2026-12-14T06:42:24.896Z","stage":"candidate-created","state":"PASS","database":"MarVirtualDb_Dev","principal":"marvirtual_dev","applicationCode":"HINEBA","fixtureRef":"restricted journal only","cleanup":"exact User/ApplicationUsers/UserRoles guard; no old fixture reference"}
+{"at":"2026-12-14T06:42:25.089Z","stage":"sql-preflight","state":"BLOCKED","evidence":{"exitCode":0,"errorCode":null,"taggedLinePresent":true,"sqlErrorNumber":null},"database":"MarVirtualDb_Dev","principal":"marvirtual_dev","activeApplicationCount":3,"priorRoleCount":1,"secondRoleCount":1,"candidateCollisionCount":0}

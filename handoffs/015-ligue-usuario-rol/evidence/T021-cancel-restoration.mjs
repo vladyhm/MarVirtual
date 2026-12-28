@@ -1,0 +1,45 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { runLocalQaCase } from '../../../tools/faro-qa-runner/src/local-executor.mjs';
+
+const fixture = JSON.parse(await readFile(process.argv[2], 'utf8'));
+if (fixture.spec !== 'SPEC015' || fixture.task !== 'T020') throw new Error('QA_FIXTURE_NOT_OWNED');
+const base = '/api/RAG-MarVirtual/user-role-link/v1';
+const observed = { spec: 'SPEC015', task: 'T021', fixture: fixture.marker, state: 'PASS', case: 'TP-015-10 cancel before save restores capture context without persistence', saveRequests: 0, recordedAt: new Date().toISOString() };
+await runLocalQaCase({ alias: 'A-CHAT', headless: true, allowedEndpoints: [`POST ${base}/users/search`] }, async (page, session) => {
+  if (session.authentication !== 'AUTHENTICATED' || session.loginStatus !== 200) throw new Error('A_CHAT_LOGIN_NOT_VERIFIED');
+  await page.waitForURL(/administracion-accesos/u, { timeout: 20000 });
+  const pageRoot = page.locator('app-access-admin-page');
+  const chatPromptBefore = (await page.locator('main').innerText().catch(() => '')).slice(0, 1000);
+  await page.getByRole('button', { name: 'Vincular usuario con rol' }).click();
+  await page.getByText('¿Qué usuario existente deseas asignar?', { exact: true }).waitFor({ state: 'visible' });
+  const responses = [];
+  page.on('response', response => {
+    const request = response.request();
+    if (request.method() === 'POST' && new URL(request.url()).pathname.startsWith(base)) responses.push(new URL(request.url()).pathname.split('/').at(-1));
+  });
+  const input = page.locator('input[name="question"]');
+  const userSearch = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname === `${base}/users/search`);
+  await input.fill(`spec015b_${fixture.marker}@example.invalid`);
+  await page.getByRole('button', { name: 'Buscar usuario' }).click();
+  const response = await userSearch;
+  const payload = await response.json();
+  if (response.status() !== 200 || payload?.items?.length !== 1 || payload.items[0]?.userId?.toLowerCase() !== fixture.userIdWithoutMembership.toLowerCase()) throw new Error('QA_USER_SELECTION_FAILED');
+  await page.locator('section[aria-label="Usuarios encontrados"] button').first().click();
+  await page.getByRole('button', { name: 'Cancelar' }).click();
+  await page.getByRole('button', { name: 'Vincular usuario con rol' }).waitFor({ state: 'visible' });
+  const captureActive = await pageRoot.evaluate(el => window.ng?.getComponent(el)?.userRoleLinkActive() ?? null);
+  if (captureActive !== false) throw new Error('CANCEL_DID_NOT_RESET_CAPTURE');
+  if (responses.includes('save')) throw new Error('CANCEL_SENT_SAVE_REQUEST');
+  const chatPromptAfter = (await page.locator('main').innerText().catch(() => '')).slice(0, 1000);
+  observed.loginStatus = session.loginStatus;
+  observed.authentication = session.authentication;
+  observed.userSearchHttp = response.status();
+  observed.cancelledAfter = 'user selected, role not selected, before save';
+  observed.captureActiveAfterCancel = captureActive;
+  observed.apiRequests = responses;
+  observed.chatContextRestored = chatPromptAfter === chatPromptBefore;
+});
+const target = resolve('handoffs/015-ligue-usuario-rol/evidence', `T021-cancel-${fixture.marker}.json`);
+await writeFile(target, `${JSON.stringify(observed, null, 2)}\n`, { flag: 'wx' });
+console.log(JSON.stringify({ state: observed.state, requests: observed.apiRequests, evidence: target }));

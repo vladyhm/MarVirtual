@@ -1,0 +1,56 @@
+{
+  "modo": "Contextos QA nuevos; sin ingresar credenciales Google, sin usuarios temporales ni Save",
+  "results": [
+    {
+      "viewport": "desktop",
+      "url": "https://www.mar-virtual.com/ElFaro/#/login",
+      "passwordFields": 0,
+      "userFields": 0,
+      "googleHostVisible": true,
+      "googleIframes": 1,
+      "status": "¿Necesitas acceso? Contacta al administrador",
+      "overflow": false,
+      "googleReady": true,
+      "challengeStatuses": [
+        200
+      ],
+      "protectedRouteRedirectsToLogin": false,
+      "httpErrors": [],
+      "pageErrors": 0
+    },
+    {
+      "viewport": "mobile",
+      "url": "https://www.mar-virtual.com/ElFaro/#/login",
+      "passwordFields": 0,
+      "userFields": 0,
+      "googleHostVisible": true,
+      "googleIframes": 1,
+      "status": "¿Necesitas acceso? Contacta al administrador",
+      "overflow": false,
+      "googleReady": true,
+      "challengeStatuses": [
+        200
+      ],
+      "protectedRouteRedirectsToLogin": false,
+      "httpErrors": [],
+      "pageErrors": 0
+    },
+    {
+      "viewport": "sin-www",
+      "url": "https://mar-virtual.com/ElFaro/#/login",
+      "passwordFields": 0,
+      "userFields": 0,
+      "googleHostVisible": true,
+      "googleIframes": 1,
+      "status": "¿Necesitas acceso? Contacta al administrador",
+      "overflow": false,
+      "googleReady": true,
+      "challengeStatuses": [
+        200
+      ],
+      "protectedRouteRedirectsToLogin": false,
+      "httpErrors": [],
+      "pageErrors": 0
+    }
+  ]
+}

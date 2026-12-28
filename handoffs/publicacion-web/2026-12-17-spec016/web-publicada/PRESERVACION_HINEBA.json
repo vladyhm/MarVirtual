@@ -1,0 +1,24 @@
+{
+  "fecha": "2026-12-17T20:36:23.151301+00:00",
+  "otrosPrefijosSinCambios": true,
+  "blobsAjenosVerificados": 236,
+  "hinebaHTTP": [
+    {
+      "url": "https://www.mar-virtual.com/HINEBA/",
+      "status": 200,
+      "sha256": "4de5b1ba1e4d2e71e011f0602ec543322b25133c1a07099047c433e44e887584"
+    },
+    {
+      "url": "https://mantarraya-api-dev-eca7dybkh7ayf3fv.canadacentral-01.azurewebsites.net/swagger/Auth/swagger.json",
+      "status": 200,
+      "sha256": "7389efc0bf53984bda0b1558609188da502588690dbb0d0c4ff793b4afad2d74"
+    },
+    {
+      "url": "https://mantarraya-api-dev-eca7dybkh7ayf3fv.canadacentral-01.azurewebsites.net/swagger/RAG-INVENTORY/swagger.json",
+      "status": 200,
+      "sha256": "152590d15cb5914f482c133c13e61c20cbd71ec45cc7895942358d4e72cb1bdc"
+    }
+  ],
+  "hinebaHTTPSinCambios": true,
+  "archivosPreviosNoReemplazadosConservados": true
+}

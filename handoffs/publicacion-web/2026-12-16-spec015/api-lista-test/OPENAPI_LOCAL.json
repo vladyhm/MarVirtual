@@ -1,0 +1,14 @@
+{
+  "comando": [
+    "dotnet",
+    "run",
+    "--project",
+    "D:/Proyectos/MarVirtualPlatform/tmp/spec015-api-ready/openapi/Audit.csproj",
+    "-c",
+    "Release",
+    "--",
+    "D:/Proyectos/MarVirtualPlatform/handoffs/publicacion-web/2026-12-16-spec015/api-lista-test"
+  ],
+  "exitCode": 0,
+  "resumen": []
+}

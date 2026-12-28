@@ -1,0 +1,25 @@
+{
+  "dateUtc": "2026-12-12T18:24:57.794Z",
+  "caseId": "AC-011-08",
+  "candidateSha256": "1020A11528F0B41D9570D1E0AEC93125A625D6160969D4D5AB9E2C6169B1E93D",
+  "applicationId": "A22F433E-F36B-1410-89C6-007ABD9C3A9B",
+  "syntheticName": "SPEC011QA_RACE_cf83fb4048ba48eca536",
+  "concurrentConfirmations": 2,
+  "statuses": [
+    "COMMITTED",
+    "COMMITTED"
+  ],
+  "sameIdentityResult": true,
+  "exactRoleCount": 1,
+  "assignmentsBefore": {
+    "roleScreens": 0,
+    "userRoles": 0,
+    "applicationUsers": 0
+  },
+  "assignmentsAfter": {
+    "roleScreens": 0,
+    "userRoles": 0,
+    "applicationUsers": 0
+  },
+  "cleanup": "PASS"
+}

@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T023 / TP-012-02 + TP-012-09",
+  "producer": "Developer",
+  "candidateSha256": "36E432979E081517BB2C450C87F3FF8A00906CD4FD3B8CCBC5D54BBAA4BEA9C8",
+  "startedAt": "2026-12-14T04:04:17.568Z",
+  "url": "http://localhost:4200/administracion-accesos",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "state": "PARTIAL",
+  "phases": {
+    "openOperations": [
+      {
+        "operationId": "002d4eaf-da24-41dc-bd06-1e3b36ffe5da",
+        "conversationId": "d993b9a2-259f-42b2-850e-b9b4938f044a",
+        "viewId": "03c61ee6-a26c-4c8a-affd-5bd6a634c2d7"
+      },
+      {
+        "operationId": "4114b794-7076-41ee-98f1-7d52fc645cdb",
+        "conversationId": "2ddbad33-dcea-47fe-84ae-4ff731d5ac2d",
+        "viewId": "5f6fe764-4a8f-4f2b-840c-273d43abe2af"
+      }
+    ],
+    "roleOptions": [
+      {
+        "name": "HINADMIN",
+        "screenCount": 3,
+        "screenText": "3 pantallas activas"
+      },
+      {
+        "name": "HINVENTAS",
+        "screenCount": 1,
+        "screenText": "1 pantallas activas"
+      },
+      {
+        "name": "SPEC006CHAT68QA_ADMIN",
+        "screenCount": 1,
+        "screenText": "1 pantallas activas"
+      }
+    ],
+    "activeHinebaRoles": [
+      {
+        "name": "HINADMIN",
+        "screenCount": 3
+      },
+      {
+        "name": "HINVENTAS",
+        "screenCount": 1
+      },
+      {
+        "name": "SPEC006CHAT68QA_ADMIN",
+        "screenCount": 1
+      }
+    ],
+    "firstRole": {
+      "name": "HINADMIN",
+      "activeScreenCount": 3
+    },
+    "firstReview": {
+      "newAccount": true,
+      "emailMatches": true,
+      "firstRoleMatches": true,
+      "nameMatches": true,
+      "phoneMatches": true
+    },
+    "firstPasswordFieldMasked": true,
+    "firstPasswordInTranscript": false,
+    "firstConfirmHttp": 200,
+    "firstConfirmBodyParsed": true,
+    "firstConfirmState": "COMMITTED",
+    "firstConfirmResultUserIdPresent": true,
+    "firstCorrelation": {
+      "operationId": "002d4eaf-da24-41dc-bd06-1e3b36ffe5da",
+      "conversationId": "d993b9a2-259f-42b2-850e-b9b4938f044a",
+      "viewId": "03c61ee6-a26c-4c8a-affd-5bd6a634c2d7"
+    },
+    "firstOperationId": "002d4eaf-da24-41dc-bd06-1e3b36ffe5da",
+    "accountIdCorrelated": true,
+    "firstPostcheck": {
+      "userRows": 1,
+      "profileRows": 1,
+      "hashLength": 32,
+      "saltLength": 16,
+      "hinebaMembershipRows": 1,
+      "allMembershipRows": 1,
+      "expectedRoleRows": 1,
+      "allRoleRows": 1,
+      "otherApplicationRoleRows": 0,
+      "revokedRefreshTokenRows": 0
+    },
+    "firstPostcheckPassed": true,
+    "existingAccountApplicationPrompt": true,
+    "secondRoleOptions": [
+      {
+        "name": "HINADMIN",
+        "screenCount": 3
+      },
+      {
+        "name": "HINVENTAS",
+        "screenCount": 1
+      },
+      {
+        "name": "SPEC006CHAT68QA_ADMIN",
+        "screenCount": 1
+      }
+    ],
+    "secondRole": {
+      "name": "HINVENTAS",
+      "activeScreenCount": 1,
+      "distinctFromFirst": true
+    },
+    "secondReview": {
+      "existingUser": true,
+      "emailMatches": true,
+      "secondRoleMatches": true,
+      "nameNotRequested": true,
+      "phoneNotRequested": true,
+      "passwordNotRequested": true
+    },
+    "namePhonePasswordCapturePromptsAbsent": true,
+    "secondConfirmHttp": 200,
+    "secondConfirmState": "COMMITTED",
+    "secondConfirmSameUser": true,
+    "secondConfirmPasswordWasNull": null,
+    "secondCorrelation": {
+      "operationId": "4114b794-7076-41ee-98f1-7d52fc645cdb",
+      "conversationId": "2ddbad33-dcea-47fe-84ae-4ff731d5ac2d",
+      "viewId": "5f6fe764-4a8f-4f2b-840c-273d43abe2af"
+    },
+    "secondConfirmOperationIdMatchesOpen": false,
+    "postcheckAfterSecondAndReplay": {
+      "userRows": 1,
+      "profileRows": 1,
+      "hashLength": 32,
+      "saltLength": 16,
+      "hinebaMembershipRows": 1,
+      "allMembershipRows": 1,
+      "expectedRoleRows": 2,
+      "allRoleRows": 2,
+      "otherApplicationRoleRows": 0,
+      "revokedRefreshTokenRows": 0
+    },
+    "profileStable": {
+      "passed": true,
+      "meaning": "perfil/activación intactos; contraseña solo contrastada por no solicitud y longitudes, sin leer hash/salt"
+    },
+    "roleCountsPassed": true
+  },
+  "eventStatuses": [
+    {
+      "endpoint": "open",
+      "status": 200,
+      "at": "2026-12-14T04:04:19.896Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T04:04:20.043Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T04:04:20.255Z"
+    },
+    {
+      "endpoint": "roles",
+      "status": 200,
+      "at": "2026-12-14T04:04:20.287Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T04:04:20.386Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T04:04:20.474Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T04:04:20.563Z"
+    },
+    {
+      "endpoint": "confirm",
+      "status": 200,
+      "at": "2026-12-14T04:04:20.845Z"
+    },
+    {
+      "endpoint": "open",
+      "status": 200,
+      "at": "2026-12-14T04:04:21.160Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T04:04:21.351Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T04:04:21.565Z"
+    },
+    {
+      "endpoint": "roles",
+      "status": 200,
+      "at": "2026-12-14T04:04:21.604Z"
+    },
+    {
+      "endpoint": "capture",
+      "status": 200,
+      "at": "2026-12-14T04:04:21.706Z"
+    },
+    {
+      "endpoint": "confirm",
+      "status": 200,
+      "at": "2026-12-14T04:04:21.869Z"
+    }
+  ],
+  "qaSession": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "authorization": "HISTORY_ALLOWED",
+    "formHttpStatus": 200
+  },
+  "failureStage": "SECOND_CONFIRM",
+  "failure": "SANITIZED_T023_FAILURE",
+  "cleanup": {
+    "state": "CLEANED",
+    "transaction": true,
+    "postcheckAfterCleanup": {
+      "userRows": 0,
+      "membershipRows": 0,
+      "roleRows": 0,
+      "refreshTokenRows": 0
+    }
+  },
+  "completedAt": "2026-12-14T04:04:22.820Z",
+  "accountCorrelation": {
+    "userId": "28f05c6b-45a8-4ad0-9502-0941b1f65e6e",
+    "email": "spec012-t023-794611b14de1470da616afe29af5257c@example.invalid"
+  },
+  "candidateAttribution": "SHA declared in authorized handoff; runtime tag/digest not independently observed"
+}

@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-12-16T13:23:53.313358-06:00",
+  "zona": "America/Mexico_City",
+  "permiso_foundry": "APLICADO_AGENT_CONSUMER_SCOPE_SOLO_AGENTE_TEST",
+  "chat_real_http": 200,
+  "llamadas_agente_real": 1,
+  "consulta_asistida_catalogo": "ACCEPTED",
+  "correo_automatico": {
+    "rutas_publicadas": true,
+    "sin_bearer": 401,
+    "cuenta_vinculada": "ALREADY_LINKED",
+    "nuevo_usuario_envio_e2e": "NOT_RUN_POR_DECISION_PO",
+    "correos_adicionales": 0
+  },
+  "usuarios_temporales": 0,
+  "google": {
+    "challenge_ambos_dominios": 200,
+    "login_fresco_google": "NO_REPETIDO",
+    "vinculo_previo_confirmado": true
+  },
+  "hineba_permisos_conservados": true,
+  "incidente_utf8_pruebas": "CORREGIDO_EJECUTOR_Y_LIMPIADAS_2_CONVERSACIONES_PROPIAS",
+  "retencion_historial": "PRUEBAS_ACTIVARON_LIMITE_3; RECUPERACION_PITR_PROPUESTA_NO_EJECUTADA",
+  "scm": "RECHAZADO_AUTO_REVIEW_NO_EJECUTADO"
+}

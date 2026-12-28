@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 exact recovery cancel after post-capture UI assertion failed",
+  "operation": {
+    "operationId": "f31c30a4-5476-4910-b36c-3e0d50ee7f7d",
+    "conversationId": "16a89c83-c5b1-4a00-9073-4b4077843a62",
+    "viewId": "d9fca65b-99a2-469f-8595-2baa4084ed1c",
+    "revision": 1
+  },
+  "state": "CANCELLED_EXACT_POSTCHECK_ZERO",
+  "precheck": "PENDING|EMAIL|0|0",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "cancel": {
+    "status": "CANCELLED",
+    "currentStep": "EMAIL",
+    "sameOperation": true
+  },
+  "postcheck": {
+    "status": "CANCELLED",
+    "stage": "EMAIL",
+    "hasResultUser": false,
+    "hasEmail": false,
+    "resultUserEmailRows": 0
+  },
+  "completedAt": "2026-12-14T05:02:27.500Z"
+}

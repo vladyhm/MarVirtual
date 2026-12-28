@@ -1,0 +1,118 @@
+{
+  "SPEC016": {
+    "Mantarraya.Auth.Api/Controllers/AuthController.cs": "e1f67422939deba0a58ef6ea16d41149f8c728504b27ef8578b5c95a3e180fcb",
+    "Mantarraya.Auth.Api/Data/AuthRepository.cs": "e2314ed39128ad0b67d38253f2e26e89664b7797636a8ec47ac60cfd80979f54",
+    "Mantarraya.Auth.Api/Models/Auth/GoogleLoginModels.cs": "c963e514874815fe6968bd08ce5b83c599e95633b3905d415981384b7fe3949b",
+    "Mantarraya.Auth.Api/Services/GoogleIdTokenValidator.cs": "a666a6c08f2be3fb237c3b4430bfe8b8f677b8dec6891391cea4e291e33afac3",
+    "Mantarraya.Auth.Api/Services/FaroGoogleCallbackInvitationService.cs": "963317492487d090b5289588629e5b2d1e98623c23971dbe5e06032b65c7fa39",
+    "Mantarraya.Auth.Api/Program.cs": "253d109ab31ff64f13bee8f1da73e02d01e9f429ed182a161292560341524c9e",
+    "Mantarraya.Auth.Api.Tests/GoogleAuthContractTests.cs": "f2248adbf6fc6a3c9390270cb3729964528f12882dfd32433a71a24325eb8fbb"
+  },
+  "preservados": [
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs",
+      "coincide": true,
+      "sha256": "d973a2358cc2e893e44b25fbfdc4fab1020d6ec8267247b56dd348e3c0cd7311"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs",
+      "coincide": true,
+      "sha256": "469835ac8a6d346bf9ec246ada389b9b538dfe7aeb374285a18a4d7c4a432156"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/OcrImageValidation.cs",
+      "coincide": true,
+      "sha256": "4e07ee3ab93a233dfd253ed32a9ca809f8cdba63cdefebc2b92851189a83448e"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs",
+      "coincide": true,
+      "sha256": "c48b65ff1b8bec19cdffeb4d89fe57bcb20bc139dbfa0eeb16a448f32cd3ff7c"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs",
+      "coincide": true,
+      "sha256": "ee4938029ddbdff88d3584e6c78567b5a894f3a100c056f5a70a9738e0e45adb"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/SkiaImageRegressionTests.cs",
+      "coincide": true,
+      "sha256": "5d9738ee97abe457f6b867dd4ac957b689724ecccc51012c3e3e86f2480c5b5e"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs",
+      "coincide": true,
+      "sha256": "077dac4dd592a152ba299783e9ca50971bbb1cf96117585271fc498eb14bed12"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs",
+      "coincide": true,
+      "sha256": "793a4ac1e057a7b8d6b9b575d8fe1b679f5aba99e453effa588a97929f551e4e"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj",
+      "coincide": true,
+      "sha256": "c64c8bec88f5a037e775714c27ae8aad0badf09169a7fb032b379c024f3a2111"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs",
+      "coincide": true,
+      "sha256": "d431b4f254ead77d17ce04ec010380526045fe26d62c8dba25d8f5df41b3e090"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Services/Imaging/RasterImage.cs",
+      "coincide": true,
+      "sha256": "214f5f5c4730e1f13376ba5b083db0c128f5bcb4a95f1f31915c59c54c6a04d0"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Services/IneOcrService.cs",
+      "coincide": true,
+      "sha256": "f26519014a5536511ba0fdec7a846e713565a11fefa25f1528b08761ac91f483"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/ThirdPartyNotices/SkiaSharp/LICENSE.txt",
+      "coincide": true,
+      "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/ThirdPartyNotices/SkiaSharp/THIRD-PARTY-NOTICES.txt",
+      "coincide": true,
+      "sha256": "243f2276bde636931b1cf8517fb11c0451be857996fbe1a2c690a3c7d39502ac"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "coincide": true,
+      "sha256": "9e0bf3193e5abab6a8b39d7726d651a4ca52bab9cc26914d144a476394044e45"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+      "coincide": true,
+      "sha256": "9395898dd66f8e7c5b6e77b945a8b69c4888819ecb09bf1cf04c2feaba410c05"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs",
+      "coincide": true,
+      "sha256": "810e777fc7092758d56fc712a295eb35fa508be3401e13cb86dfe47cc3b8defb"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Models/HinebaCatalog/CatalogContracts.cs",
+      "coincide": true,
+      "sha256": "60fa0d7ee8c57ce955d3d52fa4a8bc463a423886ddecd75e2f6caf048f318ce7"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Data/HinebaCatalogRepository.cs",
+      "coincide": true,
+      "sha256": "68e1aa230348dead148e5076cd2d1b82278a3660457bc4dd76e00be8bba5ac02"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api/Data/HinebaCatalogSqlErrorMapper.cs",
+      "coincide": true,
+      "sha256": "461f1920488d04143ce526e4aeb3ebc4f6535e96691816898c0e20ac8685d94a"
+    },
+    {
+      "archivo": "Mantarraya.Auth.Api.Tests/HinebaCatalogContractTests.cs",
+      "coincide": true,
+      "sha256": "e4ba3e15be57d464069683153d04a262c47f47e383d50b5b82701cd345582b78"
+    }
+  ]
+}

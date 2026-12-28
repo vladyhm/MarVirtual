@@ -1,0 +1,21 @@
+{
+  "caseId": "TP-013-02",
+  "producer": "Tester",
+  "scenario": "NO_RESULTS_AND_AMBIGUOUS_MATCHES",
+  "state": "FAIL_QA",
+  "companyCodes": [
+    "S13C2026121503411885C30F",
+    "S13C202612150341196D5E3F"
+  ],
+  "applicationCodes": [
+    "S13A2026121503411885C30F",
+    "S13A202612150341196D5E3F"
+  ],
+  "saveRequests": 0,
+  "captureRagRequests": 0,
+  "companyMatches": null,
+  "applicationMatches": null,
+  "failureStage": "NO_COMPANY_MATCH",
+  "failureCode": "locator_waitFor:_Error:_strict_mode_violation:_getByText__No_encontr__compa__as_activas_coincidentes",
+  "completedAt": "2026-12-15T03:41:34.073Z"
+}

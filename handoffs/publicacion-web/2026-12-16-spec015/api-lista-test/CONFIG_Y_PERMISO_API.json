@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-17T02:49:15.729245+00:00",
+  "app": "mantarraya-auth-api-test",
+  "modo": "Lectura de configuracion en memoria y SELECT de permiso; sin cambios ni ejecucion de SP",
+  "origenConexion": "DefaultConnection",
+  "runtimeAzure": {
+    "netFrameworkVersion": "v8.0",
+    "use32BitWorkerProcess": true
+  },
+  "destinoSQLCorrecto": true,
+  "principalAPI": {
+    "database": "MarVirtualDb",
+    "authenticated": true,
+    "canExecuteUserRoleLink": true
+  },
+  "resultado": "PASS"
+}

@@ -1,0 +1,9 @@
+{
+  "sha_estados_usuarios": true,
+  "sha_otras_aplicaciones": true,
+  "sha_otros_roles": true,
+  "sha_otras_pantallas": true,
+  "sha_otras_membresias": true,
+  "sha_otros_roles_usuario": true,
+  "sha_otras_relaciones_rol_pantalla": true
+}

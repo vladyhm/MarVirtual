@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 recuperación correlacionada de Open tras harness abortado",
+  "state": "RECOVERY_UNVERIFIED",
+  "windowStartUtc": "2026-12-14T04:30:50Z",
+  "basis": "T024 confirmó que su último Open fue 04:30:46.792Z y no hubo Open posterior; solo candidato PENDING EMAIL dentro de ventana.",
+  "candidateCount": 1,
+  "operation": {
+    "operationId": "DA26479B-CAFC-425F-9EE4-B22B5769A2BB",
+    "conversationId": "B435791E-344A-43D8-97F4-E41A7EE4351F",
+    "viewId": "FFDD315C-AEB6-4327-89DB-D7DD5C62D443",
+    "revision": 1,
+    "status": "PENDING",
+    "currentStep": "EMAIL"
+  },
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200
+  },
+  "cancel": {
+    "http": 200,
+    "state": "CANCELLED",
+    "operationId": "da26479b-cafc-425f-9ee4-b22b5769a2bb"
+  },
+  "postcheck": {
+    "status": "CANCELLED",
+    "currentStep": "EMAIL",
+    "hasResultUser": false,
+    "hasEmail": false
+  },
+  "completedAt": "2026-12-14T04:34:14.439Z"
+}

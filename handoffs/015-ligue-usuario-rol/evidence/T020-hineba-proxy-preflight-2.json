@@ -1,0 +1,33 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "state": "OBSERVED",
+  "proxyConfig": "isolated HINEBA copy /api/** -> 127.0.0.1:15009",
+  "port": 47796,
+  "formStatus": 200,
+  "apiMethod": "GET",
+  "apiPath": "/api/Auth/login",
+  "apiStatus": 200,
+  "apiContentType": "text/html",
+  "apiServer": null,
+  "angularProxyLogSeen": false,
+  "angularLogTail": [
+    "styles.css          | styles                         |  18.48 kB |",
+    "chunk-FDLJNGBB.js   | -                              |  12.51 kB |",
+    "main.js             | main                           |   5.94 kB |",
+    "chunk-VKSJX4MI.js   | -                              |   4.02 kB |",
+    "chunk-VUJOFXKG.js   | -                              | 987 bytes |",
+    "| Initial total                  |  41.93 kB",
+    "Lazy chunk files    | Names                          |  Raw size",
+    "chunk-SDTWUH6T.js   | catalogos-entry-page-component | 562.72 kB |",
+    "chunk-RU6UHL26.js   | login-page-component           |  58.34 kB |",
+    "chunk-2LR6F7ZS.js   | catalogos-routes               | 396 bytes |",
+    "chunk-JWVTI4RH.js   | login-routes                   | 376 bytes |",
+    "chunk-KGHR6BCW.js   | consulta-catalogo-routes       | 367 bytes |",
+    "Application bundle generation complete. [2.369 seconds] - 2026-12-17T02:29:32.660Z",
+    "Watch mode enabled. Watching for file changes...",
+    "NOTE: Raw file sizes do not reflect development server per-request transformations.",
+    "➜  Local:   http://127.0.0.1:47796/"
+  ],
+  "recordedAt": "2026-12-17T02:29:32.909Z"
+}

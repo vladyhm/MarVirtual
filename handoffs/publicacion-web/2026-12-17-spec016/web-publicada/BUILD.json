@@ -1,0 +1,17 @@
+{
+  "comando": [
+    "npm.cmd",
+    "run",
+    "build",
+    "--",
+    "--configuration",
+    "production",
+    "--base-href",
+    "/ElFaro/"
+  ],
+  "exitCode": 0,
+  "resumen": [
+    "Application bundle generation complete. [4.624 seconds] - 2026-12-17T20:33:58.639Z",
+    "Output location: D:\\Proyectos\\MarVirtualPlatform\\MarVirtualWeb\\dist\\marvirtual-faro"
+  ]
+}

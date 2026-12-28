@@ -1,0 +1,18 @@
+{
+  "caseId": "TP-013-01",
+  "companyId": "586fecbc-dd21-4b23-b0be-914115e71f9b",
+  "applicationId": "0b85baf1-8166-4a86-b2b7-9780f3050623",
+  "companyCode": "S13C2026121422403439570B",
+  "applicationCode": "S13A2026121422403439570B",
+  "companyName": "SPEC013 QA Company 2026121422403439570B",
+  "applicationName": "SPEC013 QA Application 2026121422403439570B",
+  "state": "SETUP_FAILED",
+  "setupErrorNumber": "271",
+  "cleanup": {
+    "state": "CLEAN",
+    "at": "2026-12-14T22:42:10.227Z",
+    "remainingCompany": "0",
+    "remainingApplication": "0",
+    "remainingPair": "0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fecha": "2026-12-17T18:44:36.401341+00:00",
+  "app": "mantarraya-auth-api-test",
+  "modo": "Lectura de configuracion en memoria y SELECT de permiso; sin cambios ni ejecucion de SP",
+  "origenConexion": "DefaultConnection",
+  "runtimeAzure": {
+    "netFrameworkVersion": "v8.0",
+    "use32BitWorkerProcess": true
+  },
+  "correoGoogleConfiguracion": {
+    "enabled": true,
+    "loginUrlHTTPS": true,
+    "loginUrlElFaro": true,
+    "senderConfigurado": true,
+    "conexionACSConfigurada": true,
+    "conexionACSUsaKeyVault": true,
+    "googleClientIdConfigurado": true,
+    "envioReal": "NO_EJECUTADO",
+    "keyVaultReferenceStatus": "Resolved"
+  },
+  "destinoSQLCorrecto": true,
+  "principalAPI": {
+    "database": "MarVirtualDb",
+    "authenticated": true,
+    "canExecuteUserRoleLink": true,
+    "canExecuteGoogleLogin": true,
+    "canExecuteGoogleInvitation": true
+  },
+  "resultado": "PASS"
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "path": "/HINEBA/chunk-DeDXbtnN.js",
+    "status": 200,
+    "bytes": 1689,
+    "sha256": "b8ae8a7224fa2df87e1bd93db5b3bc316b99c2be5c8060d91e99ac6323991b26",
+    "fields": []
+  },
+  {
+    "path": "/HINEBA/chunk-BfVmp5VP.js",
+    "status": 200,
+    "bytes": 172,
+    "sha256": "5e10b24661e57d5d4ce7547e254a55440015403f6bdd7c70d61b39c27a8ee68a",
+    "fields": []
+  },
+  {
+    "path": "/HINEBA/chunk-DakfynZM.js",
+    "status": 200,
+    "bytes": 156,
+    "sha256": "95cf70174b27918bb43684d3267f51384ac2e32c48578bbeaec1ea119fec4f52",
+    "fields": []
+  },
+  {
+    "path": "/HINEBA/chunk-BOtPiPhM.js",
+    "status": 200,
+    "bytes": 21923,
+    "sha256": "9d540ae1ee12ba6618536a246bf51134abbe2aa009b9caa77c9167b85eed43e4",
+    "fields": []
+  },
+  {
+    "path": "/HINEBA/chunk-BMCk9dT6.js",
+    "status": 200,
+    "bytes": 189,
+    "sha256": "c2fdfc9cd48d940c11f9f979b88c3527ad6b4dd97a82647633cd01b1773f6130",
+    "fields": []
+  },
+  {
+    "path": "/HINEBA/main-PAAJDQYI.js",
+    "status": 200,
+    "bytes": 306354,
+    "sha256": "dd9d82b2d0ddd766a25b3ce80a04f3bf37c4a7f45cdfae387c052ce1728e3b53",
+    "fields": []
+  },
+  {
+    "path": "/HINEBA/chunk-kDTHLROv.js",
+    "status": 200,
+    "bytes": 45106,
+    "sha256": "012ee670fec067ac953bed0badc239e0ec7d3f9382b59fe773d010472842adb8",
+    "fields": []
+  },
+  {
+    "path": "/HINEBA/chunk-BK9yAPF5.js",
+    "status": 200,
+    "bytes": 1053827,
+    "sha256": "d88b80706d1b07b60413d070df3321271b3fd0e521d568f12f2c71e53ffd8d91",
+    "fields": [
+      "productFamilyIds",
+      "descripcionActual",
+      "referencias/codigo",
+      "descripcion-principal",
+      "productos/costo",
+      "hineba/catalogo"
+    ]
+  }
+]

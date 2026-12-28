@@ -1,0 +1,30 @@
+{
+  "caseId": "TP-011-09-APPLICATION-ID-NOT-FOUND",
+  "candidateSha256": "1020A11528F0B41D9570D1E0AEC93125A625D6160969D4D5AB9E2C6169B1E93D",
+  "sqlPreflight": "PASS",
+  "sqlPreflightEvidence": "T020-app-id-not-found-preflight.json",
+  "alias": "A-CHAT",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "probe": {
+    "openAttempts": 1,
+    "openStatus": 200,
+    "openCode": null,
+    "openState": "CORRELATED",
+    "captureStatus": 404,
+    "captureCode": "APPLICATION_NOT_ELIGIBLE",
+    "captureExpected": true,
+    "cancelAttempts": 1,
+    "cancelStatus": 200,
+    "cancelCode": null,
+    "cancelState": "CANCELLED",
+    "cancelSameOperation": true
+  },
+  "cleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  },
+  "confirm": "NOT_IN_SCOPE",
+  "blocker": null
+}

@@ -1,0 +1,18 @@
+{
+  "state": "UNIQUE_OPERATION",
+  "sqlExit": 0,
+  "error": null,
+  "rowCount": 1,
+  "rows": [
+    {
+      "operationId": "E9CA64BD-820F-47B6-8441-6956CB1E3738",
+      "conversationId": "449B9EE4-2537-4AC8-882C-851622796759",
+      "viewId": "ECBC7D41-C0D4-4C14-8CE5-6E7F71E6FB51",
+      "revision": 1,
+      "status": "PENDING",
+      "step": "EMAIL",
+      "createdAtUtc": "2026-12-14T04:47:25.7280905",
+      "emailPresent": false
+    }
+  ]
+}

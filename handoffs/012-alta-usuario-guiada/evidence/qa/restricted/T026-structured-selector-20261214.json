@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-04 structured Application and Role selector QA",
+  "state": "PARTIAL",
+  "startedAt": "2026-12-14T06:46:59.188Z",
+  "environment": "DEV localhost:4200",
+  "fixture": "one synthetic email operation; no account Confirm",
+  "noConfirm": true,
+  "noSql": true,
+  "stages": [
+    "OPEN",
+    "EMAIL_CAPTURED",
+    "CANCEL_ATTEMPTED_ONCE"
+  ],
+  "counts": {
+    "selectorRequests": 1,
+    "generalChatRequests": 0
+  },
+  "claimedAt": "2026-12-14T06:46:59.189Z",
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "3571d87d-e4f9-4644-8b20-27cce8cfea1b",
+      "conversationId": "57ba05ed-e5c0-4e52-a78f-ef340620f8cc",
+      "viewId": "933f3ae0-58ce-4b3b-b55f-8c457133ccdd",
+      "revision": 1
+    }
+  },
+  "emailCapture": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "operationMatches": true
+  },
+  "applicationSearch": {
+    "http": 200,
+    "itemsReturned": 2,
+    "structuredMatch": false,
+    "code": null,
+    "name": null,
+    "visiblePrompt": "Selecciona la aplicación correcta por nombre y código.",
+    "visibleOption": "HINEBA (HINEBA)",
+    "notSentToGeneralChat": true,
+    "selectorRequests": 1
+  },
+  "cancel": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "error": "STRUCTURED_APPLICATION_SEARCH_FAILED",
+  "finishedAt": "2026-12-14T06:47:02.012Z"
+}

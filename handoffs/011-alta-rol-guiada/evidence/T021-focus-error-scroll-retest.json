@@ -1,0 +1,71 @@
+{
+  "caseId": "TP-011-11-FOCUS-ERROR-SCROLL-RETEST",
+  "preflight": {
+    "http": 200,
+    "formVisible": true
+  },
+  "loginStatus": 200,
+  "authenticated": true,
+  "openStatus": 200,
+  "openCorrelationValid": true,
+  "searchStatus": 200,
+  "matchCount": 1,
+  "selectedCount": 1,
+  "selectionMode": "AUTO_SINGLE_MATCH",
+  "selectedCaptureStatus": 200,
+  "snapshotStepAfterSelection": "NAME",
+  "selectedTargetMatches": true,
+  "namePromptInChat": true,
+  "invalidName": {
+    "attempted": true,
+    "errorVisible": true,
+    "ariaInvalid": null,
+    "message": "El nombre admite hasta 50 caracteres.",
+    "captureRequestsDelta": 0
+  },
+  "validName": {
+    "attempted": true,
+    "captureStatus": 200,
+    "snapshotStep": "DESCRIPTION"
+  },
+  "review": {
+    "reached": true,
+    "omitDescriptionStatus": 200
+  },
+  "focusMobile": {
+    "active": true,
+    "focusVisible": true
+  },
+  "scrollMobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "before": {
+      "x": 66,
+      "y": 1300,
+      "width": 225,
+      "height": 38
+    },
+    "after": {
+      "x": 66,
+      "y": 793,
+      "width": 225,
+      "height": 38
+    },
+    "composerFullyVisible": true
+  },
+  "cancel": {
+    "attempted": true,
+    "http": 200,
+    "state": "CANCELLED",
+    "sameOperation": true
+  },
+  "confirmRequests": 0,
+  "runnerCleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  },
+  "blocker": null
+}

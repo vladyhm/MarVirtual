@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T023 pre-run static validation only; no login or business requests",
+  "checks": {
+    "normalizerLowercasesBothSides": true,
+    "requestConfirmListener": true,
+    "responseConfirmListener": true,
+    "confirmWaiters": true,
+    "statusWaiter": true,
+    "noMixedCaseConfirmFilter": true,
+    "noMixedCaseStatusFilter": true,
+    "cleanupRunsInFinally": true,
+    "noRawFetchReplay": true
+  },
+  "state": "PASS",
+  "scriptSha256": "ECB9EBC1F42D5FDDE17CAE6F8C965B357E1824B6388EE2F3750206E4F502B281"
+}

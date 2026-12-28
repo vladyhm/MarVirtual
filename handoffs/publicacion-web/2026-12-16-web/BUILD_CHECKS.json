@@ -1,0 +1,7 @@
+{
+  "api_test": true,
+  "client_id_google": true,
+  "sin_login_dev": true,
+  "sin_input_password": true,
+  "base_href": true
+}

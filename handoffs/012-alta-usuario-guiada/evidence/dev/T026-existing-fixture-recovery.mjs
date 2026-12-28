@@ -1,0 +1,18 @@
+import { spawnSync } from 'node:child_process';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readDatabaseCredential } from '../../../../tools/faro-qa-runner/src/secret-reader.mjs';
+const root=resolve(fileURLToPath(new URL('../../../../',import.meta.url)));
+const out=resolve(root,'handoffs/012-alta-usuario-guiada/evidence/dev/restricted/T026-existing-fixture-recovery-final.json');
+const sql=`SET NOCOUNT ON; IF DB_NAME()<>N'MarVirtualDb_Dev' OR USER_NAME()<>N'marvirtual_dev' OR SUSER_SNAME()<>N'marvirtual_dev' THROW 51420,'T026 recovery identity mismatch.',1;
+SELECT CONCAT(N'ROW|',CONVERT(NVARCHAR(36),u.Id),N'|',u.Email,N'|',COALESCE(u.Phone,N''),N'|',COALESCE((SELECT TOP(1) CONVERT(NVARCHAR(36),a.Id) FROM security.ApplicationUsers au JOIN security.Applications a ON a.Id=au.ApplicationId WHERE au.UserId=u.Id AND a.Code=N'HINEBA'),N''),N'|',COALESCE((SELECT TOP(1) CONVERT(NVARCHAR(12),r.Id) FROM security.UserRoles ur JOIN security.Roles r ON r.Id=ur.RoleId WHERE ur.UserId=u.Id AND r.Name=N'HINADMIN' AND r.ApplicationId=(SELECT TOP(1) ApplicationId FROM security.ApplicationUsers WHERE UserId=u.Id)),N''),N'|',CONVERT(NVARCHAR(12),(SELECT COUNT(*) FROM security.ApplicationUsers au WHERE au.UserId=u.Id)),N'|',CONVERT(NVARCHAR(12),(SELECT COUNT(*) FROM security.UserRoles ur WHERE ur.UserId=u.Id)),N'|',CONVERT(NVARCHAR(12),DATALENGTH(u.PasswordHash)),N'|',CONVERT(NVARCHAR(12),DATALENGTH(u.PasswordSalt)),N'|',COALESCE(CONVERT(NVARCHAR(12),u.CompanyId),N'NULL'),N'|',CONVERT(NVARCHAR(12),u.IsActive),N'|',CONVERT(NVARCHAR(12),u.EmailActivated),N'|',CONVERT(NVARCHAR(12),u.SalesActivationStatus))
+FROM security.Users u WHERE u.UserName LIKE N'spec012-t026-existing-%@example.invalid' AND u.Email=u.UserName AND u.Name=N'SPEC012 T026 existing synthetic';`;
+const {password}=await readDatabaseCredential(new URL('../../../../.secrets/Credenciales.env',import.meta.url),'DB-DEV');
+const env={...process.env,SQLCMDPASSWORD:password};
+const r=spawnSync('sqlcmd.exe',['-S','127.0.0.1,11433','-U','marvirtual_dev','-d','MarVirtualDb_Dev','-b','-h','-1','-W','-s','|','-Q',sql],{env,encoding:'utf8',windowsHide:true,timeout:45000,maxBuffer:1024*1024});env.SQLCMDPASSWORD='';delete env.SQLCMDPASSWORD;
+const lines=r.error||r.status!==0?[]:String(r.stdout??'').split(/\r?\n/u).map(x=>x.trim()).filter(Boolean);
+const rows=lines.filter(x=>x.startsWith('ROW|')).map(x=>x.split('|'));
+const count=rows.length,row=rows[0]??null;
+const result={schemaVersion:1,caseId:'SPEC012 T026 existing-account fixture recovery after uncertain SQLCMD result',state:r.error||r.status!==0?'BLOCKED':count===0?'NO_FIXTURE':count===1&&row?.length===14?'ONE_CANDIDATE':'AMBIGUOUS',checkedAt:new Date().toISOString(),database:'MarVirtualDb_Dev',principal:'marvirtual_dev',candidateCount:count,account:count===1&&row?.length===14?{userId:row[1],email:row[2],phone:row[3],applicationId:row[4],roleId:row[5]?Number(row[5]):null,membershipCount:Number(row[6]),userRoleCount:Number(row[7]),passwordHashBytes:Number(row[8]),passwordSaltBytes:Number(row[9]),companyId:row[10],isActive:row[11],emailActivated:row[12],salesActivationStatus:row[13]}:null,error:r.error?.code??null};
+await mkdir(resolve(root,'handoffs/012-alta-usuario-guiada/evidence/dev/restricted'),{recursive:true});await writeFile(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({state:result.state,candidateCount:result.candidateCount,evidence:out,error:result.error}));if(result.state==='BLOCKED'||result.state==='AMBIGUOUS')process.exitCode=1;

@@ -1,0 +1,358 @@
+{
+  "archivosPorOrigen": 22,
+  "comprobaciones": [
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/branding/elfaro.png",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/png",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/branding/logo.png",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/png",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/branding/logo2.png",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/png",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/figma/login/email.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/figma/login/external-link.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/figma/login/password-eye.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/figma/login/password-lock.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/figma/login/submit-arrow.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/figma/login/support-shield.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/template/bootstrap.min.css",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "text/css",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/template/company-registration-preclinic.scss",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/octet-stream",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/template/fonts/tabler-icons.woff2",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "font/woff2",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/template/icons/google-logo.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/template/tabler-icons.css",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "text/css",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "assets/template/users/user-01.jpg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/jpeg",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "chunk-STDUZIG6.js",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/javascript",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "chunk-UWSKCEZQ.js",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/javascript",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "chunk-XPDA5GN2.js",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/javascript",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "index.html",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "main-C7LZ36P2.js",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/javascript",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "media/tabler-icons-U72NZS6W.woff2",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "font/woff2",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://mar-virtual.com",
+      "ruta": "styles-3RQZ4DF6.css",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "text/css",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/branding/elfaro.png",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/png",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/branding/logo.png",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/png",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/branding/logo2.png",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/png",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/figma/login/email.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/figma/login/external-link.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/figma/login/password-eye.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/figma/login/password-lock.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/figma/login/submit-arrow.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/figma/login/support-shield.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/template/bootstrap.min.css",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "text/css",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/template/company-registration-preclinic.scss",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/octet-stream",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/template/fonts/tabler-icons.woff2",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "font/woff2",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/template/icons/google-logo.svg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/svg+xml",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/template/tabler-icons.css",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "text/css",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "assets/template/users/user-01.jpg",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "image/jpeg",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "chunk-STDUZIG6.js",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/javascript",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "chunk-UWSKCEZQ.js",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/javascript",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "chunk-XPDA5GN2.js",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/javascript",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "index.html",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "main-C7LZ36P2.js",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "application/javascript",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "media/tabler-icons-U72NZS6W.woff2",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "font/woff2",
+      "cacheControl": "no-cache"
+    },
+    {
+      "origen": "https://www.mar-virtual.com",
+      "ruta": "styles-3RQZ4DF6.css",
+      "status": 200,
+      "sha256Correcto": true,
+      "contentType": "text/css",
+      "cacheControl": "no-cache"
+    }
+  ],
+  "todosCorrectos": true
+}

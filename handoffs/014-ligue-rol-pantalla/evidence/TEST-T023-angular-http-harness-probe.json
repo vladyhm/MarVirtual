@@ -1,0 +1,12 @@
+{
+  "spec": "014",
+  "case": "inspect in-page Angular HttpClient test harness",
+  "ngAvailable": true,
+  "customElements": [
+    "app-access-admin-page"
+  ],
+  "angularRoot": true,
+  "bodyTail": "Administración de accesos\nAsistente para acceso a los sistemas\nENTIDADES Y SUS RELACIONES\nUsuarios  aplicaciones\nCompañías\n\nAlta desde el chat\n\nAplicaciones\n\n15 registradas\n\nPantallas\n\n32 activas\n\nRoles\n\n28 definidos\n\nUsuarios\n\n74 globales\n\nDispositivos\n\n97 activos\n\ndame los roles de RUTTO WEB\n12/16/26, 8:42 PM\ndame las pantallas de RUTTO WEB\n12/16/26, 8:42 PM\ndame los roles de RUTTO WEB\n12/16/26, 8:41 PM\nAsistente MarVirtualAI\nConsultas y alta de compañías · Sin cambios automáticos\n\nEscribe una consulta sobre usuarios, roles o pantallas de acceso.",
+  "accessElement": true,
+  "completedAt": "2026-12-16T20:49:12.020Z"
+}

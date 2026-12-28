@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-16T10:55:37.187865-06:00",
+  "zona": "America/Mexico_City",
+  "fuente": "../API_dev",
+  "rama_head": "229e1985310e22a262cdaf3c4cc2e3805fd12743",
+  "estado": "COBERTURA_PRESENTE_BUILD_BLOQUEADO",
+  "build": {
+    "comando": "dotnet build ../API_dev/Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj --no-restore -c Release -v minimal",
+    "exitCode": 1,
+    "resultado": "FAIL",
+    "motivo": "SixLabors.ImageSharp 3.2.1 requiere licencia no disponible en este entorno de compilación.",
+    "correccion_fuente_realizada": false
+  },
+  "tests_actuales": "NO_EJECUTADOS_POR_BUILD_BLOQUEADO",
+  "rutas_faro": 42,
+  "referencias_sp_repositorios_faro": 23,
+  "sp_faro_confirmados_azure": 23,
+  "referencias_sp_auth": 26,
+  "auth_en_instalacion_o_export_azure": 26,
+  "secretos_expuestos": false,
+  "modificaciones_codigo": false,
+  "despliegue": false
+}

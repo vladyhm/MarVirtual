@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 recovery of uncorrelated in-progress operation",
+  "startedAt": "2026-12-14T04:29:48.798Z",
+  "state": "CLEANED_POSTCHECK_ZERO",
+  "before": {
+    "state": "PASS",
+    "fields": [
+      "PENDING",
+      "APPLICATION",
+      "2",
+      "0"
+    ]
+  },
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200
+  },
+  "cancel": {
+    "http": 200,
+    "state": "CANCELLED",
+    "sameOperation": true,
+    "sameConversation": true,
+    "sameView": true
+  },
+  "after": {
+    "state": "PASS",
+    "fields": [
+      "CANCELLED",
+      "EMAIL",
+      "2",
+      "0"
+    ]
+  },
+  "completedAt": "2026-12-14T04:29:51.649Z"
+}

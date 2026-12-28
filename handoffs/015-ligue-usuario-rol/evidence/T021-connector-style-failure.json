@@ -1,0 +1,33 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "FAIL",
+  "case": "TP-015-10 active connector must use the selected Warning appearance",
+  "candidateUrl": "http://localhost:4200/administracion-accesos",
+  "observed": {
+    "desktop": {
+      "className": "relationship-connector btn btn-outline-warning bg-warning text-dark",
+      "ariaPressed": "true",
+      "color": "rgb(255, 193, 7)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(255, 193, 7)"
+    },
+    "mobile": {
+      "className": "relationship-connector btn btn-outline-warning bg-warning text-dark",
+      "ariaPressed": "true",
+      "color": "rgb(247, 188, 9)",
+      "backgroundColor": "rgba(239, 188, 36, 0.055)",
+      "borderColor": "rgb(255, 193, 7)"
+    }
+  },
+  "expected": {
+    "color": "dark text per active Warning button",
+    "backgroundColor": "solid Warning yellow",
+    "borderColor": "Warning yellow"
+  },
+  "screenshots": [
+    "T021-connector-desktop.png",
+    "T021-connector-mobile.png"
+  ],
+  "recordedAt": "2026-12-16T23:41:42.165Z"
+}

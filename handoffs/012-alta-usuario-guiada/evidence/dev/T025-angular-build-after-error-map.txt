@@ -1,0 +1,44 @@
+
+> marvirtual-faro@0.0.0 build
+> ng build
+
+> Building...
+√ Building...
+Initial chunk files | Names                 |  Raw size | Estimated transfer size
+styles-DQVXU4OJ.css | styles                | 278.98 kB |                28.40 kB
+chunk-SYHDZL7F.js   | -                     | 273.15 kB |                75.11 kB
+main-JCKKSU65.js    | main                  |   1.24 kB |               663 bytes
+
+                    | Initial total         | 553.37 kB |               104.18 kB
+
+Lazy chunk files    | Names                 |  Raw size | Estimated transfer size
+chunk-M5RTHIKF.js   | access-admin-page     | 221.88 kB |                36.95 kB
+chunk-XCIZG2YW.js   | login-page-production |  13.95 kB |                 3.92 kB
+
+Application bundle generation complete. [3.880 seconds] - 2026-12-14T04:57:36.438Z
+
+▲ [WARNING] "@import" is only valid at the top level [invalid-@import]
+
+    src/assets/template/company-registration-preclinic.scss:16:2:
+      16 │   @import url("https://fonts.googleapis.com/css2?family=Inter:ital...
+         ╵   ~~~~~~~
+
+
+▲ [WARNING] "@import" is only valid at the top level [invalid-@import]
+
+    src/assets/template/company-registration-preclinic.scss:1220:2:
+      1220 │   @import url("https://fonts.googleapis.com/css2?family=Inter:it...
+           ╵   ~~~~~~~
+
+
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 53.37 kB with a total of 553.37 kB.
+
+
+▲ [WARNING] src/app/features/login/pages/login-page.scss exceeded maximum budget. Budget 4.00 kB was not met by 2.12 kB with a total of 6.12 kB.
+
+
+▲ [WARNING] src/app/features/access-admin/pages/access-admin-page.scss exceeded maximum budget. Budget 4.00 kB was not met by 3.85 kB with a total of 7.86 kB.
+
+
+Output location: D:\Proyectos\MarVirtualPlatform\MarVirtualWeb\dist\marvirtual-faro
+

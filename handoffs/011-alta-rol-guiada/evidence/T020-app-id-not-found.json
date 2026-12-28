@@ -1,0 +1,35 @@
+{
+  "caseId": "TP-011-09-APPLICATION-ID-NOT-FOUND",
+  "sqlPreflight": "PASS",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "candidateSha256": "1020A11528F0B41D9570D1E0AEC93125A625D6160969D4D5AB9E2C6169B1E93D",
+  "login": {
+    "status": 200,
+    "authenticated": true
+  },
+  "open": {
+    "status": null,
+    "correlationValid": false
+  },
+  "capture": {
+    "attempted": false,
+    "status": null,
+    "code": null,
+    "expectedCode": false,
+    "syntheticGuidUsed": false
+  },
+  "cancel": {
+    "attempted": false,
+    "status": null,
+    "state": "NOT_ATTEMPTED",
+    "sameOperation": null
+  },
+  "confirmRequests": 0,
+  "cleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  },
+  "blocker": "ANGULAR_API_SERVICE_UNAVAILABLE"
+}

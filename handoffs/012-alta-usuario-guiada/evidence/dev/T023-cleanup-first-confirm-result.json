@@ -1,0 +1,9 @@
+{
+  "state": "CLEANED_POSTCHECK_FAILED",
+  "cleanupExitCode": 0,
+  "cleanupSqlErrorNumber": null,
+  "cleanup": "TRANSACTION_COMMITTED",
+  "postcheck": null,
+  "completedAt": "2026-12-14T04:03:03.531Z",
+  "postcheckSqlErrorNumber": null
+}

@@ -1,0 +1,25 @@
+{
+  "spec": "SPEC017",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "cases": [
+    {
+      "path": "companies/search",
+      "status": 200
+    },
+    {
+      "path": "applications/search",
+      "status": 200
+    },
+    {
+      "path": "users/search",
+      "status": 200
+    },
+    {
+      "path": "save",
+      "status": 201,
+      "state": "CREATED"
+    }
+  ],
+  "candidate": "45601f04654c6c2eed57c3fc1f213eaf0d2b419712fc8f118c0756724abff7da"
+}

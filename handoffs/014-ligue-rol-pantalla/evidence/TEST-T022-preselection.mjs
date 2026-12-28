@@ -1,0 +1,12 @@
+import {writeFile} from 'node:fs/promises';import {resolve} from 'node:path';import {runLocalQaCase} from '../../../tools/faro-qa-runner/src/local-executor.mjs';
+const root=resolve('handoffs/014-ligue-rol-pantalla/evidence'),base='/api/RAG-MarVirtual/role-screen-link/v1',responses=[];
+const allowedEndpoints=['GET /api/RAG-MarVirtual/catalog/summary',...['roles/search','screens/search','status'].map(x=>`POST ${base}/${x}`)];
+const result=await runLocalQaCase({alias:'A-CHAT',headless:true,allowedEndpoints},async page=>{
+ page.on('response',async r=>{const p=new URL(r.url()).pathname.toLowerCase();if(!p.startsWith(base.toLowerCase()))return;const row={path:p.slice(base.length),status:r.status()};if(row.path==='/status')try{row.state=(await r.json()).state??null}catch{}responses.push(row)});
+ await page.goto('http://localhost:4200/administracion-accesos',{waitUntil:'domcontentloaded'});await page.waitForLoadState('networkidle',{timeout:8000}).catch(()=>undefined);
+ const chips=await page.locator('[data-clipboard-box]').evaluateAll(els=>els.map(el=>({entity:el.getAttribute('data-clipboard-box'),label:(el.textContent??'').trim(),hasId:/^[1-9]\d*$/.test(el.getAttribute('data-entity-id')??'')})));
+ const connector=page.getByRole('button',{name:'Vincular rol con pantalla'});if(await connector.count()!==1)return {case:'TP-014-02 preselection',result:'BLOCKED_CONNECTOR_MISSING',chips};
+ await connector.click();await Promise.race([page.getByRole('region',{name:'Resumen del vínculo'}).waitFor({state:'visible',timeout:15000}).catch(()=>undefined),page.getByText('¿Qué rol deseas vincular?').waitFor({timeout:15000}).catch(()=>undefined)]);
+ const summary=page.getByRole('region',{name:'Resumen del vínculo'});const visible=await summary.isVisible().catch(()=>false);const summaryText=visible?await summary.innerText():null;const saveAvailable=visible&&await summary.getByRole('button',{name:'Guardar',exact:true}).isVisible().catch(()=>false);
+ await page.getByRole('button',{name:'Cancelar'}).click();return {case:'TP-014-02 preselection',chips,summaryVisible:visible,summaryText,saveAvailable,responses,saveRequests:responses.filter(x=>x.path==='/save')};
+});const record={spec:'014',testerIndependent:true,environment:'Faro DEV localhost:4200',...result,completedAt:new Date().toISOString()};await writeFile(resolve(root,'TEST-T022-preselection-result.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});process.stdout.write(JSON.stringify(record)+'\n');

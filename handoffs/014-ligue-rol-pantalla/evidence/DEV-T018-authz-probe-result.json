@@ -1,0 +1,24 @@
+{
+  "spec": "014-ligue-rol-pantalla",
+  "case": "TP-014-06/05 negative identity endpoint authorization",
+  "alias": "A-SIN-CHAT",
+  "startedAt": "2026-12-16T06:50:26.356Z",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "myScreensStatus": 200,
+  "historyStatus": null,
+  "routes": {
+    "roles": 403,
+    "screens": 403,
+    "status": 403,
+    "save": 403
+  },
+  "authorization": "ALL_ROUTES_DENIED",
+  "state": "PASS",
+  "cleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": null,
+    "browserClosed": true
+  },
+  "completedAt": "2026-12-16T06:50:28.239Z"
+}

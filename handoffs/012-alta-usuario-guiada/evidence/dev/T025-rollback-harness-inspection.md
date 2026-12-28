@@ -1,0 +1,10 @@
+# T025 / TP-012-08 — inspección de mecanismo de rollback
+
+- Fecha: 2026-12-13 (America/Mexico_City).
+- Alcance: lectura estática del endpoint, repositorio, procedimiento SPEC012 y harnesses/tests SPEC012 existentes en `D:\Proyectos\API_dev`; no se abrió sesión, operación de registro, conexión SQL ni escritura DEV.
+- El procedimiento `MARVIRTUAL.Chat_UserRegistration` inicia transacción para `CONFIRM`, inserta `security.Users` para cuenta nueva y luego crea `security.ApplicationUsers` y `security.UserRoles` antes de `COMMIT`. El insert del usuario tiene `TRY/CATCH` para conflictos únicos, pero no expone un failpoint controlado después de ese primer insert.
+- `Spec012UserRegistrationContractTests` inspecciona el contrato/código fuente; no ejecuta el SP ni fuerza rollback.
+- Los tests persistentes SPEC012 encontrados que usan `CREATE TRIGGER` ejercitan `KioskDevicePreRegistration`/`KioskDeviceNotificationOutbox`, un flujo distinto. No son harness del registro de usuarios y requieren DDL sobre objetos persistentes de prueba. No se pueden reutilizar para inferir rollback de Users/ApplicationUsers/UserRoles.
+- No se encontró en el código inspeccionado un fault injection ya disponible, una transacción de prueba que acepte un error posterior al primer write, ni un harness aislado de registro de usuario.
+- Dictamen: TP-012-08 permanece `PARTIAL / NOT_RUN`. Probar el rollback real exigiría agregar un punto de fallo de prueba, intervenir el SP/DDL, o provocar un error mediante mutación del catálogo/constraints. Ninguna de esas rutas existentes es segura para esta prueba en DEV; no se añadió trigger, DDL, failpoint ni mutación y no se afirma PASS de atomicidad.
+- Evidencia: inspección de `Mantarraya.Auth.Api/Data/UserRegistrationRepository.cs`, `DataBase/RAG-MarVirtual/SPEC012/001_UserRegistration.sql`, `Mantarraya.Auth.Api.Tests/Spec012UserRegistrationContractTests.cs`, `Spec012PreRegistrationPersistenceTests.cs` y búsqueda de mecanismos de inyección en tests SPEC012. Evidencia limitada a revisión estática; sin runtime.

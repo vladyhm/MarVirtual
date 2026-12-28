@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 exact cancellation of harness-opened email operation",
+  "state": "CANCELLED_EXACT_POSTCHECK_PASS",
+  "candidateSha256": "FDC76F42F45E8863191338AAEFB290470EF933324C5327D267A9624847F545F2",
+  "operation": {
+    "operationId": "E9CA64BD-820F-47B6-8441-6956CB1E3738",
+    "conversationId": "449B9EE4-2537-4AC8-882C-851622796759",
+    "viewId": "ECBC7D41-C0D4-4C14-8CE5-6E7F71E6FB51",
+    "revision": 1
+  },
+  "cancel": {
+    "http": 200,
+    "state": "CANCELLED",
+    "operationMatches": true
+  },
+  "postcheck": {
+    "status": "CANCELLED",
+    "stage": "EMAIL",
+    "hasResultUser": false,
+    "hasEmail": false
+  }
+}

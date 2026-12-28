@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 exact cleanup of one SQL-correlated pending Open",
+  "startedAt": "2026-12-14T04:27:29.401Z",
+  "state": "CANCEL_UNVERIFIED",
+  "sqlBefore": {
+    "state": "PASS",
+    "fields": [
+      "PENDING",
+      "EMAIL",
+      "0",
+      "0"
+    ]
+  },
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200
+  },
+  "cancel": {
+    "http": 400,
+    "state": null,
+    "sameOperation": false,
+    "sameConversation": false,
+    "sameView": false
+  },
+  "sqlAfter": {
+    "state": "PASS",
+    "fields": [
+      "PENDING",
+      "EMAIL",
+      "0",
+      "0"
+    ]
+  },
+  "completedAt": "2026-12-14T04:27:32.197Z"
+}

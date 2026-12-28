@@ -1,0 +1,11 @@
+{
+  "caseId": "TP-013-01",
+  "producer": "Development",
+  "state": "FAIL_DEV",
+  "companyCode": "S13C20261214224217EF7063",
+  "applicationCode": "S13A20261214224217EF7063",
+  "linkResponses": [],
+  "failureStage": "CHAT_SEARCH",
+  "failureCode": "COMPANY_REFERENCE_ID_MISMATCH",
+  "completedAt": "2026-12-14T22:46:08.774Z"
+}

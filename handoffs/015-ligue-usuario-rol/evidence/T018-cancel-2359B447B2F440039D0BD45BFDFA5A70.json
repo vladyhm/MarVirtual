@@ -1,0 +1,16 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "2359B447B2F440039D0BD45BFDFA5A70",
+  "state": "PASS",
+  "case": "TP-015-10 cancel before save",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "userSearch": 200,
+  "roleSearch": 200,
+  "status": 200,
+  "initialState": "MISSING",
+  "cancelled": true,
+  "saveRequests": 0,
+  "createdAt": "2026-12-16T23:12:21.675Z"
+}

@@ -96,16 +96,207 @@
       class="d-block mb-3"
       [class.registration-entity-anchor]="guidedRegistrationActive()"
       [selections]="clipboard()"
+      [summary]="catalogSummary()"
+      [summaryLoading]="catalogSummaryLoading()"
+      [companyApplicationLinkActive]="companyApplicationLinkActive()"
+      [roleScreenLinkActive]="roleScreenLinkActive()"
+      [userRoleLinkActive]="userRoleLinkActive()"
+      [userCompanyLinkActive]="companyUserFlow.active()"
       (insertSelection)="insertSelection($event)"
       (startCompanyRegistration)="prepareCompanyRegistration()"
       (startApplicationRegistration)="prepareApplicationRegistration()"
       (startScreenRegistration)="prepareScreenRegistration()"
+      (startRoleRegistration)="prepareRoleRegistration()"
+      (startUserRegistration)="prepareUserRegistration()"
+      (startCompanyApplicationLink)="startCompanyApplicationLink()"
+      (startRoleScreenLink)="startRoleScreenLink()"
+      (startUserRoleLink)="startUserRoleLink()"
+      (startUserCompanyLink)="startCompanyUserLink()"
     ></app-entity-relationships>
 
     <section class="row" aria-label="Asistente MarVirtualAI">
-      <aside class="col-12 col-sm-4 col-xl-3 d-flex" [attr.aria-label]="registrationActive() ? 'Captura de compañía' : applicationRegistrationActive() ? 'Captura de aplicación' : screenRegistrationActive() ? 'Captura de pantalla' : 'Conversaciones recientes'">
+      <aside class="col-12 col-sm-4 col-xl-3 d-flex" [attr.aria-label]="userRoleLinkActive() ? 'Captura de vínculo entre usuario y rol' : roleScreenLinkActive() ? 'Captura de vínculo entre rol y pantalla' : companyApplicationLinkActive() ? 'Captura de vínculo entre compañía y aplicación' : registrationActive() ? 'Captura de compañía' : applicationRegistrationActive() ? 'Captura de aplicación' : screenRegistrationActive() ? 'Captura de pantalla' : roleRegistrationActive() ? 'Captura de rol' : userRegistrationActive() ? 'Captura de usuario' : 'Conversaciones recientes'">
         <div class="card shadow-sm flex-fill w-100 ai-history-card" [class.company-registration-visual-surface]="guidedRegistrationActive()">
-          @if (registrationActive()) {
+          @if (companyUserFlow.active()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando vínculo</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="companyUserFlow.busy()" (click)="closeCompanyUserLink()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento del vínculo">
+                <div class="company-user-timeline">
+                @for (field of companyUserFlow.fields; track field) {
+                  <div class="d-flex align-items-center"><div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="!!companyUserFlow.selected()[field]">
+                    <p class="text-dark fw-semibold mb-1">{{ field === 'COMPANY' ? 'Compañía' : field === 'APPLICATION' ? 'Aplicación' : 'Usuario' }}</p>
+                    <p class="mb-0">{{ companyUserFlow.label(field) }}</p>
+                  </div></div>
+                }
+                </div>
+                @if (companyUserFlow.notice(); as notice) {
+                  <div class="alert" [class.alert-info]="notice.type === 'info'" [class.alert-warning]="notice.type === 'warning'"
+                    [class.alert-danger]="notice.type === 'danger'" [class.alert-success]="notice.type === 'success'" role="status">{{ notice.text }}</div>
+                }
+                @for (option of companyUserFlow.options(); track option.id) {
+                  <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="companyUserFlow.busy()" (click)="selectCompanyUserLink(option)">{{ option.name }} · {{ option.code }}</button>
+                }
+                @if (companyUserFlow.step() === 'REVIEW' || companyUserFlow.step() === 'UNCERTAIN') {
+                  <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen del vínculo">
+                    <h3 class="fs-14 mb-2">Revisa el vínculo</h3>
+                    @for (field of companyUserFlow.fields; track field) {
+                      <p class="mb-1">{{ companyUserFlow.label(field) }}
+                        <button type="button" class="btn btn-link p-0" [disabled]="companyUserFlow.busy()" (click)="companyUserFlow.edit(field)">Editar</button>
+                      </p>
+                    }
+                    @if (companyUserFlow.snapshot()?.state === 'MISSING' && !companyUserFlow.saved()) {
+                      <button type="button" class="btn btn-outline-success" [disabled]="companyUserFlow.busy()" (click)="companyUserFlow.save()">Guardar</button>
+                    }
+                    @if (companyUserFlow.step() === 'UNCERTAIN') {
+                      <button type="button" class="btn btn-outline-primary" [disabled]="companyUserFlow.busy()" (click)="companyUserFlow.status()">Consultar estado</button>
+                    }
+                  </section>
+                }
+              </section>
+            </div>
+          } @else if (userRoleLinkActive()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando vínculo</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="userRoleLinkSaving() || userRoleLinkStatusLoading()" (click)="cancelUserRoleLink()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento del vínculo" aria-live="polite">
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="!!selectedUserRoleLinkUser()"><p class="text-dark fw-semibold mb-1">Usuario</p><p class="mb-0">{{ userRoleLinkUserLabel(selectedUserRoleLinkUser()) }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="!!selectedUserRoleLinkRole()"><p class="text-dark fw-semibold mb-1">Rol</p><p class="mb-0">{{ userRoleLinkRoleLabel(selectedUserRoleLinkRole()) }}</p></div></div>
+              </section>
+              @if (userRoleLinkNotice(); as notice) {
+                <div class="alert mb-3" [class.alert-info]="notice.type === 'info'" [class.alert-warning]="notice.type === 'warning'" [class.alert-danger]="notice.type === 'danger'" [class.alert-success]="notice.type === 'success'" role="alert">{{ displayText(notice.text) }}</div>
+              }
+              @if (userRoleLinkInputError()) { <div class="alert alert-danger mb-3" role="alert">{{ displayText(userRoleLinkInputError()!) }}</div> }
+              @if (userRoleLinkStep() === 'USER' && userRoleLinkUsers().length) {
+                <section class="mb-3" aria-label="Usuarios encontrados"><h3 class="fs-14">Selecciona el usuario</h3>
+                  @for (user of userRoleLinkUsers(); track user.userId) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="userRoleLinkSearchLoading()" (click)="selectUserRoleLinkUser(user)">{{ user.name }} <span class="text-muted">({{ user.email || user.userName }})</span></button>
+                  }
+                </section>
+              }
+              @if (userRoleLinkStep() === 'ROLE' && userRoleLinkRoles().length) {
+                <section class="mb-3" aria-label="Roles encontrados"><h3 class="fs-14">Selecciona el rol</h3>
+                  @for (role of userRoleLinkRoles(); track role.roleId) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="userRoleLinkSearchLoading()" (click)="selectUserRoleLinkRole(role)">{{ role.name }} <span class="text-muted">({{ role.applicationName }} · {{ role.applicationCode }})</span><small class="d-block text-muted">{{ role.activeScreenCount }} pantallas activas</small></button>
+                  }
+                </section>
+              }
+              @if (userRoleLinkStep() === 'REVIEW' || userRoleLinkStep() === 'UNCERTAIN') {
+                <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen del vínculo">
+                  <h3 class="fs-14 mb-2">Revisa el usuario y el rol</h3>
+                  <p class="mb-1"><strong>Usuario:</strong> {{ userRoleLinkUserLabel(selectedUserRoleLinkUser()) }} <button type="button" class="btn btn-link p-0" [disabled]="userRoleLinkSaving()" (click)="editUserRoleLink('USER')">Editar</button></p>
+                  <p class="mb-1"><strong>Rol:</strong> {{ userRoleLinkRoleLabel(selectedUserRoleLinkRole()) }} <button type="button" class="btn btn-link p-0" [disabled]="userRoleLinkSaving()" (click)="editUserRoleLink('ROLE')">Editar</button></p>
+                  <p class="mb-2"><strong>Aplicación:</strong> {{ selectedUserRoleLinkRole()?.applicationName }} ({{ selectedUserRoleLinkRole()?.applicationCode }})</p>
+                  @if (userRoleLinkSnapshot()?.membershipState === 'MISSING') { <p class="mb-2">Al guardar se creará la membresía necesaria de la aplicación.</p> }
+                  @if (userRoleLinkSnapshot()?.state === 'MISSING' && userRoleLinkStatusChecked() && userRoleLinkSnapshot()?.membershipState !== 'INACTIVE') {
+                    <button type="button" class="btn btn-outline-success" [disabled]="userRoleLinkSaving() || userRoleLinkStatusLoading()" (click)="confirmUserRoleLink()">Guardar</button>
+                  }
+                  @if (userRoleLinkStep() === 'UNCERTAIN') { <button type="button" class="btn btn-outline-primary ms-2" [disabled]="userRoleLinkStatusLoading()" (click)="checkUserRoleLinkStatus()">Consultar estado</button> }
+                  @if (userRoleLinkSnapshot()?.state === 'ASSIGNED' || userRoleLinkSnapshot()?.state === 'ALREADY_ASSIGNED') { <p class="alert alert-warning mt-3 mb-0" role="alert">Este usuario ya tiene asignado ese rol; no se duplicó.</p> }
+                </section>
+              }
+              @if (userRoleLinkSearchLoading()) { <p class="text-muted" role="status">Buscando coincidencias…</p> }
+            </div>
+          } @else if (roleScreenLinkActive()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando vínculo</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="roleScreenLinkSaving() || roleScreenLinkStatusLoading()" (click)="cancelRoleScreenLink()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento del vínculo" aria-live="polite">
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="!!selectedRoleScreenRole()"><p class="text-dark fw-semibold mb-1">Rol</p><p class="mb-0">{{ roleScreenRoleLabel(selectedRoleScreenRole()) }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="!!selectedRoleScreenScreen()"><p class="text-dark fw-semibold mb-1">Pantalla</p><p class="mb-0">{{ roleScreenScreenLabel(selectedRoleScreenScreen()) }}</p></div></div>
+              </section>
+              @if (roleScreenLinkNotice(); as notice) {
+                <div class="alert mb-3" [class.alert-info]="notice.type === 'info'" [class.alert-warning]="notice.type === 'warning'" [class.alert-danger]="notice.type === 'danger'" [class.alert-success]="notice.type === 'success'" role="alert">{{ displayText(notice.text) }}</div>
+              }
+              @if (roleScreenLinkInputError()) { <div class="alert alert-danger mb-3" role="alert">{{ displayText(roleScreenLinkInputError()!) }}</div> }
+              @if (roleScreenLinkStep() === 'ROLE' && roleScreenLinkRoles().length) {
+                <section class="mb-3" aria-label="Roles encontrados"><h3 class="fs-14">Selecciona el rol</h3>
+                  @for (role of roleScreenLinkRoles(); track role.roleId) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="roleScreenLinkSearchLoading()" (click)="selectRoleScreenRole(role)">{{ role.name }} <span class="text-muted">({{ role.applicationName }} · {{ role.applicationCode }})</span></button>
+                  }
+                </section>
+              }
+              @if (roleScreenLinkStep() === 'SCREEN' && roleScreenLinkScreens().length) {
+                <section class="mb-3" aria-label="Pantallas encontradas"><h3 class="fs-14">Selecciona la pantalla</h3>
+                  @for (screen of roleScreenLinkScreens(); track screen.screenId) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="roleScreenLinkSearchLoading()" (click)="selectRoleScreenScreen(screen)">{{ screen.title || screen.code }} <span class="text-muted">({{ screen.code }} · {{ screen.applicationCode }})</span></button>
+                  }
+                </section>
+              }
+              @if (roleScreenLinkStep() === 'REVIEW' || roleScreenLinkStep() === 'UNCERTAIN') {
+                <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen del vínculo">
+                  <h3 class="fs-14 mb-2">Revisa el rol y la pantalla</h3>
+                  <p class="mb-1"><strong>Rol:</strong> {{ roleScreenRoleLabel(selectedRoleScreenRole()) }} <button type="button" class="btn btn-link p-0" [disabled]="roleScreenLinkSaving()" (click)="editRoleScreenLink('ROLE')">Editar</button></p>
+                  <p class="mb-2"><strong>Pantalla:</strong> {{ roleScreenScreenLabel(selectedRoleScreenScreen()) }} <button type="button" class="btn btn-link p-0" [disabled]="roleScreenLinkSaving()" (click)="editRoleScreenLink('SCREEN')">Editar</button></p>
+                  @if (roleScreenLinkSnapshot()?.state === 'MISSING' && roleScreenLinkStatusChecked()) {
+                    <button type="button" class="btn btn-outline-success" [disabled]="roleScreenLinkSaving() || roleScreenLinkStatusLoading()" (click)="confirmRoleScreenLink()">Guardar</button>
+                  }
+                  @if (roleScreenLinkStep() === 'UNCERTAIN') {
+                    <button type="button" class="btn btn-outline-primary ms-2" [disabled]="roleScreenLinkStatusLoading()" (click)="checkRoleScreenLinkStatus()">Consultar estado</button>
+                  }
+                  @if (roleScreenLinkSnapshot()?.state === 'LINKED' || roleScreenLinkSnapshot()?.state === 'ALREADY_LINKED') {
+                    <p class="alert alert-warning mt-3 mb-0" role="alert">Este rol ya tiene asignada esa pantalla; no se duplicó.</p>
+                  }
+                </section>
+              }
+              @if (roleScreenLinkSearchLoading()) { <p class="text-muted" role="status">Buscando coincidencias…</p> }
+            </div>
+          } @else if (companyApplicationLinkActive()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando vínculo</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="companyApplicationLinkSaving() || companyApplicationLinkStatusLoading()" (click)="cancelCompanyApplicationLink()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento del vínculo" aria-live="polite">
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="!!selectedLinkCompany()"><p class="text-dark fw-semibold mb-1">Compañía</p><p class="mb-0">{{ selectedLinkCompany()?.displayLabel ?? 'Pendiente' }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-4 border-circle position-relative" [class.company-step-complete]="!!selectedLinkApplication()"><p class="text-dark fw-semibold mb-1">Aplicación</p><p class="mb-0">{{ selectedLinkApplication()?.displayLabel ?? 'Pendiente' }}</p></div></div>
+              </section>
+              @if (companyApplicationLinkNotice(); as notice) {
+                <div class="alert mb-3" [class.alert-info]="notice.type === 'info'" [class.alert-warning]="notice.type === 'warning'" [class.alert-danger]="notice.type === 'danger'" [class.alert-success]="notice.type === 'success'" role="alert">{{ displayText(notice.text) }}</div>
+              }
+              @if (companyApplicationLinkInputError()) { <div class="alert alert-danger mb-3" role="alert">{{ displayText(companyApplicationLinkInputError()!) }}</div> }
+              @if (companyApplicationLinkStep() === 'COMPANY' && companyApplicationLinkCompanies().length) {
+                <section class="mb-3" aria-label="Compañías encontradas"><h3 class="fs-14">Selecciona la compañía</h3>
+                  @for (company of companyApplicationLinkCompanies(); track company.id) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="companyApplicationLinkSearchLoading()" (click)="selectLinkCompany(company)">{{ company.name }} <span class="text-muted">({{ company.code }})</span></button>
+                  }
+                </section>
+              }
+              @if (companyApplicationLinkStep() === 'APPLICATION' && companyApplicationLinkApplications().length) {
+                <section class="mb-3" aria-label="Aplicaciones encontradas"><h3 class="fs-14">Selecciona la aplicación</h3>
+                  @for (application of companyApplicationLinkApplications(); track application.id) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="companyApplicationLinkSearchLoading()" (click)="selectLinkApplication(application)">{{ application.name }} <span class="text-muted">({{ application.code }})</span></button>
+                  }
+                </section>
+              }
+              @if (companyApplicationLinkStep() === 'REVIEW' || companyApplicationLinkStep() === 'UNCERTAIN') {
+                <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen del vínculo">
+                  <h3 class="fs-14 mb-2">Revisa la compañía y la aplicación</h3>
+                  <p class="mb-1"><strong>Compañía:</strong> {{ selectedLinkCompany()?.displayLabel }} <button type="button" class="btn btn-link p-0" [disabled]="companyApplicationLinkSaving()" (click)="editCompanyApplicationLink('COMPANY')">Editar</button></p>
+                  <p class="mb-2"><strong>Aplicación:</strong> {{ selectedLinkApplication()?.displayLabel }} <button type="button" class="btn btn-link p-0" [disabled]="companyApplicationLinkSaving()" (click)="editCompanyApplicationLink('APPLICATION')">Editar</button></p>
+                  @if (companyApplicationLinkSnapshot()?.state === 'MISSING' && companyApplicationLinkStatusChecked()) {
+                    <button type="button" class="btn btn-outline-success" [disabled]="companyApplicationLinkSaving() || companyApplicationLinkStatusLoading()" (click)="confirmCompanyApplicationLink()">Guardar</button>
+                  }
+                  @if (companyApplicationLinkStep() === 'UNCERTAIN') {
+                    <button type="button" class="btn btn-outline-primary ms-2" [disabled]="companyApplicationLinkStatusLoading()" (click)="checkCompanyApplicationLinkStatus()">Consultar estado</button>
+                  }
+                  @if (companyApplicationLinkSnapshot()?.state === 'ACTIVE' || companyApplicationLinkSnapshot()?.state === 'ALREADY_ACTIVE') {
+                    <p class="alert alert-warning mt-3 mb-0" role="alert">Esta relación ya está activa; no se insertó otra.</p>
+                  }
+                  @if (companyApplicationLinkSnapshot()?.state === 'INACTIVE') {
+                    <p class="alert alert-warning mt-3 mb-0" role="alert">La relación está inactiva. Este flujo no la reactiva.</p>
+                  }
+                </section>
+              }
+              @if (companyApplicationLinkSearchLoading()) { <p class="text-muted" role="status">Buscando coincidencias…</p> }
+            </div>
+          } @else if (registrationActive()) {
             <div class="card-header d-flex align-items-center justify-content-between gap-2">
               <h2 class="fs-14 mb-0">Capturando compañías</h2>
               <button type="button" class="btn btn-outline-primary" [disabled]="registration.busy() || registrationOpening()" (click)="cancelLocalCompanyRegistration()">Cancelar</button>
@@ -144,6 +335,102 @@
               @if (registration.captureUncertain()) {
                 <button type="button" class="btn btn-outline-primary mb-3" [disabled]="registration.busy()" (click)="retryCompanyRegistrationCapture()">Reintentar el mismo dato</button>
               }
+            </div>
+          } @else if (roleRegistrationActive()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando rol</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="roleRegistration.busy() || registrationOpening()" (click)="cancelRoleRegistration()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento de captura de rol" aria-live="polite">
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="roleRegistration.snapshot()?.targetApplicationId"><p class="text-dark fw-semibold mb-1">Aplicación</p><p class="mb-0">{{ roleApplicationLabel(selectedRoleApplication()) }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="roleRegistration.snapshot()?.name"><p class="text-dark fw-semibold mb-1">Nombre</p><p class="mb-0">{{ roleRegistration.snapshot()?.name ?? 'Pendiente' }}</p></div></div>
+                <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="roleRegistration.snapshot()?.currentStep === 'REVIEW'"><p class="text-dark fw-semibold mb-1">Descripción (opcional)</p><p class="mb-0">{{ roleRegistration.snapshot()?.description || 'Omitida' }}</p></div></div>
+              </section>
+              @if (roleApplications().length) {
+                <section class="mb-3" aria-label="Aplicaciones encontradas">
+                  <h3 class="fs-14">Selecciona la aplicación</h3>
+                  @for (application of roleApplications(); track application.applicationId) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="roleRegistration.busy()" (click)="selectRoleApplication(application)">{{ application.name }} <span class="text-muted">({{ application.code }})</span></button>
+                  }
+                </section>
+              }
+              @if (roleRegistration.snapshot()?.currentStep === 'DESCRIPTION' && !roleEditingField()) {
+                <button type="button" class="btn btn-outline-secondary mb-3" [disabled]="roleRegistration.busy()" (click)="omitRoleDescription()">Omitir descripción</button>
+              }
+              @if (roleRegistrationInputError()) { <div id="role-registration-input-error" class="alert alert-danger mb-3" role="alert">{{ displayText(roleRegistrationInputError()!) }}</div> }
+              @if (roleRegistration.snapshot(); as roleState) {
+                @if (roleState.currentStep === 'REVIEW' && !roleEditingField()) {
+                  <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen del rol">
+                    <h3 class="fs-14 mb-2">Revisa los datos del rol</h3>
+                    <p class="mb-1"><strong>Aplicación:</strong> {{ roleApplicationLabel(selectedRoleApplication()) }} <button type="button" class="btn btn-link p-0" (click)="editRoleField('APPLICATION')">Editar</button></p>
+                    <p class="mb-1"><strong>Nombre:</strong> {{ roleState.name }} <button type="button" class="btn btn-link p-0" (click)="editRoleField('NAME')">Editar</button></p>
+                    <p class="mb-2"><strong>Descripción:</strong> {{ roleState.description || 'Omitida' }} <button type="button" class="btn btn-link p-0" (click)="editRoleField('DESCRIPTION')">Editar</button></p>
+                    <button type="button" class="btn btn-outline-success" [disabled]="roleRegistration.busy() || !roleRegistration.canConfirm()" (click)="confirmRoleRegistration()">Guardar</button>
+                  </section>
+                }
+              }
+              @if (roleRegistration.notice()) { <p class="text-muted" role="status">{{ displayText(roleRegistration.notice()!) }}</p> }
+              @if (roleRegistration.captureUncertain()) { <button type="button" class="btn btn-outline-primary mb-3" [disabled]="roleRegistration.busy()" (click)="recoverRoleCapture()">Consultar el estado de la captura</button> }
+              @if (roleRegistration.uncertain()) { <button type="button" class="btn btn-outline-primary mb-3" [disabled]="roleRegistration.busy()" (click)="recoverRoleRegistrationStatus()">Verificar estado del guardado</button> }
+            </div>
+          } @else if (userRegistrationActive()) {
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h2 class="fs-14 mb-0">Capturando usuario</h2>
+              <button type="button" class="btn btn-outline-primary" [disabled]="userRegistration.busy() || registrationOpening()" (click)="cancelUserRegistration()">Cancelar</button>
+            </div>
+            <div class="card-body p-3">
+              <section class="company-guided-capture company-registration-visual-surface" aria-label="Seguimiento de captura de usuario" aria-live="polite">
+                @for (step of userRegistrationSteps; track step.field) {
+                  <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="userStepComplete(step.field)"><p class="text-dark fw-semibold mb-1">{{ step.label }}</p><p class="mb-0">{{ userStepValue(step.field) }}</p></div></div>
+                }
+                @if (userRegistration.snapshot()?.existingUser === false) {
+                  <div class="d-flex align-items-center"><div class="border-start ps-4 py-3 border-circle position-relative" [class.company-step-complete]="!!userPassword()"><p class="text-dark fw-semibold mb-1">Contraseña inicial</p><p class="mb-0">{{ userPassword() ? 'Capturada de forma segura' : 'Pendiente de captura' }}</p></div></div>
+                }
+              </section>
+              @if (userApplications().length) {
+                <section class="mb-3" aria-label="Aplicaciones encontradas"><h3 class="fs-14">Selecciona la aplicación</h3>
+                  @for (application of userApplications(); track application.applicationId) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="userRegistration.busy()" (click)="selectUserApplication(application)">{{ application.name }} <span class="text-muted">({{ application.code }})</span></button>
+                  }
+                </section>
+              }
+              @if (userRegistration.snapshot()?.currentStep === 'ROLE' || userEditingField() === 'ROLE') {
+                <section class="mb-3" aria-label="Roles disponibles"><h3 class="fs-14">Selecciona un rol con pantallas activas</h3>
+                  @for (role of userRoles(); track role.roleId) {
+                    <button type="button" class="btn btn-outline-primary d-block w-100 text-start mb-2" [disabled]="userRegistration.busy()" (click)="selectUserRole(role)">{{ role.name }} @if (role.description) { <span class="text-muted">· {{ role.description }}</span> } <small class="d-block text-muted">{{ role.screens.length }} pantallas activas</small></button>
+                  }
+                  @if (userRegistration.snapshot()?.currentStep === 'ROLE' && !userRoles().length) { <button type="button" class="btn btn-outline-primary" (click)="changeUserApplication()">Cambiar aplicación</button> }
+                </section>
+              }
+              @if (userRegistrationInputError()) {
+                <div class="company-registration-visual-surface">
+                  <div id="user-registration-input-error" class="alert alert-danger mb-3" role="alert">{{ displayText(userRegistrationInputError()!) }}</div>
+                </div>
+              }
+              @if (userRegistration.snapshot(); as userState) {
+                @if (userState.currentStep === 'REVIEW' && !userEditingField()) {
+                  <section class="bg-light rounded-3 p-3 mb-3" aria-label="Resumen del usuario">
+                    <h3 class="fs-14 mb-2">Revisa el usuario y el acceso</h3>
+                    <p class="mb-1"><strong>Correo:</strong> {{ userState.email }} ({{ userState.existingUser ? 'cuenta existente; se reutilizará' : 'cuenta nueva' }}) <button type="button" class="btn btn-link p-0" (click)="editUserField('EMAIL')">Editar</button></p>
+                    @if (!userState.existingUser) {
+                      <p class="mb-1"><strong>Nombre:</strong> {{ userState.name }} <button type="button" class="btn btn-link p-0" (click)="editUserField('NAME')">Editar</button></p>
+                      <p class="mb-1"><strong>Teléfono:</strong> {{ userState.phone }} <button type="button" class="btn btn-link p-0" (click)="editUserField('PHONE')">Editar</button></p>
+                    }
+                    <p class="mb-1"><strong>Aplicación:</strong> {{ userApplicationLabel(selectedUserApplication()) }} <button type="button" class="btn btn-link p-0" (click)="editUserField('APPLICATION')">Editar</button></p>
+                    <p class="mb-1"><strong>Rol:</strong> {{ userState.roleName }} <button type="button" class="btn btn-link p-0" (click)="editUserField('ROLE')">Editar</button></p>
+                    @if (userState.existingUser) { <p class="mb-2">Se conservarán los datos y roles anteriores del usuario; este acceso se agregará si aún no existe.</p> }
+                    @else {
+                      <p class="mb-2"><strong>Contraseña:</strong> {{ userPassword() ? 'capturada' : 'pendiente' }} <button type="button" class="btn btn-link p-0" (click)="editUserPassword()">Volver a capturar</button></p>
+                    }
+                    <div class="mb-2"><strong>Pantallas concedidas:</strong><ul class="mb-2">@for (screen of userState.screens; track screen.screenId) { <li>{{ screen.title || screen.code }} — {{ screen.route }}</li> }</ul></div>
+                    <button type="button" class="btn btn-outline-success" [disabled]="userRegistration.busy() || !userRegistration.canConfirm() || (userState.existingUser === false && !userPassword())" (click)="confirmUserRegistration()">Guardar</button>
+                  </section>
+                }
+              }
+              @if (userRegistration.notice() && !userRegistrationInputError()) { <p class="text-muted" role="status">{{ displayText(userRegistration.notice()!) }}</p> }
+              @if (userRegistration.captureUncertain()) { <button type="button" class="btn btn-outline-primary mb-3" [disabled]="userRegistration.busy()" (click)="recoverUserCapture()">Consultar estado de la captura</button> }
+              @if (userRegistration.uncertain()) { <button type="button" class="btn btn-outline-primary mb-3" [disabled]="userRegistration.busy()" (click)="recoverUserRegistrationStatus()">Verificar estado del guardado</button> }
             </div>
           } @else if (applicationRegistrationActive()) {
             <div class="card-header d-flex align-items-center justify-content-between gap-2">
@@ -285,7 +572,15 @@
               [class.alert-info]="!registrationAlertSuccess()"
               [class.alert-success]="registrationAlertSuccess()"
               role="alert">
-              {{ registrationActive()
+              {{ userRoleLinkSaved() ? 'Vínculo registrado por el servidor.'
+                : userRoleLinkActive() ? 'Vinculando usuario y rol · No se guarda hasta que pulses Guardar'
+                : roleScreenLinkSaved() ? 'Vínculo registrado por el servidor.'
+                : roleScreenLinkActive() ? 'Vinculando rol y pantalla · No se guarda hasta que pulses Guardar'
+                : companyApplicationLinkSaved() ? 'Vínculo registrado por el servidor.'
+                : companyApplicationLinkActive() ? 'Vínculo en curso · No se guarda hasta que pulses Guardar'
+                : roleRegistrationActive()
+                ? (roleRegistrationSaved() ? 'Rol registrado por el servidor.' : 'Alta de rol en curso · El rol no se registra hasta que confirmes el resumen')
+                : registrationActive()
                 ? 'Alta de compañía en curso · La compañía no se registra hasta que confirmes el resumen'
                 : applicationRegistrationActive()
                   ? 'Alta de aplicación en curso · La aplicación no se registra hasta que confirmes el resumen'
@@ -412,6 +707,45 @@
             }
             }
 
+            @if (companyUserFlow.active()) {
+              @for (turn of companyUserTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4"><span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span><div class="bg-light rounded-3 p-3 ai-msg"><p class="mb-0">{{ turn.content }}</p></div></div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4"><div class="bg-primary text-white rounded-3 p-3 ai-msg"><p class="mb-0">{{ turn.content }}</p></div></div>
+                }
+              }
+            }
+            @if (userRoleLinkActive()) {
+              @for (turn of userRoleLinkTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4"><span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span><div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4"><div class="bg-primary text-white rounded-3 p-3 ai-msg"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                }
+              }
+            }
+
+            @if (companyApplicationLinkActive()) {
+              @for (turn of companyApplicationLinkTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4"><span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span><div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4"><div class="bg-primary text-white rounded-3 p-3 ai-msg"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                }
+              }
+            }
+
+            @if (roleScreenLinkActive()) {
+              @for (turn of roleScreenLinkTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4"><span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span><div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4"><div class="bg-primary text-white rounded-3 p-3 ai-msg"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                }
+              }
+            }
+
             @if (registrationActive()) {
               @for (turn of registrationChatTurns(); track $index) {
                 @if (turn.role === 'assistant') {
@@ -456,6 +790,26 @@
               }
             }
 
+            @if (roleRegistrationActive()) {
+              @for (turn of roleRegistrationChatTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4"><span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span><div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4"><div class="bg-primary text-white rounded-3 p-3 ai-msg"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                }
+              }
+            }
+
+            @if (userRegistrationActive()) {
+              @for (turn of userRegistrationChatTurns(); track $index) {
+                @if (turn.role === 'assistant') {
+                  <div class="d-flex mb-4"><span class="avatar avatar-sm bg-primary-subtle text-primary rounded-circle me-2 flex-shrink-0" aria-hidden="true"><i class="ti ti-chart-bubble"></i></span><div class="bg-light rounded-3 p-3 ai-msg ai-assistant-message"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                } @else {
+                  <div class="d-flex justify-content-end mb-4"><div class="bg-primary text-white rounded-3 p-3 ai-msg"><p class="mb-0">{{ displayText(turn.content) }}</p></div></div>
+                }
+              }
+            }
+
             @if (!guidedRegistrationActive()) {
             @if (registration.snapshot(); as registrationState) {
               @if (registrationState.state === 'CAPTURING' || registrationState.state === 'READY') {
@@ -490,13 +844,15 @@
               </button>
               <input
                 class="form-control"
-                type="text"
-                maxlength="2000"
+                [type]="isUserPasswordStep() ? 'password' : 'text'"
+                [attr.maxlength]="isUserPasswordStep() ? null : 2000"
                 [placeholder]="guidedRegistrationActive() ? activeRegistrationPrompt() : mobileViewport() ? 'Escribe tu consulta…' : 'Escribe tu consulta sobre accesos…'"
-                [attr.aria-label]="guidedRegistrationActive() ? activeRegistrationPrompt() : 'Consulta para el asistente'"
+                [attr.aria-label]="isUserPasswordStep() ? 'Contraseña inicial (entrada protegida)' : guidedRegistrationActive() ? activeRegistrationPrompt() : 'Consulta para el asistente'"
+                [attr.aria-invalid]="roleRegistrationFieldInvalid() || userRegistrationFieldInvalid() || userPasswordInvalid() ? 'true' : null"
+                [attr.aria-describedby]="userRegistrationActive() && (userRegistrationFieldInvalid() || userPasswordInvalid()) ? 'user-registration-input-error' : roleRegistrationFieldInvalid() ? 'role-registration-input-error' : null"
                 [ngModel]="question()"
                 (ngModelChange)="updateQuestion($event)"
-                [readonly]="registrationActive() ? registration.captureUncertain() : applicationRegistrationActive() ? applicationRegistration.captureUncertain() : screenRegistrationActive() && screenRegistration.captureUncertain()"
+                [readonly]="userRoleLinkActive() ? userRoleLinkStep() === 'REVIEW' || userRoleLinkStep() === 'UNCERTAIN' || userRoleLinkStatusLoading() || userRoleLinkSaving() : roleScreenLinkActive() ? roleScreenLinkStep() === 'REVIEW' || roleScreenLinkStep() === 'UNCERTAIN' || roleScreenLinkStatusLoading() || roleScreenLinkSaving() : companyApplicationLinkActive() ? companyApplicationLinkStep() === 'REVIEW' || companyApplicationLinkStep() === 'UNCERTAIN' || companyApplicationLinkStatusLoading() || companyApplicationLinkSaving() : registrationActive() ? registration.captureUncertain() : applicationRegistrationActive() ? applicationRegistration.captureUncertain() : screenRegistrationActive() ? screenRegistration.captureUncertain() : roleRegistrationActive() ? roleRegistration.captureUncertain() : userRegistrationActive() && userRegistration.captureUncertain()"
                 #questionInput
                 (click)="rememberCaret($event)"
                 (keyup)="rememberCaret($event)"
@@ -516,8 +872,8 @@
               <button
                 class="btn btn-primary"
                 type="submit"
-                [disabled]="sendingMessage() || registrationOpening() || registration.busy() || applicationRegistration.busy() || screenRegistration.busy() || screenSelectorLoading() || !question().trim() || (registrationActive() && registrationStep() === 'review') || (applicationRegistrationActive() && applicationRegistration.activeStep() === 'review') || (screenRegistrationActive() && screenCurrentStep() === 'REVIEW' && !screenEditingField())"
-                [attr.aria-label]="registrationActive() ? (registration.captureUncertain() ? 'Reintentar captura de compañía' : 'Capturar dato de compañía') : applicationRegistrationActive() ? (applicationRegistration.captureUncertain() ? 'Reintentar captura de aplicación' : 'Capturar dato de aplicación') : screenRegistrationActive() ? screenCurrentStep() === 'APPLICATION' ? 'Buscar aplicación' : 'Capturar dato de pantalla' : 'Enviar consulta'"
+                [disabled]="sendingMessage() || companyUserFlow.busy() || (companyUserFlow.active() && (companyUserFlow.step() === 'REVIEW' || companyUserFlow.step() === 'UNCERTAIN')) || userRoleLinkSearchLoading() || userRoleLinkSaving() || userRoleLinkStatusLoading() || roleScreenLinkSearchLoading() || roleScreenLinkSaving() || roleScreenLinkStatusLoading() || companyApplicationLinkSearchLoading() || companyApplicationLinkSaving() || companyApplicationLinkStatusLoading() || registrationOpening() || registration.busy() || applicationRegistration.busy() || screenRegistration.busy() || roleRegistration.busy() || userRegistration.busy() || screenSelectorLoading() || roleSelectorLoading() || userSelectorLoading() || !question().trim() || (userRoleLinkActive() && (userRoleLinkStep() === 'REVIEW' || userRoleLinkStep() === 'UNCERTAIN')) || (roleScreenLinkActive() && (roleScreenLinkStep() === 'REVIEW' || roleScreenLinkStep() === 'UNCERTAIN')) || (companyApplicationLinkActive() && (companyApplicationLinkStep() === 'REVIEW' || companyApplicationLinkStep() === 'UNCERTAIN')) || (registrationActive() && registrationStep() === 'review') || (applicationRegistrationActive() && applicationRegistration.activeStep() === 'review') || (screenRegistrationActive() && screenCurrentStep() === 'REVIEW' && !screenEditingField()) || (roleRegistrationActive() && roleCurrentStep() === 'REVIEW' && !roleEditingField()) || (userRegistrationActive() && userRegistration.snapshot()?.currentStep === 'REVIEW' && !isUserPasswordStep() && !userEditingField())"
+                [attr.aria-label]="companyUserFlow.active() ? (companyUserFlow.step() === 'COMPANY' ? 'Buscar compañía' : companyUserFlow.step() === 'APPLICATION' ? 'Buscar aplicación' : 'Buscar usuario') : userRoleLinkActive() ? (userRoleLinkStep() === 'USER' ? 'Buscar usuario' : 'Buscar rol') : roleScreenLinkActive() ? (roleScreenLinkStep() === 'ROLE' ? 'Buscar rol' : 'Buscar pantalla') : userRegistrationActive() ? (userRegistration.captureUncertain() ? 'Consultar captura del usuario' : isUserPasswordStep() ? 'Capturar contraseña de forma segura' : userRegistration.snapshot()?.currentStep === 'APPLICATION' ? 'Buscar aplicación' : 'Capturar dato del usuario') : roleRegistrationActive() ? (roleRegistration.captureUncertain() ? 'Consultar captura del rol' : roleRegistration.snapshot()?.currentStep === 'APPLICATION' ? 'Buscar aplicación' : 'Capturar dato del rol') : registrationActive() ? (registration.captureUncertain() ? 'Reintentar captura de compañía' : 'Capturar dato de compañía') : applicationRegistrationActive() ? (applicationRegistration.captureUncertain() ? 'Reintentar captura de aplicación' : 'Capturar dato de aplicación') : screenRegistrationActive() ? screenCurrentStep() === 'APPLICATION' ? 'Buscar aplicación' : 'Capturar dato de pantalla' : 'Enviar consulta'"
               >
                 <i class="ti ti-send" aria-hidden="true"></i>
               </button>

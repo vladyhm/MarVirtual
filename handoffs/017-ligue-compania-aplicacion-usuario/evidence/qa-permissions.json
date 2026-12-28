@@ -1,0 +1,14 @@
+{
+  "spec": "SPEC017",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "statuses": {
+    "companies/search": 403,
+    "applications/search": 403,
+    "users/search": 403,
+    "status": 403,
+    "save": 403
+  },
+  "result": "PASS",
+  "limitation": "Prueba de autorización por API con Bearer de la sesión QA propia; no prueba el recorrido visual."
+}

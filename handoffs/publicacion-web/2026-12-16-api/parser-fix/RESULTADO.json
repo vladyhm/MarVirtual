@@ -1,0 +1,70 @@
+{
+  "fecha": "2026-12-16T11:28:05.524423-06:00",
+  "zona": "America/Mexico_City",
+  "estado": "IMPLEMENTADO_PRUEBAS_LOCALES_PASS",
+  "suite_completa": {
+    "pass": 335,
+    "fail": 0
+  },
+  "casos_originales": [
+    {
+      "caso_anterior": "SPEC006 case04 bare user-name followup preserves subject and application context",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 full chat resolver preserves role/app/screen intents and safe diagnostic handling",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 Chat68 failed queries preserve directed filters and typed followups",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 Chat68 targeted fix13 intents remain deterministic",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 case62 application-screen clarification resumes with the selected application",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 Q022 common relation grammar maps 17 request forms across all 13 directed operations",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC007 busca role and relation aliases preserve exact filters",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC007 D005 exact code matching preserves screen fallback",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 role labels split role and application from structured text",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 Q023 unified relations preserve direction, entity types and filters",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 Q023 company transit relations and explicit enabled-user alternative",
+      "actual": "PASS"
+    },
+    {
+      "caso_anterior": "SPEC006 Chat68 failed queries preserve context, app filters and selectable homonyms",
+      "actual": "PASS"
+    }
+  ],
+  "catalogo_fijo_en_parser": false,
+  "nuevo_caso_catalogo_dinamico": "PASS",
+  "cambios_skiasharp_preservados": true,
+  "build": "Release PASS",
+  "proveedores_externos": "SIMULADOS",
+  "azure_deploy": false,
+  "mac_deploy": false,
+  "sql_modificado": false,
+  "permisos_modificados": false,
+  "qa_independiente": false,
+  "commit_push": false
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 / TP-012-06 Screen inactivada entre revisión y Guardar",
+  "startedAt": "2026-12-14T04:21:59.694Z",
+  "state": "PARTIAL",
+  "phases": {
+    "fixture": {
+      "state": "CREATED_SYNTHETIC_OWNED",
+      "applicationCode": "HINEBA",
+      "roleId": 2065,
+      "screenId": 2064,
+      "screenCode": "T243B6059D8E5654517B6",
+      "roleName": "T24_3B6059D8E5654517B6"
+    },
+    "session": {
+      "authentication": "AUTHENTICATED",
+      "loginStatus": 200,
+      "authorization": "PROTECTED_ROUTE_NOT_REACHED"
+    },
+    "openHttp": null
+  },
+  "cleanup": {
+    "state": "BLOCKED_SCREEN_RESTORE",
+    "screenRestored": false
+  },
+  "failure": "OPEN_NOT_CORRELATED",
+  "completedAt": "2026-12-14T04:22:22.279Z"
+}

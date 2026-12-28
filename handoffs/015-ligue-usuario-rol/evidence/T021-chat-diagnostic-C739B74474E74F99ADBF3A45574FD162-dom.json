@@ -1,0 +1,64 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "READ_ONLY_CHAT_DIAGNOSTIC",
+  "fixtureMarker": "C739B74474E74F99ADBF3A45574FD162",
+  "candidate": "Angular localhost:4200 + Mantarraya DEV",
+  "loginStatus": 200,
+  "user": {
+    "intent": "APPLICATION_USER",
+    "answer": "Usuarios disponibles\n• qa15r_C739B74474E74F99ADBF3A45574FD162 (QA SPEC015 C739B74474E74F99ADBF3A45574FD162)",
+    "presentationKind": "results",
+    "selectionVersion": 1,
+    "heading": "Usuarios disponibles",
+    "items": 1,
+    "selectable": true,
+    "selectableItemCount": 1,
+    "selectableGroupCount": 0,
+    "references": [
+      {
+        "entityType": "USER",
+        "entityId": "d84dda6d-e2a2-4f4a-88be-793719377509",
+        "displayLabel": "spec015r_C739B74474E74F99ADBF3A45574FD162@example.invalid",
+        "insertionText": "spec015r_C739B74474E74F99ADBF3A45574FD162@example.invalid"
+      }
+    ]
+  },
+  "roles": {
+    "intent": "APPLICATION_ROLE",
+    "answer": "Roles por aplicación\nQA SPEC015 chat C739B74474E74F99ADBF3A45574FD162\nEstado: Definido\n• SPEC015R_C739B74474E74F99ADBF3A45574FD162 · Definido · Descripción: AplicaciÃ³n Q15R_C739B74474E74F99ADBF3A45574FD162 Â· DescripciÃ³n: QA synthetic chat selection role",
+    "presentationKind": "results",
+    "selectionVersion": 1,
+    "heading": "Roles por aplicación",
+    "items": 0,
+    "selectable": true,
+    "selectableItemCount": 0,
+    "selectableGroupCount": 1,
+    "references": [
+      {
+        "entityType": "ROLE",
+        "entityId": "e65afa8c-c20b-48b2-b6d3-217a22064c34",
+        "displayLabel": "SPEC015R_C739B74474E74F99ADBF3A45574FD162-QA SPEC015 chat C739B74474E74F99ADBF3A45574FD162",
+        "insertionText": "SPEC015R_C739B74474E74F99ADBF3A45574FD162-QA SPEC015 chat C739B74474E74F99ADBF3A45574FD162"
+      }
+    ]
+  },
+  "dom": [
+    {
+      "type": "USER",
+      "id": "d84dda6d-e2a2-4f4a-88be-793719377509",
+      "text": "qa15r_C739B74474E74F99ADBF3A45574FD162 (QA SPEC015 C739B74474E74F99ADBF3A45574FD162)"
+    },
+    {
+      "type": "APPLICATION",
+      "id": "b9bf54dc-48b0-48f8-8c74-57e7ee7197b2",
+      "text": "QA SPEC015 chat C739B74474E74F99ADBF3A45574FD162"
+    },
+    {
+      "type": "ROLE",
+      "id": "e65afa8c-c20b-48b2-b6d3-217a22064c34",
+      "text": "SPEC015R_C739B74474E74F99ADBF3A45574FD162 · Definido · Descripción: Aplicación Q15R_C739B74474E74F99ADBF3A45574FD162 · Descripción: QA synthetic chat selection role"
+    }
+  ],
+  "recordedAt": "2026-12-17T01:31:20.275Z"
+}

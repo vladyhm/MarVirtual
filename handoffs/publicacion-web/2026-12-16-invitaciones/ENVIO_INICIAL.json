@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-16T12:47:41.2654078-06:00",
+  "zona": "America/Mexico_City",
+  "destinatario_cuenta_PO": true,
+  "invitacion_creada": true,
+  "correo_aceptado": true,
+  "validez_minutos": 15,
+  "estado_proveedor": "Succeeded",
+  "operacion_correo": "70857ac3-d45a-4eb1-a6ee-a1119eb550e4"
+}

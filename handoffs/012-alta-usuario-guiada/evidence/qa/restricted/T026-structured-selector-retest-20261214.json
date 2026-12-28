@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-04 structured Application and Role selector QA",
+  "state": "PASS_FOCAL_QA",
+  "startedAt": "2026-12-14T06:48:21.081Z",
+  "environment": "DEV localhost:4200",
+  "fixture": "one synthetic email operation; no account Confirm",
+  "noConfirm": true,
+  "noSql": true,
+  "stages": [
+    "OPEN",
+    "EMAIL_CAPTURED",
+    "APPLICATION_MATCH_RENDERED",
+    "APPLICATION_SELECTED_ROLE_LISTED",
+    "ROLE_SELECTED",
+    "CANCEL_ATTEMPTED_ONCE"
+  ],
+  "counts": {
+    "selectorRequests": 1,
+    "generalChatRequests": 0
+  },
+  "claimedAt": "2026-12-14T06:48:21.081Z",
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "6ee1b241-7f9c-4427-b0b5-6a6ad4f813eb",
+      "conversationId": "90202c04-0b43-4522-aeb0-e03d6d868942",
+      "viewId": "f2c00fac-0b8f-452c-b29c-138bef47e6d5",
+      "revision": 1
+    }
+  },
+  "emailCapture": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "operationMatches": true
+  },
+  "applicationSearch": {
+    "http": 200,
+    "itemsReturned": 2,
+    "structuredMatch": true,
+    "code": "HINEBA",
+    "name": "HINEBA",
+    "visiblePrompt": "Selecciona la aplicación correcta por nombre y código.",
+    "visibleOption": "HINEBA (HINEBA)",
+    "notSentToGeneralChat": true,
+    "selectorRequests": 1
+  },
+  "applicationSelection": {
+    "http": 200,
+    "responseApplicationId": "1f617abd-04d7-f111-bf5b-000d3afbe155",
+    "selectedApplicationId": "1f617abd-04d7-f111-bf5b-000d3afbe155",
+    "selectedCode": "HINEBA",
+    "structuredMatch": true,
+    "currentStep": "ROLE",
+    "rolesHttp": 200,
+    "eligibleRoleCount": 3,
+    "chosenRoleAvailable": true,
+    "chosenRoleScreenCount": 1
+  },
+  "roleSelection": {
+    "visibleOption": "HINVENTAS · Rol de consulta\n1 pantallas activas",
+    "http": 200,
+    "targetRoleId": 15,
+    "selectedRoleId": 15,
+    "selectedRoleName": "HINVENTAS",
+    "applicationIdMatches": true,
+    "structuredRoleMatch": true,
+    "selectedStep": "NAME",
+    "screenCount": 1
+  },
+  "cancel": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "finishedAt": "2026-12-14T06:48:24.029Z"
+}

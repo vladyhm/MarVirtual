@@ -1,0 +1,59 @@
+{
+  "spec": "014",
+  "environment": "Angular DEV localhost:4200 -> API proxy/tunnel -> SQL DEV",
+  "case": "SPEC014 exact RUTTO role/screen card preselection",
+  "selectedScreenReference": "Programacion de viajes",
+  "selectedRoleReference": "Administrador · Definido · Descripción: Aplicación RUTTO · Descripción: Administrador de la aplicación RUTTO",
+  "topCards": [
+    {
+      "entity": "SCREEN",
+      "label": "Programacion de viajes",
+      "idPresent": true
+    },
+    {
+      "entity": "ROLE",
+      "label": "Administrador-RUTTO",
+      "idPresent": true
+    }
+  ],
+  "summaryVisible": true,
+  "summaryText": "Revisa el rol y la pantalla\n\nRol: Administrador · RUTTO WEB (RUTTO) Editar\n\nPantalla: Programacion de viajes (ProgramacionViajes) · RUTTO WEB (RUTTO) Editar\n\nGuardar",
+  "saveVisible": true,
+  "rolePending": false,
+  "status": {
+    "path": "/status",
+    "status": 200,
+    "state": "MISSING"
+  },
+  "requests": [
+    {
+      "path": "/chat",
+      "status": 200
+    },
+    {
+      "path": "/chat",
+      "status": 200
+    },
+    {
+      "path": "/roles/search",
+      "status": 200,
+      "state": null
+    },
+    {
+      "path": "/screens/search",
+      "status": 200,
+      "state": null
+    },
+    {
+      "path": "/status",
+      "status": 200,
+      "state": "MISSING"
+    }
+  ],
+  "saveRequests": [],
+  "canceled": true,
+  "chatRestored": true,
+  "completedAt": "2026-12-16T21:28:04.414Z",
+  "businessWrites": 0,
+  "secretValuesRecorded": false
+}

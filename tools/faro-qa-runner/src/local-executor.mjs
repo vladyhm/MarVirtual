@@ -6,8 +6,8 @@ import { DEV_LOGIN_URL, openDevQaSession } from './login-dev.mjs';
 const sourceRoot = dirname(fileURLToPath(import.meta.url));
 const allowedFailureStages = new Set([
   'browser-bootstrap', 'browser-launch', 'browser-context', 'page-create',
-  'open-form', 'read-identity', 'submit-login', 'login-response',
-  'negative-authorization-probes', 'login-completed',
+  'open-form', 'read-identity', 'submit-login', 'login-response', 'user-role-link-authorization-probe',
+  'negative-authorization-probes', 'role-registration-authorization-probe', 'role-registration-application-eligibility-probe', 'user-registration-authorization-probe', 'login-completed',
 ]);
 const safeHttpStatus = value => Number.isInteger(value) && value >= 100 && value <= 599 ? value : null;
 const safeLocalPath = value => typeof value === 'string' && /^\/[A-Za-z0-9/_-]{0,127}$/u.test(value) ? value : null;
@@ -21,6 +21,31 @@ const safeErrorCode = value => typeof value === 'string' && /^[A-Z][A-Z0-9_]{0,6
   ['ACCESS_DENIED', 'AUTHORIZATION_DENIED', 'CHAT_ACCESS_DENIED', 'FORBIDDEN', 'UNAUTHORIZED'].includes(value)
   ? value : null;
 const safeProbe = value => ({ status: safeHttpStatus(value?.status), code: safeErrorCode(value?.code) });
+const safeRoleProbeCode = value => ['FARO_ADMIN_REQUIRED', 'APPLICATION_NOT_ELIGIBLE', 'FORBIDDEN', 'UNAUTHORIZED', 'CORRELATION_MISSING', 'REQUEST_FAILED'].includes(value) ? value : null;
+const safeUserRegistrationProbe = value => value && typeof value === 'object' ? {
+  status:safeHttpStatus(value.status),code:safeRoleProbeCode(value.code),durationMs:Number.isInteger(value.durationMs)&&value.durationMs>=0?value.durationMs:null,
+  cancelStatus:safeHttpStatus(value.cancelStatus),cancelCode:safeRoleProbeCode(value.cancelCode),
+  cancelState:['CANCELLED','COMMITTED','EXPIRED','PENDING','UNKNOWN','NOT_ATTEMPTED','NOT_APPLICABLE','UNVERIFIED'].includes(value.cancelState)?value.cancelState:'UNKNOWN',
+  cancelSameOperation:typeof value.cancelSameOperation==='boolean'?value.cancelSameOperation:null,
+} : null;
+const safeRoleRegistrationProbe = value => value && typeof value === 'object' ? {
+  status: safeHttpStatus(value.status), code: safeRoleProbeCode(value.code),
+  durationMs: Number.isInteger(value.durationMs) && value.durationMs >= 0 ? value.durationMs : null,
+  cancelStatus: safeHttpStatus(value.cancelStatus), cancelCode: safeRoleProbeCode(value.cancelCode),
+  cancelState: ['CANCELLED', 'COMMITTED', 'EXPIRED', 'PENDING', 'UNKNOWN', 'NOT_ATTEMPTED', 'NOT_APPLICABLE', 'UNVERIFIED'].includes(value.cancelState) ? value.cancelState : 'UNKNOWN',
+  cancelSameOperation: typeof value.cancelSameOperation === 'boolean' ? value.cancelSameOperation : null,
+} : null;
+const safeRoleApplicationProbe = value => value && typeof value === 'object' ? {
+  openAttempts: Number.isInteger(value.openAttempts) && value.openAttempts >= 0 && value.openAttempts <= 2 ? value.openAttempts : null,
+  openStatus: safeHttpStatus(value.openStatus), openCode: safeRoleProbeCode(value.openCode),
+  openState: ['NOT_RUN', 'CORRELATED', 'REJECTED', 'UNCERTAIN', 'UNVERIFIED'].includes(value.openState) ? value.openState : 'UNKNOWN',
+  captureStatus: safeHttpStatus(value.captureStatus), captureCode: safeRoleProbeCode(value.captureCode),
+  captureExpected: value.captureExpected === true,
+  cancelAttempts: Number.isInteger(value.cancelAttempts) && value.cancelAttempts >= 0 && value.cancelAttempts <= 2 ? value.cancelAttempts : null,
+  cancelStatus: safeHttpStatus(value.cancelStatus), cancelCode: safeRoleProbeCode(value.cancelCode),
+  cancelState: ['CANCELLED', 'COMMITTED', 'EXPIRED', 'PENDING', 'NOT_ATTEMPTED', 'UNVERIFIED'].includes(value.cancelState) ? value.cancelState : 'UNKNOWN',
+  cancelSameOperation: typeof value.cancelSameOperation === 'boolean' ? value.cancelSameOperation : null,
+} : null;
 function projectSafeSessionResult(source) {
   if (!source || typeof source !== 'object') return null;
   return {
@@ -39,6 +64,9 @@ function projectSafeSessionResult(source) {
     authorizationProbe: ['BOTH_ENDPOINTS_DENIED', 'AUTHENTICATED_BUT_ENDPOINT_UNAUTHENTICATED',
       'REQUEST_VALIDATION_FAILED', 'REDIRECTED', 'UNEXPECTED_ACCESS_GRANTED', 'AUTHORIZATION_NOT_VERIFIED']
       .includes(source.authorizationProbe?.authorization) ? source.authorizationProbe.authorization : 'AUTHORIZATION_NOT_VERIFIED',
+    roleRegistrationAuthorizationProbe: safeRoleRegistrationProbe(source.roleRegistrationAuthorizationProbeResult),
+    roleRegistrationApplicationEligibilityProbe: safeRoleApplicationProbe(source.roleRegistrationApplicationEligibilityProbeResult),
+    userRegistrationAuthorizationProbe: safeUserRegistrationProbe(source.userRegistrationAuthorizationProbeResult),
     probes: {
       history: safeProbe(source.protectedApiProbes?.history ?? source.probes?.history),
       companyConfirm: safeProbe(source.protectedApiProbes?.['company-confirm'] ?? source.probes?.companyConfirm),

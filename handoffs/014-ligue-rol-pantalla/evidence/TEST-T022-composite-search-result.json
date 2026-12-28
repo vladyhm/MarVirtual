@@ -1,0 +1,31 @@
+{
+  "search": "ROLE_RESULTS_EMPTY_WITH_SELECTED_SCREEN",
+  "selectionPath": "ROLE_SEARCH",
+  "screenLabel": null,
+  "visibleRelevantText": [
+    "Pantallas",
+    "Roles",
+    "Rol",
+    "CHOFER · RUTTO WEB (RUTTO)",
+    "Pantalla",
+    "Selecciona una pantalla activa de la misma aplicación.",
+    "Vinculando rol y pantalla · No se guarda hasta que pulses Guardar",
+    "Vincular rol con pantalla",
+    "¿Qué rol deseas vincular?",
+    "CHOFER-RUTTO WEB",
+    "Rol seleccionado."
+  ],
+  "searchResponses": [
+    {
+      "route": "search",
+      "status": 200,
+      "itemCount": 1,
+      "firstRole": {
+        "name": "CHOFER",
+        "applicationCode": "RUTTO"
+      }
+    }
+  ],
+  "scope": "Tester independent A-CHAT DEV: UI search by composite role/screen labels and status only; no save or fixture",
+  "completedAt": "2026-12-16T20:07:33.573Z"
+}

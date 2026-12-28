@@ -1,0 +1,6 @@
+{
+  "TargetFrameworks": "$(TargetFrameworks);net10.0-windows10.0.19041.0",
+  "ApplicationId": "com.marvirtual.hineba",
+  "ApplicationDisplayVersion": "1.5",
+  "ApplicationVersion": "2"
+}

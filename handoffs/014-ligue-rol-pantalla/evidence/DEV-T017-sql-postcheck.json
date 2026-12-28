@@ -1,0 +1,11 @@
+{
+  "state": "PASS",
+  "applicationCode": "ELFARO",
+  "roleId": 3063,
+  "screenId": 3064,
+  "roleCount": 1,
+  "screenCount": 1,
+  "exactPairCount": 1,
+  "allFixtureEdges": 1,
+  "completedAt": "2026-12-16T06:27:52.425Z"
+}

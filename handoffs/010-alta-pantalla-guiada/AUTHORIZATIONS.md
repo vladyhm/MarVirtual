@@ -46,3 +46,12 @@ Orden expresa: «cierra el SPEC».
  
 Alcance: registrar SPEC010 como CLOSED después del seguimiento reabierto. La confirmación manual del PO de que la segunda alta funciona se conserva como PO_REPORTED_WORKS sin inferir ambiente, casos ni cleanup. T034 y T038 siguen NOT_RUN. QA L3 sigue NOT_RUN y excluida por PO-010-002. No se declaran QA PASS/READY_TO_CLOSE ni se autorizan nuevas pruebas, cambios, despliegues, commits o pushes.
 Acta: CLOSURE.md.
+
+## PO-010-013 — orden formal de cierre del seguimiento posterior — 2026-12-13
+
+Autoridad: Product Owner (Vladimir), en este chat.
+Orden expresa: «Listo entonces cerremos este SPEC».
+
+Alcance: registrar como cerrado el seguimiento posterior solicitado por el PO y mantener SPEC010 `CLOSED`. Se incorpora T050 como `OBSERVED_FOCAL` solo para la búsqueda de pantallas del rol HINADMIN-HINEBA; permanecen intactas las excepciones históricas T019/T021/T023, T034/T038 y T049, así como QA L3 `NOT_RUN` excluida por PO-010-002. No se declara QA PASS ni se altera la clasificación global. No se autoriza trabajo posterior, producción ni cambios fuera del alcance.
+
+Evidencia: `evidence/T050-role-screen-query-20261213/result.md`. Acta: `CLOSURE.md`.

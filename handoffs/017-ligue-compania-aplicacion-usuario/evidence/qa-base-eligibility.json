@@ -1,0 +1,8 @@
+{
+  "spec": "SPEC017",
+  "results": [
+    "FIXTURE_READY",
+    "INACTIVE_APPLICATION_USER|REJECTED\r\nPOSTCHECK|NO_LINK",
+    "CLEAN"
+  ]
+}

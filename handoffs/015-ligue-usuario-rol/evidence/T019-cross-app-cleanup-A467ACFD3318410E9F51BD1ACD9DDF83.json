@@ -1,0 +1,15 @@
+{
+  "spec": "SPEC015",
+  "task": "T019",
+  "fixture": "A467ACFD3318410E9F51BD1ACD9DDF83",
+  "state": "PASS",
+  "deleted": {
+    "users": 1,
+    "memberships": 1,
+    "userRoles": 1,
+    "roles": 1,
+    "screens": 1,
+    "roleScreens": 1
+  },
+  "createdAt": "2026-12-16T23:33:30.759Z"
+}

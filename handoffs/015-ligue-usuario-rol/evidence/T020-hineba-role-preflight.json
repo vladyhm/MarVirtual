@@ -1,0 +1,14 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "state": "READ_ONLY_PREFLIGHT",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "applicationFilter": "HINEBA active only",
+  "rows": [
+    "12|HINADMIN|1F617ABD-04D7-F111-BF5B-000D3AFBE155|HINEBA|HINEBA|3|2|16~ConsultaCatalogo~/consulta-catalogo|17~CatalogoMarca~/consulta-catalogo?vista=marcas|18~CatalogoFamilias~/consulta-catalogo?vista=familias",
+    "15|HINVENTAS|1F617ABD-04D7-F111-BF5B-000D3AFBE155|HINEBA|HINEBA|1|4|16~ConsultaCatalogo~/consulta-catalogo",
+    "1058|SPEC006CHAT68QA_ADMIN|1F617ABD-04D7-F111-BF5B-000D3AFBE155|HINEBA|HINEBA|1|4|1060~SPEC006CHAT68QA_SCREEN~/spec006chat68qa/hineba"
+  ],
+  "recordedAt": "2026-12-17T02:04:30.665Z"
+}

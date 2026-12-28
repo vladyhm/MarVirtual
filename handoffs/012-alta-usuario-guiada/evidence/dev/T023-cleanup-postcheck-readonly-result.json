@@ -1,0 +1,12 @@
+{
+  "state": "CLEANED",
+  "exitCode": 0,
+  "sqlErrorNumber": null,
+  "postcheck": {
+    "userRows": 0,
+    "membershipRows": 0,
+    "roleRows": 0,
+    "refreshTokenRows": 0
+  },
+  "queriedAt": "2026-12-14T04:03:28.588Z"
+}

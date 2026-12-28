@@ -1,0 +1,44 @@
+{
+  "spec": "014-ligue-rol-pantalla",
+  "case": "TP-014-08 cancel a new MISSING pair",
+  "environment": "DEV Angular localhost:4200 -> tunnel API localhost:15009 -> SQL DEV",
+  "alias": "A-CHAT",
+  "marker": "3ED65BFB",
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200
+    },
+    {
+      "path": "/screens/search",
+      "status": 200
+    },
+    {
+      "path": "/status",
+      "status": 200
+    }
+  ],
+  "writes": 0,
+  "startedAt": "2026-12-16T06:52:33.781Z",
+  "fixture": {
+    "applicationCode": "ELFARO",
+    "roleId": 3069,
+    "screenId": 3074
+  },
+  "missingPairReviewed": true,
+  "capturePanelClosed": true,
+  "postcheck": [
+    0,
+    0
+  ],
+  "noRelationshipCreated": true,
+  "saveRequestCount": 0,
+  "state": "PASS",
+  "cleanup": {
+    "state": "PASS",
+    "rowsDeleted": 2,
+    "exactOwnership": true,
+    "postcheckAbsent": true
+  },
+  "completedAt": "2026-12-16T06:52:37.143Z"
+}

@@ -1,0 +1,16 @@
+{
+  "comando": [
+    "dotnet",
+    "build",
+    "Mantarraya.Auth.Api.Tests/Mantarraya.Auth.Api.Tests.csproj",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--nologo"
+  ],
+  "exitCode": 0,
+  "resumen": [
+    "    54 Advertencia(s)",
+    "    0 Errores"
+  ]
+}

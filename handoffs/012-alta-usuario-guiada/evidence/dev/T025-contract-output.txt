@@ -1,0 +1,1 @@
+SPEC012 user registration contract: 23 passed, 0 failed (contract/source only; no DEV writes).

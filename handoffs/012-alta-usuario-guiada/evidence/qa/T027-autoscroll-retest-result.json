@@ -1,0 +1,126 @@
+{
+  "caseId": "T027 / auto-scroll retest post-fix",
+  "state": "PASS_FOCAL_QA",
+  "preflight": {
+    "formHttp": 200,
+    "formVisible": true
+  },
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "queryCount": 1,
+  "chatHttp": 200,
+  "openAttempts": 0,
+  "confirmAttempts": 0,
+  "assistantTurns": 1,
+  "responseItemCount": 28,
+  "mobileInitial": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "chat": {
+      "clientHeight": 115,
+      "scrollHeight": 2190,
+      "scrollTop": 2075,
+      "maxScroll": 2075,
+      "bottomGap": 0,
+      "atBottom": true,
+      "overflowY": "auto"
+    },
+    "lastTurn": {
+      "bubbleCount": 2,
+      "tailVisible": true,
+      "bottom": 740,
+      "chatBottom": 780,
+      "textLength": 1881
+    },
+    "composer": {
+      "top": 780,
+      "bottom": 843,
+      "visible": true,
+      "withinViewport": true
+    },
+    "input": {
+      "top": 793,
+      "bottom": 831,
+      "visible": true,
+      "withinViewport": true
+    }
+  },
+  "desktopAfterResize": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "chat": {
+      "clientHeight": 425,
+      "scrollHeight": 816,
+      "scrollTop": 391,
+      "maxScroll": 391,
+      "bottomGap": 0,
+      "atBottom": true,
+      "overflowY": "auto"
+    },
+    "lastTurn": {
+      "bubbleCount": 2,
+      "tailVisible": true,
+      "bottom": 796,
+      "chatBottom": 836,
+      "textLength": 1881
+    },
+    "composer": {
+      "top": 836,
+      "bottom": 899,
+      "visible": true,
+      "withinViewport": true
+    },
+    "input": {
+      "top": 849,
+      "bottom": 887,
+      "visible": true,
+      "withinViewport": true
+    }
+  },
+  "mobileAfterReturn": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "chat": {
+      "clientHeight": 115,
+      "scrollHeight": 2190,
+      "scrollTop": 2075,
+      "maxScroll": 2075,
+      "bottomGap": 0,
+      "atBottom": true,
+      "overflowY": "auto"
+    },
+    "lastTurn": {
+      "bubbleCount": 2,
+      "tailVisible": true,
+      "bottom": 740,
+      "chatBottom": 780,
+      "textLength": 1881
+    },
+    "composer": {
+      "top": 780,
+      "bottom": 843,
+      "visible": true,
+      "withinViewport": true
+    },
+    "input": {
+      "top": 793,
+      "bottom": 831,
+      "visible": true,
+      "withinViewport": true
+    }
+  },
+  "screenshots": {
+    "mobileInitial": "T027-autoscroll-retest-mobile-initial.png",
+    "desktop": "T027-autoscroll-retest-desktop.png",
+    "mobileReturn": "T027-autoscroll-retest-mobile-return.png"
+  },
+  "failureCode": null,
+  "sessionClosed": true,
+  "completedAt": "2026-12-14T05:57:52.563Z"
+}

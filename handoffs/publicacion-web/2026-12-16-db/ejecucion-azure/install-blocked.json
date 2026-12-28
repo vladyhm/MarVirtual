@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-16T10:40:32.995584-06:00",
+  "zona": "America/Mexico_City",
+  "accion": "install",
+  "estado": "BLOCKED_AUTO_REVIEW",
+  "comando_iniciado": false,
+  "ddl_ejecutado": false,
+  "motivo": "Revisión automática rechazó DDL en Azure compartido por falta de SDD aprobado que declare expresamente destino y cambios. SPEC014 vigente excluye producción.",
+  "autorizacion_usuario": "Ahora sí, ejecuta el preflight en Azure y, si todo está correcto, aplica el paquete de scripts de Faro en MarVirtualDb. Reporta los resultados.",
+  "preflight": "PASS",
+  "siguiente_accion": "Aprobar adenda SDD de liberación Azure con destino y paquete exactos; no reintentar por vías alternativas mientras exista rechazo."
+}

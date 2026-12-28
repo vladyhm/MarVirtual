@@ -21,6 +21,12 @@ export interface FaroSessionResponse {
   roles: string[];
 }
 
+export interface GoogleInvitationResponse {
+  status: 'INVITATION_SENT' | 'INVITATION_PENDING';
+}
+
+export type GoogleLoginResult = 'authenticated' | 'invitation-sent' | 'invitation-pending';
+
 export interface FaroScreen {
   Id: string;
   Code: string;
@@ -56,15 +62,30 @@ export class AuthSessionService {
     );
   }
 
-  async completeGoogleLogin(credential: string, invitationCode?: string): Promise<void> {
+  async completeGoogleLogin(credential: string, invitationCode?: string): Promise<GoogleLoginResult> {
     const response = await firstValueFrom(
-      this.http.post<FaroSessionResponse>(`${this.authUrl}/login/google`, {
+      this.http.post<FaroSessionResponse | GoogleInvitationResponse>(`${this.authUrl}/login/google`, {
         credential,
         applicationCode: APPLICATION_CODE,
         ...(invitationCode ? { invitationCode } : {}),
-      }),
+      }, { observe: 'response' }),
     );
-    this.acceptSession(response);
+
+    if (response.status === 202) {
+      if (response.body && 'status' in response.body) {
+        if (response.body.status === 'INVITATION_SENT') return 'invitation-sent';
+        if (response.body.status === 'INVITATION_PENDING') return 'invitation-pending';
+      }
+      throw new Error('GOOGLE_LOGIN_RESPONSE_INVALID');
+    }
+
+    const session = response.body as FaroSessionResponse | null;
+    if (!session?.accessToken && !session?.token) {
+      throw new Error('GOOGLE_LOGIN_RESPONSE_INVALID');
+    }
+
+    this.acceptSession(session);
+    return 'authenticated';
   }
 
   async restoreSession(): Promise<boolean> {

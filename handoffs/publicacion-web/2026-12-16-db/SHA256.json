@@ -1,0 +1,23 @@
+{
+  "../DataBase/DBGeneral.sql": "57a73fb81755c210bf43d475ebb4614f3566fae4da837bcf070a1941e8259cad",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\001_RAGMarVirtual_ChatTables.sql": "544bdea8027e5e66aea0760b020ae5b7a35c2cd301fd4252c22241ff77c0a9ca",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\002_RAGMarVirtual_ChatProcedures.sql": "86990d6797830fce6fcba854533bf2dd687796724e77fe0756edb181f9ecce83",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\003_RAGMarVirtual_Explorer.sql": "49bf2fa07506bb428d2e6e9d63742f55fcca8fbedaeb686848ef1795155563fd",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\004_SPEC005_LikePatternEscaping.sql": "4b57f2983d4fac2ae9dcb55e33c05513ba60b1906bd6f20573f148eca4aa5040",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\006_SPEC005_Presentation.sql": "661166655589e77a19402754315bcecefa3dec1aec569a79e52c0cd051de77bc",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\007_SPEC005_RoleDescriptions.sql": "b51cbb67fc70187d8cf590b8bb3a6d393839c8be2f005873d0cb6550d9b54ad0",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\008_SPEC005_UserContactDetails.sql": "cbf2b70057f7b0a35c0583f0983b2da1f5f0db2e400054dae9b633547cdfbec1",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\009_SPEC006_GeneralCatalogs.sql": "286bb776144bf7be02a14892457bcaa6f0b78ab6b4acb86b7cb6b9dad3790e2b",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\010_Q023_CompleteRelations.sql": "1b05f1cce2c672373e3ebb82c8576b69213762c027b54e2853a260fbd10e5658",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\011_Q023_Chat68QueryContracts.sql": "9eb7a3276232e336dbe01fce6642eb7de80d5ec10f7d653936cd6633c3365125",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC007\\001_CompanyRegistration.sql": "af923712653fc85d799b17ff335f882240fe1aed05f99bdac5201ce5789e6b75",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\001_GuidedConversationLifecycle.sql": "3661b0256c53c6859b6bf5244bab83f13ee3e96ff3ed050a5aaa363dabbfd06f",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC009\\002_ApplicationRegistration.sql": "a605043643a2b282610e6bb9661e71d46ebf584f1599ca8cbd882667cb011e89",
+  "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0001-create-screen-registration-operations.sql": "3c622343dc47f3fcedcc08e4c7e90eedb7045ff646b3973abdbbd3744b078c09",
+  "handoffs\\010-alta-pantalla-guiada\\evidence\\T006-design-20261211\\0003-screen-registration-procedures-draft.sql": "8d11aeeb1eaf43fe1ff9a552d73fb6bacf8a0835b6acf1acbc6b78bd4dd41c35",
+  "handoffs\\010-alta-pantalla-guiada\\evidence\\T019-AC010-05-status-projection-20261212\\migration-screenregistration-status.sql": "085b5a9fb838882b80480caf1a931e4e758175b966ddaa28efbaf6f7f33624d4",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC011\\001_RoleRegistration.sql": "a71ed468fbded68d3f38b302b49c94625288494e719dccafaf0d69ef6555f673",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC012\\001_UserRegistration.sql": "f56e44c8ea06ba83969dc362aacd19d071e7a5fea9e95528eaaa92ae64d12808",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC013\\001_CompanyApplicationLink.sql": "ddc6b191d3783000bbc7d23a63cd770c07030d82f7f09d522e2dcd0428db6f50",
+  "D:\\Proyectos\\API_dev\\DataBase\\RAG-MarVirtual\\SPEC014\\001_RoleScreenLink.sql": "242bd1d608e250d777e0a360280137742554a6f539915d2c7c1e1b678c048e50"
+}

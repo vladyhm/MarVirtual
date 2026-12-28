@@ -1,0 +1,20 @@
+# Plan de pruebas — SPEC 013 Liga guiada de Compañía y Aplicación
+
+**Estado:** aprobado para desarrollo por PO-013-DEV-001; L3. Ejecutar después de preflight/candidato conforme a las Tasks.
+**Orden principal:** E2E funcional real en DEV (TP-013-01) antes de bordes. Ningún build o HTTP 200 lo sustituye.
+
+| Caso | Criterios | Preparación y ejecución | Resultado exigido | Responsable/evidencia |
+|---|---|---|---|---|
+| TP-013-01 Vínculo nuevo de punta a punta | AC-01–04, 08–10 | Desde Faro, con Company y Application sintéticas activas seleccionadas arriba, abrir conector, confirmar precarga, revisar, pulsar Guardar una vez y leer la relación persistida por la vía de catálogo. | Un único vínculo con los dos IDs exactos, sin alterar Company/Application; alerta Success solo tras confirmación; cleanup exacto y postcheck en cero. | Developer primero y Tester independiente; navegador/API/SQL postcheck correlacionados y capturas saneadas. |
+| TP-013-02 Selecciones parciales y vacías | AC-02–04 | Sin cajas, con solo Company, con solo Application; buscar opción única/ambigua/inexistente. | Solo pregunta los campos faltantes; muestra coincidencias con nombre/código; no elige ambiguo ni confunde texto con ID; sin escritura antes de Guardar. | Developer/Tester; transcript, estado de selección y postcheck. |
+| TP-013-03 Vínculo ya existente | AC-06 | Probar par activo sintético ya vinculado y, si el esquema permite estado histórico, par inactivo sintético. | El par activo se informa sin duplicar; el vínculo inactivo se informa y no se reactiva ni se inserta otro implícitamente. | Developer/Tester; baseline y postcheck exacto. |
+| TP-013-04 IDs inválidos o entidades no elegibles | AC-05, 07 | IDs inexistentes, Company/Application inactiva/no disponible, estado cambiado entre review y Guardar. | Rechazo server-side, mensaje Danger/Warning correcto, ninguna relación nueva y valores corregibles conservados. | Developer contract/runtime aislado y Tester; respuestas saneadas y postcheck. |
+| TP-013-05 Autorización | AC-05 | Actor administrativo autorizado y actor sin permiso; pares fuera del alcance del autorizado. | Permitido solo al autorizado con alcance válido; denegación server-side sin enumeración excesiva ni mutación. | Developer/Tester; 401/403 diferenciados y postcheck en cero. |
+| TP-013-06 Cancelación | AC-01, 07, 09 | Cancelar durante selector y resumen; conservar mensajes, conversación y selecciones preexistentes. | Ningún vínculo; regreso al chat/restauración intacta sin borrar conversación preexistente. | Developer/Tester; transcript antes/después y postcheck. |
+| TP-013-07 Doble envío, concurrencia y respuesta incierta | AC-06–07 | Doble clic, dos confirmaciones same pair y pérdida simulada de respuesta con OperationId. | A lo sumo una fila; consulta status/estado antes de ofrecer reintento; no POST ciego. | Developer pruebas aisladas; Tester verifica recibos/postchecks. |
+| TP-013-08 Fallo dentro de guardado | AC-07 | Forzar fallo en transacción mediante harness autorizado aislado, antes y durante inserción de relación. | Rollback completo: ninguna relación parcial o cambio a Company/Application. Si no existe inyección segura, reportar `NOT_RUN` y no simular PASS. | Developer y Tester por separado; evidencia del fault point, errores y postchecks. |
+| TP-013-09 Alertas y fidelidad visual | AC-01, 08, 10 | Escritorio 1440×900, móvil 390×844; estados captura, duplicado, error, permiso, éxito y teclado. | Clases/tokens Default exactos y colores contextualizados: Info azul, Warning ámbar, Danger rojo, Success verde solo tras servidor; conector destacado según referencia aprobada; accesible y sin cambios no autorizados. | Developer y Tester; capturas y valores computados del navegador. |
+
+## Criterios de evidencia y datos
+
+Registrar versión/candidata, entorno, pasos, respuesta HTTP/mensaje visible, correlación protegida y postchecks sin secretos. Usar datos sintéticos propios en DEV; cleanup solo por identidad/IDs propios exactos, con comprobación posterior. Ante servicio no disponible, registrar un incidente por tramo y continuar casos independientes. No probar en producción.

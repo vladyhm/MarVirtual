@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 existing-user fixture for TP-012-02/09",
+  "state": "PASS",
+  "recoveredAt": "2026-12-14T06:18:01.125Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "preparation": "synthetic user row recovered from exact attempt key after SQLCMD output parse loss; PasswordHasher helper used only in memory; no password/hash/salt values retained",
+  "account": {
+    "userId": "45FEA839-8EEC-499F-B427-71BE508C5339",
+    "email": "spec012-t026-existing-2513e7e1de5a4a338895d54a4e541afe@example.invalid",
+    "userName": "spec012-t026-existing-2513e7e1de5a4a338895d54a4e541afe@example.invalid",
+    "name": "SPEC012 T026 existing synthetic",
+    "phone": "5555894637",
+    "companyId": null,
+    "isActive": true,
+    "emailActivated": true,
+    "emailActivatedAtSet": true,
+    "salesActivationStatus": 1,
+    "passwordHashBytes": 32,
+    "passwordSaltBytes": 16,
+    "applicationCode": "HINEBA",
+    "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+    "previousRoleName": "HINADMIN",
+    "previousRoleId": 12,
+    "membershipCount": 1,
+    "userRoleCount": 1
+  },
+  "ownershipAndCleanupGuard": {
+    "state": "PASS",
+    "evidence": "T026-existing-fixture-ownership-guard.json",
+    "allForeignReferencesZero": true,
+    "cleanupScript": "../T026-existing-account-fixture.mjs cleanup",
+    "expectedPostTesterRoles": [
+      "HINADMIN",
+      "HINVENTAS"
+    ],
+    "exactMemberships": 1,
+    "exactUserRoles": 2
+  },
+  "testerLimits": "Tester may add HINVENTAS and replay only; no password capture/login; do not cleanup until both checks are done."
+}

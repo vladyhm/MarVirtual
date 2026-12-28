@@ -1,0 +1,16 @@
+[
+  {
+    "archivo": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+    "sha_antes": "cd62387432c7b3877be766198522cb9600a0c6062d9b19ccae75015e4ec81d41",
+    "sha_referencia_mac": [
+      "580904211d988ca37cda7a432ff8b097b0ec3dd09c1c80c9edbd7cc5a349a3e6"
+    ]
+  },
+  {
+    "archivo": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+    "sha_antes": "05cf651fc429256735b95ac5dfdc14d36ca27f1e8a90abb18e280b4df9192bd2",
+    "sha_referencia_mac": [
+      "05cf651fc429256735b95ac5dfdc14d36ca27f1e8a90abb18e280b4df9192bd2"
+    ]
+  }
+]

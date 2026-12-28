@@ -1,0 +1,22 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "READY_FOR_INACTIVE_APP_CASE",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "EC323F6B56854F318B632AC2FD1027C0",
+  "applicationId": "261C433E-F36B-1410-89CA-007ABD9C3A9B",
+  "userId": "6CDF5368-ACDE-434C-AE5E-3CDE5CAE0C53",
+  "roleId": 4076,
+  "screenId": 4083,
+  "applicationCode": "Q15I_EC323F6B56854F318B632AC2FD1027C0",
+  "roleName": "SPEC015I_EC323F6B56854F318B632AC2FD1027C0",
+  "userEmail": "spec015i_EC323F6B56854F318B632AC2FD1027C0@example.invalid",
+  "baseline": {
+    "applicationInactive": true,
+    "activeScreens": 1,
+    "applicationUsers": 0,
+    "userRoles": 0
+  },
+  "cleanup": "Only exact ApplicationId/UserId/RoleId/ScreenId and marker values; verify no external links and postcheck zero rows."
+}

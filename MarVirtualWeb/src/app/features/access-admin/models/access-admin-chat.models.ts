@@ -63,6 +63,14 @@ export interface RagChatConversationDetail {
   messages: RagChatMessage[];
 }
 
+export interface RagCatalogSummary {
+  applications: number;
+  screens: number;
+  roles: number;
+  users: number;
+  devices: number;
+}
+
 export interface RagChatApiError {
   code: string;
   message: string;

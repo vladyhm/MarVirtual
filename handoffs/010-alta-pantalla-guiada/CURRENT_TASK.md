@@ -1,7 +1,13 @@
 # Seguimiento — SPEC010 Alta guiada de Pantallas
 
-**Fecha/zona:** 2026-12-12 · America/Mexico_City  
-**Estado formal vigente:** CLOSED por orden expresa PO-010-009 (2026-12-12), después del cierre histórico PO-010-005 y el seguimiento reabierto PO-010-006. Se conservan resultados y excepciones sin reinterpretarlos. QA L3 permanece NOT_RUN, excluida por PO-010-002; no se declara READY_TO_CLOSE, QA_PASSED ni QA PASS. Acta: CLOSURE.md.
+**Fecha/zona:** 2026-12-13 · America/Mexico_City
+**Estado formal vigente:** CLOSED por orden expresa PO-010-013 (2026-12-13), que consolida el seguimiento posterior al cierre PO-010-009. Se preservan los cierres históricos, dictámenes y excepciones. QA L3 permanece `NOT_RUN`, excluida por PO-010-002; no se declara READY_TO_CLOSE, QA_PASSED ni QA PASS. Acta: `CLOSURE.md`.
+
+## Cierre del seguimiento posterior — PO-010-013
+
+El PO ordenó «Listo entonces cerremos este SPEC». T050 queda `OBSERVED_FOCAL`: la frase `treme las pantallas del rol HINADMIN-HINEBA` devolvió las pantallas `ConsultaCatalogo`, `Familias` y `Marcas`, con HTTP 200 y coincidencia entre API y texto visible. Prueba focal 1/1 PASS; paquete DEV SHA `F0341458298C9739054C08CD9B0F09C4317A894B98510513C3716BEA6B0FD288`; Swagger saludable. Evidencia: `evidence/T050-role-screen-query-20261213/result.md`.
+
+Se conservan sin reinterpretar T019 `PARTIAL`, T021/T023 y QA L3 `NOT_RUN`, las frases T034/T038 `NOT_RUN`, y T049 sin observación runtime. No se declara QA PASS ni cumplimiento global. No hay tarea posterior autorizada bajo SPEC010; PO-010-013 cierra formalmente el seguimiento. El historial detallado continúa debajo.
 
 ## Seguimiento correctivo PO-010-006
 
@@ -132,4 +138,8 @@ Histórico previo al cierre PO-010-009: la decisión de T034/T038 seguía pendie
 ## Cierre formal vigente — PO-010-009 — 2026-12-12
  
 El PO ordenó directamente «cierra el SPEC». Coordinator registra SPEC010 CLOSED. El PO confirmó manualmente que la segunda alta de Pantallas ya funciona y que realizó sus pruebas; se conserva como PO_REPORTED_WORKS sin inferir ambiente ni casos. T044 local conserva PASS_FOCAL_LOCAL 17/17 y build exit 0. T034/T038 permanecen NOT_RUN; QA L3 permanece NOT_RUN y excluida por PO-010-002. No se declara QA PASS ni se altera ningún dictamen. El cierre no autoriza pruebas o cambios nuevos. Acta: CLOSURE.md; orden: AUTHORIZATIONS.md PO-010-009.
+
+## Seguimiento posterior solicitado por el PO — T047, 2026-12-13
+
+El PO indicó continuar con la auditoría dinámica y publicar la corrección. T047 terminó: filtros de Aplicación en Pantallas/Roles/Usuarios sin listas fijas de nombres, conteos del panel consultados en vivo desde el API DEV y constantes de autenticación/permisos conservadas. Pruebas: parser nuevo 1/1; contrato de aplicación inexistente/sin pantallas y captura 82/82; Angular 17 archivos/170 pruebas y build PASS. Preflight SQL autenticado PASS; endpoint de resumen HTTP 200 por la sesión A-CHAT, conteos observados 15/32/28/72/97. API publicada y Estado/OpenAPI PASS con paquete SHA `1D5428AFA645B695262A0E35DA6F8B232B2914156663A2014F651560E18B1820`. Sin `/chat`, escrituras, migración o producción. El cierre histórico y los dictámenes anteriores (incluido QA L3 NOT_RUN) se conservan; evidencia completa en `evidence/T047-dynamic-catalog-20261213/result.md`.
 

@@ -1,0 +1,496 @@
+{
+  "fecha": "2026-12-17T18:41:16.165Z",
+  "modo": "Preflight autenticado y SELECT de metadatos en conexiones independientes; sin ejecutar SP ni modificar Azure",
+  "preflight": {
+    "database": "MarVirtualDb",
+    "authenticated": true,
+    "viewDefinition": true,
+    "expectedServer": true
+  },
+  "database": "MarVirtualDb",
+  "procedures": [
+    {
+      "schema": "security",
+      "name": "Auth_Google_CompleteLogin",
+      "modify_date": "2026-12-16T16:42:19.053",
+      "definitionSha256": "363BB98E5D02EB28CDE5AAF0040D6F9DBEA2C5CFA5F40B7A46A19E662C4D2C82",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "definition": "CREATE   PROCEDURE security.Auth_Google_CompleteLogin\r\n    @ApplicationId UNIQUEIDENTIFIER,\r\n    @ProviderSubject NVARCHAR(255),\r\n    @ChallengeHash VARBINARY(32),\r\n    @InvitationCodeHash VARBINARY(32)=NULL,\r\n    @ReturnSessionData BIT=1,\r\n    @CompanyId UNIQUEIDENTIFIER=NULL\r\nAS\r\nBEGIN\r\n    SET NOCOUNT ON;\r\n    SET XACT_ABORT ON;\r\n    IF NULLIF(@ProviderSubject,N'') IS NULL OR DATALENGTH(@ProviderSubject)>510 OR DATALENGTH(@ChallengeHash)<>32\r\n        THROW 51430, N'SPEC003: credencial de vínculo inválida.', 1;\r\n    IF @InvitationCodeHash IS NOT NULL AND DATALENGTH(@InvitationCodeHash)<>32\r\n        THROW 51431, N'SPEC003: código de invitación inválido.', 1;\r\n\r\n    DECLARE @Now DATETIME2(7)=SYSUTCDATETIME(), @UserId UNIQUEIDENTIFIER, @InvitationId UNIQUEIDENTIFIER;\r\n    CREATE TABLE #FaroUser (UserId UNIQUEIDENTIFIER NOT NULL, UserName NVARCHAR(200) NOT NULL, Email NVARCHAR(512) NOT NULL, RoleName NVARCHAR(100) NULL);\r\n\r\n    BEGIN TRY\r\n        BEGIN TRANSACTION;\r\n        UPDATE security.GoogleLoginChallenges WITH (UPDLOCK,ROWLOCK)\r\n        SET ConsumedAt=@Now\r\n        WHERE ChallengeHash=@ChallengeHash AND ApplicationId=@ApplicationId AND ConsumedAt IS NULL AND ExpiresAt>@Now;\r\n        IF @@ROWCOUNT<>1\r\n        BEGIN\r\n            COMMIT TRANSACTION;\r\n            RETURN;\r\n        END;\r\n\r\n        SELECT @UserId=UserId\r\n        FROM security.UserExternalIdentities WITH (UPDLOCK,HOLDLOCK)\r\n        WHERE Provider=N'Google' AND ProviderSubject=@ProviderSubject;\r\n\r\n        IF @UserId IS NULL AND @InvitationCodeHash IS NOT NULL\r\n        BEGIN\r\n            SELECT @InvitationId=InvitationId,@UserId=UserId\r\n            FROM security.GoogleLoginInvitations WITH (UPDLOCK,HOLDLOCK)\r\n            WHERE CodeHash=@InvitationCodeHash AND ApplicationId=@ApplicationId\r\n              AND ConsumedAt IS NULL AND ExpiresAt>@Now;\r\n        END;\r\n\r\n        IF @UserId IS NULL\r\n        BEGIN\r\n            COMMIT TRANSACTION;\r\n            RETURN;\r\n        END;\r\n\r\n        INSERT INTO #FaroUser (UserId,UserName,Email,RoleName)\r\n            EXEC security.Auth_Google_GetEligibleSessionUser @UserId=@UserId,@ApplicationId=@ApplicationId,@CompanyId=@CompanyId;\r\n        IF NOT EXISTS (SELECT 1 FROM #FaroUser)\r\n        BEGIN\r\n            COMMIT TRANSACTION;\r\n            RETURN;\r\n        END;\r\n\r\n        IF @InvitationId IS NOT NULL\r\n        BEGIN\r\n            UPDATE security.GoogleLoginInvitations SET ConsumedAt=@Now\r\n            WHERE InvitationId=@InvitationId AND ApplicationId=@ApplicationId AND ConsumedAt IS NULL AND ExpiresAt>@Now;\r\n            IF @@ROWCOUNT<>1\r\n                THROW 51432, N'SPEC003: no fue posible consumir la invitación.', 1;\r\n            INSERT INTO security.UserExternalIdentities (UserId,Provider,ProviderSubject,CreatedAt)\r\n                VALUES (@UserId,N'Google',@ProviderSubject,@Now);\r\n        END;\r\n\r\n        COMMIT TRANSACTION;\r\n        IF @ReturnSessionData=1\r\n            SELECT UserId,UserName,Email,RoleName FROM #FaroUser;\r\n    END TRY\r\n    BEGIN CATCH\r\n        IF XACT_STATE()<>0 ROLLBACK TRANSACTION;\r\n        THROW;\r\n    END CATCH;\r\nEND;\r\n"
+    },
+    {
+      "schema": "security",
+      "name": "Auth_Google_CreateInvitation",
+      "modify_date": "2026-12-16T16:42:19.277",
+      "definitionSha256": "F1FC93680E88051A1338A91ECDE6D9B00EDED8EADB836285F52ED34F75250A87",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "definition": "CREATE   PROCEDURE security.Auth_Google_CreateInvitation\r\n    @ApplicationId UNIQUEIDENTIFIER,\r\n    @OperatorEmail NVARCHAR(512),\r\n    @CodeHash VARBINARY(32),\r\n    @ReturnRecipient BIT=1\r\nAS\r\nBEGIN\r\n    SET NOCOUNT ON;\r\n    SET XACT_ABORT ON;\r\n    IF DATALENGTH(@CodeHash)<>32\r\n        THROW 51420, N'SPEC003: hash de invitación inválido.', 1;\r\n    IF NOT EXISTS (SELECT 1 FROM security.Applications WHERE Id=@ApplicationId AND Code IN (N'ELFARO',N'RUTTO') AND IsActive=1)\r\n        THROW 51421, N'SPEC003: aplicación Google inactiva o inválida.', 1;\r\n\r\n    DECLARE @UserId UNIQUEIDENTIFIER, @Email NVARCHAR(512), @Name NVARCHAR(300), @Now DATETIME2(7)=SYSUTCDATETIME();\r\n    SELECT @UserId=u.Id,@Email=u.Email,@Name=u.Name\r\n    FROM security.Users u\r\n    INNER JOIN security.ApplicationUsers au ON au.UserId=u.Id AND au.ApplicationId=@ApplicationId AND au.IsActive=1\r\n    WHERE u.Email=@OperatorEmail AND u.IsActive=1 AND u.IsDeleted=0 AND u.IsBlocked=0\r\n      AND u.EmailActivated=1 AND u.SalesActivationStatus=1;\r\n    IF @UserId IS NULL\r\n        THROW 51422, N'SPEC003: el destinatario no cumple la elegibilidad de la aplicación.', 1;\r\n    IF EXISTS (SELECT 1 FROM security.Applications WHERE Id=@ApplicationId AND Code=N'RUTTO')\r\n       AND NOT EXISTS (\r\n           SELECT 1 FROM security.UserRoles ur\r\n           JOIN security.Roles r ON r.Id=ur.RoleId AND r.ApplicationId=ur.ApplicationId\r\n           WHERE ur.UserId=@UserId AND ur.ApplicationId=@ApplicationId\r\n             AND r.Name IN (N'Administrador',N'Operador')\r\n       )\r\n        THROW 51422, N'SPEC003: el destinatario no cumple la elegibilidad de la aplicación.', 1;\r\n    IF EXISTS (SELECT 1 FROM security.UserExternalIdentities WHERE Provider=N'Google' AND UserId=@UserId)\r\n        THROW 51423, N'SPEC003: el operador ya tiene una identidad vinculada.', 1;\r\n    IF EXISTS (SELECT 1 FROM security.GoogleLoginInvitations WHERE ApplicationId=@ApplicationId AND UserId=@UserId AND ConsumedAt IS NULL AND ExpiresAt>@Now)\r\n        THROW 51424, N'SPEC003: ya existe una invitación vigente.', 1;\r\n\r\n    INSERT INTO security.GoogleLoginInvitations (ApplicationId,UserId,CodeHash,CreatedAt,ExpiresAt)\r\n        VALUES (@ApplicationId,@UserId,@CodeHash,@Now,DATEADD(MINUTE,15,@Now));\r\n    IF @ReturnRecipient=1\r\n        SELECT @UserId AS UserId,@Email AS Email,@Name AS Name,DATEADD(MINUTE,15,@Now) AS ExpiresAt;\r\n    ELSE\r\n        SELECT N'CREATED' AS Result;\r\nEND;\r\n"
+    },
+    {
+      "schema": "security",
+      "name": "Auth_Google_GetEligibleSessionUser",
+      "modify_date": "2026-12-16T18:37:46.860",
+      "definitionSha256": "3B0BDFD0C154345BEC0B37B39191A0D1F5B430F502AA0416BFC712F25E4B9C95",
+      "uses_ansi_nulls": true,
+      "uses_quoted_identifier": true,
+      "definition": "CREATE   PROCEDURE security.Auth_Google_GetEligibleSessionUser\r\n    @UserId UNIQUEIDENTIFIER,\r\n    @ApplicationId UNIQUEIDENTIFIER,\r\n    @CompanyId UNIQUEIDENTIFIER=NULL\r\nAS\r\nBEGIN\r\n    SET NOCOUNT ON;\r\n\r\n    -- La elegibilidad de ELFARO no depende de tablas de otros mÃ³dulos.\r\n    IF EXISTS (SELECT 1 FROM security.Applications WHERE Id=@ApplicationId AND Code=N'ELFARO' AND IsActive=1)\r\n    BEGIN\r\n        SELECT u.Id AS UserId, u.UserName, u.Email, r.Name AS RoleName\r\n        FROM security.Users u\r\n        INNER JOIN security.ApplicationUsers au\r\n            ON au.UserId=u.Id AND au.ApplicationId=@ApplicationId AND au.IsActive=1\r\n        LEFT JOIN security.UserRoles ur\r\n            ON ur.UserId=u.Id AND ur.ApplicationId=@ApplicationId\r\n        LEFT JOIN security.Roles r\r\n            ON r.Id=ur.RoleId AND r.ApplicationId=@ApplicationId\r\n        WHERE u.Id=@UserId\r\n          AND u.IsActive=1\r\n          AND u.IsDeleted=0\r\n          AND u.IsBlocked=0\r\n          AND u.EmailActivated=1\r\n          AND u.SalesActivationStatus=1;\r\n        RETURN;\r\n    END;\r\n\r\n    SELECT u.Id AS UserId, u.UserName, u.Email, r.Name AS RoleName\r\n    FROM security.Users u\r\n    INNER JOIN security.ApplicationUsers au\r\n        ON au.UserId=u.Id AND au.ApplicationId=@ApplicationId AND au.IsActive=1\r\n    LEFT JOIN security.UserRoles ur\r\n        ON ur.UserId=u.Id AND ur.ApplicationId=@ApplicationId\r\n    LEFT JOIN security.Roles r\r\n        ON r.Id=ur.RoleId AND r.ApplicationId=@ApplicationId\r\n    WHERE u.Id=@UserId\r\n      AND u.IsActive=1\r\n      AND u.IsDeleted=0\r\n      AND u.IsBlocked=0\r\n      AND u.EmailActivated=1\r\n      AND u.SalesActivationStatus=1\r\n      AND EXISTS (\r\n          SELECT 1 FROM security.Applications a\r\n          WHERE a.Id=@ApplicationId AND a.IsActive=1 AND (\r\n              a.Code=N'ELFARO'\r\n              OR (\r\n                  a.Code=N'RUTTO' AND EXISTS (\r\n                      SELECT 1 FROM security.CompanyApplications ca\r\n                      JOIN security.GeneralCompanies c ON c.Id=ca.GeneralCompanyId\r\n                      WHERE ca.ApplicationId=a.Id AND ca.GeneralCompanyId=@CompanyId\r\n                        AND ca.IsActive=1 AND c.IsActive=1\r\n                  )\r\n                  AND (\r\n                      r.Name=N'Administrador'\r\n                      OR (r.Name=N'Operador' AND EXISTS (\r\n                          SELECT 1 FROM RUTTO.Operador o\r\n                          WHERE o.UserId=u.Id AND o.CompanyId=@CompanyId AND o.Activo=1\r\n                      ))\r\n                  )\r\n              )\r\n          )\r\n      );\r\nEND;\r\n\r\n"
+    }
+  ],
+  "parameters": [
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CompleteLogin",
+      "name": "@ApplicationId",
+      "parameter_id": 1,
+      "type": "uniqueidentifier",
+      "max_length": 16,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CompleteLogin",
+      "name": "@ProviderSubject",
+      "parameter_id": 2,
+      "type": "nvarchar",
+      "max_length": 510,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CompleteLogin",
+      "name": "@ChallengeHash",
+      "parameter_id": 3,
+      "type": "varbinary",
+      "max_length": 32,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CompleteLogin",
+      "name": "@InvitationCodeHash",
+      "parameter_id": 4,
+      "type": "varbinary",
+      "max_length": 32,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CompleteLogin",
+      "name": "@ReturnSessionData",
+      "parameter_id": 5,
+      "type": "bit",
+      "max_length": 1,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CompleteLogin",
+      "name": "@CompanyId",
+      "parameter_id": 6,
+      "type": "uniqueidentifier",
+      "max_length": 16,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CreateInvitation",
+      "name": "@ApplicationId",
+      "parameter_id": 1,
+      "type": "uniqueidentifier",
+      "max_length": 16,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CreateInvitation",
+      "name": "@OperatorEmail",
+      "parameter_id": 2,
+      "type": "nvarchar",
+      "max_length": 1024,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CreateInvitation",
+      "name": "@CodeHash",
+      "parameter_id": 3,
+      "type": "varbinary",
+      "max_length": 32,
+      "is_output": false
+    },
+    {
+      "schema": "security",
+      "procedure": "Auth_Google_CreateInvitation",
+      "name": "@ReturnRecipient",
+      "parameter_id": 4,
+      "type": "bit",
+      "max_length": 1,
+      "is_output": false
+    }
+  ],
+  "columns": [
+    {
+      "table": "ApplicationUsers",
+      "column": "ApplicationId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "ApplicationUsers",
+      "column": "UserId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "ApplicationUsers",
+      "column": "IsActive",
+      "type": "bit",
+      "max_length": 1
+    },
+    {
+      "table": "ApplicationUsers",
+      "column": "JoinedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "ApplicationUsers",
+      "column": "LastAccessAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "GoogleLoginChallenges",
+      "column": "ChallengeHash",
+      "type": "varbinary",
+      "max_length": 32
+    },
+    {
+      "table": "GoogleLoginChallenges",
+      "column": "ApplicationId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "GoogleLoginChallenges",
+      "column": "CreatedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "GoogleLoginChallenges",
+      "column": "ExpiresAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "GoogleLoginChallenges",
+      "column": "ConsumedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "column": "InvitationId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "column": "ApplicationId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "column": "UserId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "column": "CodeHash",
+      "type": "varbinary",
+      "max_length": 32
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "column": "CreatedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "column": "ExpiresAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "column": "ConsumedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "UserExternalIdentities",
+      "column": "UserId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "UserExternalIdentities",
+      "column": "Provider",
+      "type": "nvarchar",
+      "max_length": 64,
+      "collation_name": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "table": "UserExternalIdentities",
+      "column": "ProviderSubject",
+      "type": "nvarchar",
+      "max_length": 510,
+      "collation_name": "Latin1_General_100_BIN2"
+    },
+    {
+      "table": "UserExternalIdentities",
+      "column": "CreatedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "Users",
+      "column": "Id",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "Users",
+      "column": "UserName",
+      "type": "nvarchar",
+      "max_length": 200,
+      "collation_name": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "table": "Users",
+      "column": "Email",
+      "type": "nvarchar",
+      "max_length": 512,
+      "collation_name": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "table": "Users",
+      "column": "PasswordHash",
+      "type": "varbinary",
+      "max_length": 256
+    },
+    {
+      "table": "Users",
+      "column": "PasswordSalt",
+      "type": "varbinary",
+      "max_length": 128
+    },
+    {
+      "table": "Users",
+      "column": "IsActive",
+      "type": "bit",
+      "max_length": 1
+    },
+    {
+      "table": "Users",
+      "column": "MustChangePass",
+      "type": "bit",
+      "max_length": 1
+    },
+    {
+      "table": "Users",
+      "column": "CreatedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "Users",
+      "column": "LastLoginAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "Users",
+      "column": "Name",
+      "type": "nvarchar",
+      "max_length": 300,
+      "collation_name": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "table": "Users",
+      "column": "Phone",
+      "type": "nvarchar",
+      "max_length": 60,
+      "collation_name": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "table": "Users",
+      "column": "CompanyId",
+      "type": "int",
+      "max_length": 4
+    },
+    {
+      "table": "Users",
+      "column": "SalesActivationStatus",
+      "type": "bit",
+      "max_length": 1
+    },
+    {
+      "table": "Users",
+      "column": "EmailActivated",
+      "type": "bit",
+      "max_length": 1
+    },
+    {
+      "table": "Users",
+      "column": "IsBlocked",
+      "type": "bit",
+      "max_length": 1
+    },
+    {
+      "table": "Users",
+      "column": "SalesActivatedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "Users",
+      "column": "EmailActivatedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "Users",
+      "column": "BlockedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "Users",
+      "column": "BlockedByUserId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "Users",
+      "column": "SalesActivatedByUserId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "table": "Users",
+      "column": "userUrlConfirmation",
+      "type": "varchar",
+      "max_length": 250,
+      "collation_name": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "table": "Users",
+      "column": "IsDeleted",
+      "type": "bit",
+      "max_length": 1
+    },
+    {
+      "table": "Users",
+      "column": "DeletedAt",
+      "type": "datetime2",
+      "max_length": 8
+    },
+    {
+      "table": "Users",
+      "column": "DeletedByUserId",
+      "type": "uniqueidentifier",
+      "max_length": 16
+    }
+  ],
+  "uniqueIndexes": [
+    {
+      "table": "Users",
+      "name": "PK_Users",
+      "is_unique": true,
+      "has_filter": false,
+      "columns": [
+        {
+          "name": "Id",
+          "key_ordinal": 1,
+          "is_included_column": false
+        }
+      ]
+    },
+    {
+      "table": "Users",
+      "name": "UQ_Users_Email",
+      "is_unique": true,
+      "has_filter": false,
+      "columns": [
+        {
+          "name": "Email",
+          "key_ordinal": 1,
+          "is_included_column": false
+        }
+      ]
+    },
+    {
+      "table": "Users",
+      "name": "UQ_Users_UserName",
+      "is_unique": true,
+      "has_filter": false,
+      "columns": [
+        {
+          "name": "UserName",
+          "key_ordinal": 1,
+          "is_included_column": false
+        }
+      ]
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "name": "PK_GoogleLoginInvitations",
+      "is_unique": true,
+      "has_filter": false,
+      "columns": [
+        {
+          "name": "InvitationId",
+          "key_ordinal": 1,
+          "is_included_column": false
+        }
+      ]
+    },
+    {
+      "table": "GoogleLoginInvitations",
+      "name": "UQ_GoogleLoginInvitations_CodeHash",
+      "is_unique": true,
+      "has_filter": false,
+      "columns": [
+        {
+          "name": "CodeHash",
+          "key_ordinal": 1,
+          "is_included_column": false
+        }
+      ]
+    },
+    {
+      "table": "UserExternalIdentities",
+      "name": "PK_UserExternalIdentities",
+      "is_unique": true,
+      "has_filter": false,
+      "columns": [
+        {
+          "name": "Provider",
+          "key_ordinal": 1,
+          "is_included_column": false
+        },
+        {
+          "name": "ProviderSubject",
+          "key_ordinal": 2,
+          "is_included_column": false
+        }
+      ]
+    }
+  ]
+}

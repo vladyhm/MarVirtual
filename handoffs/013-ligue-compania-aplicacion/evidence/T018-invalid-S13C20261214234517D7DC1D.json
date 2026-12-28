@@ -1,0 +1,36 @@
+{
+  "caseId": "TP-013-04",
+  "producer": "Tester",
+  "state": "FAIL_QA",
+  "companyCode": "S13C20261214234517D7DC1D",
+  "applicationCode": "S13A20261214234517D7DC1D",
+  "probes": [
+    {
+      "method": "status",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    },
+    {
+      "method": "save",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    },
+    {
+      "method": "status",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    },
+    {
+      "method": "save",
+      "http": 404,
+      "expectedHttp": 404,
+      "passed": true
+    }
+  ],
+  "failureStage": "INACTIVE_COMPANY",
+  "failureCode": "FIXTURE_STATE_CHANGE_FAILED_1",
+  "completedAt": "2026-12-14T23:45:31.226Z"
+}

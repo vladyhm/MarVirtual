@@ -1,0 +1,38 @@
+{
+  "search": "SCREEN_RESULTS_EMPTY_OR_UNRENDERED",
+  "selectionPath": "ROLE_SEARCH",
+  "roleLabel": "CHOFER (RUTTO WEB · RUTTO)",
+  "screenSearchVisible": true,
+  "visibleRelevantText": [
+    "Pantallas",
+    "Pantalla",
+    "No hay pantallas activas coincidentes para la aplicación del rol.",
+    "Vinculando rol y pantalla · No se guarda hasta que pulses Guardar",
+    "Vincular rol con pantalla",
+    "Coincidencias: 1. Selecciona la opción correcta.",
+    "Operadores y Unidades (Operadores) · RUTTO WEB (RUTTO)",
+    "No encontré pantallas activas de la aplicación del rol."
+  ],
+  "visibleScreenButtons": [
+    "Cancelar"
+  ],
+  "searchResponses": [
+    {
+      "route": "search",
+      "status": 200,
+      "itemCount": 1,
+      "firstRole": {
+        "name": "CHOFER",
+        "applicationCode": "RUTTO"
+      }
+    },
+    {
+      "route": "search",
+      "status": 200,
+      "itemCount": 0,
+      "firstScreen": null
+    }
+  ],
+  "scope": "A-CHAT DEV: UI search by composite role/screen labels and status only; no save or fixture",
+  "completedAt": "2026-12-16T15:25:53.537Z"
+}

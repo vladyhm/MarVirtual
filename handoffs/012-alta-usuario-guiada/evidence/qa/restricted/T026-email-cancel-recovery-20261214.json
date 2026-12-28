@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 email-validation operation exact recovery",
+  "startedAt": "2026-12-14T06:28:31.935Z",
+  "environment": "DEV localhost:4200",
+  "source": "prior own receipt only",
+  "status": {
+    "http": null,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlationMatches": true
+  },
+  "cancel": {
+    "http": null,
+    "status": "CANCELLED",
+    "correlationMatches": true
+  },
+  "visibleValidationMessage": "NOT_OBSERVED_IN_PRIOR_RUN",
+  "noConfirm": true,
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "serviceAvailable": true,
+  "finishedAt": "2026-12-14T06:28:34.310Z",
+  "state": "PARTIAL"
+}

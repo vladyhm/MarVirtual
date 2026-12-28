@@ -1,0 +1,31 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "READ_ONLY_DIAGNOSTIC",
+  "recordedAt": "2026-12-17T00:36:24.678Z",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "results": {
+    "available": true,
+    "output": {
+      "Operador-RUTTO WEB": [],
+      "Operador": [],
+      "RUTTO WEB": [
+        {
+          "roleId": 2063,
+          "name": "ADMIN",
+          "applicationName": "RUTTO WEB",
+          "applicationCode": "RUTTO",
+          "activeScreenCount": 5
+        },
+        {
+          "roleId": 2064,
+          "name": "CHOFER",
+          "applicationName": "RUTTO WEB",
+          "applicationCode": "RUTTO",
+          "activeScreenCount": 1
+        }
+      ]
+    }
+  }
+}

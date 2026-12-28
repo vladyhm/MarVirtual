@@ -1,0 +1,16 @@
+{
+  "caseId": "TP-013-02",
+  "producer": "Tester",
+  "scenario": "APPLICATION_PRESELECTED_COMPANY_MISSING",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C20261215033908C15B0A",
+  "saveRequests": 0,
+  "captureRagRequests": 0,
+  "selectedApplication": "RUTTO WEB",
+  "selectedApplicationIdPresent": true,
+  "onlyMissingFieldAsked": true,
+  "reviewReached": true,
+  "noMutationBeforeSave": true,
+  "cancelRestored": true,
+  "completedAt": "2026-12-15T03:39:21.316Z"
+}

@@ -1,0 +1,20 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "2359B447B2F440039D0BD45BFDFA5A70",
+  "state": "PASS",
+  "case": "TP-015-09 existing UserRole without membership is conflict and remains unchanged",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "statusHttp": 200,
+  "membershipState": "MISSING",
+  "saveHttp": 409,
+  "saveErrorCode": "INTEGRITY_CONFLICT",
+  "saveRequests": 1,
+  "restoredPostcheck": {
+    "activeMemberships": 1,
+    "userRoles": 0
+  },
+  "createdAt": "2026-12-16T23:19:39.74Z",
+  "statusState": "INTEGRITY_CONFLICT"
+}

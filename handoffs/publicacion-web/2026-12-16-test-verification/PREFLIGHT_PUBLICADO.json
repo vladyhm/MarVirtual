@@ -1,0 +1,23 @@
+[
+  {
+    "ruta": "/api/RAG-MarVirtual/google-invitations/v1/send",
+    "sin_token_status": 401
+  },
+  {
+    "ruta": "/api/RAG-MarVirtual/user-registration/v1/confirm",
+    "sin_token_status": 401
+  },
+  {
+    "origen": "https://mar-virtual.com",
+    "challenge_status": 200,
+    "nonce_presente": true
+  },
+  {
+    "origen": "https://www.mar-virtual.com",
+    "challenge_status": 200,
+    "nonce_presente": true
+  },
+  {
+    "indice_hineba_identico": true
+  }
+]

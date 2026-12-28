@@ -1,0 +1,13 @@
+{
+  "caseId": "TP-013-03",
+  "producer": "Development",
+  "state": "PASS_DEV",
+  "companyCode": "S13C20261214225115EA00C2",
+  "applicationCode": "S13A20261214225115EA00C2",
+  "statusPayloadMatchesFixture": true,
+  "saveRequests": 0,
+  "statusHttp": 200,
+  "statusState": "ACTIVE",
+  "saveButtonVisible": false,
+  "completedAt": "2026-12-14T22:51:49.314Z"
+}

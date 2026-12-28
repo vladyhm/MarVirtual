@@ -1,0 +1,35 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Faro DEV localhost:4200 -> API proxy/tunnel",
+  "fixture": {
+    "marker": "5D76AA94",
+    "applicationCode": "RUTTO",
+    "roleId": 4064,
+    "screenId": 4065
+  },
+  "case": "TP-014-08 independent cancel from review",
+  "summaryContainsFixture": true,
+  "saveWasAvailable": true,
+  "statusState": "MISSING",
+  "statusResponseObserved": false,
+  "cancelClosedPanel": true,
+  "transcriptRestored": true,
+  "saveRequests": [],
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200
+    },
+    {
+      "path": "/screens/search",
+      "status": 200
+    },
+    {
+      "path": "/status",
+      "status": 200,
+      "state": "MISSING"
+    }
+  ],
+  "completedAt": "2026-12-16T20:23:51.682Z"
+}

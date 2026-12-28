@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-07 cancel at Role QA",
+  "state": "PASS_FOCAL_QA",
+  "startedAt": "2026-12-14T07:38:18.531Z",
+  "environment": "DEV localhost:4200",
+  "fixture": "one synthetic email operation; no account Confirm",
+  "noConfirm": true,
+  "noSql": true,
+  "stages": [
+    "OPEN",
+    "EMAIL_CAPTURED",
+    "APPLICATION_MATCH_RENDERED",
+    "APPLICATION_SELECTED_ROLE_LISTED",
+    "ROLE_SELECTED",
+    "CANCEL_ATTEMPTED_ONCE"
+  ],
+  "counts": {
+    "selectorRequests": 1,
+    "generalChatRequests": 0
+  },
+  "claimedAt": "2026-12-14T07:38:18.531Z",
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "20d3cd7c-b7c6-4d83-bc5b-3bce10b2e892",
+      "conversationId": "89bc5fa1-ea32-4ec4-8206-8909f28d78f9",
+      "viewId": "cf9fb356-4f7e-44bc-b347-84e7f338f5db",
+      "revision": 1
+    }
+  },
+  "emailCapture": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "APPLICATION",
+    "operationMatches": true
+  },
+  "applicationSearch": {
+    "http": 200,
+    "itemsReturned": 2,
+    "structuredMatch": true,
+    "code": "HINEBA",
+    "name": "HINEBA",
+    "visiblePrompt": "Selecciona la aplicación correcta por nombre y código.",
+    "visibleOption": "HINEBA (HINEBA)",
+    "notSentToGeneralChat": true,
+    "selectorRequests": 1
+  },
+  "applicationSelection": {
+    "http": 200,
+    "responseApplicationId": "1f617abd-04d7-f111-bf5b-000d3afbe155",
+    "selectedApplicationId": "1f617abd-04d7-f111-bf5b-000d3afbe155",
+    "selectedCode": "HINEBA",
+    "structuredMatch": true,
+    "currentStep": "ROLE",
+    "rolesHttp": 200,
+    "eligibleRoleCount": 3,
+    "chosenRoleAvailable": true,
+    "chosenRoleScreenCount": 1
+  },
+  "roleSelection": {
+    "http": 200,
+    "targetRoleId": 15,
+    "selectedRoleId": 15,
+    "selectedRoleName": "HINVENTAS",
+    "currentStep": "NAME"
+  },
+  "cancel": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "finishedAt": "2026-12-14T07:38:21.445Z"
+}

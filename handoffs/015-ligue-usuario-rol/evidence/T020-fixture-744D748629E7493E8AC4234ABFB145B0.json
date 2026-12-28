@@ -1,0 +1,27 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "state": "READY_FOR_TP015_01_02",
+  "createdAt": "2026-12-17T01:17:37.023Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "744D748629E7493E8AC4234ABFB145B0",
+  "applicationId": "A22F433E-F36B-1410-89C6-007ABD9C3A9B",
+  "applicationCode": "1111",
+  "userIdWithMembership": "96B774D2-6C5D-421E-BE8F-5F5008D6C989",
+  "userIdWithoutMembership": "2A83BF65-827A-4D66-B5B3-5FABBE3776B5",
+  "roleId": 4082,
+  "screenId": 4089,
+  "roleName": "SPEC015_744D748629E7493E8AC4234ABFB145B0",
+  "screenCode": "S15_744D748629E7493E8AC4234ABFB145B0",
+  "baseline": {
+    "users": 2,
+    "roles": 1,
+    "screens": 1,
+    "roleScreens": 1,
+    "memberships": 1,
+    "userRoles": 0
+  },
+  "credentials": "none stored or returned; database hashes are random non-loginable fixture values",
+  "cleanup": "Only exact IDs in this receipt; require final counts and no external references; delete UserRoles, ApplicationUsers, RoleScreens, Screens, Roles, Users in FK-safe order."
+}

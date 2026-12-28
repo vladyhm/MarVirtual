@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "caseId": "TP-012-01",
+  "state": "PARTIAL",
+  "candidateSha256": "36E432979E081517BB2C450C87F3FF8A00906CD4FD3B8CCBC5D54BBAA4BEA9C8",
+  "statuses": [
+    {
+      "endpoint": "open",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "roles",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    },
+    {
+      "endpoint": "capture",
+      "status": 200
+    }
+  ],
+  "account": {
+    "email": "spec012-f08f82d56a374a63975c814309d8d391@example.invalid",
+    "userId": null
+  },
+  "applicationCode": "HINEBA",
+  "roleName": "HINVENTAS",
+  "expectedScreen": "ConsultaCatalogo",
+  "unrelatedScreen": "CatalogoFamilias",
+  "passwordInTranscript": null,
+  "applicationLoginStatus": null,
+  "myScreensStatus": null,
+  "screenCodes": [],
+  "expectedScreenVisible": null,
+  "unrelatedScreenVisible": null,
+  "logoutStatus": null,
+  "cleanup": "NO_CONFIRMED_ACCOUNT",
+  "passwordPrompt": "Escribe la contraseña inicial (mínimo 8 caracteres). Se enviará de forma segura y no aparecerá en el chat.",
+  "error": "SANITIZED_E2E_FAILURE",
+  "stage": "CAPTURE_PASSWORD"
+}

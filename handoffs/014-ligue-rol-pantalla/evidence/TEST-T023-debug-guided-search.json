@@ -1,0 +1,32 @@
+{
+  "spec": "014",
+  "case": "guided role search instrumentation",
+  "before": {
+    "value": "",
+    "placeholder": "Escribe tu consulta sobre accesos…",
+    "label": "Enviar consulta",
+    "disabled": true,
+    "step": "Capturando vínculo\nCancelar\n\nRol\n\nPendiente\n\nPantalla\n\nPendiente\n\nSelecciona el rol y la pantalla que deseas vincular."
+  },
+  "afterFill": {
+    "value": "Admin",
+    "label": "Buscar rol",
+    "disabled": false
+  },
+  "responses": [
+    {
+      "path": "/api/RAG-MarVirtual/role-screen-link/v1/roles/search",
+      "status": 200
+    }
+  ],
+  "alerts": [
+    "Selecciona el rol y la pantalla que deseas vincular.",
+    " Vinculando rol y pantalla · No se guarda hasta que pulses Guardar "
+  ],
+  "inputAfter": "",
+  "buttonAfter": {
+    "label": "Buscar rol",
+    "disabled": true
+  },
+  "completedAt": "2026-12-16T20:45:01.555Z"
+}

@@ -1,0 +1,21 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "fixture": "50BD838E33984C81A2892EED4A740DFB",
+  "state": "PASS",
+  "case": "TP-015-06 role screen revoked before save is rejected without writes",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "userSearchHttp": 200,
+  "roleSearchHttp": 200,
+  "statusHttp": 200,
+  "saveHttp": 404,
+  "saveErrorCode": "ENTITY_NOT_ELIGIBLE",
+  "requests": 4,
+  "postcheck": {
+    "userMemberships": 0,
+    "userRoles": 0,
+    "screenRestoredActive": true
+  },
+  "createdAt": "2026-12-16T23:24:51.072Z"
+}

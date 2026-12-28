@@ -1,0 +1,13 @@
+{
+  "caseId": "TP-013-02",
+  "producer": "Tester",
+  "scenario": "application-only",
+  "state": "FAIL_QA",
+  "companyCode": "S13C2026121503112248AE10",
+  "applicationCode": "S13A2026121503112248AE10",
+  "captureRagRequests": 0,
+  "saveRequests": 0,
+  "failureStage": "SELECT_TOP_APPLICATION",
+  "failureCode": "locator_waitFor:_Timeout_20000ms_exceeded__Call_log:___2m__-_waiting_for_locator___data-selectable-e",
+  "completedAt": "2026-12-15T03:16:06.189Z"
+}

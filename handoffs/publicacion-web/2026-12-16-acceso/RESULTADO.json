@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-16T13:01:53.182311-06:00",
+  "zona": "America/Mexico_City",
+  "script_050": "APLICADO",
+  "elfaro_activo": true,
+  "faro_admin_asignado": true,
+  "huellas_ajenas_conservadas": 7,
+  "challenge_google_http": 200,
+  "login_google": "VINCULO_Y_SESION_BACKEND_CONFIRMADOS",
+  "bloqueos": [],
+  "origen_google": "POPUP_NORMAL_VERIFICADO_CON_Y_SIN_WWW",
+  "propuesta_061": "APLICADA_TRANSACCION_Y_SESION_ELEGIBLE_PASS",
+  "pruebas_061_localdb": {
+    "pass": 3,
+    "fail": 0
+  },
+  "invitacion_generada": true,
+  "google_vinculado": true,
+  "evidencia_origen": "handoffs/publicacion-web/2026-12-16-acceso/origen-google-123503",
+  "huellas_ajenas_post_061_conservadas": 7
+}

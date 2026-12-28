@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 existing-account exact cleanup guards",
+  "state": "PASS",
+  "checkedAt": "2026-12-14T06:17:12.042Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "applicationCode": "HINEBA",
+  "guardSummary": {
+    "exactUserProfile": 1,
+    "membershipRows": 1,
+    "totalMemberships": 1,
+    "roleRows": 1,
+    "priorHINADMIN": 1,
+    "deviceRegistrations": 0,
+    "googleInvitations": 0,
+    "recoveryCodes": 0,
+    "refreshTokens": 0,
+    "externalIdentities": 0,
+    "chatContextRefs": 0,
+    "chatConversationRefs": 0,
+    "screenRegistrationRefs": 0,
+    "selfRefs": 0
+  },
+  "error": null
+}

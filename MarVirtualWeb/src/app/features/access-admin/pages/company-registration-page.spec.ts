@@ -7,6 +7,8 @@ import { CompanyRegistrationSnapshot } from '../models/company-registration.mode
 import { AccessAdminChatService } from '../services/access-admin-chat.service';
 import { COMPANY_REGISTRATION_COMMAND } from '../services/company-registration-flow';
 import { ScreenRegistrationApiService } from '../services/screen-registration-api.service';
+import { RoleRegistrationApiService } from '../services/role-registration-api.service';
+import { RoleScreenLinkApiService } from '../services/role-screen-link-api.service';
 import { AccessAdminPage } from './access-admin-page';
 
 const conversationId = '00000000-0000-4000-8000-000000000001';
@@ -58,7 +60,8 @@ describe('SPEC008 recorrido Angular de alta guiada', () => {
     });
     TestBed.configureTestingModule({ imports: [AccessAdminPage], providers: [provideRouter([]),
       { provide: AuthSessionService, useValue: {} }, { provide: AccessAdminChatService, useValue: api },
-      { provide: ScreenRegistrationApiService, useValue: {} }] });
+      { provide: ScreenRegistrationApiService, useValue: {} }, { provide: RoleRegistrationApiService, useValue: {} },
+      { provide: RoleScreenLinkApiService, useValue: {} }] });
   });
 
   async function fixture() {

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 existing-account fixture recovery after uncertain SQLCMD result",
+  "state": "BLOCKED",
+  "checkedAt": "2026-12-14T06:12:06.114Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "candidateCount": -1,
+  "account": null,
+  "error": null
+}

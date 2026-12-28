@@ -1,0 +1,176 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Faro DEV localhost:4200",
+  "case": "TP-014-10 focal visual, alert variants and other connectors",
+  "modes": [
+    {
+      "mode": "desktop",
+      "width": 1440,
+      "height": 900,
+      "before": [
+        {
+          "tag": "BUTTON",
+          "classes": "relationship-connector btn btn-outline-warning",
+          "aria": "Vincular compañía con aplicación"
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        },
+        {
+          "tag": "BUTTON",
+          "classes": "relationship-connector btn btn-outline-warning",
+          "aria": "Vincular rol con pantalla"
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        }
+      ],
+      "activeConnectors": [
+        {
+          "tag": "BUTTON",
+          "classes": "relationship-connector btn btn-outline-warning",
+          "aria": "Vincular compañía con aplicación"
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        },
+        {
+          "tag": "BUTTON",
+          "classes": "relationship-connector btn btn-outline-warning bg-warning text-dark",
+          "aria": "Vinculando rol y pantalla"
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        }
+      ],
+      "info": {
+        "text": "Selecciona el rol y la pantalla que deseas vincular.",
+        "classes": "alert mb-3 alert-info"
+      },
+      "warning": {
+        "text": "No hay roles elegibles coincidentes.",
+        "classes": "alert mb-3 alert-warning"
+      },
+      "viewport": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "noHorizontalOverflow": true
+      },
+      "canceled": true
+    },
+    {
+      "mode": "mobile",
+      "width": 390,
+      "height": 844,
+      "before": [
+        {
+          "tag": "BUTTON",
+          "classes": "relationship-connector btn btn-outline-warning",
+          "aria": "Vincular compañía con aplicación"
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        },
+        {
+          "tag": "BUTTON",
+          "classes": "relationship-connector btn btn-outline-warning",
+          "aria": "Vincular rol con pantalla"
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        }
+      ],
+      "activeConnectors": [
+        {
+          "tag": "BUTTON",
+          "classes": "relationship-connector btn btn-outline-warning",
+          "aria": "Vincular compañía con aplicación"
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        },
+        {
+          "tag": "BUTTON",
+          "classes": "relationship-connector btn btn-outline-warning bg-warning text-dark",
+          "aria": "Vinculando rol y pantalla"
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        },
+        {
+          "tag": "SPAN",
+          "classes": "relationship-connector",
+          "aria": null
+        }
+      ],
+      "info": {
+        "text": "Selecciona el rol y la pantalla que deseas vincular.",
+        "classes": "alert mb-3 alert-info"
+      },
+      "warning": {
+        "text": "No hay roles elegibles coincidentes.",
+        "classes": "alert mb-3 alert-warning"
+      },
+      "viewport": {
+        "width": 390,
+        "scrollWidth": 390,
+        "noHorizontalOverflow": true
+      },
+      "canceled": true
+    }
+  ],
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200
+    },
+    {
+      "path": "/roles/search",
+      "status": 200
+    }
+  ],
+  "saveRequests": [],
+  "expected": {
+    "infoClass": "alert alert-info mb-3",
+    "warningClass": "alert mb-3 alert-warning",
+    "activeConnectorClassesInclude": [
+      "bg-warning",
+      "text-dark"
+    ]
+  },
+  "completedAt": "2026-12-16T20:53:19.083Z",
+  "businessWrites": 0,
+  "secretValuesRecorded": false
+}

@@ -1,0 +1,16 @@
+{
+  "task": "T050 variante «treme» registrada desde la captura; una solicitud sintética de lectura",
+  "observedAt": "2026-12-13T21:15:50.680Z",
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "initialMessageCount": 0,
+  "requestCount": 1,
+  "requestMatchesExactQuery": true,
+  "httpStatus": 200,
+  "apiResponseText": "Pantallas por rol\nHINADMIN (Definido)\nDescripción: HINEBA\n• ConsultaCatalogo\n• Familias\n• Marcas",
+  "visibleResponseText": "Pantallas por rol\nHINADMIN (Definido)\nDescripción: HINEBA\n• ConsultaCatalogo\n• Familias\n• Marcas",
+  "visibleMatchesApi": true,
+  "outcome": "OBSERVED_FOCAL",
+  "error": null,
+  "helperSha256": "D3F432407B692DB2457AF96291DB97141A1E1FE1E80CB82B39F93F331AB9FCBA"
+}

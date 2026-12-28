@@ -1,0 +1,10 @@
+{
+  "WebPublishMethod": "MSDeploy",
+  "LastUsedBuildConfiguration": "Release",
+  "RuntimeIdentifier": "NO_DECLARADO",
+  "SelfContained": "NO_DECLARADO",
+  "SkipExtraFilesOnServer": "true",
+  "DeleteExistingFiles": "NO_DECLARADO",
+  "EnableMSDeployBackup": "true",
+  "EnableMsDeployAppOffline": "true"
+}

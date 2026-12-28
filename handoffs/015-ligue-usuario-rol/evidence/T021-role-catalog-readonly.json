@@ -1,0 +1,15 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "READ_ONLY_DIAGNOSTIC",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "query": "Roles whose name contains Operador plus all roles for application code RUTTO; active screen counts, no user data.",
+  "rows": [
+    "2063|ADMIN|RUTTO|RUTTO WEB|1|5",
+    "1063|Administrador|RUTTO|RUTTO WEB|1|0",
+    "2064|CHOFER|RUTTO|RUTTO WEB|1|1",
+    "1064|Operador|RUTTO|RUTTO WEB|1|0"
+  ],
+  "recordedAt": "2026-12-17T00:37:05.388Z"
+}

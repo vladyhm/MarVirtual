@@ -1,0 +1,89 @@
+{
+  "caseId": "T026 / TP-012-06",
+  "preflight": {
+    "formHttp": 200,
+    "formVisible": true
+  },
+  "state": "READY_AT_REVIEW",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "openHttp": 200,
+  "routeStatuses": [
+    {
+      "path": "/api/RAG-MarVirtual/user-registration/v1/open",
+      "status": 200
+    },
+    {
+      "path": "/api/RAG-MarVirtual/user-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "path": "/api/RAG-MarVirtual/application-selector/v1/search",
+      "status": 200
+    },
+    {
+      "path": "/api/RAG-MarVirtual/user-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "path": "/api/RAG-MarVirtual/user-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "path": "/api/RAG-MarVirtual/user-registration/v1/capture",
+      "status": 200
+    },
+    {
+      "path": "/api/RAG-MarVirtual/user-registration/v1/capture",
+      "status": 200
+    }
+  ],
+  "operationOpened": true,
+  "reachedReview": true,
+  "confirmAttempts": 0,
+  "cancelAttempts": 0,
+  "correlation": {
+    "operationId": "710e0adb-6756-43f2-829f-25b685bd2984",
+    "conversationId": "2b01d298-cf85-40f1-8d52-af35ce3f3c44",
+    "viewId": "d2b94d04-39b2-42b1-9ae2-1c18c651d56b",
+    "revision": 1
+  },
+  "reviewSnapshot": {
+    "status": "PENDING",
+    "currentStep": "REVIEW",
+    "canConfirm": true,
+    "correlationMatches": true
+  },
+  "failureCode": null,
+  "runnerClosed": true,
+  "runResult": "READY_AT_REVIEW",
+  "completedAt": "2026-12-14T05:40:16.354Z",
+  "tp01206Final": {
+    "caseId": "T026 / TP-012-06",
+    "state": "PASS_FOCAL_QA",
+    "loginStatus": 200,
+    "statusHttp": 200,
+    "statusMatches": true,
+    "statusState": "PENDING",
+    "statusStep": "REVIEW",
+    "reviewRestored": true,
+    "confirmMethod": "ANGULAR_HTTPCLIENT_SERVICE",
+    "confirmAttempts": 1,
+    "confirmHttp": 404,
+    "confirmCode": "ROLE_NOT_ELIGIBLE",
+    "confirmRequestMatches": true,
+    "cancelAttempts": 1,
+    "cancelHttp": 200,
+    "cancelState": "CANCELLED",
+    "cancelRequestMatches": true,
+    "cancelResponseMatches": true,
+    "statusRecoveryHttp": null,
+    "statusRecoveryMatches": null,
+    "statusRecoveryState": null,
+    "accessOutcome": "CONFIRM_REJECTED_NO_COMMIT",
+    "failureCode": null,
+    "sessionClosed": true,
+    "secretClearedInScript": true,
+    "completedAt": "2026-12-14T05:47:41.434Z"
+  }
+}

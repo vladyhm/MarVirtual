@@ -1,0 +1,26 @@
+[
+  {
+    "rid": "linux-x64",
+    "estado": "PUBLICACION_LOCAL_GENERADA",
+    "nativo_elf_machine": 62,
+    "libSkiaSharp_sha256": "c57d20f142a62d6a2855ff2225af6128b72ac170c8dfed80e42457020343f6cb",
+    "configuracion_excluida": [
+      "appsettings.Development.json",
+      "appsettings.json"
+    ],
+    "carga_runtime": "NO_EJECUTADA_EN_LINUX",
+    "azure_desplegado": false
+  },
+  {
+    "rid": "linux-arm64",
+    "estado": "PUBLICACION_LOCAL_GENERADA",
+    "nativo_elf_machine": 183,
+    "libSkiaSharp_sha256": "8996664ba80841154f8f4acabfe17fb5cfb7d2d762f6bd383d867d36aa44f4f9",
+    "configuracion_excluida": [
+      "appsettings.Development.json",
+      "appsettings.json"
+    ],
+    "carga_runtime": "NO_EJECUTADA_EN_LINUX",
+    "azure_desplegado": false
+  }
+]

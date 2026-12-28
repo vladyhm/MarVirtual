@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "caseId": "TP-012-01",
+  "state": "PARTIAL",
+  "candidateSha256": "36E432979E081517BB2C450C87F3FF8A00906CD4FD3B8CCBC5D54BBAA4BEA9C8",
+  "statuses": [],
+  "account": {
+    "email": "spec012-da9b95e6628c4296a21c1733df3a1661@example.invalid",
+    "userId": null
+  },
+  "applicationCode": "HINEBA",
+  "roleName": "HINVENTAS",
+  "expectedScreen": "ConsultaCatalogo",
+  "unrelatedScreen": "CatalogoFamilias",
+  "passwordInTranscript": null,
+  "applicationLoginStatus": null,
+  "myScreensStatus": null,
+  "screenCodes": [],
+  "expectedScreenVisible": null,
+  "unrelatedScreenVisible": null,
+  "logoutStatus": null,
+  "cleanup": "NO_CONFIRMED_ACCOUNT",
+  "error": "SANITIZED_E2E_FAILURE",
+  "stage": "CAPTURE_PASSWORD"
+}

@@ -1,0 +1,55 @@
+{
+  "dateUtc": "2026-12-12T18:12:43.784Z",
+  "caseId": "AC-011-01",
+  "candidateSha256": "1020A11528F0B41D9570D1E0AEC93125A625D6160969D4D5AB9E2C6169B1E93D",
+  "application": {
+    "applicationId": "A22F433E-F36B-1410-89C6-007ABD9C3A9B",
+    "name": "11",
+    "code": "1111"
+  },
+  "roleName": "SPEC011QA_ROLE_20261212_R3_LOST",
+  "summaryMatched": true,
+  "confirm": {
+    "upstreamStatus": 200,
+    "responseDeliveredToBrowser": false,
+    "resultRoleId": 1070
+  },
+  "roleRegistrationRequests": [
+    {
+      "method": "POST",
+      "action": "open"
+    },
+    {
+      "method": "POST",
+      "action": "capture"
+    },
+    {
+      "method": "POST",
+      "action": "capture"
+    },
+    {
+      "method": "POST",
+      "action": "capture"
+    },
+    {
+      "method": "POST",
+      "action": "confirm"
+    },
+    {
+      "method": "POST",
+      "action": "status"
+    }
+  ],
+  "statusRecovery": {
+    "statusHttp": 200,
+    "sameOperation": true,
+    "confirmRequests": 1
+  },
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "cleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  }
+}

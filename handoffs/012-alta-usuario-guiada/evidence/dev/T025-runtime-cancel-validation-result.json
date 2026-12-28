@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 / TP-012-03, TP-012-07, TP-012-13",
+  "startedAt": "2026-12-14T04:28:51.376Z",
+  "state": "RUNTIME_VALIDATION_AND_CANCEL_COMPLETE",
+  "preflight": {
+    "sql": "PASS",
+    "database": "MarVirtualDb_Dev",
+    "principal": "marvirtual_dev"
+  },
+  "validations": [
+    {
+      "id": "EMPTY_EMAIL",
+      "http": 400,
+      "code": "INVALID_EMAIL",
+      "passed": true,
+      "noSnapshotReturned": true
+    },
+    {
+      "id": "MALFORMED_EMAIL",
+      "http": 400,
+      "code": "INVALID_EMAIL",
+      "passed": true,
+      "noSnapshotReturned": true
+    },
+    {
+      "id": "EMAIL_OVER_256",
+      "http": 400,
+      "code": "INVALID_REQUEST",
+      "passed": true,
+      "noSnapshotReturned": true
+    }
+  ],
+  "cancellations": [
+    {
+      "caseId": "CANCEL_AT_EMAIL",
+      "http": 200,
+      "state": "CANCELLED",
+      "exactOperation": true
+    },
+    {
+      "caseId": "CANCEL_AT_APPLICATION",
+      "http": 200,
+      "state": "CANCELLED",
+      "exactOperation": true
+    },
+    {
+      "caseId": "CANCEL_AT_ROLE",
+      "http": 200,
+      "state": "CANCELLED",
+      "exactOperation": true
+    },
+    {
+      "caseId": "CANCEL_AT_REVIEW",
+      "http": 200,
+      "state": "CANCELLED",
+      "exactOperation": true
+    }
+  ],
+  "passwordDisclosure": "NOT_TESTED_IN_THIS_SCRIPT",
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "reviewCancellation": {
+    "reached": true,
+    "roleScreenCount": 3,
+    "confirmRequestsSent": 0
+  },
+  "emailCancellation": true,
+  "applicationCancellation": true,
+  "completedAt": "2026-12-14T04:28:54.639Z"
+}

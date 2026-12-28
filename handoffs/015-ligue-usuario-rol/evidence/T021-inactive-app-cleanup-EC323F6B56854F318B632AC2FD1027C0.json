@@ -1,0 +1,18 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "exact inactive application fixture cleanup",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "EC323F6B56854F318B632AC2FD1027C0",
+  "deleted": {
+    "application": 1,
+    "user": 1,
+    "role": 1,
+    "screen": 1,
+    "roleScreen": 1
+  },
+  "postcheck": "zero rows remain for exact IDs and marker",
+  "recordedAt": "2026-12-17T00:03:29.151Z"
+}

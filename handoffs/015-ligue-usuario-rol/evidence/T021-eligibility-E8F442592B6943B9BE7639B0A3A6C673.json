@@ -1,0 +1,75 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "TP-015-04/06 ineligible users and role with no active screens rejected",
+  "fixture": "E8F442592B6943B9BE7639B0A3A6C673",
+  "recordedAt": "2026-12-17T00:05:21.332Z",
+  "http": [
+    {
+      "route": "search",
+      "status": 200
+    },
+    {
+      "route": "search",
+      "status": 200
+    },
+    {
+      "route": "search",
+      "status": 200
+    },
+    {
+      "route": "search",
+      "status": 200
+    },
+    {
+      "route": "search",
+      "status": 200
+    },
+    {
+      "route": "search",
+      "status": 200
+    },
+    {
+      "route": "search",
+      "status": 200
+    },
+    {
+      "route": "status",
+      "status": 404
+    },
+    {
+      "route": "save",
+      "status": 404
+    }
+  ],
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "results": {
+    "available": true,
+    "users": {
+      "inactive": 0,
+      "blocked": 0,
+      "deleted": 0,
+      "emailUnactivated": 0,
+      "salesInactive": 0
+    },
+    "activeUser": 1,
+    "roles": 0,
+    "status": {
+      "status": 404,
+      "code": "ENTITY_NOT_ELIGIBLE"
+    },
+    "save": {
+      "status": 404,
+      "code": "ENTITY_NOT_ELIGIBLE"
+    }
+  },
+  "postcheck": {
+    "syntheticUsers": 6,
+    "applicationUsers": 0,
+    "userRoles": 0,
+    "applicationActive": true,
+    "activeRoleScreens": 0
+  }
+}

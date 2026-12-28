@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "caseId": "TP-012-01",
+  "state": "CLEANED",
+  "fixtureUserId": "c06393ab-cbb4-49b9-ae56-ef0249bd088f",
+  "postcheckBeforeCleanup": {
+    "emailRows": 1,
+    "userNameMatchesEmail": true,
+    "companyIdNull": true,
+    "isActive": true,
+    "emailActivated": true,
+    "emailActivatedAtUtcPresent": true,
+    "salesActivationStatus": true,
+    "passwordHashByteLength": 32,
+    "passwordSaltByteLength": 16,
+    "applicationMembershipRows": 1,
+    "hinebaMembershipRows": 1,
+    "userRoleRows": 1,
+    "expectedRoleRows": 1,
+    "otherApplicationRoleRows": 0
+  },
+  "cleanup": {
+    "transaction": true,
+    "userRoleRowsDeleted": 1,
+    "applicationMembershipRowsDeleted": 1,
+    "revokedRefreshTokenRowsDeleted": 1,
+    "userRowsDeleted": 1,
+    "unexpectedRelatedRowsDeleted": 0
+  },
+  "postcheckAfterCleanup": {
+    "userRows": 0,
+    "applicationMembershipRows": 0,
+    "userRoleRows": 0,
+    "refreshTokenRows": 0
+  },
+  "evidence": [
+    "sql-t021-postcheck.mjs",
+    "sql-t021-cleanup.sql",
+    "sql-t021-cleanup.mjs",
+    "sql-t021-cleanup-diagnose.mjs"
+  ]
+}

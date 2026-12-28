@@ -1,0 +1,34 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "state": "READY_FOR_ASSIGNMENT_AND_LOGIN",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "8406981353A74183B844DBAAB3FDA3A4",
+  "userId": "5c64de79-62ef-4d66-a640-e307f7fb559a",
+  "userName": "q15l_8406981353A74183B844DBAAB3FDA3A4",
+  "email": "q15l_8406981353A74183B844DBAAB3FDA3A4@example.invalid",
+  "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+  "applicationCode": "HINEBA",
+  "roleId": 15,
+  "roleName": "HINVENTAS",
+  "activeScreenCount": 1,
+  "outsideScreenCount": 4,
+  "allowedScreens": [
+    {
+      "id": 16,
+      "code": "ConsultaCatalogo",
+      "route": "/consulta-catalogo"
+    }
+  ],
+  "baseline": {
+    "users": 1,
+    "activeMemberships": 1,
+    "userRoles": 0,
+    "eligibleApplication": 1,
+    "eligibleRole": 1,
+    "activeRoleScreens": 1
+  },
+  "credentialHandling": "Synthetic password and derived hash/salt used only in process memory; none persisted in evidence.",
+  "cleanup": "Delete exact RefreshTokens/UserRoles/ApplicationUsers/Users by this userId and applicationId; postcheck marker and IDs are absent."
+}

@@ -1,0 +1,7 @@
+{
+  "scenario": "authenticated-readonly-catalog-summary",
+  "status": 401,
+  "counts": null,
+  "cleanup": "runner-finally",
+  "failure": "HTTP_NOT_200"
+}

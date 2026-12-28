@@ -1,0 +1,34 @@
+{
+  "spec": "014-ligue-rol-pantalla",
+  "case": "Developer authenticated read-only integration smoke",
+  "environment": "DEV localhost:4200 -> tunnel API localhost:15009",
+  "alias": "A-CHAT",
+  "startedAt": "2026-12-16T06:21:36.223Z",
+  "writes": 0,
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200
+    },
+    {
+      "path": "/screens/search",
+      "status": 200
+    },
+    {
+      "path": "/status",
+      "status": 200
+    }
+  ],
+  "rolesSearch": {
+    "optionCount": 26
+  },
+  "screensSearch": {
+    "optionCount": 2
+  },
+  "statusCheck": {
+    "statusRequestObserved": true,
+    "stateVisibleBeforeCancel": "LINKED",
+    "cancelledWithoutSave": true
+  },
+  "completedAt": "2026-12-16T06:21:39.344Z"
+}

@@ -1,0 +1,17 @@
+{
+  "caseId": "TP-013-08",
+  "producer": "Tester",
+  "state": "PARTIAL",
+  "companyCode": "S13C202612150323124F2B00",
+  "applicationCode": "S13A202612150323124F2B00",
+  "saveHttp": null,
+  "statusAfterFailureHttp": null,
+  "statusAfterFailure": null,
+  "postcheck": null,
+  "trigger": {
+    "name": "SPEC013_RB_S13C202612150323124F2B00",
+    "state": "NOT_CREATED"
+  },
+  "failureCode": "FAULT_TRIGGER_NOT_CREATED",
+  "completedAt": "2026-12-15T03:23:35.266Z"
+}

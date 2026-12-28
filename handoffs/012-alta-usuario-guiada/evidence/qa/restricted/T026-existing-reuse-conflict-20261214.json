@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-02/09 existing-account reuse replay and UserName conflict QA",
+  "state": "PASS_FOCAL_QA",
+  "claimedAt": "2026-12-14T07:17:32.362Z",
+  "environment": "DEV localhost:4200",
+  "fixtureJournal": "evidence/dev/restricted/T026-independent-preflight-2d47857d7c354cd6849062ebff53de35.jsonl",
+  "fixtureState": "PASS_EXACT",
+  "fixture": {
+    "accountId": "906CA004-8560-4FE8-8C8A-9B20D1812544",
+    "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+    "applicationCode": "HINEBA",
+    "previousRole": "HINADMIN",
+    "targetRole": "HINVENTAS",
+    "emailUserNameDistinct": true,
+    "initialMemberships": 1,
+    "initialRoles": 1
+  },
+  "noSql": true,
+  "noPasswordCapture": true,
+  "confirmCount": 2,
+  "stages": [
+    "reuse_OPEN",
+    "EXISTING_REUSE_CONFIRMED_AND_REPLAYED",
+    "conflict_OPEN",
+    "conflict_CANCELLED"
+  ],
+  "counts": {
+    "confirmRequests": 2,
+    "chatRequests": 0,
+    "applicationSelectorRequests": 1
+  },
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "reuseOpen": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "e8bcf46c-b12b-4fee-94f6-8ead5fb2e946",
+      "conversationId": "9bce415d-fa27-4cdb-a853-d5af0a14b84f",
+      "viewId": "e96abbbf-0526-45f9-bb5f-c7d4ef3a4743",
+      "revision": 1
+    }
+  },
+  "reuseEmail": {
+    "http": 200,
+    "acceptedExisting": true,
+    "step": "APPLICATION"
+  },
+  "reuseSelector": {
+    "http": 200,
+    "resultCount": 2,
+    "structuredAppFound": true,
+    "visibleOption": "HINEBA (HINEBA)",
+    "sentToGeneralChat": false
+  },
+  "reuseApplication": {
+    "http": 200,
+    "responseApplicationMatches": true,
+    "selectedApplicationMatches": true,
+    "step": "ROLE",
+    "rolesHttp": 200,
+    "eligibleRoleCount": 3,
+    "targetRoleAvailable": true,
+    "targetRoleScreens": 1
+  },
+  "reuseRole": {
+    "http": 200,
+    "targetRoleMatches": true,
+    "selectedRole": "HINVENTAS",
+    "step": "REVIEW",
+    "screens": 1,
+    "existingUser": true
+  },
+  "reuseReview": {
+    "existingUser": true,
+    "emailMatches": true,
+    "applicationMatches": true,
+    "roleMatches": true,
+    "preservationCopy": true,
+    "priorRoleFromFixture": "HINADMIN",
+    "priorRolePreservedByCopy": true,
+    "nameNotRequested": true,
+    "phoneNotRequested": true,
+    "passwordNotRequested": true,
+    "screensGranted": 1,
+    "canConfirm": true
+  },
+  "reuseConfirm": {
+    "http": 200,
+    "status": "COMMITTED",
+    "resultUserId": "906ca004-8560-4fe8-8c8a-9b20d1812544",
+    "resultMatchesFixture": true,
+    "passwordWasNull": true,
+    "operationIdMatches": true
+  },
+  "reuseStatus": {
+    "http": 200,
+    "status": "COMMITTED",
+    "resultMatchesFixture": true,
+    "operationMatches": true,
+    "totalStatusCalls": 1
+  },
+  "replay": {
+    "http": 200,
+    "status": "COMMITTED",
+    "resultMatchesFixture": true,
+    "operationMatches": true,
+    "sameBody": true,
+    "sameOperationId": true
+  },
+  "replayStatus": {
+    "status": "COMMITTED",
+    "resultMatchesFixture": true,
+    "operationMatches": true,
+    "totalStatusCalls": 2
+  },
+  "conflictOpen": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "correlation": {
+      "operationId": "f2332fe7-c2a6-4d08-844c-e90a926a5ac6",
+      "conversationId": "c71c50de-82f2-498a-af24-20dcc434d0d3",
+      "viewId": "2898de1f-9f78-477c-90ed-8cc2244f1760",
+      "revision": 1
+    }
+  },
+  "usernameConflict": {
+    "http": 409,
+    "code": "USERNAME_CONFLICT",
+    "apiMessage": "El correo ya está asociado a otro nombre de usuario; corrígelo o cancela.",
+    "visibleMessage": "El correo ya está asociado a otro nombre de usuario; corrígelo o cancela.",
+    "step": "EMAIL",
+    "status": "PENDING",
+    "existingUser": null,
+    "correlationMatches": true,
+    "noTargetAccountConfirmed": false,
+    "cancelPass": true
+  },
+  "conflictCancel": {
+    "attempted": true,
+    "http": 200,
+    "status": "CANCELLED",
+    "correlationMatches": true
+  },
+  "finishedAt": "2026-12-14T07:17:36.093Z"
+}

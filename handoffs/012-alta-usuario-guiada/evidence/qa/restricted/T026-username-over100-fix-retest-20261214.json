@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-03 UserName over 100 QA",
+  "state": "PASS_FOCAL_QA",
+  "startedAt": "2026-12-14T06:57:47.164Z",
+  "environment": "DEV localhost:4200",
+  "syntheticEmailShape": {
+    "localLength": 64,
+    "domainLabelLengths": [
+      40,
+      7,
+      7
+    ],
+    "totalLength": 121,
+    "within256": true,
+    "exceedsUserName100": true
+  },
+  "noConfirm": true,
+  "noSql": true,
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "open": {
+    "http": 200,
+    "status": "PENDING",
+    "currentStep": "EMAIL",
+    "operation": {
+      "operationId": "1e3c2b2f-2f03-4f47-8c73-f5c16ed49253",
+      "conversationId": "a1a6a879-3ee6-4d4a-98d6-e7d25f735aa1",
+      "viewId": "2ebfbdce-5e4f-49ea-8ae7-413f86dc4d4b",
+      "revision": 1
+    }
+  },
+  "capture": {
+    "http": 400,
+    "code": "USERNAME_TOO_LONG",
+    "message": "El correo excede el máximo de 100 caracteres permitido para el nombre de usuario.",
+    "visibleMessage": "El correo excede el máximo de 100 caracteres permitido para el nombre de usuario.",
+    "operationMatches": true,
+    "remainsInEmail": true
+  },
+  "cancel": {
+    "http": 200,
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "finishedAt": "2026-12-14T06:57:49.944Z"
+}

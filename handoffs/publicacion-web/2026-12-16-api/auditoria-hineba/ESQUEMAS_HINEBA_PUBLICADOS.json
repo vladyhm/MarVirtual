@@ -1,0 +1,166 @@
+{
+  "CatalogInventoryMobileResponse": {
+    "type": "object",
+    "properties": {
+      "outcome": {
+        "type": "string",
+        "nullable": true
+      },
+      "productId": {
+        "type": "integer",
+        "format": "int32",
+        "nullable": true
+      },
+      "operationId": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      },
+      "movementId": {
+        "type": "integer",
+        "format": "int64",
+        "nullable": true
+      },
+      "onHandQuantity": {
+        "type": "number",
+        "format": "double",
+        "nullable": true
+      },
+      "leaseToken": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      },
+      "leaseGeneration": {
+        "type": "integer",
+        "format": "int64",
+        "nullable": true
+      },
+      "hasPhoto": {
+        "type": "boolean",
+        "nullable": true
+      },
+      "imageId": {
+        "type": "integer",
+        "format": "int64",
+        "nullable": true
+      },
+      "operationState": {
+        "type": "string",
+        "nullable": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "CatalogReferenceCodeUpdateRequest": {
+    "required": [
+      "codigo",
+      "descripcionActual",
+      "familyId",
+      "nuevoCodigo",
+      "productFamilyIds"
+    ],
+    "type": "object",
+    "properties": {
+      "productFamilyIds": {
+        "maxItems": 1000,
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "descripcionActual": {
+        "maxLength": 500,
+        "minLength": 0,
+        "type": "string"
+      },
+      "codigo": {
+        "maxLength": 100,
+        "minLength": 0,
+        "type": "string"
+      },
+      "familyId": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "type": "integer",
+        "format": "int32"
+      },
+      "nuevoCodigo": {
+        "maxLength": 100,
+        "minLength": 0,
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "CatalogReferenceDescriptionUpdateRequest": {
+    "required": [
+      "codigo",
+      "descripcion",
+      "descripcionActual",
+      "familyId",
+      "productFamilyIds"
+    ],
+    "type": "object",
+    "properties": {
+      "productFamilyIds": {
+        "maxItems": 1000,
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "descripcionActual": {
+        "maxLength": 500,
+        "minLength": 0,
+        "type": "string"
+      },
+      "codigo": {
+        "maxLength": 100,
+        "minLength": 0,
+        "type": "string"
+      },
+      "familyId": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "type": "integer",
+        "format": "int32"
+      },
+      "descripcion": {
+        "maxLength": 500,
+        "minLength": 0,
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "CatalogSearchResponse": {
+    "type": "object",
+    "properties": {
+      "resumen": {
+        "$ref": "#/components/schemas/CatalogSummary"
+      },
+      "filtros": {
+        "$ref": "#/components/schemas/CatalogAvailableFilters"
+      },
+      "criteriosAplicados": {
+        "$ref": "#/components/schemas/CatalogAppliedCriteria"
+      },
+      "resultados": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CatalogProductGroup"
+        },
+        "nullable": true
+      },
+      "paginacion": {
+        "$ref": "#/components/schemas/CatalogPagination"
+      }
+    },
+    "additionalProperties": false
+  }
+}

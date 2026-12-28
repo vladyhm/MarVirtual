@@ -1,0 +1,9 @@
+{
+  "spec": "SPEC017",
+  "results": [
+    "FIXTURE_READY",
+    "OUTER_FAILURE|AFTER_INSERT\r\nPOSTCHECK|NO_LINK",
+    "CLEAN"
+  ],
+  "scope": "Transacción exterior con fallo tras INSERT; no altera el procedimiento."
+}

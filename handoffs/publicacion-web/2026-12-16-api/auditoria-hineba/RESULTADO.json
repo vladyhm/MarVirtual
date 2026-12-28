@@ -1,0 +1,24 @@
+{
+  "fecha": "2026-12-16T11:38:53.698861-06:00",
+  "zona": "America/Mexico_City",
+  "estado": "NO_COMPATIBLE_PARA_REEMPLAZAR_API_HINEBA_PUBLICADA",
+  "paquete": "CANCELADO_POR_PO_PUBLICACION_DESDE_VISUAL_STUDIO",
+  "web_publicada_verificada": true,
+  "indice_web_last_modified": "2026-11-28T20:34:01Z",
+  "rutas_metodos_hineba": {
+    "publicados": 21,
+    "candidato": 21,
+    "perdidos": 0
+  },
+  "bloqueantes": [
+    "CatalogProductGroup del candidato no devuelve productFamilyIds",
+    "Requests de cambio de código/descripción no contemplan productFamilyIds ni descripcionActual",
+    "Repositorio no envía ProductFamilyIds/ExpectedDescription exigidos por SQL Azure",
+    "Mapper no contempla errores 52401–52404 de identidad/concurrencia"
+  ],
+  "cors_destino_actual": "PUT/DELETE permitidos por App Service y comprobados OPTIONS; restricción de código es riesgo en otro host sin ese CORS",
+  "mobile_version_publicada": "NO_ACREDITADA; proyecto/último bundle documentado 1.5 código 2",
+  "cambios_fuente": false,
+  "despliegue": false,
+  "writes_sql": false
+}

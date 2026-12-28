@@ -1,0 +1,20 @@
+{
+  "base_actual": "MarVirtualDb",
+  "servidor": "sql-mantarraya",
+  "identidad_sql_autenticada": true,
+  "cuentas_coincidentes": 1,
+  "cuentas_elegibles": 1,
+  "identidades_google_vinculadas": 1,
+  "aplicacion_faro_activa": 1,
+  "roles_faro_admin": 1,
+  "pantallas_faro": 1,
+  "membresias_faro_cuenta": 1,
+  "asignaciones_faro_admin": 1,
+  "sha_estados_usuarios": "E5DDE8B21041309D088D92EAE3B2F6D76ADC2D7261FDF8097D5CFA0630EE058B",
+  "sha_otras_aplicaciones": "BB88DBB4E238B3026F8CC4DB78ACAB267E335093EE71EC18AF5DC242C782E260",
+  "sha_otros_roles": "DD987D9258F10560B9BAD85F13924771CE45F838E2C623B3CB612FB9A285715D",
+  "sha_otras_pantallas": "15C2132E99306022FF6046512A2BB5159CDF9D6FEE36B329C3D62B623C742397",
+  "sha_otras_membresias": "11875F1F220D69D21D31EDFDEE3AA3366790EAABEA99724735486F918FF6791D",
+  "sha_otros_roles_usuario": "94FFCC2D6A5C3161FFF712E8042B543D5BE4ED8FA7387DB7753E2F0356482307",
+  "sha_otras_relaciones_rol_pantalla": "097655AA22EE6F6B1E05B0289FB4369D467C0F5CFBF4A782BFB9DDEDA6303237"
+}

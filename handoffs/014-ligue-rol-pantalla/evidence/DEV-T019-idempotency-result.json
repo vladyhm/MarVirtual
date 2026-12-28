@@ -1,0 +1,14 @@
+{
+  "state": "PASS",
+  "scope": "DEV SQL procedure sequential replay; exact synthetic cleanup",
+  "saveStates": [
+    "CREATED",
+    "ALREADY_LINKED"
+  ],
+  "remainingRelationCount": 1,
+  "syntheticCatalogRowsCleaned": 2,
+  "marker": "0BC8444A",
+  "writesPerSave": 1,
+  "concurrent": false,
+  "completedAt": "2026-12-16T06:40:29.249Z"
+}

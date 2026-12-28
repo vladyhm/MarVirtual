@@ -1,0 +1,95 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "case": "TP-014-05 HTTP cross-application rejection and TP-014-07 HTTP replay",
+  "environment": "Angular DEV HttpClient/interceptors -> API proxy/tunnel -> SQL DEV",
+  "fixture": {
+    "marker": "6B6B2EDE",
+    "applicationCodes": [
+      "RUTTO",
+      "ELFARO"
+    ],
+    "roleId": 4069,
+    "sameScreenId": 4072,
+    "crossScreenId": 4073
+  },
+  "api": {
+    "crossStatus": {
+      "ok": false,
+      "httpStatus": 404,
+      "code": "ENTITY_NOT_ELIGIBLE"
+    },
+    "crossSave": {
+      "ok": false,
+      "httpStatus": 404,
+      "code": "ENTITY_NOT_ELIGIBLE"
+    },
+    "sameStatusBefore": {
+      "ok": true,
+      "value": {
+        "state": "MISSING",
+        "roleId": 4069,
+        "screenId": 4072,
+        "applicationId": "712f433e-f36b-1410-89c6-007abd9c3a9b"
+      }
+    },
+    "firstSave": {
+      "ok": true,
+      "value": {
+        "state": "CREATED",
+        "roleId": 4069,
+        "screenId": 4072,
+        "applicationId": "712f433e-f36b-1410-89c6-007abd9c3a9b"
+      }
+    },
+    "replaySave": {
+      "ok": true,
+      "value": {
+        "state": "ALREADY_LINKED",
+        "roleId": 4069,
+        "screenId": 4072,
+        "applicationId": "712f433e-f36b-1410-89c6-007abd9c3a9b"
+      }
+    }
+  },
+  "requests": [
+    {
+      "path": "status",
+      "status": 404,
+      "state": null
+    },
+    {
+      "path": "save",
+      "status": 404,
+      "state": null
+    },
+    {
+      "path": "status",
+      "status": 200,
+      "state": "MISSING"
+    },
+    {
+      "path": "save",
+      "status": 201,
+      "state": "CREATED"
+    },
+    {
+      "path": "save",
+      "status": 200,
+      "state": "ALREADY_LINKED"
+    }
+  ],
+  "postcheck": {
+    "sameApplicationPairCount": 1,
+    "crossApplicationPairCount": 0,
+    "totalFixtureEdges": 1
+  },
+  "cleanup": {
+    "state": "PASS",
+    "syntheticRowsDeleted": 3,
+    "relationsAbsent": true
+  },
+  "state": "PASS_FOCAL",
+  "completedAt": "2026-12-16T20:50:58.898Z",
+  "secretValuesRecorded": false
+}

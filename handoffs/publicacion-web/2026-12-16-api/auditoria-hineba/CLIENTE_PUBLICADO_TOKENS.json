@@ -1,0 +1,30 @@
+{
+  "productFamilyIds": {
+    "ocurrencias": 0,
+    "muestra": null
+  },
+  "descripcionActual": {
+    "ocurrencias": 0,
+    "muestra": null
+  },
+  "descripcion-principal": {
+    "ocurrencias": 0,
+    "muestra": null
+  },
+  "referencias/codigo": {
+    "ocurrencias": 0,
+    "muestra": null
+  },
+  "productos/costo": {
+    "ocurrencias": 0,
+    "muestra": null
+  },
+  "api-dev": {
+    "ocurrencias": 1,
+    "muestra": "i=Object.freeze({baseUrl:`https://mantarraya-api-dev-eca7dybkh7ayf3fv.canadacentral-01.azurewebsites.net/api`,applicationCode:`"
+  },
+  "hineba/catalogo": {
+    "ocurrencias": 0,
+    "muestra": null
+  }
+}

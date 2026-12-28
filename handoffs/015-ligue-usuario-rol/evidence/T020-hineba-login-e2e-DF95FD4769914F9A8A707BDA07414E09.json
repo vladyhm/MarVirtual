@@ -1,0 +1,44 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "case": "TP-015-01 Faro role assignment followed by HINEBA login and active-screen authorization",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "faroUrl": "http://localhost:4200/administracion-accesos",
+  "targetClientUrl": "http://127.0.0.1:4324/login",
+  "fixtureMarker": "DF95FD4769914F9A8A707BDA07414E09",
+  "fixtureIds": {
+    "userId": "66cbb213-b6e4-4b10-9ae3-183d4d0e9df1"
+  },
+  "credentialHandling": "Synthetic password and derived hash/salt used only in process memory; none persisted in evidence.",
+  "roleLink": {
+    "userSearchHttp": null,
+    "roleSearchHttp": null,
+    "statusHttp": null,
+    "status": null,
+    "saveHttp": null,
+    "successAlert": false
+  },
+  "targetLogin": {
+    "formHttp": 200,
+    "loginHttp": null,
+    "myScreensHttp": null,
+    "userId": null,
+    "applicationId": null,
+    "screens": [],
+    "screenIdsMatchRole": null,
+    "activeScreensOutsideRole": null,
+    "defaultRoute": null,
+    "navigatedToAllowedRoute": null,
+    "logoutHttp": null,
+    "networkFailures": []
+  },
+  "cleanup": {
+    "attempted": false,
+    "postcheck": "NO_FIXTURE_CREATED"
+  },
+  "state": "PARTIAL",
+  "recordedAt": "2026-12-17T02:32:38.757Z",
+  "failureStage": "seed",
+  "failureCode": "SANITIZED_EXECUTION_ERROR"
+}

@@ -1,0 +1,99 @@
+{
+  "caseId": "T027 / auto-scroll tras una consulta de catálogo",
+  "state": "PARTIAL",
+  "preflight": {
+    "formHttp": 200,
+    "formVisible": true
+  },
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "queryCount": 1,
+  "chatHttp": 200,
+  "openAttempts": 0,
+  "confirmAttempts": 0,
+  "assistantTurns": 1,
+  "responseItemCount": 28,
+  "desktop": {
+    "chat": {
+      "clientHeight": 425,
+      "scrollHeight": 816,
+      "scrollTop": 391,
+      "maxScroll": 391,
+      "bottomGap": 0,
+      "atBottom": true,
+      "overflowY": "auto"
+    },
+    "lastTurn": {
+      "count": 2,
+      "visible": false,
+      "top": 113,
+      "bottom": 796,
+      "textLength": 1881
+    },
+    "composer": {
+      "top": 836,
+      "bottom": 899,
+      "height": 63,
+      "visible": true,
+      "withinViewport": true
+    },
+    "input": {
+      "top": 849,
+      "bottom": 887,
+      "height": 38,
+      "visible": true,
+      "withinViewport": true
+    },
+    "pageViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "lastMessageTailVisible": true,
+    "autoScrollResult": "PASS_FOCAL_AT_1440x900"
+  },
+  "mobile": {
+    "chat": {
+      "clientHeight": 115,
+      "scrollHeight": 2190,
+      "scrollTop": 1064,
+      "maxScroll": 2075,
+      "bottomGap": 1011,
+      "atBottom": false,
+      "overflowY": "auto"
+    },
+    "lastTurn": {
+      "count": 2,
+      "visible": false,
+      "top": -306,
+      "bottom": 1751,
+      "textLength": 1881
+    },
+    "composer": {
+      "top": 780,
+      "bottom": 843,
+      "height": 63,
+      "visible": true,
+      "withinViewport": true
+    },
+    "input": {
+      "top": 793,
+      "bottom": 831,
+      "height": 38,
+      "visible": true,
+      "withinViewport": true
+    },
+    "pageViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "lastMessageTailVisible": false,
+    "autoScrollResult": "FAIL_FOCAL_AFTER_RESIZE_TO_390x844"
+  },
+  "screenshots": {
+    "desktop": "T027-autoscroll-desktop.png",
+    "mobile": "T027-autoscroll-mobile.png"
+  },
+  "failureCode": "MOBILE_SCROLL_NOT_AT_BOTTOM_AFTER_RESIZE",
+  "sessionClosed": true,
+  "completedAt": "2026-12-14T05:52:41.551Z"
+}

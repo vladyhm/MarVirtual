@@ -1,0 +1,16 @@
+{
+  "state": "PASS",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "operationCount": 1,
+  "operations": [
+    {
+      "status": "CANCELLED",
+      "currentStep": "EMAIL",
+      "revision": 6,
+      "hasEmail": false,
+      "hasTargetApplication": false,
+      "hasResultUser": false
+    }
+  ]
+}

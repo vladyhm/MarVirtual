@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 / TP-012-10 actor without Faro chat grant",
+  "startedAt": "2026-12-14T04:17:48.612Z",
+  "state": "NOT_RUN",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "formHttpStatus": 200,
+  "reason": "AUTHORIZATION_HEADER_NOT_OBSERVED",
+  "completedAt": "2026-12-14T04:18:00.741Z"
+}

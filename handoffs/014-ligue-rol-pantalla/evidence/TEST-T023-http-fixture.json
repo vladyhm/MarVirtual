@@ -1,0 +1,17 @@
+{
+  "spec": "014",
+  "marker": "6B6B2EDE",
+  "roleName": "SPEC014_QA_6B6B2EDE",
+  "sameCode": "SPEC014_QA_6B6B2EDE_SAME",
+  "crossCode": "SPEC014_QA_6B6B2EDE_CROSS",
+  "route": "/spec014-qa/6B6B2EDE",
+  "applicationCodes": [
+    "RUTTO",
+    "ELFARO"
+  ],
+  "roleId": 4069,
+  "sameScreenId": 4072,
+  "crossScreenId": 4073,
+  "createdAt": "2026-12-16T20:50:55.225Z",
+  "secretValuesRecorded": false
+}

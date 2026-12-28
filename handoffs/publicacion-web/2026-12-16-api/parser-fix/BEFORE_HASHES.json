@@ -1,0 +1,5 @@
+{
+  "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs": "cd62387432c7b3877be766198522cb9600a0c6062d9b19ccae75015e4ec81d41",
+  "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs": "05cf651fc429256735b95ac5dfdc14d36ca27f1e8a90abb18e280b4df9192bd2",
+  "Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs": "88b16735e70a53c6e36f5b1442ded307ec188ec9269690135ffa6348063d4684"
+}

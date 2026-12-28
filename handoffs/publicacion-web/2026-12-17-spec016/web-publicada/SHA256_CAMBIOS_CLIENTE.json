@@ -1,0 +1,11 @@
+{
+  "MarVirtualWeb/src/app/core/auth/auth-session.service.ts": "9428c601e101c6b85d9db83d50baa0a5b62d5ccbf028baa8cb49fad1aadc3133",
+  "MarVirtualWeb/src/app/core/auth/auth-session.service.spec.ts": "fe2e889fb93f8ec90053f40744d5f8fd993878f470cdaaa791a82395afdde3b2",
+  "MarVirtualWeb/src/app/core/auth/google-login-feedback.ts": "e0d05a4ce630c37116c089a83e80cdbc5c8f11e85c92438aec2dcb5b50269381",
+  "MarVirtualWeb/src/app/core/auth/google-login-feedback.spec.ts": "c8161759a71395c6491fccd4248869168a3f7b71ecc279b66b275bdec601a134",
+  "MarVirtualWeb/src/app/features/login/pages/login-page.ts": "c46224e865d13ae4dfd909dff3530549503ce549675a9e99a3eb7f7d43d9ed86",
+  "MarVirtualWeb/src/app/features/login/pages/login-page.production.ts": "2503417e318aac9adb72b49bca3344ae854d91bad905c13b9fc40712468c40e6",
+  "MarVirtualWeb/src/app/features/login/pages/login-page.production.html": "888dedc7525f56dce073f71dd5b547d5d512839c54c9a931b96ada8b9122ed91",
+  "MarVirtualWeb/src/app/app.routes.production.ts": "ae088be9f444dc94afe0ae43e7abf810cb3817fcd3c143dd3a12c341aa401f9f",
+  "MarVirtualWeb/src/app/core/config/environment.ts": "67898c2b5e4a0439ec266b23749d71f72bfb02816560c27c25ee2da7a2040fff"
+}

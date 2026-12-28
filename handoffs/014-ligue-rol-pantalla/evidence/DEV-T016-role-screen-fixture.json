@@ -1,0 +1,14 @@
+{
+  "state": "READY",
+  "spec": "014",
+  "applicationCode": "ELFARO",
+  "applicationId": "B412433E-F36B-1410-89C1-007ABD9C3A9B",
+  "roleId": 3063,
+  "screenId": 3064,
+  "marker": "E292FF45",
+  "roleName": "SPEC014_QA_E292FF45",
+  "screenCode": "SPEC014_QA_E292FF45",
+  "screenRoute": "/spec014-qa/E292FF45",
+  "createdAt": "2026-12-16T06:26:34.541Z",
+  "cleanup": "DEV-T016-fixture.mjs --cleanup; exact ownership guard required"
+}

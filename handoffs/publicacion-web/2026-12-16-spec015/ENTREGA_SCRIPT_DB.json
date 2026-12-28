@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-12-16T20:44:03.958037-06:00",
+  "zona": "America/Mexico_City",
+  "archivo": "releases/azure-faro/SPEC015/001_INSTALAR_SPEC015_MarVirtualDb.sql",
+  "fuente": "../API_dev/DataBase/RAG-MarVirtual/SPEC015/001_UserRoleLink.sql",
+  "sha256Fuente": "06dc7c5a6d8f2c97197fb88c580aaed38bd803c76dd9a2ee71f53fb4f27dc486",
+  "sha256Entrega": "da8a1cd71278b62900b5ef63e3b0460ed25c62bd06665b4b9a43daa5198d4d2c",
+  "validacionEstatica": {
+    "definicionSPIdentica": true,
+    "checksDestino": true,
+    "transaccionDDL": true,
+    "sinDependenciaSQLCMDMode": true
+  },
+  "ejecucionAzure": "NO_EJECUTADO",
+  "validacionMotorSQL": "NO_EJECUTADA"
+}

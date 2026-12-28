@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 / TP-012-06 Screen inactivada entre revisión y Guardar",
+  "startedAt": "2026-12-14T04:30:46.792Z",
+  "state": "NEGATIVE_REVALIDATION_COMPLETE",
+  "phases": {
+    "fixture": {
+      "state": "CREATED_SYNTHETIC_OWNED",
+      "applicationCode": "HINEBA",
+      "roleId": 2069,
+      "screenId": 2068,
+      "screenCode": "T24FE1E594A3F97464980",
+      "roleName": "T24_FE1E594A3F97464980"
+    },
+    "session": {
+      "authentication": "AUTHENTICATED",
+      "loginStatus": 200,
+      "authorization": "HISTORY_ALLOWED"
+    },
+    "openHttp": 200,
+    "openCorrelated": true,
+    "emailCaptureHttp": 200,
+    "applicationCaptureHttp": 200,
+    "ownedRoleListed": {
+      "http": 200,
+      "match": true,
+      "activeScreens": 1
+    },
+    "roleCaptureHttp": 200,
+    "nameCaptureHttp": 200,
+    "phoneCaptureHttp": 200,
+    "review": {
+      "state": "REVIEW",
+      "canConfirm": true,
+      "roleMatches": true,
+      "sameScreenListed": true
+    },
+    "screenRetirement": {
+      "sqlState": "SQL_OK",
+      "rowsChanged": 1
+    },
+    "confirmHttp": 404,
+    "confirmCode": "ROLE_NOT_ELIGIBLE",
+    "confirmState": null,
+    "expectedRejection": true,
+    "cancel": {
+      "http": 200,
+      "state": "CANCELLED",
+      "sameOperation": true
+    }
+  },
+  "cleanup": {
+    "state": "CLEANED_POSTCHECK_ZERO",
+    "screenRestored": true,
+    "catalog": "CLEANED",
+    "postcheck": {
+      "fixtureRows": 0,
+      "syntheticUsers": 0,
+      "roleGrants": 0
+    }
+  },
+  "completedAt": "2026-12-14T04:30:50.904Z"
+}

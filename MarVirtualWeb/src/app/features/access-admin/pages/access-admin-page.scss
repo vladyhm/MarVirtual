@@ -73,6 +73,18 @@
 .company-guided-capture .border-circle::before { left: -11.5px; }
 .company-guided-capture .border-circle { min-width: 0; }
 .company-guided-capture p { overflow-wrap: anywhere; }
+.company-guided-capture:has(.company-user-timeline) { width: 100%; }
+.company-user-timeline { position: relative; }
+.company-user-timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--bs-border-color, #e7e8eb); }
+.company-guided-capture .company-user-timeline .border-circle {
+  margin-left: 50%;
+  left: 0;
+  border-left: 0 !important;
+  padding-left: 18px !important;
+  max-width: 50%;
+}
+.company-guided-capture .company-user-timeline .border-circle > p { left: 0; }
+.company-guided-capture .company-user-timeline .border-circle::before { left: -11.5px; }
 
 @media (max-width: 780px) {
   .admin-shell { grid-template-columns: 190px minmax(0, 1fr); }
@@ -96,9 +108,9 @@
   .admin-shell.mini-sidebar .sidebar-logo, .admin-shell.mini-sidebar.expand-menu .sidebar-logo { width: 100%; padding: 13px 22px; }
   .admin-shell.mini-sidebar .nav-entry, .admin-shell.mini-sidebar.expand-menu .nav-entry { justify-content: flex-start; }
   app-entity-relationships.registration-entity-anchor { position: static; top: auto; z-index: auto; }
-  .workspace.guided-registration-active { overflow-y: auto; }
-  .workspace.guided-registration-active > .row[aria-label="Asistente MarVirtualAI"] { flex: 0 0 auto; }
-  .workspace.guided-registration-active > .row[aria-label="Asistente MarVirtualAI"] > aside { flex: 0 0 auto; width: 100%; }
-  .workspace.guided-registration-active > .row[aria-label="Asistente MarVirtualAI"] > aside > .ai-history-card { flex: 0 0 auto; }
-  .workspace.guided-registration-active > .row[aria-label="Asistente MarVirtualAI"] > div { flex: 0 0 auto; width: 100%; height: min(45dvh, 360px); min-height: 280px; }
+  .workspace.guided-registration-active { min-height: 0; overflow: hidden; }
+  .workspace.guided-registration-active > .row[aria-label="Asistente MarVirtualAI"] { flex: 1 1 0; min-height: 0; }
+  .workspace.guided-registration-active > .row[aria-label="Asistente MarVirtualAI"] > aside { flex: 0 0 clamp(150px, 22dvh, 210px); width: 100%; min-height: 0; }
+  .workspace.guided-registration-active > .row[aria-label="Asistente MarVirtualAI"] > aside > .ai-history-card { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .workspace.guided-registration-active > .row[aria-label="Asistente MarVirtualAI"] > div { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-height: 100%; overflow: hidden; }
 }

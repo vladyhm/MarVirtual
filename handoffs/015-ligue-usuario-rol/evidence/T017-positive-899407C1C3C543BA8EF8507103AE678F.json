@@ -1,0 +1,45 @@
+{
+  "spec": "SPEC015",
+  "task": "T017",
+  "candidateSha256": "C4DEE07342B55A8B83EAAEB4714A1C47241467D9F4CA3F7B1D5A7BAF290147D7",
+  "environment": "Angular localhost:4200 + Mantarraya DEV",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "cases": [
+    {
+      "id": "TP-015-01-existing-membership",
+      "userSearchHttp": 200,
+      "roleSearchHttp": 200,
+      "statusHttp": 200,
+      "initialState": "MISSING",
+      "initialMembership": "ACTIVE",
+      "saveHttp": 201,
+      "savedState": "CREATED",
+      "finalMembership": "ACTIVE",
+      "requestCount": 4
+    },
+    {
+      "id": "TP-015-02-create-membership",
+      "userSearchHttp": 200,
+      "roleSearchHttp": 200,
+      "statusHttp": 200,
+      "initialState": "MISSING",
+      "initialMembership": "MISSING",
+      "saveHttp": 201,
+      "savedState": "CREATED",
+      "finalMembership": "ACTIVE",
+      "requestCount": 4
+    },
+    {
+      "id": "TP-015-03-replay-ui",
+      "statusHttp": 200,
+      "state": "ASSIGNED",
+      "saveButtonVisible": false,
+      "duplicateSaveRequests": 0
+    }
+  ],
+  "chatRagRequests": 0,
+  "savedAt": "2026-12-16T23:10:30.492Z",
+  "execution": "PASS",
+  "cleanSessionClosed": true
+}

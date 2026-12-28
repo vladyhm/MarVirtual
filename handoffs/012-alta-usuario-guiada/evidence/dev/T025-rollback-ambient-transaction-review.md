@@ -1,0 +1,8 @@
+# T025 / TP-012-08 — evaluación del wrapper transaccional no persistente
+
+- Fecha: 2026-12-14 (America/Mexico_City).
+- Lectura puntual: `evidence/dev/T025-rollback-harness-inspection.md` y `DEV_REPORT.md` ya documentan el procedure `MARVIRTUAL.Chat_UserRegistration`, el orden `Users` → `ApplicationUsers` → `UserRoles`, contract/source tests solamente y ausencia de un failpoint/harness de registro. No se repitieron las búsquedas ni pruebas previas.
+- Se evaluó una alternativa de invocar el procedure dentro de una transacción exterior y ejecutar `ROLLBACK` al volver. Eso permite descartar la escritura exitosa hecha bajo el wrapper, pero no provoca una excepción en el procedure después del primer insert ni prueba su ruta interna `CATCH/ROLLBACK`. Por tanto no satisface el criterio TP-012-08 de fallo en un límite intermedio ni demuestra ausencia de relaciones parciales cuando el alta falla.
+- No existe en la evidencia revisada un método transaccional/harness no persistente que fuerce y observe un error post-write en este flujo. Implementarlo exigiría un mecanismo de fallo controlado o provocar un conflicto concurrente con bloqueo/timeout; este último no está preexistente ni acreditado como harness aislado y sería una prueba nueva contra DEV, no una lectura.
+- Dictamen: TP-012-08 se mantiene `NOT_RUN`/`PARTIAL`; evidencia de atomicidad insuficiente. No se ejecutó procedure, SQL, login, API ni operación; no se tocó `API_dev`, datos, schema, trigger o failpoint.
+- Acción residual: retomar solo si existe un harness de integración aislado y ya autorizado capaz de inyectar error entre los inserts sin alterar el procedure/producto; conservar este caso sin PASS hasta entonces.

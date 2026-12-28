@@ -1,0 +1,13 @@
+{
+  "caseId": "TP-011-11-FOCUS-ERROR-SCROLL",
+  "dateUtc": "2026-12-12",
+  "preflight": { "http": 200, "formVisible": true },
+  "runner": "runLocalQaCase / A-CHAT; sesión autenticada requerida para entrar al callback",
+  "open": "2xx; exact correlation retained in memory only",
+  "applicationSelector": { "searchStatus": 200, "selectionStatus": 200, "selectedOption": "11 (1111)" },
+  "blocker": "El botón de la opción seleccionada apareció disabled y se desprendió del DOM durante el click; Playwright terminó por timeout antes de probar Name, REVIEW, foco o scroll móvil.",
+  "cancel": { "attemptedInFinally": true, "sameOperationRequestedByUi": true, "httpStatus": null, "terminalState": "NOT_VERIFIED" },
+  "runnerCleanup": "runLocalQaCase finally cerró la sesión; los códigos HTTP de logout y context-clear no quedaron persistidos",
+  "guardrails": { "confirm": "NOT_SENT_BY_SCENARIO", "secondOpen": false, "sql": false },
+  "result": "BLOCKED_FOCAL; no inferir cleanup terminal ni PASS"
+}

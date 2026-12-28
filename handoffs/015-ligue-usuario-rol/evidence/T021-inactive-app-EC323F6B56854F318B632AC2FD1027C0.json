@@ -1,0 +1,47 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "TP-015-05 inactive application excluded and rejected server-side",
+  "fixture": "EC323F6B56854F318B632AC2FD1027C0",
+  "recordedAt": "2026-12-17T00:02:48.989Z",
+  "loginStatus": 200,
+  "authentication": "AUTHENTICATED",
+  "results": {
+    "available": true,
+    "userCount": 1,
+    "roleCount": 0,
+    "userIdMatch": true,
+    "status": {
+      "status": 404,
+      "code": "ENTITY_NOT_ELIGIBLE"
+    },
+    "save": {
+      "status": 404,
+      "code": "ENTITY_NOT_ELIGIBLE"
+    }
+  },
+  "http": [
+    {
+      "path": "search",
+      "status": 200
+    },
+    {
+      "path": "search",
+      "status": 200
+    },
+    {
+      "path": "status",
+      "status": 404
+    },
+    {
+      "path": "save",
+      "status": 404
+    }
+  ],
+  "postcheck": {
+    "applicationStillInactive": true,
+    "applicationMemberships": 0,
+    "userRoles": 0
+  }
+}

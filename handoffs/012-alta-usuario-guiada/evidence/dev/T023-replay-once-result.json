@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T023 / TP-012-09 exact Confirm replay and Status",
+  "candidateApiSha256": "FDC76F42F45E8863191338AAEFB290470EF933324C5327D267A9624847F545F2",
+  "state": "PASS_FOCAL_DEV",
+  "fixture": "synthetic-new-user",
+  "emailLength": 68,
+  "passwordHandling": "in-memory only; no secret stored",
+  "events": [
+    {
+      "endpoint": "open",
+      "http": 200
+    },
+    {
+      "endpoint": "capture",
+      "http": 200
+    },
+    {
+      "endpoint": "capture",
+      "http": 200
+    },
+    {
+      "endpoint": "roles",
+      "http": 200
+    },
+    {
+      "endpoint": "capture",
+      "http": 200
+    },
+    {
+      "endpoint": "capture",
+      "http": 200
+    },
+    {
+      "endpoint": "capture",
+      "http": 200
+    },
+    {
+      "endpoint": "confirm",
+      "http": 200
+    },
+    {
+      "endpoint": "confirm",
+      "http": 200
+    },
+    {
+      "endpoint": "status",
+      "http": 200
+    }
+  ],
+  "harnessPreflight": {
+    "confirmPath": true,
+    "statusPath": true,
+    "confirmRequestListener": true,
+    "confirmResponseWaiters": true,
+    "statusResponseWaiter": true,
+    "confirmResponseListener": true
+  },
+  "preflight": {
+    "database": "MarVirtualDb_Dev",
+    "principal": "marvirtual_dev",
+    "state": "PASS",
+    "syntheticEmailRows": 0,
+    "appActive": true
+  },
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "role": {
+    "name": "HINADMIN",
+    "activeScreens": 3
+  },
+  "passwordFieldMasked": true,
+  "passwordAbsentFromVisibleTranscript": true,
+  "operation": {
+    "operationId": "087952ed-ffc2-4433-a34c-ce2c431d456a",
+    "conversationId": "beaf7c2c-918f-4887-8605-462c3025ddaa",
+    "viewId": "b3db334c-fdf3-4ecc-98bd-aa6eee1d53e0",
+    "revision": 1
+  },
+  "confirmOperationIds": [
+    "087952ed-ffc2-4433-a34c-ce2c431d456a",
+    "087952ed-ffc2-4433-a34c-ce2c431d456a"
+  ],
+  "firstConfirm": {
+    "http": 200,
+    "status": "COMMITTED",
+    "resultUserId": "0ebf7ca9-1fcc-4e0f-93a5-2729986d5ffb"
+  },
+  "firstConfirmResultUserPresent": true,
+  "replaySameRequestBody": true,
+  "replayResponse": {
+    "http": 200,
+    "status": "COMMITTED",
+    "sameResultUser": true
+  },
+  "statusResponse": {
+    "http": 200,
+    "status": "COMMITTED",
+    "sameResultUser": true
+  },
+  "confirmCount": 2,
+  "operationIdsMatch": true,
+  "chatPasswordLeak": false,
+  "nonConfirmPasswordLeak": false,
+  "passwordSecretCleared": true,
+  "committedPostcheck": {
+    "userRows": 1,
+    "appMemberships": 1,
+    "expectedRoleRows": 1,
+    "allRoleRows": 1
+  },
+  "primaryFlowPass": true,
+  "replayPass": true,
+  "cleanup": {
+    "state": "CLEANED_EXACT_POSTCHECK_ZERO",
+    "postCleanup": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "completedAt": "2026-12-14T05:12:58.323Z"
+}

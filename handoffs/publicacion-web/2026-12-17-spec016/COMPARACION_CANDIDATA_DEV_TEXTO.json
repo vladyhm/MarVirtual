@@ -1,0 +1,22 @@
+[
+  {
+    "archivo": "Controllers/AuthController.cs",
+    "mismoTextoNormalizado": false,
+    "lineasDiff": 452
+  },
+  {
+    "archivo": "Data/AuthRepository.cs",
+    "mismoTextoNormalizado": false,
+    "lineasDiff": 145
+  },
+  {
+    "archivo": "Services/GoogleIdTokenValidator.cs",
+    "mismoTextoNormalizado": false,
+    "lineasDiff": 25
+  },
+  {
+    "archivo": "Program.cs",
+    "mismoTextoNormalizado": false,
+    "lineasDiff": 60
+  }
+]

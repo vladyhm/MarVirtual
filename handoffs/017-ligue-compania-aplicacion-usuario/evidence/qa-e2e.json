@@ -1,0 +1,17 @@
+{
+  "spec": "SPEC017",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "cases": [
+    {
+      "viewport": 1280,
+      "state": "CREATED",
+      "http": 201
+    },
+    {
+      "viewport": 390,
+      "state": "ACTIVE",
+      "cancelled": true
+    }
+  ]
+}

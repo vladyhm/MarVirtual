@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 DEV SQL preflight",
+  "completedAt": null,
+  "timeBasis": "La salida del comando se concilió durante este turno; el recibo de consola no expuso hora UTC.",
+  "state": "PASS",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "route": "sqlcmd 127.0.0.1,11433 con secreto de proceso efímero; aprobación de red documentada",
+  "secretRecorded": false,
+  "exitCode": 0
+}

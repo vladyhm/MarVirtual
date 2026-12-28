@@ -1,0 +1,43 @@
+{
+  "caseId": "TP-013-01",
+  "producer": "Tester",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C20261215034310CF1FA6",
+  "applicationCode": "S13A20261215034310CF1FA6",
+  "linkResponses": [
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/company-application-link/v1/companies/search",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/company-application-link/v1/applications/search",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/company-application-link/v1/status",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/RAG-MarVirtual/company-application-link/v1/save",
+      "http": 201
+    }
+  ],
+  "statusPayloadMatchesFixture": true,
+  "savePayloadMatchesFixture": true,
+  "topCompanyReferenceIdMatchedCatalog": false,
+  "topApplicationReferenceIdMatchedCatalog": false,
+  "successAlert": {
+    "className": "alert py-2 px-3 mb-0 alert-success",
+    "backgroundColor": "rgb(244, 251, 247)",
+    "color": "rgb(39, 174, 96)",
+    "text": "Vínculo registrado por el servidor."
+  },
+  "visibleSuccess": true,
+  "saveHttp": 201,
+  "statusHttp": 200,
+  "completedAt": "2026-12-15T03:43:27.624Z"
+}

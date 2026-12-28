@@ -1,0 +1,26 @@
+{
+  "spec": "SPEC015",
+  "task": "T018",
+  "state": "READY_TP015_CROSS_APP",
+  "createdAt": "2026-12-16T23:32:15.551Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "marker": "A467ACFD3318410E9F51BD1ACD9DDF83",
+  "userId": "4B6D7C68-D244-4AB7-A4B0-D011921434ED",
+  "sourceApplicationId": "A22F433E-F36B-1410-89C6-007ABD9C3A9B",
+  "sourceApplicationCode": "1111",
+  "roleApplicationId": "B62F433E-F36B-1410-89C6-007ABD9C3A9B",
+  "roleApplicationCode": "adas",
+  "roleId": 4074,
+  "screenId": 4081,
+  "roleName": "SPEC015X_A467ACFD3318410E9F51BD1ACD9DDF83",
+  "baseline": {
+    "users": 1,
+    "roles": 1,
+    "screens": 1,
+    "roleScreens": 1,
+    "memberships": 0,
+    "userRoles": 0
+  },
+  "cleanup": "Delete only userId, roleId, screenId and role-screen relation after postcheck."
+}

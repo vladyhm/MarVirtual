@@ -1,0 +1,12 @@
+{
+  "caseId": "TP-013-05",
+  "producer": "Tester",
+  "state": "FAIL_QA",
+  "alias": "A-SIN-CHAT",
+  "companyCode": "S13C20261215024908FED588",
+  "applicationCode": "S13A20261215024908FED588",
+  "probes": [],
+  "failureStage": "AUTHZ_STATUS",
+  "failureCode": "page_evaluate:_Error:_ANGULAR_HTTPCLIENT_NOT_EXPOSED_____at_eval__eval_at_evaluate__:370:30____anony",
+  "completedAt": "2026-12-15T02:49:21.223Z"
+}

@@ -1,0 +1,44 @@
+{
+  "fecha": "2026-12-16T11:11:02.445326-06:00",
+  "zona": "America/Mexico_City",
+  "estado": "IMPLEMENTADO_DEV_VERIFICACION_PARCIAL",
+  "paquetes": {
+    "SkiaSharp": "4.159.0",
+    "SkiaSharp.NativeAssets.Linux.NoDependencies": "4.159.0"
+  },
+  "build_release": {
+    "errores": 0,
+    "advertencias": 54
+  },
+  "regresion_focal": {
+    "pass": 119,
+    "fail": 0
+  },
+  "suite_completa": {
+    "pass": 322,
+    "fail": 12,
+    "fallos": [
+      "FAIL SPEC006 case04 bare user-name followup preserves subject and application context: An unknown explicit application must be clarified instead of broadening the named-user search; got APPLICATION_USER/LEFT_TO_RIGHT/Carlos Delgado/APP_NO_AUTORIZADA/False.",
+      "FAIL SPEC006 full chat resolver preserves role/app/screen intents and safe diagnostic handling: Role-to-screen lookup failed to retain the role and application from its displayed label: SCREEN_ROLE/RIGHT_TO_LEFT/SPEC006CHAT68QA_ADMIN/.",
+      "FAIL SPEC006 Chat68 failed queries preserve directed filters and typed followups: Composite role result: SCREEN_ROLE/RIGHT_TO_LEFT/ADMIN/.",
+      "FAIL SPEC006 Chat68 targeted fix13 intents remain deterministic: Expected ROLE_USER/LEFT_TO_RIGHT/SPEC006CHAT68QA_FARO_ADMIN/ELFARO, got ROLE_USER/LEFT_TO_RIGHT/SPEC006CHAT68QA_FARO_ADMIN-ELFARO/, clarify=False.",
+      "FAIL SPEC006 case62 application-screen clarification resumes with the selected application: Case62 must retain an application-screen clarification context; got APPLICATION_SCREEN/LEFT_TO_RIGHT/clarify=False/followup=False.",
+      "FAIL SPEC006 Q022 common relation grammar maps 17 request forms across all 13 directed operations: Q022 relation grammar mismatch for 'Dame aplicacion de compania QA-Registro-42': got COMPANY_APPLICATION/RIGHT_TO_LEFT, output=, source=, subject='', company='', application='compania qa-registro-42', clarify=False, lead=True, mentions=EntityMention { Entity = Definition { Type = APPLICATION, Name = Aplicación, Plural = Aplicaciones, Relation = COMPANY_APPLICATION, Direction = RIGHT_TO_LEFT, SingularAliases = System.String[], PluralAliases = System.String[] }, Index = 5, Length = 10 };EntityMention { Entity = Definition { Type = COMPANY, Name = Compañía, Plural = Compañías, Relation = COMPANY_APPLICATION, Direction = LEFT_TO_RIGHT, SingularAliases = System.String[], PluralAliases = System.String[] }, Index = 19, Length = 8 }.",
+      "FAIL SPEC007 busca role and relation aliases preserve exact filters: Company and application filters must stay exact and must not broaden to a global catalog.",
+      "FAIL SPEC007 D005 exact code matching preserves screen fallback: Without an exact application code the original screen resolution and its filters must remain unchanged.",
+      "FAIL SPEC006 role labels split role and application from structured text: The composite role label was not split into role and application.",
+      "FAIL SPEC006 Q023 unified relations preserve direction, entity types and filters: A legacy resolver shadowed the central Q023 decision for: Muéstrame pantallas de la compañía QA-Company",
+      "FAIL SPEC006 Q023 company transit relations and explicit enabled-user alternative: A legacy resolver shadowed the central Q023 decision for: Dame pantallas de las aplicaciones de la compañía QA-Company",
+      "FAIL SPEC006 Chat68 failed queries preserve context, app filters and selectable homonyms: Chat68 resolver changed filters or direction for '¿A qué pantallas tiene acceso el rol ADMIN · Descripción: Administrador TURNNO?': SCREEN_ROLE/RIGHT_TO_LEFT, subject=ADMIN, app=, source=ROLE, output=SCREEN."
+    ]
+  },
+  "google_auth": "PASS",
+  "nuget_audit": "SIN_VULNERABILIDADES_REPORTADAS",
+  "runtime_windows": "PASS",
+  "runtime_linux": "EMPAQUETADO_VERIFICADO_SIN_EJECUCION",
+  "ocr_face_azure_real": "NO_PROBADO_PROVEEDORES_SIMULADOS",
+  "qa_independiente": "NO_REALIZADA",
+  "azure_deploy": false,
+  "mac_deploy": false,
+  "commit_push": false
+}

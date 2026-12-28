@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "scope": "login DEV local; no acredita QA global",
+  "alias": "A-CHAT",
+  "loginUrl": "http://localhost:4200/login",
+  "startedAt": "2026-12-15T02:38:07.757Z",
+  "nodeVersion": "24.19.0",
+  "browserVersion": "159.0.8154.6",
+  "stage": "login-completed",
+  "submitCount": 1,
+  "authentication": "AUTHENTICATED",
+  "authorization": "HISTORY_ALLOWED",
+  "roleRegistrationAuthorizationProbeResult": null,
+  "roleRegistrationApplicationEligibilityProbeResult": null,
+  "userRegistrationAuthorizationProbeResult": null,
+  "events": [
+    {
+      "endpoint": "login",
+      "status": 200,
+      "durationMs": 328
+    },
+    {
+      "endpoint": "my-screens",
+      "status": 200,
+      "durationMs": 36
+    },
+    {
+      "endpoint": "history",
+      "status": 200,
+      "durationMs": 48
+    },
+    {
+      "endpoint": "context-clear",
+      "status": 204,
+      "durationMs": 44
+    },
+    {
+      "endpoint": "logout",
+      "status": 200,
+      "durationMs": 38
+    }
+  ],
+  "formHttpStatus": 200,
+  "formDiagnostics": {
+    "localPath": "/login",
+    "usernameVisible": true,
+    "passwordVisible": true,
+    "passwordTypeIsPassword": true,
+    "failureCode": "NONE"
+  },
+  "myScreensCount": 1,
+  "myScreensDurationMs": 36,
+  "protectedApiProbes": null,
+  "cleanup": {
+    "logoutStatus": 200,
+    "contextClearStatus": 204,
+    "browserClosed": true
+  },
+  "observedRuntime": {
+    "assets": [
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/_xhr-chunk-B9oLvCK6.js?variant-1",
+        "sha256": "48CF42E7B1DF40A657F324D9CD9FA8B3AA2B5EF1FB0C2FA88899B3A721828093"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/@angular_common_http.js?variant-1",
+        "sha256": "EF151DE8C6572398F966D5158CCE7F895DAC7629CFE933B19D02F8C82E1FC8B8"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/@angular_core.js?variant-1",
+        "sha256": "3D2761E3B7B8EA08A34E0CDAAAF4E782AA4D1E91300872C498504EC70AB8CA91"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/@angular_forms.js?variant-1",
+        "sha256": "D7171458E5E9FA1F4A5AFA8ABBA0EC13DE66E0C5D0F73E1700520B679A623419"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/@angular_platform-browser.js?variant-1",
+        "sha256": "A01AD136858F3ACF85A1B3102054D20E1791D7F6BC68BC91C7F25AACFAAE1001"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/@angular_router.js?variant-1",
+        "sha256": "D434D38AB4CB493A9999211763D7A862D34EA6253627D3923042E8B44DAE433A"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/common-BWx5CBa6.js?variant-1",
+        "sha256": "FF530D840CE3FAD136707F2AD5331F45A0A01F04FA374ABDF7675B0115B79942"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/core-BZDpyN8I.js?variant-1",
+        "sha256": "FC14199935E0612703C164690E66C582F8205363E6B66EEC9D1B4E99F6BF5926"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/esm5-Doa4YBQt.js?variant-1",
+        "sha256": "E469580171893D06F919EA2F51ED3FCCF68E0DA418FA92E99E69AB8033318311"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/http-Bh7RvOwo.js?variant-1",
+        "sha256": "8C37AA0DFBACC07634BCE865DD52736AA2DCBA6064545EE17DD52C2B606A3575"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/platform-browser-BKxyBtxS.js?variant-1",
+        "sha256": "B32672615356C153E86FDE0ECA60F37D4C898A1502DB847D569FC5F96A3714C3"
+      },
+      {
+        "path": "/@fs/.angular/cache/22.3.0/marvirtual-faro/dev-server/vite/deps/rxjs.js?variant-1",
+        "sha256": "FA8FC083EB12E62FF6B5696A16DE62F5077F9471385866F066870E90FBDB3DC3"
+      },
+      {
+        "path": "/@fs/node_modules/vite/dist/client/env.mjs",
+        "sha256": "576DCC97166AB246B4D596F1291AFC4A28F3D4C65D25F9A2E2D378E51626B004"
+      },
+      {
+        "path": "/@ng/component?variant-1",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "path": "/@ng/component?variant-2",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "path": "/@vite/client",
+        "sha256": "9D54E289DF9FAC1F35C272A3F6C9224F8F5ECECFCA835D80EB0C86E671A1CBC0"
+      },
+      {
+        "path": "/chunk-42QDZNDU.js",
+        "sha256": "F5EF7D43EE66FB90DE35FB853130ED3575E500477682BD2CC142F0F986172C79"
+      },
+      {
+        "path": "/chunk-7JCRRF7Y.js",
+        "sha256": "45DA95D8859AF684EF954AD173E03DD6A8381A127B3962CC85BB1DFACAD062D8"
+      },
+      {
+        "path": "/chunk-QXRCVGG6.js",
+        "sha256": "BE4E50C3102CEC681555568CDEE9FF90942EA37C51A9C0CDDF8C8E4947448ED2"
+      },
+      {
+        "path": "/main.js",
+        "sha256": "70FA8BEAE2C51A3A41CBC969BF16E34D7890C278922EFA421BE438F529B8A763"
+      }
+    ],
+    "externalScriptsBlocked": 1
+  },
+  "loginStatus": 200,
+  "myScreensStatus": 200,
+  "routePath": "/administracion-accesos",
+  "historyStatus": 200,
+  "completedAt": "2026-12-15T02:38:10.339Z",
+  "spec": "013-ligue-compania-aplicacion"
+}

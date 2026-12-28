@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 / AC-012-03 server API Email >256 using Angular HttpClient/interceptor",
+  "candidateSha256": "FDC76F42F45E8863191338AAEFB290470EF933324C5327D267A9624847F545F2",
+  "state": "PARTIAL",
+  "preflight": {
+    "database": "MarVirtualDb_Dev",
+    "principal": "marvirtual_dev",
+    "state": "PASS"
+  },
+  "emailLength": 265,
+  "credentialHandling": "none",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "operation": {
+    "operationId": "3221cbf6-7c4a-47a9-8a6a-11cfb1738144",
+    "conversationId": "35d50673-3db5-4133-bb0b-aab27d43e27a",
+    "viewId": "6b10b088-82f0-4d52-91a0-dcc4f5ebcbff",
+    "revision": 1,
+    "status": "PENDING",
+    "currentStep": "EMAIL"
+  },
+  "captureCallReturned": true,
+  "afterCapture": {
+    "currentStep": "EMAIL",
+    "status": "PENDING",
+    "notice": "El servidor rechazó el dato. Corrígelo antes de continuar."
+  },
+  "cancelResult": {
+    "status": "CANCELLED",
+    "currentStep": "EMAIL"
+  },
+  "postcheck": {
+    "status": "CANCELLED",
+    "stage": "EMAIL",
+    "hasResultUser": false,
+    "hasEmail": false,
+    "syntheticUserMembershipRoleCounts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "cleanup": {
+    "state": "CANCELLED_EXACT_POSTCHECK_ZERO"
+  },
+  "capture": {
+    "http": 400,
+    "code": null,
+    "message": null,
+    "status": null
+  },
+  "cancel": {
+    "http": 200,
+    "code": null,
+    "message": "Se canceló el alta del usuario.",
+    "status": "CANCELLED",
+    "operationMatches": true
+  },
+  "completedAt": "2026-12-14T04:53:48.574Z"
+}

@@ -1,0 +1,13 @@
+SET NOCOUNT ON;
+IF DB_NAME()<>N'MarVirtualDb_Dev' THROW 51188,'T015 postcheck destination mismatch.',1;
+DECLARE @App UNIQUEIDENTIFIER='A22F433E-F36B-1410-89C6-007ABD9C3A9B';
+DECLARE @FirstName NVARCHAR(50)=N'SPEC011QA_ROLE_20261212172931_B6F6A2';
+DECLARE @SecondName NVARCHAR(50)=N'SPEC011QA_ROLE_20261212_R2_A';
+IF NOT EXISTS(SELECT 1 FROM security.Applications WHERE Id=@App AND IsActive=1 AND Name=N'11' AND Code=N'1111') THROW 51189,'T015 application changed or unavailable.',1;
+IF EXISTS(SELECT 1 FROM security.Roles WHERE ApplicationId=@App AND Name IN(@FirstName,@SecondName)) THROW 51190,'T015 role cleanup incomplete.',1;
+IF EXISTS(SELECT 1 FROM MARVIRTUAL.RoleRegistrationOperations WHERE Name IN(@FirstName,@SecondName)) THROW 51191,'T015 operation cleanup incomplete.',1;
+IF (SELECT COUNT(*) FROM security.Roles WHERE ApplicationId=@App)<>0 THROW 51192,'T015 fixture baseline role count not restored.',1;
+IF (SELECT COUNT(*) FROM security.RoleScreens rs JOIN security.Roles r ON r.Id=rs.RoleId WHERE r.ApplicationId=@App)<>0 THROW 51193,'T015 fixture RoleScreens baseline differs.',1;
+IF (SELECT COUNT(*) FROM security.UserRoles WHERE ApplicationId=@App)<>0 THROW 51194,'T015 fixture UserRoles baseline differs.',1;
+IF (SELECT COUNT(*) FROM security.ApplicationUsers WHERE ApplicationId=@App)<>0 THROW 51195,'T015 fixture ApplicationUsers baseline differs.',1;
+SELECT N'T015_POSTCHECK_PASS' AS Result,0 AS Roles,0 AS RoleScreens,0 AS UserRoles,0 AS ApplicationUsers;

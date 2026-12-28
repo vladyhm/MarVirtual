@@ -1,0 +1,72 @@
+{
+  "spec": "SPEC015",
+  "task": "T021",
+  "state": "PASS",
+  "case": "TP-015-10 connector fidelity and keyboard activation",
+  "candidateUrl": "http://localhost:4200/administracion-accesos",
+  "observations": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "connectorCount": 3,
+      "inactive": {
+        "className": "relationship-connector btn btn-outline-warning",
+        "ariaPressed": "false",
+        "color": "rgb(255, 193, 7)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(255, 193, 7)",
+        "width": "20px",
+        "height": "20px"
+      },
+      "keyboardFocus": {
+        "focused": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(255, 193, 7)"
+      },
+      "active": {
+        "className": "relationship-connector btn btn-outline-warning bg-warning text-dark",
+        "ariaPressed": "true",
+        "color": "rgb(255, 193, 7)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(255, 193, 7)"
+      },
+      "onlyUserRoleConnectorActive": true
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "connectorCount": 3,
+      "inactive": {
+        "className": "relationship-connector btn btn-outline-warning",
+        "ariaPressed": "false",
+        "color": "rgb(143, 117, 30)",
+        "backgroundColor": "rgba(226, 185, 59, 0.46)",
+        "borderColor": "rgb(242, 189, 31)",
+        "width": "20px",
+        "height": "20px"
+      },
+      "keyboardFocus": {
+        "focused": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(255, 193, 7)"
+      },
+      "active": {
+        "className": "relationship-connector btn btn-outline-warning bg-warning text-dark",
+        "ariaPressed": "true",
+        "color": "rgb(247, 188, 9)",
+        "backgroundColor": "rgba(239, 188, 36, 0.055)",
+        "borderColor": "rgb(255, 193, 7)"
+      },
+      "onlyUserRoleConnectorActive": true
+    }
+  ],
+  "recordedAt": "2026-12-16T23:41:42.165Z"
+}

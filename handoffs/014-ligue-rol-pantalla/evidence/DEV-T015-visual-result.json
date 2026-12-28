@@ -1,0 +1,73 @@
+{
+  "spec": "014",
+  "case": "TP-014-10 Developer visual focal",
+  "environment": "DEV localhost:4200",
+  "alias": "A-CHAT",
+  "writes": 0,
+  "viewports": [
+    {
+      "label": "1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "connector": {
+        "pressed": "true",
+        "classes": "relationship-connector bg-warning text-dark",
+        "background": "rgb(226, 185, 59)",
+        "color": "rgb(10, 27, 57)",
+        "visible": true
+      },
+      "alert": {
+        "classes": "alert mb-3 alert-info",
+        "background": "rgb(244, 249, 254)",
+        "color": "rgb(47, 128, 237)",
+        "visible": true
+      },
+      "capturePanel": {
+        "left": 84,
+        "right": 420,
+        "width": 336,
+        "withinViewport": true
+      },
+      "horizontalOverflow": false,
+      "screenshots": [
+        "DEV-T015-1440x900-connector.png",
+        "DEV-T015-1440x900-capture.png"
+      ]
+    },
+    {
+      "label": "390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "connector": {
+        "pressed": "true",
+        "classes": "relationship-connector bg-warning text-dark",
+        "background": "rgb(226, 185, 59)",
+        "color": "rgb(10, 27, 57)",
+        "visible": true
+      },
+      "alert": {
+        "classes": "alert mb-3 alert-info",
+        "background": "rgb(244, 249, 254)",
+        "color": "rgb(47, 128, 237)",
+        "visible": true
+      },
+      "capturePanel": {
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "withinViewport": true
+      },
+      "horizontalOverflow": false,
+      "screenshots": [
+        "DEV-T015-390x844-connector.png",
+        "DEV-T015-390x844-capture.png"
+      ]
+    }
+  ],
+  "startedAt": "2026-12-16T06:29:01.161Z",
+  "completedAt": "2026-12-16T06:29:04.851Z"
+}

@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-12-17T02:41:45.863Z",
+  "url": "https://mantarraya-api-dev-eca7dybkh7ayf3fv.canadacentral-01.azurewebsites.net",
+  "results": [
+    {
+      "group": "Auth",
+      "status": 200,
+      "paths": 17
+    },
+    {
+      "group": "RAG-INVENTORY",
+      "status": 200,
+      "paths": 22
+    }
+  ]
+}

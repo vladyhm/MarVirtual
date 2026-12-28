@@ -1,0 +1,20 @@
+{
+  "caseId": "TP-013-04",
+  "producer": "Tester",
+  "scenario": "APPLICATION_BECOMES_INACTIVE_AFTER_REVIEW",
+  "state": "FAIL_QA",
+  "companyCode": "S13C2026121503325776FCEC",
+  "applicationCode": "S13A2026121503325776FCEC",
+  "reviewState": "MISSING",
+  "saveHttp": 404,
+  "saveErrorCode": "ENTITY_NOT_ELIGIBLE",
+  "postcheck": {
+    "readOnly": true,
+    "companyRows": "1",
+    "inactiveApplicationRows": "1",
+    "pairRows": "0"
+  },
+  "failureStage": "SAVE_REVALIDATION",
+  "failureCode": "locator_waitFor:_Timeout_15000ms_exceeded__Call_log:___2m__-_waiting_for_getByText__La_selecci_n_ya_",
+  "completedAt": "2026-12-15T03:33:26.580Z"
+}

@@ -1,0 +1,350 @@
+{
+  "fecha": "2026-12-17T02:40:44.875Z",
+  "modo": "Dos conexiones independientes; SELECT metadatos; sin ejecutar SP ni DDL/DML",
+  "preflight": {
+    "database": "MarVirtualDb",
+    "authenticated": true,
+    "viewDefinition": true,
+    "expectedServer": true
+  },
+  "metadata": {
+    "database": "MarVirtualDb",
+    "schemaId": 12,
+    "procedures": [
+      {
+        "schema": "MARVIRTUAL",
+        "name": "CompanyApplicationLink_v1",
+        "create_date": "2026-12-16T16:42:16.550",
+        "modify_date": "2026-12-16T16:42:16.550",
+        "definitionSha256": "8F80FFB5602FA8EB54E0059438DD5C8E536F67A124F22714CD6CA803D91BB057"
+      },
+      {
+        "schema": "MARVIRTUAL",
+        "name": "RoleScreenLink_v1",
+        "create_date": "2026-12-16T16:42:16.780",
+        "modify_date": "2026-12-16T16:42:16.780",
+        "definitionSha256": "7B87EC387C151A887FDE7EE3FCFDA0C8D18B0CC69733DED67506D648C9A56D4D"
+      }
+    ],
+    "columns": [
+      {
+        "schema": "security",
+        "table": "Applications",
+        "column": "Id",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "Applications",
+        "column": "Code",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Applications",
+        "column": "Name",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Applications",
+        "column": "IsActive",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "Applications",
+        "column": "CreatedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "ApplicationUsers",
+        "column": "ApplicationId",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "ApplicationUsers",
+        "column": "UserId",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "ApplicationUsers",
+        "column": "IsActive",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "ApplicationUsers",
+        "column": "JoinedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "ApplicationUsers",
+        "column": "LastAccessAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "Roles",
+        "column": "Id",
+        "type": "int"
+      },
+      {
+        "schema": "security",
+        "table": "Roles",
+        "column": "Name",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Roles",
+        "column": "Description",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Roles",
+        "column": "ApplicationId",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "RoleScreens",
+        "column": "RoleId",
+        "type": "int"
+      },
+      {
+        "schema": "security",
+        "table": "RoleScreens",
+        "column": "ScreenId",
+        "type": "int"
+      },
+      {
+        "schema": "security",
+        "table": "RoleScreens",
+        "column": "GrantedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "Screens",
+        "column": "Id",
+        "type": "int"
+      },
+      {
+        "schema": "security",
+        "table": "Screens",
+        "column": "ApplicationId",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "Screens",
+        "column": "Code",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Screens",
+        "column": "Route",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Screens",
+        "column": "Title",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Screens",
+        "column": "IsActive",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "Screens",
+        "column": "SortOrder",
+        "type": "int"
+      },
+      {
+        "schema": "security",
+        "table": "Screens",
+        "column": "CreatedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "UserRoles",
+        "column": "UserId",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "UserRoles",
+        "column": "RoleId",
+        "type": "int"
+      },
+      {
+        "schema": "security",
+        "table": "UserRoles",
+        "column": "AssignedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "UserRoles",
+        "column": "ApplicationId",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "Id",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "UserName",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "Email",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "PasswordHash",
+        "type": "varbinary"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "PasswordSalt",
+        "type": "varbinary"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "IsActive",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "MustChangePass",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "CreatedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "LastLoginAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "Name",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "Phone",
+        "type": "nvarchar"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "CompanyId",
+        "type": "int"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "SalesActivationStatus",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "EmailActivated",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "IsBlocked",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "SalesActivatedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "EmailActivatedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "BlockedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "BlockedByUserId",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "SalesActivatedByUserId",
+        "type": "uniqueidentifier"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "userUrlConfirmation",
+        "type": "varchar"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "IsDeleted",
+        "type": "bit"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "DeletedAt",
+        "type": "datetime2"
+      },
+      {
+        "schema": "security",
+        "table": "Users",
+        "column": "DeletedByUserId",
+        "type": "uniqueidentifier"
+      }
+    ]
+  }
+}

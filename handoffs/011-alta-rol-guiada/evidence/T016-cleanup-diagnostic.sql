@@ -1,0 +1,11 @@
+SET NOCOUNT ON;
+IF DB_NAME()<>N'MarVirtualDb_Dev' THROW 51220,'T016 diagnostic destination mismatch.',1;
+DECLARE @App UNIQUEIDENTIFIER='A22F433E-F36B-1410-89C6-007ABD9C3A9B';
+DECLARE @RoleId INT=1069;
+DECLARE @Name NVARCHAR(50)=N'SPEC011QA_T016_20261212_X';
+DECLARE @Operation UNIQUEIDENTIFIER='4AAD45FC-5144-4D0C-BF89-EB86BAC3BDC7';
+IF (SELECT COUNT(*) FROM security.Roles WHERE Id=@RoleId AND ApplicationId=@App AND Name=@Name)<>1 THROW 51221,'T016 role correlation mismatch.',1;
+IF EXISTS(SELECT 1 FROM security.RoleScreens WHERE RoleId=@RoleId) THROW 51222,'T016 role has RoleScreens.',1;
+IF EXISTS(SELECT 1 FROM security.UserRoles WHERE RoleId=@RoleId) THROW 51223,'T016 role has UserRoles.',1;
+IF (SELECT COUNT(*) FROM MARVIRTUAL.RoleRegistrationOperations WHERE OperationId=@Operation AND Status='COMMITTED' AND ResultRoleId=@RoleId AND TargetApplicationId=@App AND Name=@Name)<>1 THROW 51224,'T016 operation correlation mismatch.',1;
+SELECT N'T016_DIAGNOSTIC_PASS' AS Result;

@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-12-17T20:32:41.826Z",
+  "modo": "Swagger, POST sin Bearer rechazado y OPTIONS CORS; sin escrituras de negocio",
+  "docs": [
+    {
+      "group": "Auth",
+      "status": 200,
+      "rutas": 19,
+      "contratosCoinciden": true
+    },
+    {
+      "group": "RAG-INVENTORY",
+      "status": 200,
+      "rutas": 22,
+      "contratosCoinciden": true
+    },
+    {
+      "group": "RAG-TURNNO",
+      "status": 200,
+      "rutas": 13,
+      "contratosCoinciden": true
+    },
+    {
+      "group": "RAG-MarVirtual",
+      "status": 200,
+      "rutas": 49,
+      "contratosCoinciden": true
+    }
+  ],
+  "probes": [
+    {
+      "ruta": "users/search",
+      "sinBearer": 401,
+      "preflightCORS": 200,
+      "allowOrigin": "https://www.mar-virtual.com",
+      "allowMethods": null,
+      "allowHeaders": "authorization,content-type"
+    },
+    {
+      "ruta": "roles/search",
+      "sinBearer": 401,
+      "preflightCORS": 200,
+      "allowOrigin": "https://www.mar-virtual.com",
+      "allowMethods": null,
+      "allowHeaders": "authorization,content-type"
+    },
+    {
+      "ruta": "status",
+      "sinBearer": 401,
+      "preflightCORS": 200,
+      "allowOrigin": "https://www.mar-virtual.com",
+      "allowMethods": null,
+      "allowHeaders": "authorization,content-type"
+    },
+    {
+      "ruta": "save",
+      "sinBearer": 401,
+      "preflightCORS": 200,
+      "allowOrigin": "https://www.mar-virtual.com",
+      "allowMethods": null,
+      "allowHeaders": "authorization,content-type"
+    }
+  ]
+}

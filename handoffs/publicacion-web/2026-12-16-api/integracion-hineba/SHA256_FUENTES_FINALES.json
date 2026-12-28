@@ -1,0 +1,6 @@
+{
+  "Mantarraya.Auth.Api/Models/HinebaCatalog/CatalogContracts.cs": "60fa0d7ee8c57ce955d3d52fa4a8bc463a423886ddecd75e2f6caf048f318ce7",
+  "Mantarraya.Auth.Api/Data/HinebaCatalogRepository.cs": "68e1aa230348dead148e5076cd2d1b82278a3660457bc4dd76e00be8bba5ac02",
+  "Mantarraya.Auth.Api/Data/HinebaCatalogSqlErrorMapper.cs": "461f1920488d04143ce526e4aeb3ebc4f6535e96691816898c0e20ac8685d94a",
+  "Mantarraya.Auth.Api.Tests/HinebaCatalogContractTests.cs": "e4ba3e15be57d464069683153d04a262c47f47e383d50b5b82701cd345582b78"
+}

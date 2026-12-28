@@ -1,0 +1,26 @@
+{
+  "spec": "014",
+  "case": "read-only diagnostic selectable screen reference",
+  "httpStatus": 200,
+  "screenReferenceCount": 3,
+  "refs": [
+    {
+      "text": "Oeradores y Unidades",
+      "id": "e10fa9f6-a1e9-4a4c-b027-cda82ab11f70",
+      "aria": "Seleccionar Oeradores y Unidades en Pantallas"
+    },
+    {
+      "text": "PANTALLA PRINCIPAL",
+      "id": "c4f14f3d-6f68-48af-87d6-ee1a792a564e",
+      "aria": "Seleccionar PANTALLA PRINCIPAL en Pantallas"
+    },
+    {
+      "text": "VIAJES DE LA UNIDAD",
+      "id": "e73cfd31-bbee-4c02-af82-ee3c499a0222",
+      "aria": "Seleccionar VIAJES DE LA UNIDAD en Pantallas"
+    }
+  ],
+  "body": "Administración de accesos\nAsistente para acceso a los sistemas\nENTIDADES Y SUS RELACIONES\nUsuarios  aplicaciones\nCompañías\n\nAlta desde el chat\n\nAplicaciones\n\n15 registradas\n\nPantallas\n\n32 activas\n\nRoles\n\n28 definidos\n\nUsuarios\n\n74 globales\n\nDispositivos\n\n97 activos\n\ndame las pantallas de RUTTO WEB\n12/16/26, 8:42 PM\ndame los roles de RUTTO WEB\n12/16/26, 8:41 PM\ndame los roles de RUTTO WEB\n12/16/26, 8:41 PM\nAsistente MarVirtualAI\nConsultas y alta de compañías · Sin cambios automáticos\n\ndame las pantallas de RUTTO WEB\n\nPantallas por aplicación\nRUTTO WEB\n• Oeradores y Unidades\n• PANTALLA PRINCIPAL\n• VIAJES DE LA UNIDAD",
+  "completedAt": "2026-12-16T20:42:28.566Z",
+  "secretValuesRecorded": false
+}

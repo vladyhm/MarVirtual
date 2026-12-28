@@ -1,0 +1,76 @@
+{
+  "spec": "SPEC015",
+  "task": "T020",
+  "case": "TP-015-01 Faro role assignment followed by HINEBA login and active-screen authorization",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "faroUrl": "http://localhost:4200/administracion-accesos",
+  "targetClientUrl": "http://127.0.0.1:4324/login",
+  "fixtureMarker": "35653D6B24B94EC69812EE3D585CDDEB",
+  "fixtureIds": {
+    "userId": "afc84f52-a514-423d-99ab-2a1f658ad633"
+  },
+  "credentialHandling": "Synthetic password and derived hash/salt used only in process memory; none persisted in evidence.",
+  "roleLink": {
+    "userSearchHttp": 200,
+    "roleSearchHttp": 200,
+    "statusHttp": 200,
+    "status": "MISSING",
+    "saveHttp": 201,
+    "successAlert": true,
+    "membershipState": "ACTIVE"
+  },
+  "targetLogin": {
+    "formHttp": 200,
+    "loginHttp": null,
+    "myScreensHttp": null,
+    "userId": null,
+    "applicationId": null,
+    "screens": [],
+    "screenIdsMatchRole": null,
+    "activeScreensOutsideRole": null,
+    "defaultRoute": null,
+    "navigatedToAllowedRoute": null,
+    "logoutHttp": null
+  },
+  "cleanup": {
+    "attempted": true,
+    "refreshTokensDeleted": 0,
+    "userRolesDeleted": 1,
+    "membershipsDeleted": 1,
+    "usersDeleted": 1,
+    "postcheck": "ZERO_RESIDUE",
+    "failure": null
+  },
+  "state": "PARTIAL",
+  "recordedAt": "2026-12-17T02:18:21.840Z",
+  "applicationId": "1F617ABD-04D7-F111-BF5B-000D3AFBE155",
+  "roleId": 15,
+  "expectedRoleScreens": [
+    {
+      "id": 16,
+      "code": "ConsultaCatalogo",
+      "route": "/consulta-catalogo"
+    }
+  ],
+  "activeScreensOutsideRole": 4,
+  "baseline": {
+    "users": 1,
+    "activeMemberships": 1,
+    "userRoles": 0,
+    "eligibleApplication": 1,
+    "eligibleRole": 1,
+    "activeRoleScreens": 1
+  },
+  "sqlPostcheckBeforeLogin": {
+    "userProfileIntact": true,
+    "activeMemberships": 1,
+    "selectedRoleAssignments": 1,
+    "allRoleAssignments": 1,
+    "activeRoleScreens": 1,
+    "activeScreensOutsideRole": 4
+  },
+  "failureStage": "hineba-login-and-my-screens",
+  "failureCode": "SANITIZED_EXECUTION_ERROR",
+  "cleanupFailed": false
+}

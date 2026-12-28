@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 recovery and exact cancellation of uncorrelated temporary Opens",
+  "state": "CLEANED_POSTCHECK_ZERO",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "attempts": [
+    {
+      "operationId": "8A070266-38D8-4E2F-8174-CACB86D7B291",
+      "conversationId": "59B29536-4EA1-4ACD-830F-9D84DDC84BC4",
+      "viewId": "D97802C9-65A5-4B3F-A405-72362293690F",
+      "revision": 1,
+      "recovery": "one unique PENDING/EMAIL row in a five-second creation window; no email, target, role or result user",
+      "statusHttp": 200,
+      "cancelWithoutRevisionHttp": 400,
+      "sqlAfterFirstCancel": "PENDING; ResultUserId NULL; Email NULL",
+      "exactCancelWithRevisionHttp": 200,
+      "cancelState": "CANCELLED",
+      "sqlPostcheck": "CANCELLED; ResultUserId NULL; Email NULL"
+    },
+    {
+      "operationId": "FF8C2E10-175D-4449-AAF9-1B3F086C3CF1",
+      "conversationId": "610A2384-1937-40F3-962A-E648B3FC5AA1",
+      "viewId": "A8CF823F-8519-4EA8-82B3-D55F9D4125A6",
+      "revision": 2,
+      "recovery": "one unique PENDING/APPLICATION row in a 26-second creation window; email captured but no application, role or result user",
+      "exactCancelHttp": 200,
+      "cancelState": "CANCELLED",
+      "sqlPostcheck": "CANCELLED; captured fields cleared; ResultUserId NULL"
+    }
+  ],
+  "evidence": [
+    "T024-recover-uncorrelated-open.mjs",
+    "T024-cancel-recovered-open-exact-result.json",
+    "T024-recover-open-attempt3.mjs",
+    "T024-cancel-attempt3-open-result.json"
+  ],
+  "note": "GUIDs are local test-operation correlation IDs; no credentials or account passwords are present."
+}

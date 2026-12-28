@@ -1,0 +1,65 @@
+{
+  "spec": "014",
+  "testerIndependent": true,
+  "environment": "Angular localhost:4200 -> API proxy/tunnel -> SQL DEV",
+  "fixture": {
+    "marker": "554F2D1F",
+    "applicationCode": "RUTTO",
+    "roleId": 4068,
+    "screenId": 4071
+  },
+  "case": "TP-014-04 stale screen revalidation",
+  "login": "A-CHAT",
+  "summaryContainsFixture": true,
+  "statusBeforeSave": "MISSING",
+  "screenDeactivatedAfterStatus": true,
+  "saveStatus": 404,
+  "saveErrorCode": "ENTITY_NOT_ELIGIBLE",
+  "saveRejected": true,
+  "visibleAlerts": [
+    "El rol y la pantalla ya no son elegibles para vincularse. Revisa el catálogo.",
+    "Vinculando rol y pantalla · No se guarda hasta que pulses Guardar"
+  ],
+  "requests": [
+    {
+      "path": "/roles/search",
+      "status": 200,
+      "state": null,
+      "code": null,
+      "count": 1,
+      "first": {
+        "name": "SPEC014_QA_554F2D1F",
+        "title": null,
+        "code": null,
+        "applicationCode": "RUTTO"
+      }
+    },
+    {
+      "path": "/screens/search",
+      "status": 200,
+      "state": null,
+      "code": null,
+      "count": 1,
+      "first": {
+        "name": null,
+        "title": "SPEC014 QA 554F2D1F",
+        "code": "SPEC014_QA_554F2D1F",
+        "applicationCode": "RUTTO"
+      }
+    },
+    {
+      "path": "/status",
+      "status": 200,
+      "state": "MISSING",
+      "code": null
+    },
+    {
+      "path": "/save",
+      "status": 404,
+      "state": null,
+      "code": "ENTITY_NOT_ELIGIBLE"
+    }
+  ],
+  "completedAt": "2026-12-16T20:31:44.873Z",
+  "secretValuesRecorded": false
+}

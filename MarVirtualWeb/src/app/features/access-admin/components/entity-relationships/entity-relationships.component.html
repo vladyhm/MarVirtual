@@ -4,17 +4,19 @@
   <div
     class="diagram-viewport"
     role="group"
-    aria-label="Relaciones: Compañías con Aplicaciones, Aplicaciones con Pantallas, Pantallas con Roles, Roles con Usuarios y Usuarios con Dispositivos; Aplicaciones también se relaciona con Usuarios"
+    aria-label="Relaciones: Compañías con Aplicaciones, Aplicaciones con Pantallas, Pantallas con Roles, Roles con Usuarios y Usuarios con Dispositivos; vínculo de Compañías, Aplicaciones y Usuarios"
   >
     <div class="diagram-content">
-      <div class="relation-grid" aria-hidden="true">
-        <div class="application-user-relation">
-          <span class="relation-chip">
-            <i class="ti ti-link" aria-hidden="true"></i>
-            <span>Usuarios&nbsp; aplicaciones</span>
-          </span>
-          <span class="relation-bracket"></span>
+      <div class="company-user-relation">
+        <span class="relation-bracket" aria-hidden="true"></span>
+        <div class="company-user-stems" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
+        <button type="button" class="btn btn-outline-warning company-user-connector"
+          [class.bg-warning]="userCompanyLinkActive" [class.text-dark]="userCompanyLinkActive"
+          [attr.aria-pressed]="userCompanyLinkActive" aria-label="Vincular compañía, aplicación y usuario"
+          (click)="startUserCompanyLink.emit()"><i class="ti ti-arrows-left-right" aria-hidden="true"></i>
+          </button>
       </div>
 
       <div class="entity-grid" role="list" aria-label="Entidades del modelo de accesos">
@@ -51,6 +53,26 @@
                   <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
                   <i class="ti ti-plus fs-12 lh-1" aria-hidden="true"></i>
                 </button>
+              } @else if (entity.entityType === 'ROLE') {
+                <button
+                  class="entity-icon green d-flex flex-column p-0"
+                  type="button"
+                  aria-label="Dar de alta un rol"
+                  (click)="startRoleRegistration.emit()"
+                >
+                  <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
+                  <i class="ti ti-plus fs-12 lh-1" aria-hidden="true"></i>
+                </button>
+              } @else if (entity.entityType === 'USER') {
+                <button
+                  class="entity-icon green d-flex flex-column p-0"
+                  type="button"
+                  aria-label="Dar de alta un usuario"
+                  (click)="startUserRegistration.emit()"
+                >
+                  <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
+                  <i class="ti ti-plus fs-12 lh-1" aria-hidden="true"></i>
+                </button>
               } @else if (entity.entityType === 'DEVICE') {
                 <div [class]="'entity-icon ' + entity.tone">
                   <i [class]="'ti ' + entity.icon" aria-hidden="true"></i>
@@ -80,9 +102,39 @@
               >{{ selection.displayLabel }}</span>
             }
             @if (!last) {
-              <span class="relationship-connector" aria-hidden="true">
-                <i class="ti ti-arrows-left-right"></i>
-              </span>
+              @if (entity.entityType === 'SCREEN') {
+                <button
+                  type="button"
+                  class="relationship-connector btn btn-outline-warning"
+                  [class.bg-warning]="roleScreenLinkActive"
+                  [class.text-dark]="roleScreenLinkActive"
+                  [attr.aria-label]="roleScreenLinkActive ? 'Vinculando rol y pantalla' : 'Vincular rol con pantalla'"
+                  [attr.aria-pressed]="roleScreenLinkActive"
+                  (click)="startRoleScreenLink.emit()"
+                ><i class="ti ti-arrows-left-right" aria-hidden="true"></i></button>
+              } @else if (entity.entityType === 'COMPANY') {
+                <button
+                  type="button"
+                  class="relationship-connector btn btn-outline-warning"
+                  [class.bg-warning]="companyApplicationLinkActive"
+                  [class.text-dark]="companyApplicationLinkActive"
+                  [attr.aria-label]="companyApplicationLinkActive ? 'Vinculando compañía y aplicación' : 'Vincular compañía con aplicación'"
+                  [attr.aria-pressed]="companyApplicationLinkActive"
+                  (click)="startCompanyApplicationLink.emit()"
+                ><i class="ti ti-arrows-left-right" aria-hidden="true"></i></button>
+              } @else if (entity.entityType === 'ROLE') {
+                <button
+                  type="button"
+                  class="relationship-connector btn btn-outline-warning"
+                  [class.bg-warning]="userRoleLinkActive"
+                  [class.text-dark]="userRoleLinkActive"
+                  [attr.aria-label]="userRoleLinkActive ? 'Vinculando usuario y rol' : 'Vincular usuario con rol'"
+                  [attr.aria-pressed]="userRoleLinkActive"
+                  (click)="startUserRoleLink.emit()"
+                ><i class="ti ti-arrows-left-right" aria-hidden="true"></i></button>
+              } @else {
+                <span class="relationship-connector" aria-hidden="true"><i class="ti ti-arrows-left-right"></i></span>
+              }
             }
           </article>
         }

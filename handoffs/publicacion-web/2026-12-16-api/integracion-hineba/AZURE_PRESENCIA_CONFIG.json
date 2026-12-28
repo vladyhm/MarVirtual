@@ -1,0 +1,30 @@
+[
+  {
+    "clave": "Jwt__Key",
+    "configurada": true
+  },
+  {
+    "clave": "Jwt__Issuer",
+    "configurada": true
+  },
+  {
+    "clave": "Jwt__Audience",
+    "configurada": true
+  },
+  {
+    "clave": "ConnectionStrings__DefaultConnection",
+    "configurada": true
+  },
+  {
+    "clave": "Sql__ConnectionString",
+    "configurada": false
+  },
+  {
+    "clave": "FaroChat__Foundry__AgentEndpoint",
+    "configurada": false
+  },
+  {
+    "clave": "Cors__AllowedOrigins",
+    "configurada": false
+  }
+]

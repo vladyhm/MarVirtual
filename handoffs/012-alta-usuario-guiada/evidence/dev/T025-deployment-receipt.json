@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T025 API email validation candidate DEV publication",
+  "target": "Mantarraya DEV on Mac mini via Mantarraya-Dev.ps1",
+  "baselineSnapshot": {
+    "file": "T025-predeploy-reference-20261213-224328/Mantarraya-Mac-20261213-224328.tar.gz",
+    "sha256": "F7085EF52E5AF21360F447578A314FEB43DD2414A9CE2DBDB76AFDED82360928",
+    "state": "runbook Traer succeeded"
+  },
+  "scopeDiff": {
+    "file": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualUserRegistrationController.cs",
+    "baselineSha256": "1A143C94C0F28898AD962855EA5E0E32814F1F2DA5AA1C81AE9AC86046C7E0B2",
+    "candidateSourceSha256": "71A5E06909A3016B8FCC6C6082F45A8F7F0B0A8019A28984AECB3B930673DCC7",
+    "change": "Solo mueve la guarda genérica >256 debajo de la validación Email para que Email >256 responda INVALID_EMAIL específico."
+  },
+  "candidate": {
+    "package": "SPEC012-T025-candidate-20261213.tar.gz",
+    "sha256": "FDC76F42F45E8863191338AAEFB290470EF933324C5327D267A9624847F545F2",
+    "staging": "Derivado del snapshot Mac; overlay de un solo archivo API del cambio revisado; no se cambiaron Utilerias, Hineba.AlphaInventory ni SQL."
+  },
+  "prepare": {
+    "state": "SUCCEEDED",
+    "imageTag": "mantarraya-dev:rel-fdc76f42f45e8863191338aaefb290470ef933324c5327d267a9624847f545f2",
+    "manifestSha256": "5715E24BE59E19D121B737CC81D5559A0915993AD7122AFE05D6CBBe1F8CAFef",
+    "activeApiChanged": false,
+    "buildErrors": 0
+  },
+  "deploy": {
+    "samePackageShaVerifiedBeforeSend": true,
+    "state": "RUNBOOK_REPORTED_DEPLOYED_AND_SWAGGER_VALIDATED",
+    "transient": "curl 52 Empty reply while container restarted",
+    "postDeployStateCheck": "Swagger responds on Mac DEV",
+    "rollback": "not triggered; post-deploy state healthy"
+  },
+  "secrets": "No credentials, tokens, connection strings, or user secrets retained."
+}

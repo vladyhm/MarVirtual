@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 TP-012-03 QA: email validation and exact Cancel",
+  "state": "PARTIAL",
+  "startedAt": "2026-12-14T06:30:38.472Z",
+  "environment": "DEV localhost:4200",
+  "stages": [
+    "OPEN_PENDING_EMAIL",
+    "OVER_256_REJECTED_LOCALLY",
+    "MALFORMED_REJECTED_BY_API",
+    "CANCEL_ATTEMPTED_ONCE"
+  ],
+  "emailInputs": [
+    "oversized synthetic invalid email (local validation)",
+    "malformed synthetic email (server validation)"
+  ],
+  "captureResults": [
+    {
+      "kind": "over_256",
+      "layer": "Angular local validation",
+      "http": null,
+      "captureRequests": 0,
+      "visibleMessage": "El correo admite hasta 256 caracteres.",
+      "remainsInEmail": true,
+      "sameOperation": true
+    },
+    {
+      "kind": "malformed",
+      "layer": "API validation",
+      "http": null,
+      "code": null,
+      "message": null,
+      "operationMatches": null,
+      "visibleMessage": "Escribe un correo válido de hasta 256 caracteres.",
+      "captureRequests": 0,
+      "remainsInEmail": true,
+      "sameOperation": true
+    }
+  ],
+  "noConfirm": true,
+  "session": {
+    "authentication": "AUTHENTICATED",
+    "loginStatus": 200,
+    "formHttpStatus": 200
+  },
+  "operation": {
+    "operationId": "67e8cc47-9e12-4b69-bb25-9efb8fedcc31",
+    "conversationId": "215842df-4a49-46af-aeb9-6b171596002f",
+    "viewId": "62215917-0625-418f-b5e9-e2b627114701",
+    "status": "PENDING",
+    "currentStep": "EMAIL"
+  },
+  "cancel": {
+    "http": null,
+    "code": null,
+    "message": null,
+    "status": null,
+    "operationMatches": null
+  },
+  "error": "MALFORMED_EMAIL_NOT_REJECTED_IN_EMAIL_STEP",
+  "finishedAt": "2026-12-14T06:31:11.115Z"
+}

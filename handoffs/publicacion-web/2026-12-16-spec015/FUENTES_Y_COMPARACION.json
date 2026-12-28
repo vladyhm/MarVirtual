@@ -1,0 +1,248 @@
+{
+  "fecha": "2026-12-17T02:51:12.778Z",
+  "apiRoot": "D:/Proyectos/API_dev",
+  "api": [
+    {
+      "file": "DataBase/RAG-MarVirtual/SPEC015/001_UserRoleLink.sql",
+      "sha256": "06dc7c5a6d8f2c97197fb88c580aaed38bd803c76dd9a2ee71f53fb4f27dc486"
+    },
+    {
+      "file": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualUserRoleLinkController.cs",
+      "sha256": "391e5a2e483872cff837063841eabeba442ddd172d187a2498f6c37f9881bb24"
+    },
+    {
+      "file": "Mantarraya.Auth.Api/Data/UserRoleLinkRepository.cs",
+      "sha256": "7e2dd8a18cb54c3ccb9876ad8bffb78172682dac960e8df0ae4a9b33fabd7dca"
+    },
+    {
+      "file": "Mantarraya.Auth.Api/Models/RagMarVirtual/UserRoleLinkContracts.cs",
+      "sha256": "2be6619892f95d1eed17c357edc44c6bf1cddf94c2c49f560edb7926e3fab3df"
+    },
+    {
+      "file": "Mantarraya.Auth.Api/Program.cs",
+      "sha256": "1e9d033e715637981e901decbeb271d0d11d91d3e727604d711a6b6848738ec4"
+    },
+    {
+      "file": "Mantarraya.Auth.Api.Tests/Spec015UserRoleLinkContractTests.cs",
+      "sha256": "b7e869b269c5c4a8845d31a36f56a3875d239f3fbdcf35279fbf25219a302c14"
+    },
+    {
+      "file": "Mantarraya.Auth.Api.Tests/Program.cs",
+      "sha256": "16163f70a7f55129521171d1c2cf5d97ed58d8520ec71af7eba58e0d8e00dd00"
+    }
+  ],
+  "angular": [
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/models/user-role-link.models.ts",
+      "sha256": "5b00146e7b18bcd0563aca0934f273820a148081f33a69c70151ccf1b1671d69"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/services/user-role-link-api.service.ts",
+      "sha256": "1d489d814fbb968eb89422043dfc7c7f283fecbccb9cee5438eaa544302d9140"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.ts",
+      "sha256": "c55e428d179b7db62e4da2f9c0b14261547480ce4eb39b49676b02fbd9168333"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.html",
+      "sha256": "4ffa5f2a49ba8989801c64ac8ac589dbdbf76b33176a5c612756321ea2bf9eff"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.scss",
+      "sha256": "52ee1648c0483a8cf942447060f5026d045973d8cd8c3e7792efa0b09739fc93"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/pages/access-admin-page.spec.ts",
+      "sha256": "50db2058671145b1c68fed4794f26150bae31c6240d458f86c318de79cf85729"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.ts",
+      "sha256": "63aca5057ab843d2ac665316e8b0d6d3c74c3e411bde71888d2a2201a67103a7"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.html",
+      "sha256": "43f8541efb20da76ea4ff6d7071441eefe40016f9e6004523ea631729d123fb4"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.scss",
+      "sha256": "220f37ed532755948be91bc7eddfbb2655a26501e8308a038fe656ba70c88ff6"
+    },
+    {
+      "file": "MarVirtualWeb/src/app/features/access-admin/components/entity-relationships/entity-relationships.component.spec.ts",
+      "sha256": "0de6c9071347e5a5977594b752c7a0ae83166f7d5566775ca0d7682cf6e6452d"
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualUserRegistrationController.cs",
+      "sha256": "70f98bc9be669736d2a668c52e0662a9e320fd7cb58d9fbb21aab140e0f0a286",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api/Program.cs",
+      "sha256": "1e9d033e715637981e901decbeb271d0d11d91d3e727604d711a6b6848738ec4",
+      "coincide": false
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api.Tests/Program.cs",
+      "sha256": "16163f70a7f55129521171d1c2cf5d97ed58d8520ec71af7eba58e0d8e00dd00",
+      "coincide": false
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api/Data/FaroGoogleInvitationRepository.cs",
+      "sha256": "8fa31976c6a43de52a29fee030fa4246c26b871892945a2990c3cb8a2b56289d",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api/Services/FaroGoogleInvitationService.cs",
+      "sha256": "6060ddc5456f99603c97737298a83292a97998544d47d5d6f032ba1d9593eac5",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualGoogleInvitationsController.cs",
+      "sha256": "adffb5d76f5cadb2cb8a6c0f717eb4085226ab09edc957d0d7e09549f69b4323",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api.Tests/FaroGoogleInvitationTests.cs",
+      "sha256": "ae876566df6138e71c1dbe3bd87189df5103d967d7fcaea415d74879a5d73318",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api.Tests/FaceAccessSignedHttpTests.cs",
+      "sha256": "d973a2358cc2e893e44b25fbfdc4fab1020d6ec8267247b56dd348e3c0cd7311",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api.Tests/IneOcrServiceTests.cs",
+      "sha256": "469835ac8a6d346bf9ec246ada389b9b538dfe7aeb374285a18a4d7c4a432156",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api.Tests/OcrImageValidation.cs",
+      "sha256": "4e07ee3ab93a233dfd253ed32a9ca809f8cdba63cdefebc2b92851189a83448e",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api.Tests/OcrRealDocumentIntegration.cs",
+      "sha256": "c48b65ff1b8bec19cdffeb4d89fe57bcb20bc139dbfa0eeb16a448f32cd3ff7c",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api.Tests/OcrTimeBudgetTests.cs",
+      "sha256": "ee4938029ddbdff88d3584e6c78567b5a894f3a100c056f5a70a9738e0e45adb",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api.Tests/SkiaImageRegressionTests.cs",
+      "sha256": "5d9738ee97abe457f6b867dd4ac957b689724ecccc51012c3e3e86f2480c5b5e",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/Controllers/Rag/RagDataController.cs",
+      "sha256": "077dac4dd592a152ba299783e9ca50971bbb1cf96117585271fc498eb14bed12",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/Controllers/Rag/RagTurnnoController.cs",
+      "sha256": "793a4ac1e057a7b8d6b9b575d8fe1b679f5aba99e453effa588a97929f551e4e",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/Mantarraya.Auth.Api.csproj",
+      "sha256": "c64c8bec88f5a037e775714c27ae8aad0badf09169a7fb032b379c024f3a2111",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/Services/HinebaInventoryMobileService.cs",
+      "sha256": "d431b4f254ead77d17ce04ec010380526045fe26d62c8dba25d8f5df41b3e090",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/Services/Imaging/RasterImage.cs",
+      "sha256": "214f5f5c4730e1f13376ba5b083db0c128f5bcb4a95f1f31915c59c54c6a04d0",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/Services/IneOcrService.cs",
+      "sha256": "f26519014a5536511ba0fdec7a846e713565a11fefa25f1528b08761ac91f483",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/ThirdPartyNotices/SkiaSharp/LICENSE.txt",
+      "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/ThirdPartyNotices/SkiaSharp/THIRD-PARTY-NOTICES.txt",
+      "sha256": "243f2276bde636931b1cf8517fb11c0451be857996fbe1a2c690a3c7d39502ac",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/Controllers/Rag/RagMarVirtualController.cs",
+      "sha256": "9e0bf3193e5abab6a8b39d7726d651a4ca52bab9cc26914d144a476394044e45",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api/Services/RagChatCatalogLanguage.cs",
+      "sha256": "9395898dd66f8e7c5b6e77b945a8b69c4888819ecb09bf1cf04c2feaba410c05",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-invitaciones/SHA256_PRESERVAR.json",
+      "file": "Mantarraya.Auth.Api.Tests/RagMarVirtualExplorerTests.cs",
+      "sha256": "810e777fc7092758d56fc712a295eb35fa508be3401e13cb86dfe47cc3b8defb",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-api/integracion-hineba/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api/Models/HinebaCatalog/CatalogContracts.cs",
+      "sha256": "60fa0d7ee8c57ce955d3d52fa4a8bc463a423886ddecd75e2f6caf048f318ce7",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-api/integracion-hineba/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api/Data/HinebaCatalogRepository.cs",
+      "sha256": "68e1aa230348dead148e5076cd2d1b82278a3660457bc4dd76e00be8bba5ac02",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-api/integracion-hineba/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api/Data/HinebaCatalogSqlErrorMapper.cs",
+      "sha256": "461f1920488d04143ce526e4aeb3ebc4f6535e96691816898c0e20ac8685d94a",
+      "coincide": true
+    },
+    {
+      "baseline": "handoffs/publicacion-web/2026-12-16-api/integracion-hineba/SHA256_FUENTES_FINALES.json",
+      "file": "Mantarraya.Auth.Api.Tests/HinebaCatalogContractTests.cs",
+      "sha256": "e4ba3e15be57d464069683153d04a262c47f47e383d50b5b82701cd345582b78",
+      "coincide": true
+    }
+  ],
+  "sqlRequiredColumnsChecked": 18,
+  "sqlMissingColumns": []
+}

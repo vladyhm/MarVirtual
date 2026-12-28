@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 cleanup FK column check",
+  "state": "PASS",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "rows": [
+    {
+      "referencingTable": "MARVIRTUAL.ScreenRegistrationOperations",
+      "referencingColumn": "ResultScreenId",
+      "referencedTable": "security.Screens",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    },
+    {
+      "referencingTable": "security.RoleScreens",
+      "referencingColumn": "ScreenId",
+      "referencedTable": "security.Screens",
+      "referencedColumn": "Id",
+      "deleteAction": "NO_ACTION"
+    }
+  ]
+}

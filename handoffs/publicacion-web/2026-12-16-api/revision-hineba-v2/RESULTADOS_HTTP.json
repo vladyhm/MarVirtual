@@ -1,0 +1,280 @@
+{
+  "runtime_local_x86": {
+    "arranque": true,
+    "auth_swagger_http": 200,
+    "credenciales": "SINTETICAS",
+    "sql_y_servicios_externos": "NO_INVOCADOS",
+    "/api/Auth/my-screens": 401,
+    "/api/hineba/catalogo/busquedas-recientes": 401,
+    "/api/speech/token": 401
+  },
+  "comparacion": {
+    "Auth": {
+      "http_publicado": 200,
+      "http_candidato": 200,
+      "operaciones": [
+        [
+          "/api/Auth/login",
+          "post"
+        ],
+        [
+          "/api/Auth/my-screens",
+          "get"
+        ],
+        [
+          "/api/Auth/refresh",
+          "post"
+        ],
+        [
+          "/api/Auth/logout",
+          "post"
+        ],
+        [
+          "/api/speech/token",
+          "get"
+        ]
+      ],
+      "schemas": 3,
+      "diferencias_operaciones": [
+        {
+          "path": "/api/Auth/logout",
+          "method": "post",
+          "publicado": {
+            "tags": [
+              "Auth"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RefreshRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RefreshRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RefreshRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              },
+              "400": {
+                "description": "Bad Request",
+                "content": {
+                  "text/plain": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    }
+                  },
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    }
+                  },
+                  "text/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "candidato": {
+            "tags": [
+              "Auth"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RefreshRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RefreshRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RefreshRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              },
+              "400": {
+                "description": "Bad Request",
+                "content": {
+                  "text/plain": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    }
+                  },
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    }
+                  },
+                  "text/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    }
+                  }
+                }
+              },
+              "503": {
+                "description": "Service Unavailable"
+              }
+            }
+          }
+        }
+      ],
+      "diferencias_schemas": []
+    },
+    "RAG-INVENTORY": {
+      "http_publicado": 200,
+      "http_candidato": 200,
+      "operaciones": [
+        [
+          "/api/hineba/catalogo/consultar",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/exportar",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/busquedas-recientes",
+          "get"
+        ],
+        [
+          "/api/hineba/catalogo/referencias/detalle",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/referencias/descripcion-principal",
+          "put"
+        ],
+        [
+          "/api/hineba/catalogo/referencias/codigo",
+          "put"
+        ],
+        [
+          "/api/hineba/catalogo/referencias/inventario/revisar",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/existencias/ajustar",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/marcas",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/productos/familias-listas",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/productos",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/productos",
+          "delete"
+        ],
+        [
+          "/api/hineba/catalogo/productos/detalle",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/productos/costo",
+          "put"
+        ],
+        [
+          "/api/hineba/catalogo/productos/marca",
+          "put"
+        ],
+        [
+          "/api/hineba/catalogo/marcas/administracion/consultar",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/familias/administracion/consultar",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/marcas/administracion/guardar",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/familias/administracion/guardar",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/marcas/administracion/baja",
+          "post"
+        ],
+        [
+          "/api/hineba/catalogo/familias/administracion/baja",
+          "post"
+        ],
+        [
+          "/api/rag/inventory/alpha/import",
+          "post"
+        ],
+        [
+          "/api/rag/inventory/alpha/status",
+          "post"
+        ]
+      ],
+      "schemas": 58,
+      "diferencias_operaciones": [],
+      "diferencias_schemas": []
+    }
+  },
+  "cors": [
+    {
+      "metodo": "GET",
+      "status": 200,
+      "origen": "https://mar-virtual.com",
+      "metodos": null
+    },
+    {
+      "metodo": "POST",
+      "status": 200,
+      "origen": "https://mar-virtual.com",
+      "metodos": null
+    },
+    {
+      "metodo": "PUT",
+      "status": 200,
+      "origen": "https://mar-virtual.com",
+      "metodos": "PUT"
+    },
+    {
+      "metodo": "DELETE",
+      "status": 200,
+      "origen": "https://mar-virtual.com",
+      "metodos": "DELETE"
+    }
+  ],
+  "web_publicada": {
+    "status": 200,
+    "sha256": "4de5b1ba1e4d2e71e011f0602ec543322b25133c1a07099047c433e44e887584",
+    "lastModified": "Sat, 28 Nov 2026 20:34:01 GMT"
+  }
+}

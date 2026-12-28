@@ -1,0 +1,11 @@
+{
+  "spec": "SPEC017",
+  "session": "NONE",
+  "statuses": {
+    "companies/search": 401,
+    "applications/search": 401,
+    "users/search": 401,
+    "status": 401,
+    "save": 401
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "state": "ONE_MARKED_FIXTURE",
+  "exactMarkerRows": 1,
+  "userId": "F104906E-4AC4-4228-9AE3-6E46C81849AA",
+  "email": "spec012-t023-fe018cbc88ad4b92bbc72aab7251e0ac@example.invalid",
+  "activationProfileMatch": true,
+  "hashLength": 32,
+  "saltLength": 16,
+  "hinebaMembershipRows": 1,
+  "roleRows": 1,
+  "otherApplicationRoleRows": 0,
+  "roleName": "HINADMIN",
+  "queriedAt": "2026-12-14T04:02:12.310Z"
+}

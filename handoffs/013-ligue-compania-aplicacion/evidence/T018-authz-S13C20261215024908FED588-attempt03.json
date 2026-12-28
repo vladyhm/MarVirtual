@@ -1,0 +1,27 @@
+{
+  "caseId": "TP-013-05",
+  "producer": "Tester",
+  "state": "PASS_QA_FOCAL",
+  "alias": "A-SIN-CHAT",
+  "companyCode": "S13C20261215024908FED588",
+  "applicationCode": "S13A20261215024908FED588",
+  "probes": [
+    {
+      "method": "status",
+      "http": 403,
+      "durationMs": 22,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "save",
+      "http": 403,
+      "durationMs": 26,
+      "expected": 403,
+      "passed": true
+    }
+  ],
+  "authentication": "AUTHENTICATED",
+  "sessionAuthorization": "PROTECTED_ROUTE_NOT_REACHED",
+  "completedAt": "2026-12-15T02:53:53.829Z"
+}

@@ -1,5 +1,6 @@
 # Carpetas locales excluidas por el Product Owner
 /.secrets/
+/secrets/
 /Plantilla/
 
 # Credenciales y configuracion privada local
@@ -53,6 +54,7 @@ desktop.ini
 
 # Archivos temporales y estado privado de las comprobaciones QA
 /.scratch/
+/tmp/
 /handoffs/**/profile/
 /handoffs/**/profile-*/
 /handoffs/**/chrome-profile*/

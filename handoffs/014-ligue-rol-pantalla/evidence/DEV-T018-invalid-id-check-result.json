@@ -1,0 +1,9 @@
+{
+  "state": "PASS",
+  "scope": "DEV SP invalid positive IDs; no fixture writes",
+  "status": "ENTITY_NOT_ELIGIBLE",
+  "save": "ENTITY_NOT_ELIGIBLE",
+  "remainingRoleScreenRows": 0,
+  "writes": 0,
+  "completedAt": "2026-12-16T06:35:08.740Z"
+}

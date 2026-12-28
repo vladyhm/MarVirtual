@@ -1,0 +1,14 @@
+{
+  "state": "READY",
+  "spec": "014",
+  "applicationCode": "RUTTO",
+  "applicationId": "712F433E-F36B-1410-89C6-007ABD9C3A9B",
+  "roleId": 4063,
+  "screenId": 4064,
+  "marker": "A8FAE0DA",
+  "roleName": "SPEC014_QA_A8FAE0DA",
+  "screenCode": "SPEC014_QA_A8FAE0DA",
+  "screenRoute": "/spec014-qa/A8FAE0DA",
+  "createdAt": "2026-12-16T20:12:06.389Z",
+  "cleanup": "DEV-T016-fixture.mjs --cleanup; exact ownership guard required"
+}

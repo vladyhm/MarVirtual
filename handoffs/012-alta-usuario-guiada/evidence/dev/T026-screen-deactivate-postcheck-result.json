@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SPEC012 T026 Screen deactivation postcheck",
+  "state": "PASS",
+  "finishedAt": "2026-12-14T05:41:56.442Z",
+  "database": "MarVirtualDb_Dev",
+  "principal": "marvirtual_dev",
+  "applicationCode": "HINEBA",
+  "syntheticCodes": {
+    "roleName": "T26_F7506EC497E44E80B0",
+    "screenCode": "T26F7506EC497E44E80B0",
+    "route": "/spec012/t026/f7506ec497e44e80b0"
+  },
+  "counts": {
+    "screenRows": 1,
+    "screenIsActive": 0,
+    "roleRows": 1,
+    "roleScreenRows": 1,
+    "userRoles": 0,
+    "screenOperationReferences": 0
+  },
+  "error": null
+}

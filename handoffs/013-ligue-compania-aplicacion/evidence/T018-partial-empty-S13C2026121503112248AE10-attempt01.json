@@ -1,0 +1,15 @@
+{
+  "caseId": "TP-013-02",
+  "producer": "Tester",
+  "scenario": "empty",
+  "state": "PASS_QA_FOCAL",
+  "companyCode": "S13C2026121503112248AE10",
+  "applicationCode": "S13A2026121503112248AE10",
+  "captureRagRequests": 0,
+  "saveRequests": 0,
+  "onlyMissingFieldAsked": true,
+  "reviewReached": true,
+  "noMutationBeforeSave": true,
+  "cancelRestored": true,
+  "completedAt": "2026-12-15T03:15:11.389Z"
+}

@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-12-17T02:48:43.263Z",
+  "modo": "Preflight y SELECT en conexiones independientes; sin ejecutar SP",
+  "preflight": {
+    "database": "MarVirtualDb",
+    "authenticated": true,
+    "viewDefinition": true,
+    "expectedServer": true
+  },
+  "procedimiento": "UserRoleLink_v1",
+  "modificado": "2026-12-17T02:45:52.863",
+  "parameters": [
+    {
+      "name": "@Action",
+      "parameter_id": 1,
+      "type": "varchar",
+      "max_length": 24
+    },
+    {
+      "name": "@Query",
+      "parameter_id": 2,
+      "type": "nvarchar",
+      "max_length": 400
+    },
+    {
+      "name": "@UserId",
+      "parameter_id": 3,
+      "type": "uniqueidentifier",
+      "max_length": 16
+    },
+    {
+      "name": "@RoleId",
+      "parameter_id": 4,
+      "type": "int",
+      "max_length": 4
+    }
+  ],
+  "firmaCorrecta": true,
+  "definicionCoincideConAPI_dev": true,
+  "sha256DefinicionNormalizada": "7f91a35208ac02bcad5a2a1529caa2a28b2aa9d11e8d45798e4875caf991e75a"
+}

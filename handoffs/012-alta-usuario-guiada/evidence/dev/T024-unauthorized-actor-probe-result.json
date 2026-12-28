@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "caseId": "T024 / TP-012-10 actor without Faro chat grant",
+  "startedAt": "2026-12-14T04:32:54.609Z",
+  "state": "PASS_FOCAL_DEV",
+  "authentication": "AUTHENTICATED",
+  "loginStatus": 200,
+  "formHttpStatus": 200,
+  "probe": {
+    "status": 403,
+    "code": null,
+    "durationMs": 34,
+    "cancelStatus": null,
+    "cancelCode": null,
+    "cancelState": "NOT_APPLICABLE",
+    "cancelSameOperation": null
+  },
+  "completedAt": "2026-12-14T04:32:56.503Z"
+}

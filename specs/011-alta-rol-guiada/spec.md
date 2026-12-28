@@ -1,15 +1,21 @@
 # SPEC 011 — Alta guiada de Roles
 
-**Estado:** Borrador de análisis; no aprobado para implementación.  
-**Nivel propuesto:** L3 — modifica el catálogo de seguridad y afecta decisiones posteriores de autorización.  
+**Estado:** Aprobado por PO para implementación DEV el 2026-12-12.  
+**Nivel:** L3 — modifica el catálogo de seguridad y afecta decisiones posteriores de autorización.  
 **Fecha:** 2026-12-12 · America/Mexico_City  
 **Origen:** solicitud del Product Owner para analizar el alta de Roles siguiendo el proceso funcional de Pantallas.
+
+## Clarifications
+
+### Session 2026-12-12
+
+- Q: ¿Aplica `FARO_ADMIN` en `ELFARO` para crear Roles en todas las Aplicaciones activas? → A: Sí; el servidor debe validar la sesión, el rol y que la Aplicación continúe activa al guardar.
 
 ## Clarify
 
 El PO definió los campos y reglas de almacenamiento de Roles, y pidió reutilizar el proceso funcional guiado de Pantallas. La auditoría SPEC010 informa los problemas de ejecución que este paquete previene. No se solicita otra definición para esos puntos.
 
-Pendiente de producto antes de aprobar Plan/Tasks finales: identidad autorizada y alcance de Aplicaciones para crear Roles; no se hereda automáticamente el alcance de SPEC010. La inspección estática de la API actual no encontró operación HTTP soportada de creación de Roles; se planifica como trabajo del proveedor API, no como nueva API paralela. Los límites efectivos de normalización/collation se verificarán técnicamente después de aprobación y preflight. No se consulta SQL DEV en esta preparación.
+El PO confirmó que el actor es `FARO_ADMIN` en `ELFARO` y que puede crear Roles para Aplicaciones activas; el servidor revalida sesión, rol y estado/alcance de la Aplicación al guardar. La inspección estática de la API actual no encontró operación HTTP soportada de creación de Roles; se planifica como trabajo del proveedor API, no como nueva API paralela. Los límites efectivos de normalización/collation se verificarán técnicamente después de aprobación y preflight. No se consulta SQL DEV en esta preparación.
 
 ## Objetivo
 
@@ -24,12 +30,13 @@ Permitir que un administrador autorizado cree un Rol en una Aplicación existent
 - Cancelar sin insertar Rol y restaurar el chat previo.
 - Validar permiso y alcance de Aplicación en el servidor; no confiar en selección o rol declarado por el cliente.
 - Resolver respuesta perdida consultando el estado de la misma operación antes de ofrecer otro guardado.
+- La operación temporal idempotente se almacena en un objeto auxiliar aislado en `MARVIRTUAL`; no altera el modelo de `security.Roles`.
 
 ## Fuera de alcance
 
 - Asignar `RoleScreens`, `UserRoles`, `ApplicationUsers` o permisos; crear un Rol no le concede acceso a ninguna Pantalla.
 - Crear Aplicaciones/Pantallas, usuarios, autenticación nueva o cambiar la relación entre catálogos.
-- Modificar tablas/índices existentes si no se demuestra una carencia real; producción; despliegues fuera de DEV aprobada.
+- Modificar la estructura/restricciones de `security.Roles` o conceder permisos nuevos; producción; despliegues fuera de DEV aprobada. El único delta de datos autorizado es el objeto auxiliar de operación Role y su SP, sin alterar tablas/índices de negocio.
 - Reabrir SPEC008, SPEC009 o SPEC010, o convertir sus resultados parciales/excepciones en evidencia de SPEC011.
 
 ## Datos y reglas
@@ -47,11 +54,11 @@ La definición local versionada de `security.Roles` declara `UQ_Roles_App_Name(A
 
 Como administrador autorizado, quiero elegir una Aplicación, capturar nombre y descripción opcional, revisar y guardar un Rol para organizar su catálogo sin conceder accesos.
 
-**Prueba independiente principal:** la primera prueba funcional de DEV es el recorrido completo con Aplicación y Rol sintéticos propios: seleccionar, capturar, revisar, guardar, verificar exactamente una fila con los valores/Aplicación esperados y confirmar cero cambios a `RoleScreens`, `UserRoles` y otras asignaciones.
+**Prueba independiente principal:** la primera prueba funcional de DEV es el recorrido completo usando una Aplicación existente y activa permitida y un Rol sintético propio: seleccionar la Aplicación, capturar, revisar, guardar, verificar exactamente una fila con los valores/Aplicación esperados y confirmar cero cambios a `RoleScreens`, `UserRoles` y otras asignaciones. No se crea ni modifica la Aplicación.
 
 ### Criterios de aceptación
 
-- **AC-011-01:** La primera prueba de DEV completa apertura, selección de Aplicación sintética, captura, resumen, Guardar y verificación independiente; persiste exactamente un Rol ligado al `ApplicationId` seleccionado y devuelve su `Id` generado.
+- **AC-011-01:** La primera prueba de DEV completa apertura, selección de una Aplicación existente y activa permitida, captura, resumen, Guardar y verificación independiente; persiste exactamente un Rol sintético ligado al `ApplicationId` seleccionado y devuelve su `Id` generado. No se crea ni modifica la Aplicación.
 - **AC-011-02:** Abrir, seleccionar, capturar y mostrar el resumen no insertan el Rol. Guardar es la única transición que puede crear catálogo.
 - **AC-011-03:** Una Aplicación preseleccionada desde la caja de entidades mediante identidad estructurada se acepta una vez, sin segunda confirmación. Una Aplicación escrita en el chat nunca se usa como ID; selector resuelve coincidencias y ambigüedad por nombre/código.
 - **AC-011-04:** Nombre vacío/blanco y longitud 51 se rechazan sin perder los otros datos; longitud 50 se acepta. La misma combinación nombre/Aplicación duplicada devuelve conflicto claro sin nueva fila; el mismo nombre en otra Aplicación se permite.

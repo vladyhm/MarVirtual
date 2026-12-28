@@ -1,0 +1,3 @@
+{"base_actual":"MarVirtualDb","servidor":"sql-mantarraya","principal_sql":"VERIFICADO_EN_MEMORIA","usuario_base":"VERIFICADO_EN_MEMORIA","puede_leer_aplicaciones":1}
+[{"columna":"Id"},{"columna":"Code"},{"columna":"Name"},{"columna":"IsActive"},{"columna":"CreatedAt"}]
+{"resolver":"CREATE   PROCEDURE [security].[Auth_GetApplicationIdByCode]\r\n    @ApplicationCode NVARCHAR(50)\r\nAS\r\nBEGIN\r\n    SET NOCOUNT ON;\r\n\r\n    SELECT TOP 1 Id\r\n    FROM [security].[Applications]\r\n    WHERE [Code] = @ApplicationCode AND IsActive = 1;\r\nEND;\r\n"}
